@@ -1,6 +1,6 @@
 # Architecture
 
-Status: foundation in progress, 8 December 2026.
+Status: technical foundation validated; public-release approval pending, 8 December 2026.
 
 The lab is a structured research monorepo. Its boundaries follow the existing data-platform architecture, especially its contract-driven access layer and private hosted control plane.
 
@@ -52,6 +52,7 @@ The [equation renderer](equations.md) produces fixed-scale Medium PNGs from revi
 4. Execution contracts, evidence manifests, results and reproducibility.
 5. Shared scientific/figure conventions and a tested end-to-end synthetic reference study.
 6. Editorial repository and registry integration: the programme-continuity policy is merged in [editorial PR 430](https://github.com/DiogoRibeiro7/research-articles-medium/pull/430); independent lab consumer registration is documented in [registry PR 384](https://github.com/DiogoRibeiro7/data/pull/384).
-7. Publication handoff and equation tooling; validate real rendering when needed, then review licences, history, runner retirement and public release with the owner.
+7. Publication handoff and equation tooling: implemented; validate real rendering when needed.
+8. [Public-release review](public-release.md): owner approval of licence, security checks, runner retirement and public CI acceptance.
 
-The European Paradox is the intended first real programme, after the baseline. Do not start it during infrastructure development.
+Start the first new empirical programme only after the owner accepts the release gates. Existing programmes stay in their established companions.

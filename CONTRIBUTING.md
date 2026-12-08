@@ -32,4 +32,4 @@ Private foundation CI uses the owner's repository-scoped Docker runner; see [run
 
 ## Publication gate
 
-The owner decides when this repository becomes public and which licence applies. Before publication: review Git history and tracked files for secrets and private material, complete the dependency lock, data-access integration, evidence contracts, offline reproducibility and CI checks. No visibility change is part of foundation work.
+The owner decides when this repository becomes public and which licence applies. Complete the [public-release checklist](docs/architecture/public-release.md), including full-history secret screening, dependency review, licence approval and runner retirement before changing visibility. Verify the existing workflow on GitHub-hosted CI after publication. Do not publish private manuscripts, private inputs or unapproved assets. No visibility change is performed by foundation work.
