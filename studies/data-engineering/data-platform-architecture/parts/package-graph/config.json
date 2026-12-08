@@ -1,0 +1,815 @@
+{
+  "after": {
+    "graph": {
+      "edges": [
+        {
+          "from": "data_platform_access",
+          "module_edges": 21,
+          "to": "data_platform_connectors"
+        },
+        {
+          "from": "data_platform_access",
+          "module_edges": 17,
+          "to": "data_platform_core"
+        },
+        {
+          "from": "data_platform_access",
+          "module_edges": 11,
+          "to": "data_platform_lakehouse"
+        },
+        {
+          "from": "data_platform_connectors",
+          "module_edges": 61,
+          "to": "data_platform_core"
+        },
+        {
+          "from": "data_platform_lakehouse",
+          "module_edges": 9,
+          "to": "data_platform_connectors"
+        },
+        {
+          "from": "data_platform_lakehouse",
+          "module_edges": 17,
+          "to": "data_platform_core"
+        },
+        {
+          "from": "data_platform_pipelines",
+          "module_edges": 37,
+          "to": "data_platform_connectors"
+        },
+        {
+          "from": "data_platform_pipelines",
+          "module_edges": 17,
+          "to": "data_platform_core"
+        },
+        {
+          "from": "data_platform_pipelines",
+          "module_edges": 21,
+          "to": "data_platform_lakehouse"
+        }
+      ],
+      "lines": 48000,
+      "modules": 230,
+      "nodes": [
+        {
+          "lines": 9515,
+          "modules": 22,
+          "name": "data_platform_access"
+        },
+        {
+          "lines": 12899,
+          "modules": 64,
+          "name": "data_platform_connectors"
+        },
+        {
+          "lines": 2540,
+          "modules": 36,
+          "name": "data_platform_core"
+        },
+        {
+          "lines": 4437,
+          "modules": 25,
+          "name": "data_platform_lakehouse"
+        },
+        {
+          "lines": 18609,
+          "modules": 83,
+          "name": "data_platform_pipelines"
+        }
+      ]
+    },
+    "label": "the five packages at the tags of the control plane's version matrix",
+    "layers": [
+      "data_platform_core",
+      "data_platform_connectors",
+      "data_platform_lakehouse",
+      "data_platform_access",
+      "data_platform_pipelines"
+    ],
+    "mode": "distribution",
+    "sources": [
+      {
+        "commit": "c10ae7174bfaf6cacd7b73abdcecbe30e2725576",
+        "package": "data_platform_core",
+        "repository": "https://github.com/DiogoRibeiro7/data-platform-core",
+        "source_root": "src",
+        "tag": "v0.2.0"
+      },
+      {
+        "commit": "7f643583bc46a3ddeacce846074cba651289b9aa",
+        "package": "data_platform_connectors",
+        "repository": "https://github.com/DiogoRibeiro7/data-platform-connectors",
+        "source_root": "src",
+        "tag": "v0.2.0"
+      },
+      {
+        "commit": "268caddba8e01b06124a5506d66053c356ec2871",
+        "package": "data_platform_lakehouse",
+        "repository": "https://github.com/DiogoRibeiro7/data-platform-lakehouse",
+        "source_root": "src",
+        "tag": "v0.3.0"
+      },
+      {
+        "commit": "8e4cd99eb463f722e52be3a1a42aa999a38bc033",
+        "package": "data_platform_access",
+        "repository": "https://github.com/DiogoRibeiro7/data-platform-access",
+        "source_root": "src",
+        "tag": "v0.3.0"
+      },
+      {
+        "commit": "85653b73762acc3ed00da364e1a9da396018d7f6",
+        "package": "data_platform_pipelines",
+        "repository": "https://github.com/DiogoRibeiro7/data-platform-pipelines",
+        "source_root": "src",
+        "tag": "v0.4.0"
+      }
+    ]
+  },
+  "before": {
+    "graph": {
+      "edges": [
+        {
+          "from": "analytical",
+          "module_edges": 1,
+          "to": "config"
+        },
+        {
+          "from": "analytical",
+          "module_edges": 1,
+          "to": "publishing"
+        },
+        {
+          "from": "benchmark",
+          "module_edges": 1,
+          "to": "config"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "benchmark"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "broker"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "config"
+        },
+        {
+          "from": "cli",
+          "module_edges": 4,
+          "to": "curation"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "gcp"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "iceberg"
+        },
+        {
+          "from": "cli",
+          "module_edges": 2,
+          "to": "ingestion"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "metadata"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "mongodb"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "motherduck"
+        },
+        {
+          "from": "cli",
+          "module_edges": 4,
+          "to": "observability"
+        },
+        {
+          "from": "cli",
+          "module_edges": 6,
+          "to": "orchestration"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "recovery"
+        },
+        {
+          "from": "cli",
+          "module_edges": 4,
+          "to": "research"
+        },
+        {
+          "from": "cli",
+          "module_edges": 9,
+          "to": "serving"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "storage"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "streaming"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "tidb"
+        },
+        {
+          "from": "cli",
+          "module_edges": 1,
+          "to": "warehouse"
+        },
+        {
+          "from": "config",
+          "module_edges": 2,
+          "to": "storage"
+        },
+        {
+          "from": "curation",
+          "module_edges": 2,
+          "to": "config"
+        },
+        {
+          "from": "curation",
+          "module_edges": 4,
+          "to": "ingestion"
+        },
+        {
+          "from": "curation",
+          "module_edges": 5,
+          "to": "research"
+        },
+        {
+          "from": "curation",
+          "module_edges": 3,
+          "to": "storage"
+        },
+        {
+          "from": "demo",
+          "module_edges": 1,
+          "to": "ingestion"
+        },
+        {
+          "from": "demo",
+          "module_edges": 1,
+          "to": "manifest"
+        },
+        {
+          "from": "demo",
+          "module_edges": 1,
+          "to": "observability"
+        },
+        {
+          "from": "demo",
+          "module_edges": 2,
+          "to": "validation"
+        },
+        {
+          "from": "documents",
+          "module_edges": 2,
+          "to": "publishing"
+        },
+        {
+          "from": "gcp",
+          "module_edges": 1,
+          "to": "broker"
+        },
+        {
+          "from": "gcp",
+          "module_edges": 15,
+          "to": "config"
+        },
+        {
+          "from": "gcp",
+          "module_edges": 3,
+          "to": "documents"
+        },
+        {
+          "from": "gcp",
+          "module_edges": 4,
+          "to": "publishing"
+        },
+        {
+          "from": "gcp",
+          "module_edges": 1,
+          "to": "research"
+        },
+        {
+          "from": "gcp",
+          "module_edges": 1,
+          "to": "storage"
+        },
+        {
+          "from": "ingestion",
+          "module_edges": 2,
+          "to": "manifest"
+        },
+        {
+          "from": "ingestion",
+          "module_edges": 1,
+          "to": "serving"
+        },
+        {
+          "from": "ingestion",
+          "module_edges": 4,
+          "to": "storage"
+        },
+        {
+          "from": "metadata",
+          "module_edges": 3,
+          "to": "observability"
+        },
+        {
+          "from": "mongodb",
+          "module_edges": 9,
+          "to": "config"
+        },
+        {
+          "from": "mongodb",
+          "module_edges": 2,
+          "to": "documents"
+        },
+        {
+          "from": "mongodb",
+          "module_edges": 2,
+          "to": "publishing"
+        },
+        {
+          "from": "mongodb",
+          "module_edges": 1,
+          "to": "research"
+        },
+        {
+          "from": "mongodb",
+          "module_edges": 2,
+          "to": "tidb"
+        },
+        {
+          "from": "motherduck",
+          "module_edges": 6,
+          "to": "analytical"
+        },
+        {
+          "from": "motherduck",
+          "module_edges": 8,
+          "to": "config"
+        },
+        {
+          "from": "motherduck",
+          "module_edges": 4,
+          "to": "publishing"
+        },
+        {
+          "from": "motherduck",
+          "module_edges": 1,
+          "to": "research"
+        },
+        {
+          "from": "motherduck",
+          "module_edges": 2,
+          "to": "tidb"
+        },
+        {
+          "from": "mysql",
+          "module_edges": 1,
+          "to": "config"
+        },
+        {
+          "from": "mysql",
+          "module_edges": 1,
+          "to": "publishing"
+        },
+        {
+          "from": "observability",
+          "module_edges": 4,
+          "to": "curation"
+        },
+        {
+          "from": "observability",
+          "module_edges": 6,
+          "to": "orchestration"
+        },
+        {
+          "from": "observability",
+          "module_edges": 18,
+          "to": "serving"
+        },
+        {
+          "from": "observability",
+          "module_edges": 4,
+          "to": "storage"
+        },
+        {
+          "from": "ons_pay_demo",
+          "module_edges": 1,
+          "to": "curation"
+        },
+        {
+          "from": "ons_pay_demo",
+          "module_edges": 1,
+          "to": "ingestion"
+        },
+        {
+          "from": "ons_pay_demo",
+          "module_edges": 5,
+          "to": "serving"
+        },
+        {
+          "from": "ons_pay_demo",
+          "module_edges": 1,
+          "to": "storage"
+        },
+        {
+          "from": "orchestration",
+          "module_edges": 2,
+          "to": "config"
+        },
+        {
+          "from": "orchestration",
+          "module_edges": 10,
+          "to": "curation"
+        },
+        {
+          "from": "orchestration",
+          "module_edges": 8,
+          "to": "ingestion"
+        },
+        {
+          "from": "orchestration",
+          "module_edges": 8,
+          "to": "research"
+        },
+        {
+          "from": "orchestration",
+          "module_edges": 20,
+          "to": "serving"
+        },
+        {
+          "from": "orchestration",
+          "module_edges": 12,
+          "to": "storage"
+        },
+        {
+          "from": "orchestration",
+          "module_edges": 2,
+          "to": "validation"
+        },
+        {
+          "from": "publishing",
+          "module_edges": 1,
+          "to": "config"
+        },
+        {
+          "from": "publishing",
+          "module_edges": 1,
+          "to": "research"
+        },
+        {
+          "from": "recovery",
+          "module_edges": 2,
+          "to": "broker"
+        },
+        {
+          "from": "recovery",
+          "module_edges": 2,
+          "to": "iceberg"
+        },
+        {
+          "from": "recovery",
+          "module_edges": 2,
+          "to": "metadata"
+        },
+        {
+          "from": "recovery",
+          "module_edges": 1,
+          "to": "observability"
+        },
+        {
+          "from": "recovery",
+          "module_edges": 2,
+          "to": "storage"
+        },
+        {
+          "from": "recovery",
+          "module_edges": 1,
+          "to": "streaming"
+        },
+        {
+          "from": "research",
+          "module_edges": 9,
+          "to": "config"
+        },
+        {
+          "from": "research",
+          "module_edges": 6,
+          "to": "curation"
+        },
+        {
+          "from": "research",
+          "module_edges": 2,
+          "to": "orchestration"
+        },
+        {
+          "from": "research",
+          "module_edges": 3,
+          "to": "serving"
+        },
+        {
+          "from": "research",
+          "module_edges": 5,
+          "to": "storage"
+        },
+        {
+          "from": "sensor_demo",
+          "module_edges": 1,
+          "to": "manifest"
+        },
+        {
+          "from": "sensor_demo",
+          "module_edges": 1,
+          "to": "observability"
+        },
+        {
+          "from": "sensor_demo",
+          "module_edges": 1,
+          "to": "orchestration"
+        },
+        {
+          "from": "serving",
+          "module_edges": 3,
+          "to": "config"
+        },
+        {
+          "from": "serving",
+          "module_edges": 7,
+          "to": "curation"
+        },
+        {
+          "from": "serving",
+          "module_edges": 1,
+          "to": "manifest"
+        },
+        {
+          "from": "serving",
+          "module_edges": 9,
+          "to": "observability"
+        },
+        {
+          "from": "serving",
+          "module_edges": 1,
+          "to": "orchestration"
+        },
+        {
+          "from": "serving",
+          "module_edges": 1,
+          "to": "storage"
+        },
+        {
+          "from": "streaming",
+          "module_edges": 1,
+          "to": "config"
+        },
+        {
+          "from": "streaming",
+          "module_edges": 1,
+          "to": "manifest"
+        },
+        {
+          "from": "tidb",
+          "module_edges": 10,
+          "to": "config"
+        },
+        {
+          "from": "tidb",
+          "module_edges": 6,
+          "to": "mysql"
+        },
+        {
+          "from": "tidb",
+          "module_edges": 1,
+          "to": "publishing"
+        },
+        {
+          "from": "tidb",
+          "module_edges": 1,
+          "to": "research"
+        },
+        {
+          "from": "transform",
+          "module_edges": 1,
+          "to": "manifest"
+        },
+        {
+          "from": "warehouse",
+          "module_edges": 1,
+          "to": "config"
+        },
+        {
+          "from": "warehouse",
+          "module_edges": 1,
+          "to": "manifest"
+        }
+      ],
+      "lines": 42259,
+      "modules": 196,
+      "nodes": [
+        {
+          "lines": 8,
+          "modules": 1,
+          "name": "(root)"
+        },
+        {
+          "lines": 468,
+          "modules": 3,
+          "name": "analytical"
+        },
+        {
+          "lines": 357,
+          "modules": 1,
+          "name": "analytics"
+        },
+        {
+          "lines": 481,
+          "modules": 3,
+          "name": "benchmark"
+        },
+        {
+          "lines": 261,
+          "modules": 4,
+          "name": "broker"
+        },
+        {
+          "lines": 143,
+          "modules": 2,
+          "name": "cli"
+        },
+        {
+          "lines": 3160,
+          "modules": 14,
+          "name": "config"
+        },
+        {
+          "lines": 2486,
+          "modules": 10,
+          "name": "curation"
+        },
+        {
+          "lines": 416,
+          "modules": 1,
+          "name": "demo"
+        },
+        {
+          "lines": 318,
+          "modules": 3,
+          "name": "documents"
+        },
+        {
+          "lines": 3585,
+          "modules": 13,
+          "name": "gcp"
+        },
+        {
+          "lines": 231,
+          "modules": 4,
+          "name": "iceberg"
+        },
+        {
+          "lines": 1883,
+          "modules": 10,
+          "name": "ingestion"
+        },
+        {
+          "lines": 111,
+          "modules": 1,
+          "name": "manifest"
+        },
+        {
+          "lines": 306,
+          "modules": 4,
+          "name": "metadata"
+        },
+        {
+          "lines": 1509,
+          "modules": 6,
+          "name": "mongodb"
+        },
+        {
+          "lines": 1329,
+          "modules": 6,
+          "name": "motherduck"
+        },
+        {
+          "lines": 896,
+          "modules": 4,
+          "name": "mysql"
+        },
+        {
+          "lines": 4636,
+          "modules": 19,
+          "name": "observability"
+        },
+        {
+          "lines": 488,
+          "modules": 1,
+          "name": "ons_pay_demo"
+        },
+        {
+          "lines": 3960,
+          "modules": 16,
+          "name": "orchestration"
+        },
+        {
+          "lines": 230,
+          "modules": 3,
+          "name": "publishing"
+        },
+        {
+          "lines": 418,
+          "modules": 3,
+          "name": "recovery"
+        },
+        {
+          "lines": 3243,
+          "modules": 14,
+          "name": "research"
+        },
+        {
+          "lines": 368,
+          "modules": 1,
+          "name": "sensor_demo"
+        },
+        {
+          "lines": 6940,
+          "modules": 25,
+          "name": "serving"
+        },
+        {
+          "lines": 649,
+          "modules": 5,
+          "name": "storage"
+        },
+        {
+          "lines": 491,
+          "modules": 3,
+          "name": "streaming"
+        },
+        {
+          "lines": 1213,
+          "modules": 6,
+          "name": "tidb"
+        },
+        {
+          "lines": 678,
+          "modules": 3,
+          "name": "transform"
+        },
+        {
+          "lines": 5,
+          "modules": 1,
+          "name": "utils"
+        },
+        {
+          "lines": 437,
+          "modules": 3,
+          "name": "validation"
+        },
+        {
+          "lines": 555,
+          "modules": 3,
+          "name": "warehouse"
+        }
+      ]
+    },
+    "label": "data-platform-lab at the Phase 0 audit",
+    "mode": "subpackage",
+    "sources": [
+      {
+        "commit": "6e7287bc1e36eb3526f10c486c23e0000b32dc28",
+        "package": "data_platform_lab",
+        "repository": "https://github.com/DiogoRibeiro7/data-platform-lab",
+        "source_root": "python/src"
+      }
+    ]
+  },
+  "description": "Package-level import graphs extracted by extract.py from public commits. Regenerate with the commands in the study README; the analysis reads only this file.",
+  "schema_version": 1
+}
