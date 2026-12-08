@@ -39,8 +39,10 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             poetry.lock
-      - name: Install Poetry
-        run: python -m pip install "poetry==2.2.1"
+      - name: Install Poetry with patched pip
+        run: |
+          python -m pip install --upgrade "pip>=26.2,<27"
+          python -m pip install "poetry==2.2.1"
       - name: Check committed dependency lock
         run: |
           test -f poetry.lock

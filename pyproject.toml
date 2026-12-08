@@ -19,7 +19,8 @@ platform = ["data-platform-access"]
 figures = ["matplotlib"]
 
 [tool.poetry.group.dev.dependencies]
-pytest = ">=8,<9"
+pytest = ">=9.0.3,<10"
+pip = ">=26.2,<27"
 ruff = ">=0.11,<1"
 mypy = ">=1.15,<2"
 types-jsonschema = ">=4.23,<5"
