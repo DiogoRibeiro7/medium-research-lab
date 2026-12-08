@@ -1,0 +1,85 @@
+{
+  "registry_dataset": "ec-weekly-oil-bulletin-2026-12-08",
+  "registry_files": {
+    "Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx": "3317ecfa4eae706f5f5a078ee14edf841db26536df06b21a9edf3d7d49918c93",
+    "Oil_Bulletin_Duties_and_taxes.xlsx": "f9cc280f69a15d0345c397daf8693e8a3321a05f58fa4df7e54053e4d9e20aae"
+  },
+  "history_file": "Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
+  "duties_file": "Oil_Bulletin_Duties_and_taxes.xlsx",
+  "treated": "IT",
+  "treated_vat": 0.22,
+  "products": {
+    "euro95": "Petrol (Euro-super 95)",
+    "diesel": "Diesel (automotive gas oil)",
+    "heating_oil": "Heating gas oil"
+  },
+  "excluded_geos": [
+    "EU",
+    "EUR",
+    "UK"
+  ],
+  "first_week": "2021-01-04",
+  "spell_tolerance": 2.0,
+  "step_threshold": 20.0,
+  "tax_screen": 10.0,
+  "rigidity_change": 1.0,
+  "minimum_donors": 5,
+  "step_window": 3,
+  "episodes": [
+    {
+      "id": "cut-2022",
+      "label": "2022 cut",
+      "products": [
+        "euro95",
+        "diesel"
+      ],
+      "onset_search": [
+        "2022-03-01",
+        "2022-04-30"
+      ],
+      "pre_weeks": 26,
+      "pre_from_previous_step": false,
+      "primary_post_weeks": 8,
+      "extended_end": "2023-02-27",
+      "sensitivity_pre_end": "2022-02-21"
+    },
+    {
+      "id": "alignment-2026",
+      "label": "2026 alignment",
+      "products": [
+        "euro95",
+        "diesel"
+      ],
+      "onset_search": [
+        "2025-12-15",
+        "2026-01-31"
+      ],
+      "pre_weeks": 26,
+      "pre_from_previous_step": false,
+      "primary_post_weeks": 8,
+      "extended_end": "2026-03-16",
+      "sensitivity_pre_end": null
+    },
+    {
+      "id": "cut-2026",
+      "label": "2026 cut",
+      "products": [
+        "euro95",
+        "diesel"
+      ],
+      "onset_search": [
+        "2026-03-01",
+        "2026-04-15"
+      ],
+      "pre_weeks": 26,
+      "pre_from_previous_step": true,
+      "primary_post_weeks": 6,
+      "extended_end": null,
+      "sensitivity_pre_end": null
+    }
+  ],
+  "within_italy": {
+    "treated_product": "diesel",
+    "comparison_product": "heating_oil"
+  }
+}

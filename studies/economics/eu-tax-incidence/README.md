@@ -16,7 +16,7 @@ inside each part rather than in a separate study.
 | --- | --- | --- | --- | --- |
 | 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Provisional results |
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
-| 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Design recorded |
+| 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Planned |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Planned |
 | 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Planned |
@@ -528,6 +528,62 @@ the excise change reached the pump price, not how the retained part was shared
 between refiners, wholesalers and station operators. Italy reports a national
 average, and stocks bought at the old duty can delay adjustment for some days.
 
-### Status
+### Status and reproduction
 
-Design recorded. Data, code and results to follow.
+- Canonical inputs: registry dataset `ec-weekly-oil-bulletin-2026-12-08` (price
+  history workbook, duties and taxes workbook and the Italian methodological
+  note, acquired in GitHub Actions on 2026-12-08 and pinned by SHA-256 in
+  `parts/fuel-excise-pass-through/config.json`). The workbooks are read with
+  the standard library. As for Parts 1 and 2 there is no `run.json` until the
+  data platform curates the files, so outputs are provisional:
+
+      poetry run python studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/analysis.py \
+        --config studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/config.json \
+        --registry-root ../data --output-dir ../fuel-excise-run
+
+  Two runs produced byte-identical outputs. The estimator is
+  `medium_research.synthetic_did` with its own tests.
+
+### Deviations from the recorded design
+
+1. **Reporting weeks.** The bulletin omits three holiday weeks in the window
+   (2021-04-05, 2021-12-27, 2022-04-18). Differences in the screens span the
+   gap. No partial weeks occurred at the three onsets: Italy's rows carry the
+   new excise from the first bulletin after each change (the December 2022
+   reduction, in force from 1 December, appears from 12 December). One-week
+   spells in October and November 2026 are classified as partial.
+2. **Post-hoc sensitivity, 2022.** Italy reports weekly averages while most
+   donors report Monday prices. During the price spike after 24 February 2022
+   this timing difference moves the gap (petrol −22, +25 and +59 euro per
+   1,000 litres in the three weeks before the cut). The 2022 fits are repeated
+   with the pre-period ending on 21 February 2022 and reported as a
+   sensitivity, not as the primary estimate.
+3. **Post-hoc placebo product.** The same synthetic DiD is run on Italian
+   heating gas oil, whose excise did not change, to test the within-Italy
+   comparison. In 2022 Italian heating oil fell 62.5 euro per 1,000 litres
+   against its own synthetic control (rank 1 of 14), so the 2022 within-Italy
+   comparison is not valid. It is reported with that caveat.
+4. **Descriptive additions.** The gap in the first post week of each onset is
+   reported, to show the adjustment of tax-paid stocks.
+
+### Provisional results (not runner evidence)
+
+Theta = 1 + tau / Δe, primary windows, placebo standard errors in brackets.
+
+- **2022 cut** (onset 2022-03-28, 26 pre weeks, 8 post weeks, 12 donors each):
+  petrol 0.86 (0.18), diesel 0.92 (0.20). Leave-one-out 0.80 to 0.95 and 0.86
+  to 0.95. Pre-period to 21 February 2022: 0.78 (0.20) and 0.73 (0.27).
+  First-week gap 82.0 and 26.4 euro per 1,000 litres. Later steps (secondary):
+  December reduction of the cut 0.72 and 0.58, end of the cut in January 2023
+  0.76 and 0.73 (with donor tax changes in DE, DK, LV around that step).
+- **2026 alignment** (onset 2026-01-05, Δe −40.5 petrol and +40.5 diesel):
+  petrol 0.83 (0.45), diesel 0.90 (0.45), difference −0.07 (placebo SE 0.80).
+  First-week gaps +27.3 (petrol) and −21.8 (diesel).
+- **2026 cut** (onset 2026-03-23, 11 pre weeks, 6 post weeks): petrol 0.69
+  (0.16, rank 2 of 14), diesel 0.57 (0.35, rank 2 of 10). Leave-one-out 0.68 to
+  0.73 and 0.49 to 0.62. First-week gaps 99.7 and 74.6. Secondary steps are
+  noisy (petrol: 0.39 in May, −0.19 in July; diesel from −1.46 to 1.34).
+- **Within Italy, diesel minus heating gas oil:** 0.65 (2022, invalid by the
+  placebo product), 0.89 (2026 alignment), 0.62 (2026 cut). Heating oil placebo
+  tau: −62.5 (2022, SE 25.8), +4.8 (2026 alignment, SE 23.2), −22.2 (2026 cut,
+  SE 51.9).
