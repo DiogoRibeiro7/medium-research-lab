@@ -10,6 +10,10 @@ include = [{ path = "src/medium_research/schemas/*.json", format = ["sdist", "wh
 [tool.poetry.dependencies]
 python = ">=3.11,<3.15"
 jsonschema = ">=4.23,<5"
+data-platform-access = { git = "https://github.com/DiogoRibeiro7/data-platform-access.git", tag = "v0.2.0", optional = true }
+
+[tool.poetry.extras]
+platform = ["data-platform-access"]
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8,<9"
