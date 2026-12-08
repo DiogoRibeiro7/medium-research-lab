@@ -52,9 +52,11 @@ actual research.
 
 ## Remaining work
 
-A runner must bind execution to a checked source revision, the declared
-configuration, validated input resolution and fresh output generation.
-A real end-to-end synthetic reference study will exercise that lifecycle.
+The [runner](runner.md) now binds execution to a checked source revision,
+input fingerprints, offline input resolution and fresh output generation.
+The low-level capture and verification APIs also accept an optional
+output_root for a separate result bundle. A real end-to-end synthetic
+reference study in the locked environment remains to be added.
 The baseline is still gated on a reviewed dependency lock, passing CI and
 actual SDK integration verification. No workflow changes or new runtime
 dependencies are introduced here.
