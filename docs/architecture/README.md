@@ -1,0 +1,46 @@
+# Architecture
+
+Status: foundation in progress, 8 December 2026.
+
+The lab is a structured research monorepo. Its boundaries follow the existing data-platform architecture, especially its contract-driven access layer and private hosted control plane.
+
+## Dependency direction
+
+    studies -> shared research methods -> research input boundary
+                                          -> data-platform-access
+                                          -> verified local data
+
+    study evidence -> immutable reference -> editorial manuscript
+
+The research input boundary is planned; no platform access has been wired up yet. Use a reviewed release of data-platform-access rather than making the laboratory package a dependency or copying vendor adapters. Preserve the existing article-data contract during the transition; verify its actual supported interface before implementation.
+
+Shared scientific methods depend on typed arrays, tables or explicit domain models, not on network clients, storage providers or article directories. Study orchestration composes methods and owns the study-specific configuration. The catalogue discovers manifests without importing analysis code.
+
+## Layers
+
+| Layer | Responsibility |
+|---|---|
+| Contracts | Study identity and metadata; later input and evidence contracts |
+| Scientific library | Reusable statistics, econometrics, evaluation and visualisation |
+| Study | Research plan, study-specific analysis, configuration and reproducible evidence |
+| CLI | Common validation, discovery and eventually execution |
+| CI | Credential-free validation and offline tests |
+
+Create modules when they have tested functionality rather than scaffolding empty packages.
+
+## Decisions
+
+- [ADR 0001: structured research monorepo](adr/0001-structured-research-monorepo.md)
+- [ADR 0002: data access and evidence boundaries](adr/0002-data-access-and-evidence.md)
+- [ADR 0003: study identity and catalogue](adr/0003-study-catalogue.md)
+
+## Delivery gates
+
+1. Foundation: package layout, study schema, catalogue CLI, test suite and shared CI.
+2. Dependency lock and reliable offline validation; verify tool versions and CI.
+3. Data-platform access integration with verified pinned inputs and offline fixtures.
+4. Execution contracts, evidence manifests, results and reproducibility.
+5. Shared scientific/figure conventions and a tested end-to-end synthetic reference study.
+6. Public-release review and owner approval; update editorial instructions and legacy archive policy before the first actual research programme.
+
+The European Paradox is the intended first real programme, after the baseline. Do not start it during infrastructure development.

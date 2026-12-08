@@ -1,0 +1,40 @@
+[tool.poetry]
+name = "medium-research-lab"
+version = "0.1.0"
+description = "Shared reproducible research tooling for Medium articles and books"
+authors = ["Diogo Ribeiro"]
+readme = "README.md"
+packages = [{ include = "medium_research", from = "src" }]
+include = [{ path = "src/medium_research/schemas/*.json", format = ["sdist", "wheel"] }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.15"
+jsonschema = ">=4.23,<5"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8,<9"
+ruff = ">=0.11,<1"
+mypy = ">=1.15,<2"
+types-jsonschema = ">=4.23,<5"
+
+[tool.poetry.scripts]
+medium-research = "medium_research.cli:main"
+
+[build-system]
+requires = ["poetry-core>=2,<3"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
