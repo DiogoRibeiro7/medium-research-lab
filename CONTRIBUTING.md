@@ -32,4 +32,8 @@ Private foundation CI uses the owner's repository-scoped Docker runner; see [run
 
 ## Publication gate
 
-The owner decides when this repository becomes public and which licence applies. Complete the [public-release checklist](docs/architecture/public-release.md), including full-history secret screening, dependency review, licence approval and runner retirement before changing visibility. Verify the existing workflow on GitHub-hosted CI after publication. Do not publish private manuscripts, private inputs or unapproved assets. No visibility change is performed by foundation work.
+The owner decides when this repository becomes public. Original software
+and technical documentation are MIT-licensed under the
+[licence scope](LICENSE-SCOPE.md). Articles, books and separately licensed
+research artifacts are not covered by that grant. Verify ownership and
+redistribution rights before contributing or releasing content. Complete the [public-release checklist](docs/architecture/public-release.md), including full-history secret screening, dependency review, licence approval and runner retirement before changing visibility. Verify the existing workflow on GitHub-hosted CI after publication. Do not publish private manuscripts, private inputs or unapproved assets. No visibility change is performed by foundation work.
