@@ -15,7 +15,7 @@ inside each part rather than in a separate study.
 | Part | Tax | Case | Planned method | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Provisional results |
-| 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Design recorded |
+| 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Planned |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Planned |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Planned |
@@ -316,3 +316,57 @@ Class-level indices average over products with different VAT rates. The design
 measures pass-through to consumer prices, not who bears the part not passed
 through (margins, wages or suppliers). Results describe the VAT changes that
 happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
+
+### Status and reproduction
+
+- Canonical inputs: registry dataset `eurostat-hicp-constant-tax-2026-12-08`
+  (seven Eurostat JSON-stat responses retrieved 2026-12-08, pinned by SHA-256 in
+  `parts/vat-pass-through/config.json`). As for Part 1, there is no `run.json`
+  until the data platform curates the files; outputs are provisional:
+
+      poetry run python studies/economics/eu-tax-incidence/parts/vat-pass-through/analysis.py \
+        --config studies/economics/eu-tax-incidence/parts/vat-pass-through/config.json \
+        --registry-root ../data --output-dir ../vat-pass-through-run
+
+  Two runs produced byte-identical outputs (bootstrap seed 20261208).
+
+### Deviations from the recorded design
+
+1. **Event years.** The constant-tax series start between December 2002 and the
+   mid-2000s depending on the country, and the clean window needs 12 quiet months
+   before each event, so the first qualifying event is in January 2007. The panel
+   covers 2007 to 2025, not 2003 to 2025.
+2. **Post-hoc estimators.** Episode-level checks of the primary estimator showed
+   two problems the design did not anticipate. July reforms in Spain (2010) and
+   Slovenia (2013) coincide with summer sales whose timing differs between
+   countries, which gives negative pass-through. VAT increases in Latvia (2009),
+   Hungary (2009) and other crisis consolidations coincide with country-wide
+   disinflation that the same-class, other-country controls do not remove. Two
+   estimators were added after seeing these checks and are reported as post-hoc:
+   a seasonal difference (each change minus the same unit's change over the same
+   calendar months a year earlier) and a within-country adjustment (subtracting
+   the mean same-class, other-country difference of the country's classes with no
+   tax change in the window). The primary estimate is unchanged and is reported
+   first.
+
+### Provisional results (not runner evidence)
+
+- **Sample.** 852 events (663 increases, 189 decreases) in 144 reform episodes in
+  26 member states, median 16 controls, mean absolute shock 3.1 log points.
+- **Primary (pre-registered).** Cumulative pass-through six months after the
+  change: increases 0.43 (90 % interval 0.24 to 0.63), decreases 0.32 (0.16 to
+  0.45), difference 0.10 (−0.13 to 0.36). On impact: 0.48 and 0.40. At twelve
+  months: 0.31 and 0.28. Increases show a small anticipation (−0.04 to −0.09 at
+  two to six months before).
+- **Robustness.** Six-month pass-through for increases ranges from 0.37 to 0.50
+  and for decreases from 0.32 to 0.41 across thresholds, window, median controls
+  and all 95 classes.
+- **Post-hoc, within-country.** Increases 0.65 (0.32 to 0.89) and decreases 0.31
+  (0.18 to 0.43) at six months, difference 0.01 to 0.62; at twelve months 0.73
+  and 0.27. Post-hoc, seasonal difference: 0.28 and 0.36 at six months.
+- **Germany 2020.** 83 classes with both the cut and the reversal, 68 % of the
+  German HICP. Expenditure-weighted cut pass-through rose from 0.54 in July to
+  0.83 in December 2020. Reversal pass-through was 1.01 in January 2021 and 1.13
+  in February, then 0.73 by June. Unweighted: 0.59 to 0.60 for the cut, 0.66 to
+  0.48 for the reversal. Restaurant meals (CP1111), cut by 7.9 log points, were
+  0.8 log points below their controls in December 2020.
