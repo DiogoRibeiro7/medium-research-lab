@@ -1,0 +1,73 @@
+# Publication handoff
+
+The research lab prepares scientific results and figures for editorial work
+without copying manuscripts into this repository or moving existing
+Medium-Blog programmes. The local handoff is an explicit selection of
+reviewed artifacts from a run and a matching replay, not an automatic release.
+
+## Prepare a handoff
+
+Use the exact clean source checkout and the locked environment. First run
+and reproduce the analysis using [the runner](runner.md). For example, after
+running and replaying the synthetic reference study as described in its
+[README](../../studies/statistics/synthetic-reference/README.md):
+
+```bash
+poetry run medium-research handoff --bundle ../synthetic-reference-run --replay ../synthetic-reference-replay --destination ../synthetic-reference-publication --include summary.json --include figures/sampling-error/medium.png --include figures/sampling-error/print.pdf --include figures/sampling-error/figure.json
+```
+
+Each `--include` is a declared, run-relative output path. Select only results,
+figures and metadata cleared for publication. The command checks both full
+bundles and their input fingerprints against the source commit, including
+unselected output files. It checks the entrypoint and platform pins, refuses
+missing, changed or unexpected files and requires a fresh external destination.
+
+The directory contains:
+
+- `publication.json`: the study and analysis IDs, source commit, specification
+  path, manifest fingerprint and selected assets with source paths, SHA-256
+  hashes and byte counts.
+- `run-manifest.json`: canonical runner evidence, including all declared
+  output fingerprints and portable retrieval pins.
+- `asset--...`: the exact bytes of each selected output, flattened to
+  unique release asset names (nested path separators become double hyphens).
+  For example, `asset--figures--sampling-error--medium.png`.
+
+The original bundles and source checkout are untouched. No unselected data
+files are copied. The manifest still discloses declared file names, hashes,
+sizes and dataset identities: review these as well as file contents for
+confidentiality, source licensing and unintended metadata.
+
+## Publish and cite
+
+Publication is a separate, explicit owner action, after the repository's
+public-release gates. Review numerical claims, figures, alt text, original
+data attribution, licences and the publication manifest. Preserve the source
+commit and use a unique release tag for each approved version, targeting that
+exact commit. Upload the reviewed handoff files as release assets. Use
+immutable releases where supported and enabled; otherwise preserve the
+recorded hashes and never replace an existing release asset in place.
+A GitHub release URL alone does not establish immutable bytes.
+
+The editorial manuscript and its sibling README should record the actual
+source commit, run specification, release URL and the SHA-256 of
+`publication.json`. Check downloaded asset hashes against its inventory.
+For Medium, upload the reviewed PNG in the editor and provide caption,
+alt text and evidence links. For books, use the matching PDF and cite
+the same release and results. Do not invent release URLs or assume Medium
+can render a GitHub download URL as an inline image.
+
+Canonical registry consumer records for lab programmes may be registered
+once verified public evidence and canonical source lineage exist; follow the
+[registry consumer guide](https://github.com/DiogoRibeiro7/data/blob/main/consumers/README.md#medium-research-lab-records).
+Existing programmes in Medium-Blog or another companion continue there.
+
+## Limits
+
+This utility compares two bundles; it does not prove that the replay was
+independently executed, verify a signature, re-fetch input data, establish
+scientific validity or grant redistribution rights. Use trusted runner
+outputs and a stable single-writer checkout. It performs no network access,
+GitHub writes or release creation. The tests use small Git fixtures and
+simulated SDK provenance; actual SDK and figure replay were verified in
+[integration CI run 48098294155](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48098294155).

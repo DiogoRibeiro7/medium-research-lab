@@ -54,6 +54,4 @@ environment with no unnecessary credentials and a stable checkout without
 concurrent changes. A matching replay proves agreement of the recorded
 inputs and output bytes under these conditions, not scientific correctness.
 
-Tests use small committed synthetic Git fixtures and simulated SDK
-responses. They are not empirical studies. The real dependency lock,
-successful CI, and integration with the installed SDK remain release gates.
+The standard tests use small committed synthetic Git fixtures. The installed SDK and synthetic reference replay also passed [locked integration CI](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48098294155). These are not empirical studies. See the [publication handoff](publication-handoff.md) for staging verified output selections.

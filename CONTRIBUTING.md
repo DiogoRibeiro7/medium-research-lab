@@ -7,7 +7,7 @@
 3. Keep a versioned data contract with each analysis. Never invent dataset IDs, hashes, source coverage or results.
 4. Implement typed, documented code and deterministic tests. Put reusable methods in the shared package once they have a real consumer; keep study-specific analysis inside the study.
 5. Produce auditable evidence with dataset pins, code version, configuration, seed (where applicable), results and limitations. Distinguish descriptive, causal and forecast claims.
-6. Verify results before linking them from a manuscript. Use immutable release tags or exact commits. Never overwrite historical evidence silently.
+6. Verify results before linking them from a manuscript. Use immutable release tags or exact commits. Never overwrite historical evidence silently. Use the [publication handoff](docs/architecture/publication-handoff.md) to stage reviewed results and figures.
 
 ## Engineering boundaries
 
@@ -15,7 +15,7 @@
 - No manuscripts, books, private editorial notes, credentials, data dumps, private caches or large intermediate outputs in Git.
 - No hosted services or credentials in pull-request jobs. Use offline tests with synthetic fixtures; hosted access belongs behind the private data-platform control plane.
 - One shared workflow; do not create an individual workflow or independent dependency environment for each study by default.
-- All changes use reviewed branches. Keep PRs small, with targeted tests. Do not modify published Medium-Blog paths or tags as part of new study development.
+- All changes use reviewed branches. Keep PRs small, with targeted tests. Entirely new programmes belong here; existing Medium-Blog programmes continue there through completion. Do not split programmes or modify published companion paths or tags as part of new study development.
 
 ## CI efficiency policy
 

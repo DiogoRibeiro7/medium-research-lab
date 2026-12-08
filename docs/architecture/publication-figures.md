@@ -85,6 +85,4 @@ uncertainty and accessibility. Confirm that the displayed values match the
 verified result tables. Use an immutable release or commit and the runner's
 artifact hashes when citing figures from articles or books.
 
-The shared dependency lock, full CI, and end-to-end reference study remain
-outstanding. This step adds no new workflows, jobs or required plotting
-dependencies to ordinary CI.
+The committed lock and full synthetic reference replay passed [integration CI](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48098294155). Use the [publication handoff](publication-handoff.md) to stage the two formats and metadata alongside reviewed results. No additional workflow is required.
