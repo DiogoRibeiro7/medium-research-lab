@@ -1,0 +1,78 @@
+{
+  "registry_dataset": "eurostat-hicp-constant-tax-2026-12-08",
+  "registry_files": {
+    "prc_hicp_midx_1.json": "9c78a53cfc80361cd73cc299cb0e0074cad126ff21b4e71a0432c49b790fa5e6",
+    "prc_hicp_cind_1.json": "8bf656e45525e2bcd2a76f60776324428e1c4b501c497f863a161dc06efd7e38",
+    "prc_hicp_midx_2.json": "0363f82ec1511635bd4fa32bb7f164f91b1d2495488cefb4624e35b8f6380264",
+    "prc_hicp_cind_2.json": "3bce4698e4c2b4292b9db4773455616c8cbe51931e4645099afea441546576f3",
+    "prc_hicp_midx_3.json": "ab957e6050dbc9ce94c07068a3d95e6bb7a47f58e45d60fd69a5556edabe23ac",
+    "prc_hicp_cind_3.json": "e4975483a2c54d890645408171a005b5a9c8d6e52fa163759028cd78601ebfa8",
+    "prc_hicp_inw.json": "8f80f148fbe4adc8dfd23229edcccbc15950e9193b3efb11cfc07bfaab12cfa0"
+  },
+  "index_files": [
+    "prc_hicp_midx_1.json",
+    "prc_hicp_midx_2.json",
+    "prc_hicp_midx_3.json"
+  ],
+  "constant_tax_files": [
+    "prc_hicp_cind_1.json",
+    "prc_hicp_cind_2.json",
+    "prc_hicp_cind_3.json"
+  ],
+  "weights_file": "prc_hicp_inw.json",
+  "first_month": "2002-01",
+  "last_month": "2025-12",
+  "excluded_classes": [
+    "CP0122",
+    "CP0211",
+    "CP0212",
+    "CP0213",
+    "CP0451",
+    "CP0452",
+    "CP0453",
+    "CP0454",
+    "CP0455",
+    "CP0722"
+  ],
+  "event_threshold": 0.01,
+  "other_event_threshold": 0.0025,
+  "clean_window": 12,
+  "pre_horizon": 6,
+  "post_horizon": 12,
+  "minimum_controls": 5,
+  "primary_horizon": 6,
+  "secondary_horizons": [
+    0,
+    3,
+    12
+  ],
+  "division_minimum_events": 20,
+  "bootstrap_replications": 999,
+  "bootstrap_interval": [
+    0.05,
+    0.95
+  ],
+  "germany": {
+    "geo": "DE",
+    "cut_month": "2020-07",
+    "reversal_month": "2021-01",
+    "window_start": "2020-01",
+    "window_end": "2021-06",
+    "weights_year": "2020",
+    "separate_classes": [
+      "CP1111"
+    ]
+  },
+  "robustness": {
+    "event_thresholds": [
+      0.005,
+      0.02
+    ],
+    "clean_window_short": 6
+  },
+  "example_event": {
+    "geo": "EE",
+    "coicop": "CP0111",
+    "month": "2024-01"
+  }
+}
