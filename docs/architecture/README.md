@@ -36,6 +36,8 @@ Create modules when they have tested functionality rather than scaffolding empty
 
 The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. The [experiment runner](runner.md) now supports trusted subprocess execution, fresh bundles, and deterministic replay. A full reference study with the real locked environment and actual platform integration remains pending.
 
+The initial [shared statistical methods](scientific-methods.md) provide known-target Monte Carlo performance summaries and explicit experiment conventions, without additional runtime dependencies.
+
 ## Delivery gates
 
 1. Foundation: package layout, study schema, catalogue CLI, test suite and shared CI.
