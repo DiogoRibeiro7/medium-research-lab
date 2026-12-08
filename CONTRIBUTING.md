@@ -28,6 +28,8 @@ GitHub Actions minutes and runner time are a limited resource. Design workflows 
 - Run expensive reproducibility checks, benchmark suites or broader runtime matrices only when needed, explicitly dispatched or release-gated. Set concurrency cancellation and time limits. Do not add a schedule, job matrix, dedicated workflow or repeated artifact upload without a demonstrated requirement.
 - Inspect actual elapsed time and failure logs before expanding CI. Prefer correcting the cause over rerunning jobs.
 
+Private foundation CI uses the owner's repository-scoped Docker runner; see [runner registration and retirement](docs/architecture/private-ci.md). Before public release, detach all self-hosted runner registrations from this repository.
+
 ## Publication gate
 
 The owner decides when this repository becomes public and which licence applies. Before publication: review Git history and tracked files for secrets and private material, complete the dependency lock, data-access integration, evidence contracts, offline reproducibility and CI checks. No visibility change is part of foundation work.

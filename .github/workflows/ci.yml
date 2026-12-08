@@ -14,18 +14,22 @@ concurrency:
 
 jobs:
   offline:
-    runs-on: ubuntu-latest
+    # Private PRs run only on the owner's trusted, repository-scoped runner.
+    # After the owner removes that registration and publishes, use hosted CI.
+    if: ${{ !github.event.repository.private || github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ${{ fromJSON(github.event.repository.private && '["self-hosted","linux","x64","diogo-linux-container"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 5
     env:
       POETRY_VIRTUALENVS_IN_PROJECT: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
-          cache: pip
+          # The dedicated local runner already persists its download cache.
+          cache: ${{ !github.event.repository.private && 'pip' || '' }}
           cache-dependency-path: |
             pyproject.toml
             poetry.lock
@@ -45,7 +49,7 @@ jobs:
           fi
       - name: Preserve generated lock for review
         if: steps.lock.outputs.generated == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: bootstrap-poetry-lock
           path: poetry.lock
