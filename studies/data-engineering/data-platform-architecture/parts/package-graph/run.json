@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "study_id": "data-platform-architecture",
+  "analysis_id": "package-graph",
+  "data_mode": "none",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": null,
+  "outputs": [
+    "summary.json",
+    "figures/package-graph/medium.png",
+    "figures/package-graph/print.pdf",
+    "figures/package-graph/figure.json"
+  ]
+}

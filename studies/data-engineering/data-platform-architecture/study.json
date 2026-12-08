@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "data-platform-architecture",
+  "domain": "data-engineering",
+  "title": "Splitting a Python data platform into layered packages: structure and the cost of a change",
+  "status": "active",
+  "questions": [
+    "Part 1 (package-graph): did the split of data-platform-lab replace its six-package import cycle with an acyclic package graph whose edges all point to a lower layer?",
+    "Part 2 (ci-cost, planned): does a change cost fewer CI runner minutes after the split, per pull-request commit, per push and per day, across the platform's repositories?"
+  ]
+}
