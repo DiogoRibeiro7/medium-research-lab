@@ -34,7 +34,7 @@ Create modules when they have tested functionality rather than scaffolding empty
 - [ADR 0002: data access and evidence boundaries](adr/0002-data-access-and-evidence.md)
 - [ADR 0003: study identity and catalogue](adr/0003-study-catalogue.md)
 
-The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. The [experiment runner](runner.md) now supports trusted subprocess execution, fresh bundles, and deterministic replay. A full reference study with the real locked environment and actual platform integration remains pending.
+The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. The [experiment runner](runner.md) now supports trusted subprocess execution, fresh bundles, and deterministic replay. The [synthetic reference study](../../studies/statistics/synthetic-reference/README.md) combines the runner, statistical summaries and publication figures. Its locked-environment replay and the separate actual platform integration test remain verification gates.
 
 The initial [shared statistical methods](scientific-methods.md) provide known-target Monte Carlo performance summaries and explicit experiment conventions, without additional runtime dependencies.
 
@@ -43,7 +43,7 @@ The [publication figure exporter](publication-figures.md) provides separate Medi
 ## Delivery gates
 
 1. Foundation: package layout, study schema, catalogue CLI, test suite and shared CI.
-2. Dependency lock and reliable offline validation; verify tool versions and CI.
+2. Dependency lock and reliable offline validation: the committed lock passed [CI run 48094884963](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48094884963).
 3. Data-platform access integration with verified pinned inputs and offline fixtures.
 4. Execution contracts, evidence manifests, results and reproducibility.
 5. Shared scientific/figure conventions and a tested end-to-end synthetic reference study.

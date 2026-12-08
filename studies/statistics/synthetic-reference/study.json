@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "synthetic-reference",
+  "domain": "statistics",
+  "title": "Known-target Monte Carlo infrastructure reference",
+  "status": "planned",
+  "questions": ["Does the complete research pipeline reproduce a small known-target simulation?"]
+}
