@@ -42,7 +42,10 @@ confidentiality, source licensing and unintended metadata.
 
 Publication is a separate, explicit owner action, after the repository's
 public-release gates. Review numerical claims, figures, alt text, original
-data attribution, licences and the publication manifest. Preserve the source
+data attribution, licences and the publication manifest. MIT covers the
+software and technical documentation, not the publication assets by default.
+Record any separately approved artifact licence in the release notes; see
+[licence scope](../../LICENSE-SCOPE.md). Preserve the source
 commit and use a unique release tag for each approved version, targeting that
 exact commit. Upload the reviewed handoff files as release assets. Use
 immutable releases where supported and enabled; otherwise preserve the

@@ -39,4 +39,11 @@ Python 3.11+ and Poetry 2 are the proposed baseline. From the repository root:
 
 The catalogue is generated from validated study manifests, never maintained independently. The catalogue includes the [synthetic reference study](studies/statistics/synthetic-reference/README.md), which exercises the shared research infrastructure without external data. The CLI supports trusted offline-oriented research execution and exact evidence replay through the [experiment runner](docs/architecture/runner.md). It does not acquire data. The [publication handoff](docs/architecture/publication-handoff.md) stages explicitly selected verified outputs from a matching run and replay for separate owner review and release. The [run and evidence contracts](docs/architecture/execution-evidence.md) support deterministic file fingerprints and evidence verification. An optional [offline input adapter](docs/architecture/data-access.md) delegates existing article data contracts to the shared platform SDK. CI requires a committed, current `poetry.lock`; the dependency resolver runs only when dependencies are deliberately updated. The first successful private-runner CI run (#10) generated the initial lock for review. See [private CI](docs/architecture/private-ci.md) for the bootstrap record. The same single offline validation job checks the installed wheel and its packaged schema; no duplicate main-branch run is needed after a reviewed merge.
 
+## Licensing
+
+Original research code and technical documentation are licensed under the
+[MIT License](LICENSE). Articles and books retain their copyright; research
+publication artifacts and third-party data follow their separately stated
+terms. See [licence scope](LICENSE-SCOPE.md).
+
 The repository stays private until the owner completes the [public-release review](docs/architecture/public-release.md) and approves publication.

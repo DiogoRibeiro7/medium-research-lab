@@ -45,8 +45,10 @@ The four Git dependencies were checked at the exact resolved revisions:
 
 This does not certify vulnerability status or the licences of every
 transitive package. Review all resolved dependencies, including optional
-extras, before release. Dependency licences do not establish the lab's own
-licence. No lab licence has been selected or committed.
+extras, before release. The owner has approved MIT for original code and
+technical documentation while retaining copyright over articles. See the
+[licence scope](../../LICENSE-SCOPE.md) for editorial content and separately
+licensed research artifacts. The licence does not approve public visibility.
 
 ## Dependency audit remediation
 
@@ -66,12 +68,18 @@ or manually edit the lock. The existing CI job remains unchanged in scope.
 The owner also reported clean Gitleaks history and working-tree scans after
 updating the checkout. Repeat on the final release revision.
 
-After the lock is regenerated, sync both extras and repeat the installed
-environment audit. The four Git-based platform packages were skipped by
-pip-audit because they are not on PyPI. Their resolved source revisions,
-advisory coverage and dependencies require separate review. A skipped
-package is not a clean audit result. Keep the release gate open until
-the remediation and follow-up checks pass.
+The owner regenerated the lock, installed both extras and reported no known
+vulnerabilities among successfully audited packages. Security remediation
+merged in [PR 16](https://github.com/DiogoRibeiro7/medium-research-lab/pull/16).
+The PEP 621 metadata migration preserved all locked package versions;
+[CI run 48131709978](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48131709978)
+passed strict Poetry validation, lint, type checking, packaging and 107 tests
+with one optional test skipped.
+
+The four Git-based platform packages were skipped by pip-audit because they
+are not on PyPI. Their resolved source revisions, advisory coverage and
+dependencies require separate review. A skipped package is not a clean
+audit result. Keep the release gate open until the remaining review passes.
 
 ## Owner checklist before changing visibility
 
@@ -96,13 +104,12 @@ the remediation and follow-up checks pass.
 - [ ] Review dependency vulnerabilities and licence obligations in the locked
   environment, including both optional extras. Use a maintained advisory
   scanner and review its coverage of Git dependencies; retain required notices.
-- [ ] Approve the lab's licence and its scope. MIT for original code and
-  accompanying technical documentation is a compatible candidate given the
-  existing MIT platform packages. Keep manuscripts, book text, third-party
-  datasets and publication rights separate; approve licences for released
-  research artifacts individually. Do not assign rights the author lacks.
-- [ ] Commit the approved licence and update package metadata in a reviewed
-  PR. If metadata changes affect the lock, regenerate and verify it normally.
+- [x] Owner approves MIT for original code and technical documentation.
+  Retain copyright over articles and book text. Apply separate terms to
+  research artifacts and respect third-party licences.
+- [ ] Merge the approved [MIT licence](../../LICENSE), explicit
+  [licence scope](../../LICENSE-SCOPE.md) and package metadata in a reviewed
+  PR, and confirm strict Poetry and packaging validation.
 - [ ] Review repository settings, collaborator access and Actions permissions.
   Remove unnecessary secrets or integrations. Enable available security and
   dependency monitoring controls as appropriate.
