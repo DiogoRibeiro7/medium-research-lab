@@ -1,0 +1,81 @@
+{
+  "registry_dataset": "eurostat-hicp-constant-tax-2026-12-08",
+  "registry_files": {
+    "prc_hicp_midx_1.json": "9c78a53cfc80361cd73cc299cb0e0074cad126ff21b4e71a0432c49b790fa5e6",
+    "prc_hicp_cind_1.json": "8bf656e45525e2bcd2a76f60776324428e1c4b501c497f863a161dc06efd7e38",
+    "prc_hicp_midx_2.json": "0363f82ec1511635bd4fa32bb7f164f91b1d2495488cefb4624e35b8f6380264",
+    "prc_hicp_cind_2.json": "3bce4698e4c2b4292b9db4773455616c8cbe51931e4645099afea441546576f3",
+    "prc_hicp_midx_3.json": "ab957e6050dbc9ce94c07068a3d95e6bb7a47f58e45d60fd69a5556edabe23ac",
+    "prc_hicp_cind_3.json": "e4975483a2c54d890645408171a005b5a9c8d6e52fa163759028cd78601ebfa8",
+    "prc_hicp_inw.json": "8f80f148fbe4adc8dfd23229edcccbc15950e9193b3efb11cfc07bfaab12cfa0"
+  },
+  "index_files": [
+    "prc_hicp_midx_1.json",
+    "prc_hicp_midx_2.json",
+    "prc_hicp_midx_3.json"
+  ],
+  "constant_tax_files": [
+    "prc_hicp_cind_1.json",
+    "prc_hicp_cind_2.json",
+    "prc_hicp_cind_3.json"
+  ],
+  "weights_file": "prc_hicp_inw.json",
+  "first_month": "2002-01",
+  "last_month": "2025-12",
+  "outcome_class": "CP0122",
+  "cases": [
+    {
+      "geo": "PL",
+      "label": "Poland",
+      "instrument": "fee per litre by sugar content",
+      "primary": true
+    },
+    {
+      "geo": "ES",
+      "label": "Spain",
+      "instrument": "VAT from 10% to 21%",
+      "primary": false
+    }
+  ],
+  "pre_period": [
+    "2018-01",
+    "2020-12"
+  ],
+  "post_period": [
+    "2021-01",
+    "2021-12"
+  ],
+  "second_half": [
+    "2021-07",
+    "2021-12"
+  ],
+  "donor_screen": 0.0025,
+  "minimum_donors": 5,
+  "food_classes": [
+    "CP0111",
+    "CP0112",
+    "CP0113",
+    "CP0114",
+    "CP0115",
+    "CP0116",
+    "CP0117",
+    "CP0118",
+    "CP0119",
+    "CP0121"
+  ],
+  "panel": {
+    "threshold": 0.01,
+    "other": 0.0025,
+    "window": 12,
+    "pre": 6,
+    "post": 12,
+    "minimum_controls": 5,
+    "specific_max_other_classes": 10,
+    "bootstrap_replications": 999,
+    "bootstrap_interval": [
+      0.05,
+      0.95
+    ]
+  },
+  "weights_year": "2020"
+}

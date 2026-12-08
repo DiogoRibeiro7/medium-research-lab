@@ -17,7 +17,7 @@ inside each part rather than in a separate study.
 | 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Provisional results |
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
-| 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Design recorded |
+| 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Provisional results |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Planned |
 | 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Planned |
 
@@ -691,6 +691,40 @@ already weights the fee by the class composition, so theta is a class-level
 pass-through, not the pass-through for a single drink. One year of post data.
 The HICP-CT assumes full and immediate pass-through item by item.
 
-### Status
+### Status and reproduction
 
-Design recorded. Code and results to follow.
+- Canonical inputs: the Part 2 registry dataset `eurostat-hicp-constant-tax-2026-12-08`,
+  pinned by the same SHA-256 values in `parts/soft-drink-taxes/config.json`. The
+  data loading and the event estimator are imported from the Part 2 analysis, not
+  copied. No `run.json` yet, so outputs are provisional:
+
+      poetry run python studies/economics/eu-tax-incidence/parts/soft-drink-taxes/analysis.py \
+        --config studies/economics/eu-tax-incidence/parts/soft-drink-taxes/config.json \
+        --registry-root ../data --output-dir ../soft-drink-taxes-run
+
+  Two runs produced byte-identical outputs (bootstrap seed 20261208).
+- No deviations from the recorded design.
+
+### Provisional results (not runner evidence)
+
+- **Benchmark.** Cumulative constant-tax shock in 2021: Poland 9.44 log points,
+  Spain 7.04. CP0122 weight in the 2020 HICP: Poland 13.1 ‰, Spain 9.1 ‰.
+- **Donors** (both cases): AT, BG, CY, CZ, DK, EE, HR, HU, IT, LT, LU, LV, MT, RO,
+  SE, SI. Excluded for tax shocks in 2018 to 2021: BE, DE, EL, FI, FR, IE, NL,
+  PT, SK.
+- **Poland, synthetic control:** theta 0.82 over 2021 (placebo SD 0.15, RMSPE
+  ratio rank 1 of 17, p = 0.059), 0.44 in January, 0.86 in the second half.
+  Pre-RMSPE 0.10 log points. Weights RO 0.32, IT 0.28, MT 0.09, LU 0.09, SE 0.08,
+  AT 0.05, LT 0.03, CZ 0.03, LV 0.02, HR 0.01. Monthly: 0.44, 0.73, 0.85, 0.91,
+  then 0.81 to 0.91. SDID 0.86 (placebo SE 0.11, rank 1). Within Poland (five
+  food classes without tax shocks; five had shocks in July 2020): 0.85.
+- **Spain, synthetic control:** theta 0.78 (placebo SD 0.20, rank 1 of 17,
+  p = 0.059), 0.69 in January, 0.83 in the second half. Pre-RMSPE 0.26 log
+  points. SDID 0.77 (0.15). Within Spain (ten food classes): 1.00.
+- **EU panel:** 23 CP0122 events (21 increases). Pooled increases: rho 0.55 at
+  impact, 0.81 at 6 months (90 % 0.59 to 1.04), 0.76 at 12 months (0.45 to 1.07).
+  Drink-specific increases (11): 0.53, 0.81 (0.61 to 0.91), 0.74 (0.31 to 0.91).
+  Broad reforms (10): 0.60, 0.79, 0.79 (0.27 to 1.71). At 12 months: PL 2021
+  0.94, ES 2021 0.77, FR 2018 0.72, BE 2018 0.65, IE 2018 −0.40, FR 2012 −0.71.
+  Portugal's 2017 tax (9.2 log points) fails the clean-window rule because of a
+  0.27-point shock in June 2017.
