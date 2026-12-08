@@ -1,7 +1,8 @@
 # Who pays a tax: statutory and economic incidence measured in EU data
 
-Status: active. The research design for Part 1 is recorded below; no data have
-been analysed under this study yet and no results are claimed.
+Status: active. Part 1 has a recorded design, a canonical data snapshot and a
+provisional analysis run outside the runner; its formal runner evidence waits
+for data-platform curation (see Part 1 status below).
 
 ## Programme
 
@@ -13,7 +14,7 @@ inside each part rather than in a separate study.
 
 | Part | Tax | Case | Planned method | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Design recorded |
+| 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Provisional results |
 | 2 | VAT | Germany 2020 cut and reversal | Event study against HICP at constant tax rates | Planned |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Planned |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Planned |
@@ -154,3 +155,59 @@ lower net pay for some Romanian private-sector workers in January 2018 cannot
 be confirmed or rejected with these data. Net pay is derived from statutory
 rates. Two treated countries and a short pre-pandemic post-period limit
 precision. The result describes these two reforms, not payroll taxes in general.
+
+### Status and reproduction
+
+- Canonical inputs: registry dataset `eurostat-payroll-contribution-shift-2026-12-08`
+  (three Eurostat JSON-stat responses retrieved 2026-12-08). The analysis checks
+  each file's SHA-256 against `parts/payroll-contribution-shift/config.json`.
+- Data-platform curation and the `article-data.json` contract do not exist yet,
+  so there is no `run.json` and no runner manifest. Until then the analysis runs
+  directly against a verified registry checkout and its outputs are provisional:
+
+      poetry sync --extras figures
+      poetry run python studies/economics/eu-tax-incidence/parts/payroll-contribution-shift/analysis.py \
+        --config studies/economics/eu-tax-incidence/parts/payroll-contribution-shift/config.json \
+        --registry-root ../data --output-dir ../payroll-contribution-shift-run
+
+  Two runs in the same environment produced byte-identical outputs.
+- The synthetic control solver (`medium_research.synthetic_control`) is an exact
+  primal active-set method on the simplex, with placebo-in-space inference.
+
+### Deviations from the recorded design
+
+1. **Donor screen.** `lc_lci_lev` publishes the non-wage share only for Labour
+   Cost Survey years (2008, 2012, 2016) and from 2020 onwards, and 2020 is
+   distorted by pandemic wage subsidies. The screen therefore uses the change in
+   ln(other labour costs / wages and salaries) from the quarterly index between
+   the 2016 and 2019 annual means, with the threshold set to the equivalent of
+   2 percentage points of share at the donor median 2016 share (22.25 %), that is
+   0.112. Excluded: Finland, Hungary, Luxembourg. Malta has an incomplete series.
+   The screen was applied before outcomes were compared.
+2. **Positive control.** The recorded design used Lithuania's *theta* from total
+   labour cost as the positive control. It came out at 0.79, outside the placebo
+   range (0.93 to 1.04). The wage-side estimate, *theta_w* = 0.96, is inside its
+   placebo range (0.94 to 1.05), so wages moved as the law required. The survey
+   levels show why the total does not: Lithuania's other labour costs were
+   0.445 of wages in 2018, 13.4 points more than the 31.18 % employer rate, and
+   fell to 0.065 in 2019, 4.7 points above the new rate. Other labour costs that
+   are not employer contributions fell as well, which the statutory benchmark *m*
+   does not describe. Romania passes the same check: 2.3 points before, 2.7 after.
+   Romania's estimate is reported with this caveat, and Lithuania is read through
+   wages. This is a judgement made after seeing the data and is flagged as such.
+
+### Provisional results (not runner evidence)
+
+- **Romania** (fallback specification, as the rule required: plain pre-period
+  RMSPE 0.024 against a threshold of 0.015): *theta* = 1.12, placebo range 0.84 to
+  1.29; *theta_w* = 0.99. Neutrality is not rejected (RMSPE-ratio p = 0.45); full
+  retention by employers is rejected at the smallest attainable level (p = 1/22).
+  Annual labour cost growth was 12.8 % in 2017, 12.9 % in 2018 and 13.0 % in 2019,
+  while wages and salaries grew 33.7 % in 2018. All robustness variants give
+  *theta* between 1.11 and 1.33.
+- **Lithuania**: wages rose 0.243 log points relative to the synthetic control,
+  against ln(1.289) = 0.254 required by law.
+- **Romania by sector**: estimates cluster at or above 1. The three lowest are
+  mining (0.79), administrative services (0.80) and accommodation and food (0.97),
+  all within placebo noise of 1. Construction (1.89) is flagged for its 2019
+  exemptions.
