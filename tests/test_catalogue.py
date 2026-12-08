@@ -50,7 +50,7 @@ def test_discover_sorted(tmp_path: Path) -> None:
 def test_invalid_manifest(tmp_path: Path, document: str) -> None:
     path = write_study(tmp_path)
     path.write_text(document, encoding="utf-8")
-    with pytest.raises(CatalogueError, match="study.json"):
+    with pytest.raises(CatalogueError, match=r"study\.json"):
         discover(tmp_path)
 
 

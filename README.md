@@ -37,6 +37,6 @@ Python 3.11+ and Poetry 2 are the proposed baseline. From the repository root:
     poetry run medium-research list
     poetry run medium-research catalogue
 
-The catalogue is generated from validated study manifests, never maintained independently. At foundation stage it is intentionally empty. The CLI does not acquire data or run experiments yet. The initial dependency lock still needs to be generated, reviewed and committed before the baseline is declared complete.
+The catalogue is generated from validated study manifests, never maintained independently. At foundation stage it is intentionally empty. The CLI does not acquire data or run experiments yet. The initial dependency lock still needs to be reviewed and committed before the baseline is declared complete. Until then, the existing pull-request workflow generates it when absent and exposes only the lock file as the short-lived `bootstrap-poetry-lock` artifact. After it is committed, CI must reject missing or stale locks. The same single offline validation job checks the installed wheel and its packaged schema; no duplicate main-branch run is needed after a reviewed merge.
 
 The repository stays private until the owner approves publication.
