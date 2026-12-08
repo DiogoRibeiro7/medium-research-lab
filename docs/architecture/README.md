@@ -38,6 +38,8 @@ The [run and evidence contracts](execution-evidence.md) define analysis identity
 
 The initial [shared statistical methods](scientific-methods.md) provide known-target Monte Carlo performance summaries and explicit experiment conventions, without additional runtime dependencies.
 
+The [publication figure exporter](publication-figures.md) provides separate Medium PNG and book PDF layouts, shared metadata and reproducible export conventions through an optional Matplotlib extra.
+
 ## Delivery gates
 
 1. Foundation: package layout, study schema, catalogue CLI, test suite and shared CI.
