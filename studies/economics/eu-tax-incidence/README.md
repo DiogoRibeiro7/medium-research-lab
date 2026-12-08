@@ -367,6 +367,6 @@ happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
 - **Germany 2020.** 83 classes with both the cut and the reversal, 68 % of the
   German HICP. Expenditure-weighted cut pass-through rose from 0.54 in July to
   0.83 in December 2020. Reversal pass-through was 1.01 in January 2021 and 1.13
-  in February, then 0.73 by June. Unweighted: 0.59 to 0.60 for the cut, 0.66 to
-  0.48 for the reversal. Restaurant meals (CP1111), cut by 7.9 log points, were
+  in February, then 0.73 by June. Unweighted: 0.59 in July, 0.68 at its October
+  peak and 0.60 in December for the cut, 0.66 to 0.48 for the reversal. Restaurant meals (CP1111), cut by 7.9 log points, were
   0.8 log points below their controls in December 2020.
