@@ -34,6 +34,8 @@ Create modules when they have tested functionality rather than scaffolding empty
 - [ADR 0002: data access and evidence boundaries](adr/0002-data-access-and-evidence.md)
 - [ADR 0003: study identity and catalogue](adr/0003-study-catalogue.md)
 
+The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. Experiment execution and end-to-end replay remain pending.
+
 ## Delivery gates
 
 1. Foundation: package layout, study schema, catalogue CLI, test suite and shared CI.
