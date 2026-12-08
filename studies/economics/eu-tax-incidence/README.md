@@ -563,8 +563,15 @@ average, and stocks bought at the old duty can delay adjustment for some days.
    comparison. In 2022 Italian heating oil fell 62.5 euro per 1,000 litres
    against its own synthetic control (rank 1 of 14), so the 2022 within-Italy
    comparison is not valid. It is reported with that caveat.
-4. **Descriptive additions.** The gap in the first post week of each onset is
-   reported, to show the adjustment of tax-paid stocks.
+4. **Post-hoc first-week check.** Italy reports weekly averages (methodological
+   note) but its bulletin rows apply one excise rate to the whole week, so the
+   first post week can average pump prices from before and after the legal
+   change. Assuming the row dated D averages D−7 to D−1, the expected gap from
+   averaging alone is (days before the change / 7) × (−Δe): 35.7 for 2022 (one
+   day), ±17.4 for the 2026 alignment and 85.7 for the 2026 cut (three days),
+   against observed first-week gaps of 82.0 and 26.4, +27.3 and −21.8, 99.7 and
+   74.6. The fits are repeated without the first post week and reported as a
+   sensitivity. The first-week gaps are therefore not read as stock effects.
 
 ### Provisional results (not runner evidence)
 
@@ -579,6 +586,8 @@ Theta = 1 + tau / Δe, primary windows, placebo standard errors in brackets.
 - **2026 alignment** (onset 2026-01-05, Δe −40.5 petrol and +40.5 diesel):
   petrol 0.83 (0.45), diesel 0.90 (0.45), difference −0.07 (placebo SE 0.80).
   First-week gaps +27.3 (petrol) and −21.8 (diesel).
+- **Without the first post week:** 2022 0.87 (0.21) and 0.90 (0.24); 2026
+  alignment 0.89 (0.49) and 0.97 (0.46); 2026 cut 0.73 (0.15) and 0.55 (0.37).
 - **2026 cut** (onset 2026-03-23, 11 pre weeks, 6 post weeks): petrol 0.69
   (0.16, rank 2 of 14), diesel 0.57 (0.35, rank 2 of 10). Leave-one-out 0.68 to
   0.73 and 0.49 to 0.62. First-week gaps 99.7 and 74.6. Secondary steps are

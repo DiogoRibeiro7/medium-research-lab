@@ -206,3 +206,12 @@ def test_read_sheet_refuses_doctype(tmp_path: Path) -> None:
 def test_missing_weeks() -> None:
     weeks = [date(2024, 1, 1), date(2024, 1, 8), date(2024, 1, 22)]
     assert analysis.missing_weeks(weeks) == ["2024-01-15"]
+
+
+def test_first_week_averaging_and_without_first_week() -> None:
+    panel, vat = _panel(1.0)
+    episode = EPISODE | {"legal_date": "2024-07-25"}
+    record = analysis.run_episode(panel, vat, _excise(panel), episode, "diesel", CONFIG)
+    assert record["first_week_averaging"]["days_before_change"] == 3
+    assert record["first_week_averaging"]["gap"] == pytest.approx(600 / 7)
+    assert record["sensitivity_without_first_week"]["theta"] == pytest.approx(1.0, abs=0.05)

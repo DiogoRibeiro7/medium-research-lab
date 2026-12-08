@@ -483,8 +483,34 @@ def run_episode(
                 "theta": 1 + fit_early.tau / delta_early,
                 "placebo_theta_se": spread.standard_error / abs(delta_early),
             }
+    # Post hoc: Italy reports weekly averages (methodological note), so the first post week
+    # can average days before and after the legal change. Refit without it, and compare the
+    # first-week gap with the share of pre-change days in that week, assuming the bulletin
+    # week dated D averages D-7 to D-1.
+    without_first: dict[str, Any] = {}
+    if len(post) > 1:
+        cols = pre + post[1:]
+        y_late = [cast(float, panel.net[(treated, product)][t]) for t in cols]
+        paths_late = {g: [cast(float, panel.net[(g, product)][t]) for t in cols] for g in donors}
+        fit_late = fit(y_late, paths_late, len(pre))
+        spread_late = placebo(fit_late, paths_late, len(pre))
+        delta_late = mean([cast(float, excise_series[t]) for t in post[1:]]) - mean(
+            [cast(float, excise_series[t]) for t in pre]
+        )
+        without_first = {
+            "theta": 1 + fit_late.tau / delta_late,
+            "placebo_theta_se": spread_late.standard_error / abs(delta_late),
+        }
+    expected_artefact = None
+    if episode.get("legal_date"):
+        legal = date.fromisoformat(str(episode["legal_date"]))
+        label = weeks[post[0]]
+        days_before = sum(1 for k in range(1, 8) if label - timedelta(days=k) < legal)
+        expected_artefact = {"days_before_change": days_before, "gap": -days_before / 7 * delta}
     record |= {
         "status": "estimated",
+        "sensitivity_without_first_week": without_first,
+        "first_week_averaging": expected_artefact,
         "sensitivity_pre_end": sensitivity,
         "first_week_gap": result.gaps[len(pre)],
         "unit_weights": {g: w for g, w in result.unit_weights.items() if w > 1e-6},

@@ -41,7 +41,8 @@
       "pre_from_previous_step": false,
       "primary_post_weeks": 8,
       "extended_end": "2023-02-27",
-      "sensitivity_pre_end": "2022-02-21"
+      "sensitivity_pre_end": "2022-02-21",
+      "legal_date": "2022-03-22"
     },
     {
       "id": "alignment-2026",
@@ -58,7 +59,8 @@
       "pre_from_previous_step": false,
       "primary_post_weeks": 8,
       "extended_end": "2026-03-16",
-      "sensitivity_pre_end": null
+      "sensitivity_pre_end": null,
+      "legal_date": "2026-01-01"
     },
     {
       "id": "cut-2026",
@@ -75,7 +77,8 @@
       "pre_from_previous_step": true,
       "primary_post_weeks": 6,
       "extended_end": null,
-      "sensitivity_pre_end": null
+      "sensitivity_pre_end": null,
+      "legal_date": "2026-03-19"
     }
   ],
   "within_italy": {
