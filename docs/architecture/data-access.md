@@ -44,7 +44,4 @@ The optional SDK installation, a real cached-contract integration test,
 a reviewed dependency lock and a successful CI run remain mandatory before
 the baseline can be considered complete.
 
-The previous CI run failed before recording steps and yielded no lock artifact.
-Until runner execution is restored, the owner can generate the real lock
-with `poetry lock` on this branch and commit it after review. Do not invent
-a lock file, weaken checks or add another workflow to work around this blocker.
+The dedicated local runner passed all standard checks and generated the initial lock in [run 48093437105](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48093437105). Routine CI requires the reviewed lock. Actual optional SDK integration is still a separate verification gate; standard CI deliberately excludes the platform extra.
