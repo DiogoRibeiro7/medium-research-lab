@@ -76,13 +76,10 @@ def _read_spec(root: Path, relative: PurePosixPath) -> tuple[dict[str, object], 
     return data, pin
 
 
-def capture_run(root: Path, spec_path: str, *, code_commit: str) -> dict[str, object]:
-    """Fingerprint declared inputs and outputs after a run, in stable order.
-
-    All paths are relative to the repository or the run's directory. The caller
-    supplies the source commit; this function does not inspect Git, run analysis,
-    verify platform cache contents, or prove that the declared seed was used.
-    """
+def prepare_run(
+    root: Path, spec_path: str, *, code_commit: str
+) -> tuple[dict[str, object], tuple[PurePosixPath, ...]]:
+    """Validate the run and fingerprint inputs before any outputs exist."""
     if not _COMMIT.fullmatch(code_commit):
         raise EvidenceError("A full lowercase source commit SHA is required")
     relative = _relative(spec_path)
@@ -118,7 +115,7 @@ def capture_run(root: Path, spec_path: str, *, code_commit: str) -> dict[str, ob
     if len(set(declared)) != len(declared):
         raise EvidenceError("Input and output paths must be distinct")
 
-    return {
+    manifest: dict[str, object] = {
         "schema_version": 1,
         "study_id": study_id,
         "analysis_id": analysis_id,
@@ -130,8 +127,21 @@ def capture_run(root: Path, spec_path: str, *, code_commit: str) -> dict[str, ob
         "dependency_lock": _fingerprint(root, lock),
         "configuration": _fingerprint(root, config),
         "article_data": _fingerprint(root, contract) if contract is not None else None,
-        "outputs": [_fingerprint(root, path) for path in sorted(outputs)],
     }
+    return manifest, tuple(sorted(outputs))
+
+
+def capture_run(
+    root: Path, spec_path: str, *, code_commit: str, output_root: Path | None = None
+) -> dict[str, object]:
+    """Fingerprint declared inputs and outputs, optionally from a separate output tree.
+
+    The caller supplies the source commit. This function does not inspect Git,
+    execute analysis, verify platform cache contents, or prove seed usage.
+    """
+    manifest, outputs = prepare_run(root, spec_path, code_commit=code_commit)
+    source = root if output_root is None else output_root
+    return manifest | {"outputs": [_fingerprint(source, path) for path in outputs]}
 
 
 def manifest_json(manifest: dict[str, object]) -> str:
@@ -139,7 +149,9 @@ def manifest_json(manifest: dict[str, object]) -> str:
     return json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False) + "\n"
 
 
-def verify_run(root: Path, manifest: dict[str, object]) -> None:
+def verify_run(
+    root: Path, manifest: dict[str, object], *, output_root: Path | None = None
+) -> None:
     """Recompute the evidence against current files; fail on any difference."""
     spec = manifest.get("specification")
     commit = manifest.get("code_commit")
@@ -148,6 +160,6 @@ def verify_run(root: Path, manifest: dict[str, object]) -> None:
     path = spec.get("path")
     if not isinstance(path, str):
         raise EvidenceError("Invalid evidence specification path")
-    actual = capture_run(root, path, code_commit=commit)
+    actual = capture_run(root, path, code_commit=commit, output_root=output_root)
     if manifest_json(actual) != manifest_json(manifest):
         raise EvidenceError("Evidence manifest does not match declared files")

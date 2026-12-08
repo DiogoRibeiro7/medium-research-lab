@@ -34,7 +34,7 @@ Create modules when they have tested functionality rather than scaffolding empty
 - [ADR 0002: data access and evidence boundaries](adr/0002-data-access-and-evidence.md)
 - [ADR 0003: study identity and catalogue](adr/0003-study-catalogue.md)
 
-The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. Experiment execution and end-to-end replay remain pending.
+The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. The [experiment runner](runner.md) now supports trusted subprocess execution, fresh bundles, and deterministic replay. A full reference study with the real locked environment and actual platform integration remains pending.
 
 ## Delivery gates
 
