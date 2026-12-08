@@ -795,7 +795,7 @@ def draw_figures(
         axes.plot([], [], "o", color=blue, label="Excise cut")
         axes.plot([], [], "o", color=red, label="Excise rise")
         axes.plot([], [], "D", color=grey, label="Diesel minus heating oil, Italy only")
-        axes.legend(frameon=False, fontsize=profile.font_points - 1, loc="lower right")
+        axes.legend(frameon=False, fontsize=profile.font_points - 1, loc="upper right")
         axes.axvline(1, color="#444444", lw=0.8)
         axes.axvline(0, color="#444444", lw=0.6, ls=":")
         axes.set_yticks(range(len(labels)), labels, fontsize=profile.font_points - 1)
