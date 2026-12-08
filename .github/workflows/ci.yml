@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      integration:
+        description: Run the locked SDK and figure integration tests
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,6 +30,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
@@ -39,8 +45,33 @@ jobs:
         run: |
           test -f poetry.lock
           poetry check --lock
+      - name: Select validation scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          REQUEST_INTEGRATION: ${{ inputs.integration || false }}
+        run: |
+          integration=false
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # The checked-out PR merge commit has both parents at depth two.
+            changed=$(git diff --name-only "$BASE_SHA" HEAD)
+            if grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|src/medium_research/schemas/)' <<< "$changed"; then
+              integration=true
+            fi
+          elif [ "$REQUEST_INTEGRATION" = true ]; then
+            integration=true
+          fi
+          echo "integration=$integration" >> "$GITHUB_OUTPUT"
       - name: Install locked dependencies
-        run: poetry sync --no-root --no-interaction
+        env:
+          INTEGRATION: ${{ steps.scope.outputs.integration }}
+        run: |
+          if [ "$INTEGRATION" = true ]; then
+            poetry sync --no-root --no-interaction --extras platform --extras figures
+            poetry run python -c "import data_platform_access.client; import pyarrow.parquet; import matplotlib.figure"
+          else
+            poetry sync --no-root --no-interaction
+          fi
       - name: Validate source
         run: |
           poetry run ruff check .
