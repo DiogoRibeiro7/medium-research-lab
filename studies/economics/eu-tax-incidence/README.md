@@ -15,7 +15,7 @@ inside each part rather than in a separate study.
 | Part | Tax | Case | Planned method | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Provisional results |
-| 2 | VAT | Germany 2020 cut and reversal | Event study against HICP at constant tax rates | Planned |
+| 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Design recorded |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Planned |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Planned |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Planned |
@@ -211,3 +211,108 @@ precision. The result describes these two reforms, not payroll taxes in general.
   mining (0.79), administrative services (0.80) and accommodation and food (0.97),
   all within placebo noise of 1. Construction (1.89) is flagged for its 2019
   exemptions.
+
+## Part 2: VAT pass-through measured against the HICP at constant tax rates
+
+Design recorded on 8 December 2026, before the monthly price data were acquired.
+Only dataset codes, classification codes and coverage dates were inspected.
+
+### Question
+
+When an EU member state changes VAT, how much of the change reaches consumer
+prices, how fast, and do increases and decreases pass through by the same
+amount? Germany's temporary cut of 1 July 2020 (19 % to 16 %, 7 % to 5 %) and
+its reversal on 1 January 2021 are the case: the same tax went down and up
+again six months apart.
+
+### Statutory benchmark
+
+Eurostat's HICP at constant tax rates (HICP-CT) holds product tax rates at
+their level of the previous December and is computed on the assumption that a
+tax change reaches prices in full and at once. For a country *c*, COICOP class
+*k* and month *t*, the mechanical tax shock is
+
+    s(c,k,t) = Δ ln HICP(c,k,t) − Δ ln HICP-CT(c,k,t)
+
+which is the change in log prices that full and immediate pass-through of that
+month's tax change would produce. It does not depend on how prices actually
+responded. The observed response is measured on the HICP itself.
+
+### Data
+
+- `prc_hicp_midx`: HICP monthly index, 2015 = 100, ECOICOP version 1, 95 COICOP
+  classes (four-digit codes), EU-27, 2002 to 2025 (archived series, final update
+  February 2026).
+- `prc_hicp_cind`: HICP-CT monthly index, same classes, countries and period.
+- `prc_hicp_inw`: HICP item weights, for the expenditure-weighted German figure.
+
+The archived ECOICOP version 1 series are used because they are final and cover
+every month to December 2025. The version 2 series that replaced them from 2026
+are not needed for a 2002 to 2025 window.
+
+### Event definition
+
+- Unit: country × COICOP class, monthly.
+- Primary sample: the 95 classes minus those where excise duties dominate the
+  tax shock or that belong to other parts of the series: alcoholic beverages
+  (CP0211, CP0212, CP0213), soft drinks (CP0122, Part 4), household energy
+  (CP0451 to CP0455) and fuels (CP0722, Part 3). Robustness includes them all.
+- Event: a month with |*s*| ≥ 1 log point.
+- Clean window: no other month with |*s*| ≥ 0.25 log points in the same unit
+  from 12 months before to 12 months after the event. Germany's 2020 cut and
+  reversal therefore fall outside the panel and are analysed separately.
+
+### Estimand and estimator
+
+For each event *e* in unit (*c*, *k*) at month *t0*, the controls are the same
+class *k* in other member states with no |*s*| ≥ 0.25 log points in [*t0* − 12,
+*t0* + 12] and complete data over the event window. At least five controls are
+required. For horizon *h* from −6 to +12 months,
+
+    D(e,h) = [ln P(c,k,t0+h) − ln P(c,k,t0−1)] − mean over controls of the same difference
+
+and the cumulative pass-through at horizon *h* is the regression of *D* on *s*
+through the origin across events:
+
+    rho(h) = Σ s(e) D(e,h) / Σ s(e)²
+
+estimated separately for increases (*s* > 0) and decreases (*s* < 0).
+rho(h) = 1 means full pass-through by month *h*; 0 means none. Horizons −6 to −2
+test for anticipation and pre-trends.
+
+- Primary: rho(6) for increases and for decreases, and their difference.
+- Secondary: rho(0), rho(3), rho(12), and rho by COICOP division where a
+  division has at least 20 events.
+- Inference: bootstrap over reform episodes (country × event month), 999
+  replications, seed 20261208, percentile 90 % intervals. One VAT reform moves
+  many classes at once, so episodes, not classes, are the independent units.
+
+### Germany 2020
+
+Classes with *s* ≤ −1 log point in July 2020 and *s* ≥ +1 log point in
+January 2021. Controls: the same class in member states with no |*s*| ≥ 0.25
+log points from January 2020 to June 2021. Cut pass-through: −*D* / |*s*| for
+July to December 2020 relative to June 2020. Reversal pass-through: *D* / *s*
+for January to June 2021 relative to December 2020. Reported unweighted and
+weighted by German 2020 HICP item weights. Restaurant meals (CP1111) had a
+separate VAT path in Germany from July 2020 and are reported apart.
+
+### Competing explanations
+
+- **Pandemic.** 2020 and 2021 shocks to demand and supply were common across
+  countries for the same class; the same-class controls absorb what is common,
+  not what is German.
+- **Other price-setting changes in the same month.** Administered prices and
+  excise changes coincide with some VAT reforms; the excise-dominated classes
+  are excluded and included as a robustness check.
+- **Threshold and window.** Robustness at 0.5 and 2 log points, a ±6-month clean
+  window and median instead of mean controls.
+- **Rounding.** Indices are published to two decimals, so shocks below a few
+  hundredths of a log point are noise; the 1 log point threshold is far above it.
+
+### Limitations
+
+Class-level indices average over products with different VAT rates. The design
+measures pass-through to consumer prices, not who bears the part not passed
+through (margins, wages or suppliers). Results describe the VAT changes that
+happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
