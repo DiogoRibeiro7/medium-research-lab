@@ -9,16 +9,20 @@
   },
   "dvf_files": {
     "valeursfoncieres-2023.txt.zip": {
-      "sha1": "b34a55b54c6973e395a2249f0146a5545cf65774"
+      "sha1": "b34a55b54c6973e395a2249f0146a5545cf65774",
+      "sha256": "cc2e1de3ba44a7b8b39501be4f772ba5ed5628f96d90c8e28521e29c6e2595bd"
     },
     "valeursfoncieres-2024.txt.zip": {
-      "sha1": "4d4b8a3c450b5f2a81086928519800708c946655"
+      "sha1": "4d4b8a3c450b5f2a81086928519800708c946655",
+      "sha256": "eb01387607144851e53723740499a22425748543754a1b6f4a82f4de7726e26b"
     },
     "valeursfoncieres-2025.txt.zip": {
-      "sha1": "6446d9f536f4bfb32abcb6cf2a458b797f174d85"
+      "sha1": "6446d9f536f4bfb32abcb6cf2a458b797f174d85",
+      "sha256": "86ee8bfb32372daf8c668b414628dbbf6f3c750ca330f2ca27ef2896d6fa49f0"
     },
     "valeursfoncieres-2026-s1.txt.zip": {
-      "sha1": "019a72a9de6baa79d2f97a4c7de435a332e12485"
+      "sha1": "019a72a9de6baa79d2f97a4c7de435a332e12485",
+      "sha256": "79387dcae02dd0e1f98525482fe8f36cc3e137f679da38ac4b83f631af5845ea"
     }
   },
   "dvf_months": [

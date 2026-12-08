@@ -51,8 +51,23 @@ jobs:
         run: |
           set -euo pipefail
           python -I "$PART/prepare.py" --config "$PART/config.json" \
-            --dvf-root "$RUNNER_TEMP/dvf" --output-dir "$RUNNER_TEMP/aggregate" --record-sha256
+            --dvf-root "$RUNNER_TEMP/dvf" --output-dir "$RUNNER_TEMP/aggregate"
           rm -rf "$RUNNER_TEMP/dvf"
+
+      # Some environments cannot reach the artifact store, so the aggregate (no
+      # personal data: counts and price statistics by département and month) is
+      # also written to the log, gzipped and base64-encoded, with its SHA-256.
+      - name: Print the aggregate for transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/aggregate"
+          for name in dvf_residential_monthly.csv dvf_profile.json; do
+            sha256sum "$name"
+            echo "BEGIN $name"
+            gzip -9nc "$name" | base64 -w 120
+            echo "END $name"
+          done
 
       - uses: actions/upload-artifact@v4
         with:
