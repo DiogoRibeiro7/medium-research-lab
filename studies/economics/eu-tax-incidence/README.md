@@ -18,7 +18,7 @@ inside each part rather than in a separate study.
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Provisional results |
-| 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Planned |
+| 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Design recorded |
 | 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Planned |
 
 Each part records its design here before data are acquired. Inputs follow
@@ -728,3 +728,167 @@ The HICP-CT assumes full and immediate pass-through item by item.
   0.94, ES 2021 0.77, FR 2018 0.72, BE 2018 0.65, IE 2018 −0.40, FR 2012 −0.71.
   Portugal's 2017 tax (9.2 log points) fails the clean-window rule because of a
   0.27-point shock in June 2017.
+
+## Part 5: property transfer duties, France 2025
+
+Design recorded on 8 December 2026, before any DVF file was opened. Before
+this design, only the legal calendar was read (article 116 of the 2025
+finance act and press summaries of the DGFiP rate tables). No transaction
+count or price was looked at.
+
+### Question
+
+From 1 April 2025, article 116 of loi n° 2025-127 du 14 février 2025 let each
+département raise its rate of registration duty on sales of existing
+buildings from 4.50 % to at most 5 %, for deeds signed until 31 March 2028.
+First-time buyers keep the rate in force on 31 January 2025. Most départements
+adopted the rise, on dates that depended on when their deliberation was
+notified: 1 April, 1 May or 1 June 2025, then 1 January 2026 and later.
+
+Two questions:
+
+1. **Timing and volume.** Did buyers and sellers move deeds to before their
+   own département's effective date, and did the number of sales fall after
+   it, beyond the move?
+2. **Incidence.** The civil code puts the costs of the deed on the buyer
+   (article 1593 of the Code civil). Did sale prices fall after the rise, which
+   would mean sellers bore part of it? How large a seller share can the data
+   rule out?
+
+### Statute and benchmark
+
+Total duty on a sale of an existing dwelling = departmental rate, plus the
+state's assessment levy (2.37 % of the departmental rate), plus the communal
+additional tax (1.20 %). For a département moving from 4.50 % to 5 %, the total
+goes from 5.807 % to 6.319 % of the price, a rise of 0.512 points, or
+Δ ln(1 + τ) = ln(1.06319 / 1.05807) = 0.48 log points. These figures are
+checked against the DGFiP tables before use.
+
+If sellers bear a share φ of the rise, the sale price recorded in the deed
+(which excludes the duties) falls by φ × 0.48 log points for a taxed buyer.
+First-time buyers are not taxed more, and DVF does not identify them, so the
+average change per sale is φ × 0.48 × (1 − *s*), with *s* the unobserved share
+of exempt buyers. The price estimate is therefore reported against 0.48 log
+points as an upper benchmark, with the dilution stated, not estimated.
+
+Sales of new dwellings under the VAT regime (VEFA) pay a reduced duty that
+article 116 does not change. They are the placebo outcome.
+
+### Treatment
+
+- Source: the DGFiP rate tables, snapshot `dgfip-dmto-rate-tables-2026-12-08`
+  in the data registry (tables applicable from 1 April, 1 May and 1 June 2025,
+  1 February and 1 May 2026).
+- Cohort of a département = the first month whose table shows its rate under
+  article 116 above its earlier rate. Départements whose rate never rises by
+  the end of the data are never treated. The rise is coded from the tables,
+  not from press lists.
+- Dose: the change in the total rate in log points (0.48 for 4.50 % to 5 %).
+  A département starting from 3.80 % has a larger dose and is analysed apart.
+- Months of a later cohort count as controls only up to two months before its
+  own effective date (to keep its own anticipation out of the controls).
+
+### Data
+
+- DVF, DGFiP, delivery of 12 October 2026: `valeursfoncieres-2023`, `-2024`,
+  `-2025` and `-2026-s1`. Recorded in the registry as the external reference
+  `dgfip-demandes-de-valeurs-foncieres`. DVF contains personal data (DGFiP:
+  no re-identification, no indexing by search engines), so the raw files are
+  never committed, here or in the public registry.
+- Preparation (`parts/property-transfer-duties/prepare.py`): reads the zipped
+  files after checking their SHA-256, rebuilds sales by grouping rows on
+  département, commune, deed date, nature, price and disposition number, and
+  keeps sales with exactly one dwelling (house or flat), with or without
+  outbuildings or land, no commercial premises, a positive price and a
+  positive built area. Output: one row per département, deed month, nature
+  (sale of existing dwelling, VEFA) and type (house, flat), with the number
+  of sales and price statistics (median and quartiles of price per m², mean
+  and standard deviation of log price per m², sum of prices). Price
+  statistics are blank for cells with fewer than 11 sales. Only this
+  aggregate leaves the machine that reads the raw files.
+- Coverage: every département in DVF (Alsace, Moselle and Mayotte are not in
+  DVF). Deed months 2023-01 to 2026-03 in the primary window. The last
+  quarter of the delivery (2026-04 to 2026-06) is used only if its counts are
+  not visibly incomplete, because late registration can still be missing.
+
+### Outcomes
+
+For département *d* and deed month *t*:
+
+- *n*(*d*,*t*) = ln (number of sales of existing single dwellings), houses and
+  flats together and apart.
+- *p*(*d*,*t*) = ln median price per m², houses and flats apart.
+
+Each outcome is taken relative to its own département-and-calendar-month mean
+over 2023-01 to 2024-12: *y*(*d*,*t*) = outcome(*d*,*t*) − mean over the two
+reference years of outcome(*d*, same calendar month). This removes each
+département's level and its own seasonal pattern.
+
+### Estimator
+
+Cohort-by-month average treatment effects in the manner of Callaway and
+Sant'Anna (2021), with event time *e* = *t* − cohort month:
+
+- ATT(*g*, *t*) = mean of *y* over départements of cohort *g* minus mean over
+  control départements (never treated, and later cohorts in their clean
+  months), month by month. The reference years make the pre-period difference
+  zero on average, so the pre-period months are the check, not the baseline.
+- Aggregation by event time, weighting cohorts by their number of
+  départements (unweighted départements, primary) and by their 2024 sales
+  (secondary).
+- Timing: ATT at *e* = −1 (the month before the rise), at *e* = 0 and +1, and
+  the sum over *e* = −2 to +2 in sales, which separates a pure move (sum
+  near zero) from lost sales.
+- Volume: mean ATT on *n* over *e* = +3 to +12.
+- Prices: mean ATT on *p* over *e* = +4 to +12. Deeds are signed about three
+  months after the preliminary contract that fixes the price, so earlier
+  deeds carry prices agreed before the rise. Seller share φ = −ATT / 0.48.
+- **One-month stagger.** The April and May 2025 cohorts are compared with
+  each other in March and April 2025 directly, without the never-treated
+  départements: in March only the April cohort has a reason to hurry.
+
+### Inference
+
+- Cluster bootstrap over départements (resampled within cohort and within
+  the control group), 999 replications, seed 20261209, 90 % percentile
+  intervals.
+- Placebo in time: the same estimator with every cohort moved back twelve
+  months (effective dates in 2024), whose spread gives the noise of the
+  estimator in a year without a rise.
+- Minimum detectable effect for prices at 80 % power and 5 % two-sided:
+  2.8 times the bootstrap standard error, compared with the 0.48 log-point
+  benchmark.
+
+### Secondary analyses
+
+- VEFA sales and prices as placebo outcomes (no change in duty).
+- A département starting from 3.80 %, if the tables show it moving to 5 %,
+  as a larger-dose case.
+- The 2026 cohorts, with fewer post months.
+- Sales-weighted aggregation.
+
+### Competing explanations
+
+- **The national market.** Mortgage rates and the 2025 recovery in sales are
+  common to treated and control départements, which the monthly control mean
+  absorbs. Differences in trends between cohorts show up in the 2023–2024
+  months, which are plotted.
+- **Selection of adopters.** Départements chose the rise and its date. The
+  ones that did not adopt it (mostly in the south-east, judging from press
+  lists) may have different markets. The one-month stagger between April and
+  May compares adopters with adopters.
+- **Registration lags.** The last months of a delivery can be incomplete.
+  This affects treated and control départements alike unless land
+  registration offices differ in delay.
+- **Composition.** A median price per m² moves when the mix of sales moves.
+  The bunching months mix more deeds than usual. Price effects are read after
+  *e* = +4.
+
+### Limitations
+
+DVF does not identify first-time buyers, so the price test is diluted by an
+unknown share. A 0.48 log-point price effect is small compared with the
+month-to-month noise of a département median, so the price question may only
+yield a bound. The rise was adopted almost everywhere, which leaves few never
+treated départements. DVF deliveries revise the whole history, so the
+estimates belong to the delivery of 12 October 2026.
