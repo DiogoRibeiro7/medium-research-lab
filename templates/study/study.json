@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "example-study",
+  "domain": "economics",
+  "title": "Example study",
+  "status": "planned",
+  "questions": ["What can be measured?"]
+}
