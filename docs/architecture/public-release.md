@@ -1,6 +1,6 @@
 # Public-release review
 
-Status: technical foundation validated; public release requires owner approval.
+Status: repository public; hosted integration validation passed on 8 December 2026.
 This document records the preliminary review of source commit
 `ee82a588004979a1bd8fe8dcf91fc8f650aa4d80`. It is not a security certification or permission to publish.
 
@@ -159,7 +159,20 @@ code and technical documentation, not articles or books.
 - [ ] Explicitly approve public visibility in the repository settings.
   No automation or research agent may perform this change on the owner's behalf.
 
-## First public validation
+## Public acceptance record
+
+The owner reported completing the final release steps. Public visibility
+was verified. [Hosted CI run 48172739150](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48172739150)
+on commit `c518cb64b6298392433a0b47d6f124c85119b749` passed with
+`integration=true`, both locked extras, strict Poetry validation, lint,
+type checking, wheel verification and 124 passed / 1 skipped tests.
+The log identifies a hosted Ubuntu runner. Private administrative settings
+and actual runner deregistration cannot be independently checked through
+the repository connector. The earlier checklist is retained as historical
+release criteria, not independent security certification. Never attach a
+persistent local runner to the public repository.
+
+## First public validation (historical procedure)
 
 After the owner changes visibility, the existing workflow selects
 `ubuntu-latest`. Dispatch the existing Research baseline workflow once with

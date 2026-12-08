@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "european-paradox",
+  "domain": "economics",
+  "title": "The European Paradox: comparative economic performance, innovation and human capital",
+  "status": "planned",
+  "questions": [
+    "Part 1: Is Europe losing ground to the United States and China in real output, productivity, household resources and well-being, or is the change predominantly relative convergence?",
+    "Part 2: How do scientific production, innovation, commercialisation and industrial scaling differ across economies?",
+    "Part 3: What evidence distinguishes taxation, regulation and market fragmentation from other explanations of investment and productivity differences?",
+    "Part 4: How large are skill-selective emigration, return migration and intra-European mobility, and what explains destination choices?",
+    "Part 5: How do the skills, occupations and employment outcomes of incoming and outgoing migrants differ, and where are qualifications underused?",
+    "Part 6: Does Portugal's wage and production structure sustain a feedback mechanism between selective migration, labour demand and productivity?",
+    "Part 7: How do changes in output, innovation and competitiveness translate into living standards and their distribution?"
+  ]
+}

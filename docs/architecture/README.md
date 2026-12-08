@@ -1,6 +1,6 @@
 # Architecture
 
-Status: technical foundation validated; public-release approval pending, 8 December 2026.
+Status: public; technical foundation and hosted integration validated, 8 December 2026.
 
 The lab is a structured research monorepo. Its boundaries follow the existing data-platform architecture, especially its contract-driven access layer and private hosted control plane.
 
@@ -55,4 +55,4 @@ The [equation renderer](equations.md) produces fixed-scale Medium PNGs from revi
 7. Publication handoff and equation tooling: implemented; validate real rendering when needed.
 8. [Public-release review](public-release.md): owner approval of licence, security checks, runner retirement and public CI acceptance.
 
-Start the first new empirical programme only after the owner accepts the release gates. Existing programmes stay in their established companions.
+Hosted acceptance is complete. New research programmes proceed through their own data and evidence gates. Existing programmes stay in their established companions.
