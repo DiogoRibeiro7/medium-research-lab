@@ -16,7 +16,7 @@ inside each part rather than in a separate study.
 | --- | --- | --- | --- | --- |
 | 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Provisional results |
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
-| 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Planned |
+| 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Design recorded |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Planned |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Planned |
 | 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Planned |
@@ -385,3 +385,149 @@ happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
   at six months but gives 2.73 for Estonia 2024, −1.24 for Finland 2024 and −1.72
   for Slovenia 2013. The seasonal difference moves Spain 2010 from −0.87 to −0.05
   and Slovenia 2013 from −0.46 to 0.36 at six months, and Latvia 2009 to −0.77.
+
+## Part 3: fuel excise pass-through, Italy 2022 and 2026
+
+Design recorded on 8 December 2026, before the Weekly Oil Bulletin files were
+acquired. Only the publisher's download page, file names and the Italian legal
+texts were inspected.
+
+### Question
+
+When Italy cut its excise duty on petrol and diesel, how much of the cut reached
+pump prices, how much stayed with sellers, and did prices respond in the same
+way when the cuts ended or when the duty rose? Three Italian changes are the
+cases:
+
+- **2022 cut.** Decree-law 21/2022, in force from 22 March 2022: petrol from
+  728.40 to 478.40 and diesel from 617.40 to 367.40 euro per 1,000 litres
+  (−250), extended through 2022, smaller in December 2022 and ended from
+  1 January 2023.
+- **2026 alignment.** Budget law 2026 (law 199/2025, art. 1, c. 129), from
+  1 January 2026: petrol and diesel both at 672.90 euro per 1,000 litres, a
+  cut of 40.50 for petrol and a rise of 40.50 for diesel on the same day.
+- **2026 cuts.** Decree-law 33/2026, in force from 19 March 2026: both fuels
+  at 472.90 euro per 1,000 litres (−200), followed by a sequence of decrees and
+  ministerial decrees that changed the cut every few weeks and treated the two
+  fuels differently from May 2026.
+
+### Statutory benchmark
+
+Excise is a specific duty per litre and VAT (22 % in Italy throughout) is
+charged on the price including excise. With net price *n*, excise *e* and VAT
+rate *v*, the pump price is *p* = (*n* + *e*)(1 + *v*). Full pass-through of a
+change Δ*e* leaves *n* where it would otherwise have been and moves *p* by
+(1 + *v*)Δ*e*. If the net price moves by *g* relative to its counterfactual,
+pass-through is
+
+    theta = 1 + g / Δe
+
+so theta = 1 is full pass-through and theta = 0 means the net price absorbed
+the whole change. The Weekly Oil Bulletin reports prices with and without taxes,
+so the net price is observed directly and Italy's excise in force in each
+reporting week is recovered as *e* = *p* / 1.22 − *n*. The data path is checked
+against the legal rates at each step.
+
+### Data
+
+European Commission (DG ENER), Weekly Oil Bulletin:
+
+- price history from 2005 (prices with and without taxes, euro per 1,000
+  litres, every member state, weekly);
+- the current duties and taxes file (VAT rate and excise per country), used for
+  the donor VAT rates;
+- the Italian methodological note, for how Italy's weekly figures are compiled.
+
+Population: the 27 member states. Products: Euro-super 95 and automotive gas
+oil (diesel); Italian heating gas oil for the within-country check. Grain:
+country × product × reporting week. Units: euro per 1,000 litres, net of all
+taxes for the outcome. Windows: 26 weeks before each onset to the end of each
+episode (February 2023 for 2022, the last available week for 2026).
+
+### Estimator
+
+Synthetic difference-in-differences (Arkhangelsky, Athey, Hirshberg, Imbens
+and Wager, 2021) on the net price, one fit per product and onset, with Italy as
+the only treated unit:
+
+- unit weights on the simplex with an intercept and ridge penalty
+  zeta² × T_pre, zeta = (N_tr × T_post)^(1/4) × sigma, sigma the standard
+  deviation of first differences of donor outcomes in the pre-period;
+- time weights on the simplex over pre-period weeks with an intercept and a
+  negligible ridge (1e-6 × sigma);
+- tau = weighted double difference of mean post-period net prices; theta =
+  1 + tau / Δe, with Δe the mean post-period Italian excise minus its
+  pre-period mean, both from the data.
+
+Onsets, primary windows and statistics:
+
+| Onset | Products | Pre-period | Primary post window | Δe (legal) |
+| --- | --- | --- | --- | --- |
+| 2022 cut | petrol, diesel | 26 weeks | first 8 weeks of the −250 spell | −250 |
+| 2026 alignment | petrol (cut), diesel (rise) | 26 weeks | first 8 weeks | −40.50 and +40.50 |
+| 2026 cut | petrol, diesel | weeks after the alignment, before the cut | first 6 weeks of the −200 spell | −200 against the aligned rate |
+
+The onset week is the first reporting week in which Italy's recovered excise
+differs from its previous level by at least 20 euro per 1,000 litres. A week
+that straddles a legal change (a partial value) is dropped from both windows.
+
+Primary statistics: theta for each product at the three onsets, and the
+difference between petrol and diesel at the 2026 alignment (a cut and a rise on
+the same day in the same country).
+
+Secondary statistics, from the same fits extended through each episode:
+
+- weekly gaps *g*(*t*) and the excise path Δ*e*(*t*);
+- step pass-through at every later legal step of at least 20 euro per 1,000
+  litres: theta_k = 1 + (mean gap over up to three full weeks after the step −
+  mean gap over up to three full weeks before) / (change in excise), including
+  the December 2022 reduction of the cut, its end in January 2023 and the 2026
+  steps;
+- a within-Italy check without donors: Italian diesel minus Italian heating gas
+  oil net price, whose excise did not change, at the diesel onsets.
+
+### Donors
+
+The other 26 member states, screened per product and onset:
+
+- **Tax screen.** With tax wedge *W* = *p* − *n* and the country's VAT rate *v*
+  from the duties and taxes file, a donor is excluded if |Δ*W* − *v* Δ*n*|
+  exceeds 10 euro per 1,000 litres in any week of the fit window. This flags
+  excise and VAT changes in the donor.
+- **Rigidity screen.** A donor is excluded if its net price changes by less
+  than 1 euro per 1,000 litres in more than half of the pre-period weeks
+  (administered or capped prices).
+- **Completeness.** Every week of the fit window must be reported.
+
+At least five donors are required. If fewer survive, the onset is reported
+descriptively without a synthetic estimate.
+
+### Inference
+
+Placebo in space: each eligible donor in turn is treated as Italy (Italy
+removed from its donor pool), with the same windows and Italy's Δ*e*, giving a
+placebo distribution of theta. Reported: the placebo standard error, the rank
+of Italy's |tau| among all units and the implied permutation p-value.
+
+### Competing explanations
+
+- **Common shocks.** Crude and product prices rose sharply in 2022 and again in
+  2026. They are common to all member states and are what the donors absorb.
+- **Foreign tax cuts.** Several member states cut fuel taxes in 2022. The tax
+  screen removes them from the donor pool for the windows where they changed.
+- **Pump discounts outside the tax wedge** (rebates paid at the pump) may move a
+  donor's reported net price. The leave-one-out donor check and the
+  within-Italy heating-oil comparison do not depend on them.
+- **Short spells.** The 2026 steps are two to four weeks apart, so step
+  estimates are noisy and reported as secondary.
+
+### Limitations
+
+National weekly averages, not station prices. The design measures how much of
+the excise change reached the pump price, not how the retained part was shared
+between refiners, wholesalers and station operators. Italy reports a national
+average, and stocks bought at the old duty can delay adjustment for some days.
+
+### Status
+
+Design recorded. Data, code and results to follow.
