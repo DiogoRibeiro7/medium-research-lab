@@ -76,10 +76,44 @@ The PEP 621 metadata migration preserved all locked package versions;
 passed strict Poetry validation, lint, type checking, packaging and 107 tests
 with one optional test skipped.
 
+### Git-based dependencies: targeted review
+
 The four Git-based platform packages were skipped by pip-audit because they
-are not on PyPI. Their resolved source revisions, advisory coverage and
-dependencies require separate review. A skipped package is not a clean
-audit result. Keep the release gate open until the remaining review passes.
+are not on PyPI. Their exact revisions in the lab lock were reviewed on
+8 December 2026. Each is public and MIT-licensed and has successful CI and
+secret-scan runs at its pinned revision:
+
+| Dependency | CI at locked revision | Secret scan at locked revision |
+| --- | --- | --- |
+| data-platform-access | [47973795730](https://github.com/DiogoRibeiro7/data-platform-access/actions/runs/47973795730) | [47973106116](https://github.com/DiogoRibeiro7/data-platform-access/actions/runs/47973106116) |
+| data-platform-connectors | [47907182443](https://github.com/DiogoRibeiro7/data-platform-connectors/actions/runs/47907182443) | [47906094234](https://github.com/DiogoRibeiro7/data-platform-connectors/actions/runs/47906094234) |
+| data-platform-core | [47834068173](https://github.com/DiogoRibeiro7/data-platform-core/actions/runs/47834068173) | [47832201012](https://github.com/DiogoRibeiro7/data-platform-core/actions/runs/47832201012) |
+| data-platform-lakehouse | [47928605731](https://github.com/DiogoRibeiro7/data-platform-lakehouse/actions/runs/47928605731) | [47927916165](https://github.com/DiogoRibeiro7/data-platform-lakehouse/actions/runs/47927916165) |
+
+The secret-scan workflows cover the commits introduced by a change, not
+necessarily the entire history. A targeted source review of the pinned SDK
+contract resolver and cache, lakehouse catalogue parsers, local and S3
+storage adapters, and core secret-redaction utility confirmed the intended
+boundaries: exact dataset and artifact pin checks, bounded reads, cache
+integrity checks, path containment, and no remote fallback on an offline
+cache miss. These are safeguards in the reviewed paths, not a proof of
+security across every provider or optional adapter.
+
+Public web searches for repository-specific advisories returned no results;
+the repository security-advisories API was unavailable to the reviewer.
+The successful installed-environment audit covers discoverable advisories
+for installed PyPI dependencies, not first-party source vulnerabilities.
+The lab uses only its locked optional extras and the offline research path.
+No additional dependency changes are justified by the available evidence.
+Review any private advisories, security alerts and applicable licence
+obligations in GitHub as part of the final owner checks. Do not describe
+these skipped packages as independently audited or vulnerability-free.
+
+The approved MIT licence and explicit scope merged in
+[PR 18](https://github.com/DiogoRibeiro7/medium-research-lab/pull/18).
+[CI run 48154469173](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48154469173)
+passed strict lock validation and packaging. The licence applies to original
+code and technical documentation, not articles or books.
 
 ## Owner checklist before changing visibility
 
@@ -107,7 +141,7 @@ audit result. Keep the release gate open until the remaining review passes.
 - [x] Owner approves MIT for original code and technical documentation.
   Retain copyright over articles and book text. Apply separate terms to
   research artifacts and respect third-party licences.
-- [ ] Merge the approved [MIT licence](../../LICENSE), explicit
+- [x] Merge the approved [MIT licence](../../LICENSE), explicit
   [licence scope](../../LICENSE-SCOPE.md) and package metadata in a reviewed
   PR, and confirm strict Poetry and packaging validation.
 - [ ] Review repository settings, collaborator access and Actions permissions.
