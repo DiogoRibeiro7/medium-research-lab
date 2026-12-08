@@ -46,7 +46,7 @@ jobs:
       - name: Check committed dependency lock
         run: |
           test -f poetry.lock
-          poetry check --lock
+          poetry check --lock --strict
       - name: Select validation scope
         id: scope
         env:

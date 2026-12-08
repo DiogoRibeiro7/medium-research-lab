@@ -1539,4 +1539,4 @@ platform = ["data-platform-access"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.15"
-content-hash = "0614e9da1570ea5f96c39929065579c8add834135769611fc6d4fe30c82b7cab"
+content-hash = "a20cf21cbb0bbc4bf83164b8a05259bf9befcbc08bab7cfc91849c2b11c97874"
