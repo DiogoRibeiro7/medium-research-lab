@@ -2,7 +2,7 @@
 
 Shared, reproducible scientific research supporting Medium articles and books.
 
-Status: technical foundation validated; public-release approval pending. Only a synthetic infrastructure reference study is present; no empirical study has started.
+Status: public research repository; the technical foundation and GitHub-hosted integration checks have passed. Individual studies record their own research and evidence status.
 
 ## Repository boundaries
 
@@ -46,4 +46,4 @@ Original research code and technical documentation are licensed under the
 publication artifacts and third-party data follow their separately stated
 terms. See [licence scope](LICENSE-SCOPE.md).
 
-The repository stays private until the owner completes the [public-release review](docs/architecture/public-release.md) and approves publication.
+The initial [public-release review](docs/architecture/public-release.md) and hosted validation are recorded. Publication of each study's evidence remains a separate decision.
