@@ -2,7 +2,7 @@
 
 Shared, reproducible scientific research supporting Medium articles and books.
 
-Status: private foundation work. No scientific study has started here.
+Status: private foundation work. Only a synthetic infrastructure reference study is present; no empirical study has started.
 
 ## Repository boundaries
 
@@ -37,6 +37,6 @@ Python 3.11+ and Poetry 2 are the proposed baseline. From the repository root:
     poetry run medium-research list
     poetry run medium-research catalogue
 
-The catalogue is generated from validated study manifests, never maintained independently. At foundation stage it is intentionally empty. The CLI supports trusted offline-oriented research execution and exact evidence replay through the [experiment runner](docs/architecture/runner.md). It does not acquire data. The [run and evidence contracts](docs/architecture/execution-evidence.md) support deterministic file fingerprints and evidence verification. An optional [offline input adapter](docs/architecture/data-access.md) delegates existing article data contracts to the shared platform SDK. CI requires a committed, current `poetry.lock`; the dependency resolver runs only when dependencies are deliberately updated. The first successful private-runner CI run (#10) generated the initial lock for review. See [private CI](docs/architecture/private-ci.md) for the bootstrap record. The same single offline validation job checks the installed wheel and its packaged schema; no duplicate main-branch run is needed after a reviewed merge.
+The catalogue is generated from validated study manifests, never maintained independently. The catalogue includes the [synthetic reference study](studies/statistics/synthetic-reference/README.md), which exercises the shared research infrastructure without external data. The CLI supports trusted offline-oriented research execution and exact evidence replay through the [experiment runner](docs/architecture/runner.md). It does not acquire data. The [run and evidence contracts](docs/architecture/execution-evidence.md) support deterministic file fingerprints and evidence verification. An optional [offline input adapter](docs/architecture/data-access.md) delegates existing article data contracts to the shared platform SDK. CI requires a committed, current `poetry.lock`; the dependency resolver runs only when dependencies are deliberately updated. The first successful private-runner CI run (#10) generated the initial lock for review. See [private CI](docs/architecture/private-ci.md) for the bootstrap record. The same single offline validation job checks the installed wheel and its packaged schema; no duplicate main-branch run is needed after a reviewed merge.
 
 The repository stays private until the owner approves publication.

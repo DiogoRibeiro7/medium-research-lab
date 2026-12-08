@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "study_id": "synthetic-reference",
+  "analysis_id": "synthetic-reference",
+  "data_mode": "synthetic",
+  "seed": 42,
+  "configuration": "config.json",
+  "article_data": null,
+  "outputs": [
+    "replications.csv",
+    "summary.json",
+    "figures/sampling-error/medium.png",
+    "figures/sampling-error/print.pdf",
+    "figures/sampling-error/figure.json"
+  ]
+}

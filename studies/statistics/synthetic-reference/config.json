@@ -1,0 +1,7 @@
+{
+  "mean": 1.5,
+  "sigma": 2.0,
+  "sample_sizes": [16, 64],
+  "replications": 512,
+  "confidence": 0.95
+}
