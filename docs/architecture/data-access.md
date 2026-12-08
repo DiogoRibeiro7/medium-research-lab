@@ -10,8 +10,7 @@ Install the optional platform extra when working with actual data:
 
     poetry install --extras platform
 
-Keep the standard development and CI installation lightweight: the extra is not
-installed by default. Poetry's lock must still cover the optional dependency.
+Keep standard development and unrelated PRs lightweight: the extra is not installed by default. The committed Poetry lock covers the optional dependency. Changes to the data boundary, runner, execution contracts, reference study, figure infrastructure or dependencies exercise the optional platform and figures extras in the same CI job.
 
 Given an existing, valid contract and verified cached inputs:
 
@@ -38,10 +37,31 @@ contract will define which provenance fields can be published.
 
 ## Verification and release gates
 
-The standard unit tests use a small injected client and synthetic responses.
-They verify the research boundary, not the SDK's actual cache implementation.
-The optional SDK installation, a real cached-contract integration test,
-a reviewed dependency lock and a successful CI run remain mandatory before
-the baseline can be considered complete.
+The standard unit tests use an injected client and synthetic responses.
+The optional integration suite builds an isolated, two-row Parquet file and
+a compatible v2 catalogue with actual artifact and catalogue SHA-256 identities.
+Source lineage in this fixture is synthetic, not an accepted registry vintage.
+It exercises the installed SDK, including cache resolution, column selection,
+missing and corrupt files, disagreement between pins and catalogue, and a
+complete runner replay that checks the expected sum and public provenance.
+The test process refuses socket connections and name lookups. The child
+analysis reads only the verified Parquet path; the runner is not a sandbox.
 
-The dedicated local runner passed all standard checks and generated the initial lock in [run 48093437105](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48093437105). Routine CI requires the reviewed lock. Actual optional SDK integration is still a separate verification gate; standard CI deliberately excludes the platform extra.
+Run the optional integration tests in the existing locked environment:
+
+```bash
+poetry sync --extras platform --extras figures
+poetry run pytest -q tests/test_platform_integration.py tests/test_synthetic_reference.py
+```
+
+The existing single CI job automatically includes both extras for changes
+affecting integration, or on explicit manual dispatch with integration=true.
+An import preflight prevents a missing optional dependency from turning
+selected integration tests into a successful skipped suite. No hosted data,
+new jobs or dependency resolution is needed.
+
+The committed lock passed [run 48094884963](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48094884963).
+Real SDK and figure replay verification must pass on the locked runner
+before the baseline is declared complete. This synthetic test does not
+verify hosted archive access, production dataset availability or upstream
+source correctness.
