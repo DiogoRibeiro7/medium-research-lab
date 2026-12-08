@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "eu-tax-incidence",
+  "domain": "economics",
+  "title": "Who pays a tax: statutory and economic incidence measured in EU data",
+  "status": "active",
+  "questions": [
+    "Part 1: When Romania (2018) and Lithuania (2019) moved social contributions from employers to employees, what share of the employer cut reached workers as higher gross pay?",
+    "Part 2: How much of each EU VAT rate change, including Germany's temporary 2020 cut and its reversal, reached consumer prices, and is the response symmetric?",
+    "Part 3: How much of the 2022 and 2026 fuel tax cuts in the EU reached pump prices, and what happened when each cut ended?",
+    "Part 4: Were EU taxes on sugar-sweetened beverages passed to shelf prices in full, partly or more than in full?",
+    "Part 5: How much of the 2025 rise in French property transfer duties was borne by sellers through lower prices?",
+    "Part 6: What can aggregate EU data identify about the share of corporate income tax borne by workers, using Hungary's 2017 cut as the case?"
+  ]
+}
