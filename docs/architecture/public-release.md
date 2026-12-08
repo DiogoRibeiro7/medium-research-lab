@@ -48,6 +48,31 @@ transitive package. Review all resolved dependencies, including optional
 extras, before release. Dependency licences do not establish the lab's own
 licence. No lab licence has been selected or committed.
 
+## Dependency audit remediation
+
+The owner's installed-environment audit on 8 December 2026 identified
+six advisories in pip 25.2 and one in pytest 8.4.2. The patched minimums
+for those reported advisories are pip 26.2 and pytest 9.0.3. See
+[PYSEC-2026-3721](https://osv.dev/vulnerability/PYSEC-2026-3721) and
+[PYSEC-2026-1845](https://osv.dev/vulnerability/PYSEC-2026-1845).
+
+Keep pip in the development dependency group because the CI wheel smoke
+test uses it; it is not a runtime library dependency. Update the pytest
+major-version constraint, regenerate the lock through Poetry (preserving
+unrelated locked versions where possible), and upgrade the CI bootstrap
+pip before installing Poetry. Do not ignore the reported vulnerabilities
+or manually edit the lock. The existing CI job remains unchanged in scope.
+
+The owner also reported clean Gitleaks history and working-tree scans after
+updating the checkout. Repeat on the final release revision.
+
+After the lock is regenerated, sync both extras and repeat the installed
+environment audit. The four Git-based platform packages were skipped by
+pip-audit because they are not on PyPI. Their resolved source revisions,
+advisory coverage and dependencies require separate review. A skipped
+package is not a clean audit result. Keep the release gate open until
+the remediation and follow-up checks pass.
+
 ## Owner checklist before changing visibility
 
 - [ ] Review the final source revision and confirm its required CI checks pass.
