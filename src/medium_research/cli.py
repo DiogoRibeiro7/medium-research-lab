@@ -1,4 +1,4 @@
-"""Command-line entry point for the research catalogue and runner."""
+"""Command-line entry point for the research catalogue, runner and handoff."""
 
 import argparse
 import json
@@ -10,20 +10,41 @@ from typing import cast
 
 from medium_research.catalogue import CatalogueError, discover
 from medium_research.execution import EvidenceError
+from medium_research.publication import prepare_publication
 from medium_research.runner import run_experiment
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Validate or list studies, execute or replay a trusted research analysis."""
+    """Validate studies, execute or replay analyses, or stage publication assets."""
     parser = argparse.ArgumentParser(prog="medium-research")
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="Repository root")
-    parser.add_argument("command", choices=("validate", "list", "catalogue", "run", "reproduce"))
+    parser.add_argument(
+        "command", choices=("validate", "list", "catalogue", "run", "reproduce", "handoff")
+    )
     parser.add_argument("--spec", help="Repository-relative run.json path")
     parser.add_argument("--destination", type=Path, help="New output directory outside checkout")
     parser.add_argument("--expected", type=Path, help="Manifest to reproduce")
     parser.add_argument("--timeout", type=int, default=60, help="Analysis timeout in seconds")
+    parser.add_argument("--bundle", type=Path, help="Original research output bundle")
+    parser.add_argument("--replay", type=Path, help="Matching replay output bundle")
+    parser.add_argument(
+        "--include", action="append", help="Declared run-relative output to publish"
+    )
     args = parser.parse_args(argv)
     root = Path(args.root)
+    if args.command == "handoff":
+        required = (args.bundle, args.replay, args.destination, args.include)
+        if any(value is None for value in required):
+            parser.error("handoff requires --bundle, --replay, --destination and --include")
+        try:
+            prepare_publication(
+                root, args.bundle, args.replay, args.destination, include=args.include
+            )
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print("Prepared publication assets for review")
+        return 0
     if args.command in ("run", "reproduce"):
         if args.spec is None or args.destination is None:
             parser.error("run and reproduce require --spec and --destination")

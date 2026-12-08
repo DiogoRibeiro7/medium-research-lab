@@ -12,7 +12,7 @@ The lab is a structured research monorepo. Its boundaries follow the existing da
 
     study evidence -> immutable reference -> editorial manuscript
 
-The initial [offline research input adapter](data-access.md) preserves the article-data-v1 contract and delegates resolution to the optional data-platform-access v0.2.0 SDK. Its boundary is unit-tested, and the optional real-SDK suite exercises a synthetic local Parquet cache and complete runner replay. Locked integration CI must pass before that gate is complete. The laboratory package and vendor adapters are not research dependencies.
+The initial [offline research input adapter](data-access.md) preserves the article-data-v1 contract and delegates resolution to the optional data-platform-access v0.2.0 SDK. Its boundary is unit-tested, and the optional real-SDK suite exercises a synthetic local Parquet cache and complete runner replay. Locked integration CI passed in [run 48098294155](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48098294155) (85 tests). The laboratory package and vendor adapters are not research dependencies.
 
 Shared scientific methods depend on typed arrays, tables or explicit domain models, not on network clients, storage providers or article directories. Study orchestration composes methods and owns the study-specific configuration. The catalogue discovers manifests without importing analysis code.
 
@@ -34,11 +34,13 @@ Create modules when they have tested functionality rather than scaffolding empty
 - [ADR 0002: data access and evidence boundaries](adr/0002-data-access-and-evidence.md)
 - [ADR 0003: study identity and catalogue](adr/0003-study-catalogue.md)
 
-The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. The [experiment runner](runner.md) now supports trusted subprocess execution, fresh bundles, and deterministic replay. The [synthetic reference study](../../studies/statistics/synthetic-reference/README.md) combines the runner, statistical summaries and publication figures. Its locked-environment replay and the separate actual platform integration test remain verification gates.
+The [run and evidence contracts](execution-evidence.md) define analysis identity, input and output declarations, and deterministic evidence verification. The [experiment runner](runner.md) now supports trusted subprocess execution, fresh bundles, and deterministic replay. The [synthetic reference study](../../studies/statistics/synthetic-reference/README.md) combines the runner, statistical summaries and publication figures. Its locked-environment replay and actual SDK integration passed in that same run.
 
 The initial [shared statistical methods](scientific-methods.md) provide known-target Monte Carlo performance summaries and explicit experiment conventions, without additional runtime dependencies.
 
 The [publication figure exporter](publication-figures.md) provides separate Medium PNG and book PDF layouts, shared metadata and reproducible export conventions through an optional Matplotlib extra.
+
+The [publication handoff](publication-handoff.md) verifies matching bundles and prepares selected, fingerprinted assets for a reviewed release. It does not create releases or publish data.
 
 ## Delivery gates
 
@@ -47,6 +49,7 @@ The [publication figure exporter](publication-figures.md) provides separate Medi
 3. Data-platform access integration with verified pinned inputs and offline fixtures.
 4. Execution contracts, evidence manifests, results and reproducibility.
 5. Shared scientific/figure conventions and a tested end-to-end synthetic reference study.
-6. Public-release review and owner approval; update editorial instructions and legacy archive policy before the first actual research programme.
+6. Editorial repository and registry integration: the programme-continuity policy is merged in [editorial PR 430](https://github.com/DiogoRibeiro7/research-articles-medium/pull/430); independent lab consumer registration is documented in [registry PR 384](https://github.com/DiogoRibeiro7/data/pull/384).
+7. Complete the publication handoff and equation tooling, then review licences, history, runner retirement and public release with the owner.
 
 The European Paradox is the intended first real programme, after the baseline. Do not start it during infrastructure development.

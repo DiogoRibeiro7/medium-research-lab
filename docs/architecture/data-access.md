@@ -61,7 +61,6 @@ selected integration tests into a successful skipped suite. No hosted data,
 new jobs or dependency resolution is needed.
 
 The committed lock passed [run 48094884963](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48094884963).
-Real SDK and figure replay verification must pass on the locked runner
-before the baseline is declared complete. This synthetic test does not
+Real SDK and figure replay verification passed in [run 48098294155](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48098294155), with 85 tests passing in the locked environment. This synthetic test does not
 verify hosted archive access, production dataset availability or upstream
 source correctness.
