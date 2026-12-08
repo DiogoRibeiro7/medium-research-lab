@@ -69,6 +69,28 @@ once verified public evidence and canonical source lineage exist; follow the
 [registry consumer guide](https://github.com/DiogoRibeiro7/data/blob/main/consumers/README.md#medium-research-lab-records).
 Existing programmes in Medium-Blog or another companion continue there.
 
+## Release workflow
+
+[`study-release.yml`](../../.github/workflows/study-release.yml) does the steps above on
+GitHub, from `main`, when the owner dispatches it: install the locked environment with the
+analysis's extras, run, replay, prepare the handoff with the named outputs, and create a
+release whose tag targets the exact commit, with every handoff file as an asset and the
+SHA-256 of `publication.json` in the notes. Dispatching it is the explicit publication
+action. It refuses a tag that already exists, so a new version of the evidence always gets
+a new tag and no asset is replaced. For example:
+
+```bash
+gh workflow run study-release.yml -R DiogoRibeiro7/medium-research-lab \
+  -f spec=studies/data-engineering/data-platform-architecture/parts/package-graph/run.json \
+  -f include="summary.json figures/package-graph/medium.png figures/package-graph/print.pdf figures/package-graph/figure.json" \
+  -f tag=data-platform-architecture-package-graph-v1
+```
+
+Each include is a declared output file; directories are not accepted. Enabling GitHub's
+immutable releases for the repository adds a platform guarantee on top of the workflow's
+own refusal to reuse a tag. The review of numbers, figures and licences before dispatch
+stays with the owner.
+
 ## Limits
 
 This utility compares two bundles; it does not prove that the replay was
