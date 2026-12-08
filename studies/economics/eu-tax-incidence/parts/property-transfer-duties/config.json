@@ -1,0 +1,28 @@
+{
+  "dvf_source": "dgfip-demandes-de-valeurs-foncieres",
+  "dvf_delivery": "2026-10-12",
+  "dvf_urls": {
+    "valeursfoncieres-2023.txt.zip": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres/20261012-171627/valeursfoncieres-2023.txt.zip",
+    "valeursfoncieres-2024.txt.zip": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres/20261012-171636/valeursfoncieres-2024.txt.zip",
+    "valeursfoncieres-2025.txt.zip": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres/20261012-171642/valeursfoncieres-2025.txt.zip",
+    "valeursfoncieres-2026-s1.txt.zip": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres/20261012-171648/valeursfoncieres-2026-s1.txt.zip"
+  },
+  "dvf_files": {
+    "valeursfoncieres-2023.txt.zip": {
+      "sha1": "b34a55b54c6973e395a2249f0146a5545cf65774"
+    },
+    "valeursfoncieres-2024.txt.zip": {
+      "sha1": "4d4b8a3c450b5f2a81086928519800708c946655"
+    },
+    "valeursfoncieres-2025.txt.zip": {
+      "sha1": "6446d9f536f4bfb32abcb6cf2a458b797f174d85"
+    },
+    "valeursfoncieres-2026-s1.txt.zip": {
+      "sha1": "019a72a9de6baa79d2f97a4c7de435a332e12485"
+    }
+  },
+  "dvf_months": [
+    "2023-01",
+    "2026-06"
+  ]
+}
