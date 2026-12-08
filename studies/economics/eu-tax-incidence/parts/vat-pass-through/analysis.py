@@ -299,16 +299,16 @@ def bootstrap(
             for i in range(horizons)
         ]
         rho["difference"] = [rho["increase"][i] - rho["decrease"][i] for i in range(horizons)]
-        for key, values in rho.items():
-            draws[key].append(values)
+        for name, values in rho.items():
+            draws[name].append(values)
     lower: dict[str, list[float]] = {}
     upper: dict[str, list[float]] = {}
-    for key, rows in draws.items():
-        lower[key], upper[key] = [], []
+    for name, rows in draws.items():
+        lower[name], upper[name] = [], []
         for i in range(horizons):
             column = [row[i] for row in rows if not math.isnan(row[i])]
-            lower[key].append(quantile(column, interval[0]) if column else math.nan)
-            upper[key].append(quantile(column, interval[1]) if column else math.nan)
+            lower[name].append(quantile(column, interval[0]) if column else math.nan)
+            upper[name].append(quantile(column, interval[1]) if column else math.nan)
     return Bootstrap(lower, upper)
 
 
@@ -972,8 +972,60 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
         )[:15]
     ]
 
-    # Germany 2020.
+    # The same episodes under the two post-hoc estimators, for the episode-level checks.
+    seasonal_episodes: dict[tuple[str, int], list[Event]] = defaultdict(list)
+    for e in seasonal:
+        seasonal_episodes[e.episode].append(e)
+    triple_episodes: dict[tuple[str, int], list[Event]] = defaultdict(list)
+    for e in triple:
+        triple_episodes[e.episode].append(e)
+    seasonal_horizons = pre + seasonal_post + 1
+    comparison: list[dict[str, Any]] = []
+    for item in post_hoc["largest_episodes"]:
+        key = (str(item["geo"]), months.index(str(item["month"])))
+        row: dict[str, Any] = {"geo": key[0], "month": item["month"]}
+        row |= {f"primary_rho{h}": item[f"rho{h}"] for h in (0, 6, 12)}
+        members = seasonal_episodes.get(key, [])
+        path = pass_through(members, seasonal_horizons) if members else None
+        row["seasonal_classes"] = len(members)
+        for h in (0, 6, seasonal_post):
+            row[f"seasonal_rho{h}"] = path[h + pre] if path else math.nan
+        members = triple_episodes.get(key, [])
+        path = pass_through(members, horizons) if members else None
+        row["within_classes"] = len(members)
+        row["within_untaxed_classes_median"] = (
+            float(median(e.controls for e in members)) if members else math.nan
+        )
+        for h in (0, 6, 12):
+            row[f"within_rho{h}"] = path[index_of[h]] if path else math.nan
+        comparison.append(row)
+    post_hoc["episode_comparison"] = comparison
+
+    # Germany 2020, all classes and food only (COICOP group 01.1).
     germany = germany_case(price, shock, weights, months, config, all_classes)
+    food = {c for c in all_classes if c.startswith("CP011")}
+    germany_food = germany_case(price, shock, weights, months, config, food)
+    germany["food_weighted"] = {
+        key: germany_food["weighted"][key]
+        for key in ("classes", "weight_share_per_mille", "rho_cut", "rho_reversal")
+    }
+
+    # One event in full, as a worked example.
+    example = cast(Mapping[str, str], config["example_event"])
+    example_month = months.index(example["month"])
+    worked = next(
+        e
+        for e in events
+        if e.geo == example["geo"] and e.coicop == example["coicop"] and e.month == example_month
+    )
+    example_event = {
+        "geo": worked.geo,
+        "coicop": worked.coicop,
+        "month": example["month"],
+        "shock": worked.shock,
+        "controls": worked.controls,
+        "difference_by_horizon": {str(h): worked.path[index_of[h]] for h in range(-pre, post + 1)},
+    }
 
     # Events by year.
     by_year: dict[int, tuple[int, int]] = {}
@@ -1051,6 +1103,7 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
             str(y): {"increases": v[0], "decreases": v[1]} for y, v in sorted(by_year.items())
         },
         "germany_2020": germany,
+        "example_event": example_event,
         "post_hoc": post_hoc,
     }
     (output / "results" / "estimates.json").write_text(

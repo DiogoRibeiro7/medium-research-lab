@@ -332,8 +332,8 @@ happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
 
 ### Deviations from the recorded design
 
-1. **Event years.** The constant-tax series start between December 2002 and the
-   mid-2000s depending on the country, and the clean window needs 12 quiet months
+1. **Event years.** The constant-tax series start between December 2002 and
+   December 2012 depending on the country, and the clean window needs 12 quiet months
    before each event, so the first qualifying event is in January 2007. The panel
    covers 2007 to 2025, not 2003 to 2025.
 2. **Post-hoc estimators.** Episode-level checks of the primary estimator showed
@@ -348,6 +348,13 @@ happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
    the mean same-class, other-country difference of the country's classes with no
    tax change in the window). The primary estimate is unchanged and is reported
    first.
+3. **Descriptive outputs added for the manuscript.** `estimates.json` also reports
+   the fifteen largest episodes under all three estimators
+   (`post_hoc.episode_comparison`, with the median number of untaxed classes used
+   by the within-country adjustment), the German round trip for food classes only
+   (`germany_2020.food_weighted`, COICOP 01.1) and one event in full as a worked
+   example (`example_event`, Estonia, bread and cereals, January 2024). These are
+   descriptive and post-hoc. Earlier outputs are unchanged byte for byte.
 
 ### Provisional results (not runner evidence)
 
@@ -368,5 +375,13 @@ happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
   German HICP. Expenditure-weighted cut pass-through rose from 0.54 in July to
   0.83 in December 2020. Reversal pass-through was 1.01 in January 2021 and 1.13
   in February, then 0.73 by June. Unweighted: 0.59 in July, 0.68 at its October
-  peak and 0.60 in December for the cut, 0.66 to 0.48 for the reversal. Restaurant meals (CP1111), cut by 7.9 log points, were
-  0.8 log points below their controls in December 2020.
+  peak and 0.60 in December for the cut, 0.66 to 0.48 for the reversal.
+  Restaurant meals (CP1111), cut by 7.9 log points, were 0.8 log points below
+  their controls in December 2020. Food classes only (9 classes, 9.9 % of the
+  German HICP): cut pass-through about 1.1 from July to September, fading to 0.50
+  by December, reversal 1.15 in January and 0.94 by June 2021.
+- **Episode checks.** The within-country adjustment rests on a median of 5 to 10
+  untaxed classes in the broadest reforms. It raises Latvia 2009 from 0.03 to 1.02
+  at six months but gives 2.73 for Estonia 2024, −1.24 for Finland 2024 and −1.72
+  for Slovenia 2013. The seasonal difference moves Spain 2010 from −0.87 to −0.05
+  and Slovenia 2013 from −0.46 to 0.36 at six months, and Latvia 2009 to −0.77.

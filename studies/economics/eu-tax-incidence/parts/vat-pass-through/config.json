@@ -69,5 +69,10 @@
       0.02
     ],
     "clean_window_short": 6
+  },
+  "example_event": {
+    "geo": "EE",
+    "coicop": "CP0111",
+    "month": "2024-01"
   }
 }
