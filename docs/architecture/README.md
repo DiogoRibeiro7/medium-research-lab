@@ -12,7 +12,7 @@ The lab is a structured research monorepo. Its boundaries follow the existing da
 
     study evidence -> immutable reference -> editorial manuscript
 
-The research input boundary is planned; no platform access has been wired up yet. Use a reviewed release of data-platform-access rather than making the laboratory package a dependency or copying vendor adapters. Preserve the existing article-data contract during the transition; verify its actual supported interface before implementation.
+The initial [offline research input adapter](data-access.md) preserves the article-data-v1 contract and delegates resolution to the optional data-platform-access v0.2.0 SDK. Its boundary is unit-tested; actual SDK installation and cached-data integration verification remain pending. The laboratory package and vendor adapters are not research dependencies.
 
 Shared scientific methods depend on typed arrays, tables or explicit domain models, not on network clients, storage providers or article directories. Study orchestration composes methods and owns the study-specific configuration. The catalogue discovers manifests without importing analysis code.
 
