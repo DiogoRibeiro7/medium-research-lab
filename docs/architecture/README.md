@@ -42,6 +42,8 @@ The [publication figure exporter](publication-figures.md) provides separate Medi
 
 The [publication handoff](publication-handoff.md) verifies matching bundles and prepares selected, fingerprinted assets for a reviewed release. It does not create releases or publish data.
 
+The [equation renderer](equations.md) produces fixed-scale Medium PNGs from reviewed LaTeX fragments; it preserves native equation sources for books and does not change established Medium-Blog tooling.
+
 ## Delivery gates
 
 1. Foundation: package layout, study schema, catalogue CLI, test suite and shared CI.
@@ -50,6 +52,6 @@ The [publication handoff](publication-handoff.md) verifies matching bundles and 
 4. Execution contracts, evidence manifests, results and reproducibility.
 5. Shared scientific/figure conventions and a tested end-to-end synthetic reference study.
 6. Editorial repository and registry integration: the programme-continuity policy is merged in [editorial PR 430](https://github.com/DiogoRibeiro7/research-articles-medium/pull/430); independent lab consumer registration is documented in [registry PR 384](https://github.com/DiogoRibeiro7/data/pull/384).
-7. Complete the publication handoff and equation tooling, then review licences, history, runner retirement and public release with the owner.
+7. Publication handoff and equation tooling; validate real rendering when needed, then review licences, history, runner retirement and public release with the owner.
 
 The European Paradox is the intended first real programme, after the baseline. Do not start it during infrastructure development.

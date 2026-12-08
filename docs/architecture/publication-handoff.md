@@ -57,6 +57,10 @@ alt text and evidence links. For books, use the matching PDF and cite
 the same release and results. Do not invent release URLs or assume Medium
 can render a GitHub download URL as an inline image.
 
+For displayed equations, follow the [equation renderer](equations.md) and
+include the declared PNGs and equation metadata in the handoff. Preserve
+native TeX for books; existing Medium-Blog equations remain untouched.
+
 Canonical registry consumer records for lab programmes may be registered
 once verified public evidence and canonical source lineage exist; follow the
 [registry consumer guide](https://github.com/DiogoRibeiro7/data/blob/main/consumers/README.md#medium-research-lab-records).
