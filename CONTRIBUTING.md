@@ -17,6 +17,17 @@
 - One shared workflow; do not create an individual workflow or independent dependency environment for each study by default.
 - All changes use reviewed branches. Keep PRs small, with targeted tests. Do not modify published Medium-Blog paths or tags as part of new study development.
 
+## CI efficiency policy
+
+GitHub Actions minutes and runner time are a limited resource. Design workflows around the smallest useful verification, not the maximum possible execution.
+
+- One shared, bounded validation job for pull requests; avoid repeating it on every merge or branch push. Manual dispatch is available for an explicit recheck. Review a passing check against the intended merge base before merging.
+- Cache public dependency downloads keyed by the dependency contract and Python version. Use a committed lock and do not resolve dependencies afresh during routine CI. The initial lock bootstrap is temporary.
+- Keep routine checks credential-free and offline with respect to research data. No live provider calls, full data acquisition, full experiment reruns, expensive Docker builds or large artifact uploads in standard PR validation.
+- As studies accumulate, introduce targeted validation based on changed studies and shared dependencies. Changes to shared contracts or scientific infrastructure must still exercise the relevant dependent tests. Do not silently skip required checks or weaken scientific verification for speed.
+- Run expensive reproducibility checks, benchmark suites or broader runtime matrices only when needed, explicitly dispatched or release-gated. Set concurrency cancellation and time limits. Do not add a schedule, job matrix, dedicated workflow or repeated artifact upload without a demonstrated requirement.
+- Inspect actual elapsed time and failure logs before expanding CI. Prefer correcting the cause over rerunning jobs.
+
 ## Publication gate
 
 The owner decides when this repository becomes public and which licence applies. Before publication: review Git history and tracked files for secrets and private material, complete the dependency lock, data-access integration, evidence contracts, offline reproducibility and CI checks. No visibility change is part of foundation work.

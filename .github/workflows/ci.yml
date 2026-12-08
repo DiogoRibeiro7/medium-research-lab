@@ -2,7 +2,6 @@ name: Research baseline
 
 on:
   pull_request:
-  push:
     branches: [main]
   workflow_dispatch:
 
@@ -16,25 +15,56 @@ concurrency:
 jobs:
   offline:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    env:
+      POETRY_VIRTUALENVS_IN_PROJECT: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
+        id: python
         with:
           python-version: "3.11"
+      # Cache downloads, not virtual environments or research datasets.
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/pypoetry/artifacts
+          key: research-deps-${{ runner.os }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('pyproject.toml', 'poetry.lock') }}
       - name: Install Poetry
         run: python -m pip install "poetry==2.2.1"
-      - name: Install dependencies
-        run: poetry install --no-interaction
-      - name: Lint
-        run: poetry run ruff check .
-      - name: Type check
-        run: poetry run mypy src tests
-      - name: Test
-        run: poetry run pytest
-      - name: Validate study catalogue
-        run: poetry run medium-research validate
-      - name: Generate catalogue
-        run: poetry run medium-research catalogue
+      # Bootstrap only: once the generated lock is reviewed and committed,
+      # remove the fallback and require a valid lock on every run.
+      - name: Check or bootstrap dependency lock
+        id: lock
+        run: |
+          if [ -f poetry.lock ]; then
+            poetry check --lock
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          else
+            poetry lock --no-interaction
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Preserve generated lock for review
+        if: steps.lock.outputs.generated == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: bootstrap-poetry-lock
+          path: poetry.lock
+          if-no-files-found: error
+          retention-days: 3
+      - name: Install locked dependencies
+        run: poetry sync --no-root --no-interaction
+      - name: Validate source
+        run: |
+          poetry run ruff check .
+          poetry run mypy src tests
+          poetry run pytest -q
+      - name: Verify installed wheel
+        run: |
+          poetry build --format wheel
+          poetry run python -m pip install --no-deps dist/*.whl
+          poetry run python -c "from medium_research.catalogue import study_validator; study_validator()"
+          poetry run medium-research validate
