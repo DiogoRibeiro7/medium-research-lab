@@ -7546,6 +7546,18 @@
     }
   },
   "seed": 20261208,
+  "shock_years": {
+    "2009": {
+      "countries": 27,
+      "gdp_down": 26,
+      "real_spending_up": 21
+    },
+    "2020": {
+      "countries": 27,
+      "gdp_down": 25,
+      "real_spending_up": 27
+    }
+  },
   "surviving": {
     "changes_raw": {
       "by_reading": {

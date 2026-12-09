@@ -1189,6 +1189,17 @@ def run(config: Mapping[str, Any], data: Data, seed: int) -> dict[str, Any]:
         )
         csd[key] = {"mean_pairwise_corr": fmean(r for r, _ in rhos), "cd": cd, "pairs": len(rhos)}
     results["cross_sectional_dependence"] = csd
+    shock_years: dict[str, Any] = {}
+    for year in config["shock_years"]:
+        t = year - data.years[0]
+        spend = [data.levels["rexp"][c][t] for c in countries]
+        growth = [data.levels["gdp"][c][t] for c in countries]
+        shock_years[str(year)] = {
+            "real_spending_up": sum(v is not None and v > 0 for v in spend),
+            "gdp_down": sum(v is not None and v < 0 for v in growth),
+            "countries": sum(v is not None for v in growth),
+        }
+    results["shock_years"] = shock_years
 
     # 6c. Leave-one-year-out influence on mean-group correlations at h = 0 and 1.
     loyo: dict[str, Any] = {}

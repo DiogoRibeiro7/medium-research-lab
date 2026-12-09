@@ -290,5 +290,9 @@
       "rexp-gdp",
       "outcome_to_policy"
     ]
+  ],
+  "shock_years": [
+    2009,
+    2020
   ]
 }
