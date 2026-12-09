@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot plot: in levels, debt, unemployment, social benefits and revenue have autocorrelations near 0.8; in changes most fall near zero.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Median over 27 member states (dot) and interquartile range (line) of the lag-1 autocorrelation, 1995-2025. Growth, inflation and real expenditure growth are rates, so they are the same series in both rows.",
+  "data_kind": "empirical",
+  "figure_id": "persistence-by-variable",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Lag-1 autocorrelation of each indicator, levels and changes"
+}

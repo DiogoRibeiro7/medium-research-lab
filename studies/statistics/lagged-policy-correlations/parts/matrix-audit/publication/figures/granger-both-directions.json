@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dumbbell chart of six pairs; growth to real expenditure growth and both directions for debt exceed 1.96, benefits to unemployment also does.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Z-tilde statistics with two lags on changes with year means removed, 27 member states. Dashed lines at \u00b11.96. Each pair is tested from policy to outcome and from outcome to policy.",
+  "data_kind": "empirical",
+  "figure_id": "granger-both-directions",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Dumitrescu-Hurlin Granger statistics in both directions"
+}

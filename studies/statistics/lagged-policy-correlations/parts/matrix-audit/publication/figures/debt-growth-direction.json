@@ -1,0 +1,29 @@
+{
+  "alt_text": "Grouped bars. Past growth correlates near -0.4 to -0.5 with the debt ratio in all three versions; future growth correlates near zero once country means are removed.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Correlation between the gross debt ratio in year t and average real GDP growth over t - 3 to t - 1, in year t, and over t + 1 to t + 3, across all country-years (pooled), after removing country means (within) and after removing country and year means (two-way).",
+  "data_kind": "empirical",
+  "figure_id": "debt-growth-direction",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Debt ratios move with past growth, not with future growth"
+}

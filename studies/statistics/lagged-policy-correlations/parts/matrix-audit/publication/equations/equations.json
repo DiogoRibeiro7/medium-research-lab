@@ -1,0 +1,72 @@
+{
+  "dpi": 300,
+  "equations": [
+    {
+      "alt_text": "The lagged correlation r of x and y at lag k is the sum over years of the product of x at t and y at t minus k, each centred on its mean, divided by the square root of the product of their sums of squares.",
+      "name": "lagged-correlation",
+      "path": "lagged-correlation.png",
+      "sha256": "a77a8ac842e76e44c558320473be731d4e24b4f5401e3383af46b5f6ba786a8b",
+      "size_bytes": 22524,
+      "tex": "r_{xy}(k)=\\frac{\\sum_{t}(x_t-\\bar{x})(y_{t-k}-\\bar{y})}{\\sqrt{\\sum_{t}(x_t-\\bar{x})^2\\,\\sum_{t}(y_{t-k}-\\bar{y})^2}}"
+    },
+    {
+      "alt_text": "For two independent series, the variance of the sample cross-correlation is approximately one over n times the sum over all lags of the product of their autocorrelations, which for two AR(1) series with coefficients a and b equals one over n times one plus a b, divided by one minus a b.",
+      "name": "bartlett-variance",
+      "path": "bartlett-variance.png",
+      "sha256": "e3f7fcaf802f644cf3c386af893764d94ed238ac3e0c22b2651bea60ddb0c067",
+      "size_bytes": 21585,
+      "tex": "\\operatorname{Var}\\bigl[r_{xy}(k)\\bigr]\\approx\\frac{1}{n}\\sum_{j=-\\infty}^{\\infty}\\rho_{x}(j)\\,\\rho_{y}(j)=\\frac{1}{n}\\,\\frac{1+ab}{1-ab}"
+    },
+    {
+      "alt_text": "If x and y have contemporaneous correlation c and no serial correlation, their first differences have correlation minus c over two at a lead or lag of one year.",
+      "name": "over-differencing",
+      "path": "over-differencing.png",
+      "sha256": "1f087efcb4077e11b72aad262ccc13f823e03bf8c1478e85c6f4a9ef6d570863",
+      "size_bytes": 15277,
+      "tex": "\\operatorname{corr}(x_t,y_t)=c,\\ \\text{no serial correlation}\\ \\Longrightarrow\\ \\operatorname{corr}(\\Delta x_t,\\Delta y_{t\\pm1})=-\\tfrac{c}{2}"
+    },
+    {
+      "alt_text": "The autoregressive filter estimated on the policy series x is applied to both series, giving alpha at t from x and beta at t from y.",
+      "name": "prewhitening",
+      "path": "prewhitening.png",
+      "sha256": "c8f5e291ab93097b160d3a405e8ba7350e80d8002ddce1963b90cd4ba892f8ea",
+      "size_bytes": 12387,
+      "tex": "\\hat{\\phi}(L)=1-\\hat{\\phi}_1L-\\dots-\\hat{\\phi}_pL^p,\\qquad \\alpha_t=\\hat{\\phi}(L)\\,x_t,\\qquad \\beta_t=\\hat{\\phi}(L)\\,y_t"
+    },
+    {
+      "alt_text": "Haugh's statistic S is the sum, over leads and lags from minus M to M, of the number of pairs times the squared cross-correlation of the two separately prewhitened series, distributed as chi-square with 2M plus 1 degrees of freedom when the series are independent.",
+      "name": "haugh-statistic",
+      "path": "haugh-statistic.png",
+      "sha256": "550790d2ae282862c01e77c5c0222bbdf351f9da3ff339f9ca65fd589952dc72",
+      "size_bytes": 20991,
+      "tex": "S=\\sum_{h=-M}^{M} n_h\\,\\hat{r}_{uv}(h)^2\\ \\sim\\ \\chi^2_{2M+1}\\quad\\text{under independence}"
+    },
+    {
+      "alt_text": "The Dumitrescu-Hurlin statistic Z-tilde is the square root of N times the average of the country Wald statistics minus their average expected value under the null, divided by the square root of their average null variance.",
+      "name": "dumitrescu-hurlin",
+      "path": "dumitrescu-hurlin.png",
+      "sha256": "573a1a4d05612d4fc0c21f87b05fb1149ddf41f4d336468a899240f8165997de",
+      "size_bytes": 29055,
+      "tex": "\\tilde{Z}=\\sqrt{N}\\;\\frac{\\overline{W}-\\frac{1}{N}\\sum_{i}\\mathrm{E}(W_i)}{\\sqrt{\\frac{1}{N}\\sum_{i}\\operatorname{Var}(W_i)}},\\qquad \\overline{W}=\\frac{1}{N}\\sum_{i=1}^{N}W_i"
+    },
+    {
+      "alt_text": "The cumulative change in the outcome of country i from year t minus 1 to year t plus h is regressed on the policy change at t, two lags of the policy change and of the outcome change, a country effect and a year effect, separately for each horizon h.",
+      "name": "local-projection",
+      "path": "local-projection.png",
+      "sha256": "d5c4a198d100edabfe70dc8ed10025c1e7b0742f66134b607c3f748affd3c8ad",
+      "size_bytes": 21829,
+      "tex": "y_{i,t+h}-y_{i,t-1}=\\beta_h\\,x_{i,t}+\\sum_{l=1}^{2}\\bigl(\\gamma_{h,l}\\,x_{i,t-l}+\\theta_{h,l}\\,\\Delta y_{i,t-l}\\bigr)+\\alpha_{i,h}+\\delta_{t,h}+\\varepsilon_{i,t+h}"
+    },
+    {
+      "alt_text": "The panel z statistic is the sum over countries of the square root of each country's number of pairs times its correlation, divided by the square root of the number of countries.",
+      "name": "panel-z",
+      "path": "panel-z.png",
+      "sha256": "a898b316246c58b791f2cfa67c525c80a7dd42bbc9fb17a162773cb8a728bec5",
+      "size_bytes": 12087,
+      "tex": "z=\\frac{1}{\\sqrt{N}}\\sum_{i=1}^{N}\\sqrt{n_i}\\;r_i"
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": "a14044fffde355def6f7b88dc0fdd7c064a4ec42e9d32cdfe1f4ef7f0e1b0b5f",
+  "width_px": 1600
+}

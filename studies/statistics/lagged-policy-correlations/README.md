@@ -2,7 +2,16 @@
 
 Status: active. Design recorded before the EU data were acquired. One
 methods article, no thesis: each method is applied to the same panel and
-the conclusion is drawn from what the methods show.
+the conclusion is drawn from what the methods show. The analysis has a
+provisional run outside the runner, see [the part README](parts/matrix-audit/README.md).
+
+Note added after acquisition: `une_rt_a` now starts in 2009 for most member
+states, so unemployment comes from the Labour Force Survey table `lfsa_urgan`
+(1995 onward, with Eurostat's break flags). Two checks were added after the
+first run and are labelled as such in the outputs: a leave-one-country-out run
+of the local projections, debt against past and future three-year growth, and
+a conditional version of the one-year leads from
+fiscal ratios to unemployment that controls for GDP growth.
 
 ## Starting point
 
@@ -41,8 +50,8 @@ where a series starts later.
 - Eurostat `nama_10_gdp`: real GDP growth (CLV_PCH_PRE) and nominal GDP
   (CP_MEUR), used for real expenditure growth.
 - Eurostat `prc_hicp_aind`: HICP all items, annual average rate of change.
-- Eurostat `une_rt_a`: unemployment rate, ages 15 to 74, percent of the
-  labour force.
+- Eurostat `lfsa_urgan` (planned as `une_rt_a`, see the note above):
+  unemployment rate, ages 15 to 74, percent of the labour force.
 - Eurostat `gov_10dd_edpt1`: general government gross debt, percent of GDP.
 
 The first three reuse verified registry snapshots

@@ -1,0 +1,294 @@
+{
+  "registry_files": {
+    "eurostat-government-spending-gdp-2026-11-28": {
+      "fiscal.json": "79b09a14b89cf193b4d228e7d598a81389e041e3f8b3ff85a3efe56e3e16addb",
+      "growth.json": "86872573b552ba3cdb4ea4b61b3032fdd31bc3ac78a7b6ded8edbeccb8b3c463"
+    },
+    "eurostat-debt-adjustment-incidence-2026-12-01": {
+      "prc_hicp_aind.json": "bdb9ceab6bff24d7dd4d8095926228d2d1f3d633804497cd6e99a631df3aed98"
+    },
+    "eurostat-unemployment-gross-debt-2026-12-08": {
+      "lfsa_urgan.json": "691b7d5c0482c0e31a90d9a0b0af04d7ccb581067bfe40b623b3f69f5b04b283",
+      "gov_10dd_edpt1.json": "f70f10824e9f5e288114934095577b50438c10de3796a2410b402847736cae05"
+    }
+  },
+  "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "EL",
+    "ES",
+    "FI",
+    "FR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "first_year": 1995,
+  "last_year": 2025,
+  "variables": {
+    "exp": {
+      "label": "Expenditure ratio",
+      "short": "Exp",
+      "side": "policy",
+      "dataset": "eurostat-government-spending-gdp-2026-11-28",
+      "file": "fiscal.json",
+      "filters": {
+        "na_item": "TE",
+        "unit": "PC_GDP"
+      },
+      "change": "difference"
+    },
+    "rev": {
+      "label": "Revenue ratio",
+      "short": "Rev",
+      "side": "policy",
+      "dataset": "eurostat-government-spending-gdp-2026-11-28",
+      "file": "fiscal.json",
+      "filters": {
+        "na_item": "TR",
+        "unit": "PC_GDP"
+      },
+      "change": "difference"
+    },
+    "bal": {
+      "label": "Budget balance",
+      "short": "Bal",
+      "side": "policy",
+      "dataset": "eurostat-government-spending-gdp-2026-11-28",
+      "file": "fiscal.json",
+      "filters": {
+        "na_item": "B9",
+        "unit": "PC_GDP"
+      },
+      "change": "difference"
+    },
+    "inv": {
+      "label": "Public investment ratio",
+      "short": "Inv",
+      "side": "policy",
+      "dataset": "eurostat-government-spending-gdp-2026-11-28",
+      "file": "fiscal.json",
+      "filters": {
+        "na_item": "P51G",
+        "unit": "PC_GDP"
+      },
+      "change": "difference"
+    },
+    "ben": {
+      "label": "Social benefits ratio",
+      "short": "Ben",
+      "side": "policy",
+      "dataset": "eurostat-government-spending-gdp-2026-11-28",
+      "file": "fiscal.json",
+      "filters": {
+        "na_item": "D62PAY",
+        "unit": "PC_GDP"
+      },
+      "change": "difference"
+    },
+    "debt": {
+      "label": "Gross debt ratio",
+      "short": "Debt",
+      "side": "policy",
+      "dataset": "eurostat-unemployment-gross-debt-2026-12-08",
+      "file": "gov_10dd_edpt1.json",
+      "filters": {
+        "na_item": "GD",
+        "unit": "PC_GDP"
+      },
+      "change": "difference"
+    },
+    "rexp": {
+      "label": "Real expenditure growth",
+      "short": "RExp",
+      "side": "policy",
+      "derived": "real_expenditure_growth",
+      "change": "keep"
+    },
+    "gdp": {
+      "label": "Real GDP growth",
+      "short": "GDP",
+      "side": "outcome",
+      "dataset": "eurostat-government-spending-gdp-2026-11-28",
+      "file": "growth.json",
+      "filters": {
+        "na_item": "B1GQ",
+        "unit": "CLV_PCH_PRE"
+      },
+      "change": "keep"
+    },
+    "une": {
+      "label": "Unemployment rate",
+      "short": "Unemp",
+      "side": "outcome",
+      "dataset": "eurostat-unemployment-gross-debt-2026-12-08",
+      "file": "lfsa_urgan.json",
+      "filters": {
+        "unit": "PC",
+        "sex": "T",
+        "age": "Y15-74",
+        "citizen": "TOTAL"
+      },
+      "change": "difference"
+    },
+    "inf": {
+      "label": "HICP inflation",
+      "short": "Infl",
+      "side": "outcome",
+      "dataset": "eurostat-debt-adjustment-incidence-2026-12-01",
+      "file": "prc_hicp_aind.json",
+      "filters": {
+        "unit": "RCH_A_AVG",
+        "coicop": "CP00"
+      },
+      "change": "keep"
+    }
+  },
+  "order": [
+    "exp",
+    "rev",
+    "bal",
+    "inv",
+    "ben",
+    "debt",
+    "rexp",
+    "gdp",
+    "une",
+    "inf"
+  ],
+  "matrix_lags": [
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "dashboard_lags": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "strong_threshold": 0.7,
+  "minimum_pairs": 10,
+  "ar_max_order": 3,
+  "final_ar_max_order": 2,
+  "surrogates": 499,
+  "fdr_q": 0.05,
+  "ccf_horizons": 5,
+  "ccf_minimum_pairs": 15,
+  "haugh_max_lag": 3,
+  "granger_lags": 2,
+  "lp_horizons": 4,
+  "lp_lags": 2,
+  "focal_pairs": [
+    {
+      "id": "debt-gdp",
+      "policy": "debt",
+      "outcome": "gdp",
+      "label": "Debt ratio and GDP growth"
+    },
+    {
+      "id": "bal-gdp",
+      "policy": "bal",
+      "outcome": "gdp",
+      "label": "Budget balance and GDP growth"
+    },
+    {
+      "id": "ben-une",
+      "policy": "ben",
+      "outcome": "une",
+      "label": "Social benefits and unemployment"
+    },
+    {
+      "id": "inv-gdp",
+      "policy": "inv",
+      "outcome": "gdp",
+      "label": "Public investment and GDP growth"
+    },
+    {
+      "id": "exp-gdp",
+      "policy": "exp",
+      "outcome": "gdp",
+      "label": "Expenditure ratio and GDP growth"
+    },
+    {
+      "id": "rexp-gdp",
+      "policy": "rexp",
+      "outcome": "gdp",
+      "label": "Real expenditure growth and GDP growth"
+    }
+  ],
+  "loyo_drops": [
+    [
+      2009
+    ],
+    [
+      2020
+    ],
+    [
+      2020,
+      2021
+    ],
+    [
+      2009,
+      2020,
+      2021
+    ]
+  ],
+  "example_country": "PT",
+  "histogram_bins": 50,
+  "over_differencing_pair": [
+    "debt",
+    "gdp"
+  ],
+  "common_driver": {
+    "variable": "gdp",
+    "outcome": "une",
+    "policies": [
+      "ben",
+      "bal",
+      "exp",
+      "debt"
+    ]
+  },
+  "lp_loco_horizon": 2,
+  "lp_loco_pairs": [
+    [
+      "bal-gdp",
+      "policy_to_outcome"
+    ],
+    [
+      "ben-une",
+      "policy_to_outcome"
+    ],
+    [
+      "debt-gdp",
+      "policy_to_outcome"
+    ],
+    [
+      "rexp-gdp",
+      "outcome_to_policy"
+    ]
+  ]
+}

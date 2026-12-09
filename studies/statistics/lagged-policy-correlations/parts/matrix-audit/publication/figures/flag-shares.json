@@ -1,0 +1,29 @@
+{
+  "alt_text": "Grouped horizontal bars: the naive rule flags about a third of level cells; family-wise and false-discovery rules flag one to three per cent.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of the 8,505 country-cells (27 member states, 315 unique cells each) flagged by each rule. The naive and Bartlett rules use normal critical values; the surrogate rules use 499 AR-sieve surrogates per country; Benjamini-Hochberg is applied within each country to p-values from surrogate standard deviations.",
+  "data_kind": "empirical",
+  "figure_id": "flag-shares",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Share of matrix cells declared 'significant', by rule and transformation"
+}
