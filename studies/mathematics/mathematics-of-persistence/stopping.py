@@ -54,7 +54,6 @@ class StoppingPolicy:
         return self.values[0]
 
 
-
 def optimal_stopping(
     hazards: Iterable[float], reward: float, cost: float
 ) -> StoppingPolicy:
