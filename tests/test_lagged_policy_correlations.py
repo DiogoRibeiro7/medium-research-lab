@@ -124,3 +124,43 @@ def test_reading_of_cell_directions() -> None:
     assert analysis.reading("p", "o", 1, variables) == "outcome leads policy"
     assert analysis.reading("p", "o", -1, variables) == "policy leads outcome"
     assert analysis.reading("p", "q", 2, variables) == "within policy block"
+
+
+def test_curated_rows_build_the_panel_with_filters_gaps_and_breaks() -> None:
+    config = {
+        "first_year": 2000,
+        "last_year": 2002,
+        "countries": ["PT", "ES"],
+        "order": ["exp", "gdp", "une", "rexp"],
+        "variables": {
+            "exp": {"input": "government", "filters": {"na_item": "TE", "unit": "PC_GDP"}},
+            "gdp": {"input": "growth", "filters": {"na_item": "B1GQ"}},
+            "une": {"input": "unemployment", "filters": {"sex": "T"}},
+            "rexp": {"derived": "real_expenditure_growth"},
+        },
+    }
+    government = [
+        {"na_item": "TE", "unit": "PC_GDP", "geo": "PT", "time": 2000, "value": 40.0},
+        {"na_item": "TE", "unit": "PC_GDP", "geo": "PT", "time": 2001, "value": 44.0},
+        {"na_item": "TR", "unit": "PC_GDP", "geo": "PT", "time": 2001, "value": 99.0},
+        {"na_item": "TE", "unit": "MIO_EUR", "geo": "PT", "time": 2002, "value": 99.0},
+        {"na_item": "TE", "unit": "PC_GDP", "geo": "ES", "time": 2001, "value": None},
+        {"na_item": "TE", "unit": "PC_GDP", "geo": "FR", "time": 2001, "value": 50.0},
+        {"na_item": "TE", "unit": "PC_GDP", "geo": "PT", "time": 1999, "value": 30.0},
+    ]
+    growth = [{"na_item": "B1GQ", "geo": "PT", "time": 2001, "value": 2.0}]
+    unemployment = [
+        {"sex": "T", "geo": "PT", "time": 2001, "value": 5.0, "status": "b"},
+        {"sex": "T", "geo": "PT", "time": 2002, "value": 6.0, "status": None},
+        {"sex": "T", "geo": "ES", "time": 2002, "value": None, "status": "bu"},
+    ]
+    data = analysis.load_data(
+        config, {"government": government, "growth": growth, "unemployment": unemployment}
+    )
+    assert data.levels["exp"] == {"PT": [40.0, 44.0, None], "ES": [None, None, None]}
+    assert data.levels["une"]["PT"] == [None, 5.0, 6.0]
+    # A flag on a cell without a value is not a usable break in an observed series.
+    assert data.breaks == {"PT": {2001}, "ES": set()}
+    expected = 100.0 * (math.log(44.0) - math.log(40.0) + math.log1p(0.02))
+    assert data.levels["rexp"]["PT"][1] == pytest.approx(expected)
+    assert data.levels["rexp"]["PT"][2] is None

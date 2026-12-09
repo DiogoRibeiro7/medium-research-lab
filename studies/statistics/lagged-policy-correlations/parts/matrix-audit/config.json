@@ -1,17 +1,4 @@
 {
-  "registry_files": {
-    "eurostat-government-spending-gdp-2026-11-28": {
-      "fiscal.json": "79b09a14b89cf193b4d228e7d598a81389e041e3f8b3ff85a3efe56e3e16addb",
-      "growth.json": "86872573b552ba3cdb4ea4b61b3032fdd31bc3ac78a7b6ded8edbeccb8b3c463"
-    },
-    "eurostat-debt-adjustment-incidence-2026-12-01": {
-      "prc_hicp_aind.json": "bdb9ceab6bff24d7dd4d8095926228d2d1f3d633804497cd6e99a631df3aed98"
-    },
-    "eurostat-unemployment-gross-debt-2026-12-08": {
-      "lfsa_urgan.json": "691b7d5c0482c0e31a90d9a0b0af04d7ccb581067bfe40b623b3f69f5b04b283",
-      "gov_10dd_edpt1.json": "f70f10824e9f5e288114934095577b50438c10de3796a2410b402847736cae05"
-    }
-  },
   "countries": [
     "AT",
     "BE",
@@ -48,8 +35,7 @@
       "label": "Expenditure ratio",
       "short": "Exp",
       "side": "policy",
-      "dataset": "eurostat-government-spending-gdp-2026-11-28",
-      "file": "fiscal.json",
+      "input": "government",
       "filters": {
         "na_item": "TE",
         "unit": "PC_GDP"
@@ -60,8 +46,7 @@
       "label": "Revenue ratio",
       "short": "Rev",
       "side": "policy",
-      "dataset": "eurostat-government-spending-gdp-2026-11-28",
-      "file": "fiscal.json",
+      "input": "government",
       "filters": {
         "na_item": "TR",
         "unit": "PC_GDP"
@@ -72,8 +57,7 @@
       "label": "Budget balance",
       "short": "Bal",
       "side": "policy",
-      "dataset": "eurostat-government-spending-gdp-2026-11-28",
-      "file": "fiscal.json",
+      "input": "government",
       "filters": {
         "na_item": "B9",
         "unit": "PC_GDP"
@@ -84,8 +68,7 @@
       "label": "Public investment ratio",
       "short": "Inv",
       "side": "policy",
-      "dataset": "eurostat-government-spending-gdp-2026-11-28",
-      "file": "fiscal.json",
+      "input": "government",
       "filters": {
         "na_item": "P51G",
         "unit": "PC_GDP"
@@ -96,8 +79,7 @@
       "label": "Social benefits ratio",
       "short": "Ben",
       "side": "policy",
-      "dataset": "eurostat-government-spending-gdp-2026-11-28",
-      "file": "fiscal.json",
+      "input": "government",
       "filters": {
         "na_item": "D62PAY",
         "unit": "PC_GDP"
@@ -108,8 +90,7 @@
       "label": "Gross debt ratio",
       "short": "Debt",
       "side": "policy",
-      "dataset": "eurostat-unemployment-gross-debt-2026-12-08",
-      "file": "gov_10dd_edpt1.json",
+      "input": "debt",
       "filters": {
         "na_item": "GD",
         "unit": "PC_GDP"
@@ -127,8 +108,7 @@
       "label": "Real GDP growth",
       "short": "GDP",
       "side": "outcome",
-      "dataset": "eurostat-government-spending-gdp-2026-11-28",
-      "file": "growth.json",
+      "input": "growth",
       "filters": {
         "na_item": "B1GQ",
         "unit": "CLV_PCH_PRE"
@@ -139,8 +119,7 @@
       "label": "Unemployment rate",
       "short": "Unemp",
       "side": "outcome",
-      "dataset": "eurostat-unemployment-gross-debt-2026-12-08",
-      "file": "lfsa_urgan.json",
+      "input": "unemployment",
       "filters": {
         "unit": "PC",
         "sex": "T",
@@ -153,8 +132,7 @@
       "label": "HICP inflation",
       "short": "Infl",
       "side": "outcome",
-      "dataset": "eurostat-debt-adjustment-incidence-2026-12-01",
-      "file": "prc_hicp_aind.json",
+      "input": "prices",
       "filters": {
         "unit": "RCH_A_AVG",
         "coicop": "CP00"

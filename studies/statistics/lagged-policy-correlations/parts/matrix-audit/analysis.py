@@ -1,17 +1,18 @@
 """What a lagged correlation matrix of fiscal and macroeconomic indicators measures, EU-27.
 
-The analysis reads pinned Eurostat snapshots from the data registry, verifies each file's
-SHA-256 and applies, in order, the methods recorded in the study README: the naive lagged
+The analysis reads five Eurostat tables curated by the data platform, resolved offline from
+the pinned article-data contract by the experiment runner, and applies, in order, the methods
+recorded in the study README: the naive lagged
 Pearson matrix, persistence and Bartlett's variance, three transformations, prewhitening and
 the cross-correlation function, surrogate and multiple-testing inference, common shocks and
 pooling, Dumitrescu-Hurlin Granger tests in both directions, local projections and a final
 matrix of prewhitened, year-demeaned changes. Everything is descriptive. Only the standard
-library is used for the numerics; Matplotlib is imported for figures.
+library is used for the numerics; PyArrow reads the verified Parquet inputs and Matplotlib
+draws the figures.
 """
 
 import argparse
 import csv
-import hashlib
 import json
 import math
 from collections import defaultdict
@@ -34,48 +35,34 @@ NORMAL = NormalDist()
 # Inputs
 
 
-def read_jsonstat(path: Path) -> tuple[list[dict[str, Any]], dict[int, str]]:
-    """Return JSON-stat 2.0 observations keyed by dimension, plus status flags by offset."""
-    document = json.loads(path.read_bytes())
-    ids: list[str] = document["id"]
-    sizes: list[int] = document["size"]
-    categories: list[list[str]] = []
-    for key in ids:
-        index = document["dimension"][key]["category"]["index"]
-        categories.append(list(index) if isinstance(index, list) else sorted(index, key=index.get))
-    strides = [1] * len(sizes)
-    for position in range(len(sizes) - 2, -1, -1):
-        strides[position] = strides[position + 1] * sizes[position + 1]
+Row = Mapping[str, Any]
 
-    def decode(offset: int) -> dict[str, Any]:
-        return {
-            dim: cats[(offset // stride) % len(cats)]
-            for dim, stride, cats in zip(ids, strides, categories, strict=True)
+
+def read_inputs(
+    report_path: Path, config: Mapping[str, Any]
+) -> tuple[dict[str, list[Row]], dict[str, Any]]:
+    """Read every table named by the variables from the runner's verified offline report.
+
+    The runner resolves the pinned article-data contract through the platform SDK, which
+    verifies the catalogue and Parquet SHA-256 of each table before this script starts.
+    Only the selected columns are read. The returned provenance holds public identifiers.
+    """
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    datasets = cast(Mapping[str, Mapping[str, Any]], report["datasets"])
+    parquet = import_module("pyarrow.parquet")
+    aliases = sorted(
+        {str(spec["input"]) for spec in config["variables"].values() if "input" in spec}
+    )
+    tables: dict[str, list[Row]] = {}
+    provenance: dict[str, Any] = {"contract_sha256": report["contract_sha256"]}
+    for alias in aliases:
+        entry = datasets[alias]
+        columns = list(entry["selected_columns"])
+        tables[alias] = parquet.read_table(entry["path"], columns=columns).to_pylist()
+        provenance[alias] = {
+            key: entry[key] for key in ("dataset_id", "catalog_sha256", "parquet_sha256")
         }
-
-    rows: list[dict[str, Any]] = []
-    for key, value in document["value"].items():
-        row = decode(int(key))
-        row["value"] = value
-        row["offset"] = int(key)
-        rows.append(row)
-    status = {int(k): str(v) for k, v in document.get("status", {}).items()}
-    return rows, status
-
-
-def verified_inputs(registry_root: Path, config: Mapping[str, Any]) -> dict[tuple[str, str], Path]:
-    """Locate every pinned registry file and refuse any whose SHA-256 differs from the pin."""
-    paths: dict[tuple[str, str], Path] = {}
-    for dataset, files in cast(Mapping[str, Mapping[str, str]], config["registry_files"]).items():
-        for name, expected in files.items():
-            path = registry_root / "datasets" / dataset / "raw" / name
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            if digest != expected:
-                raise ValueError(
-                    f"{dataset}/{name}: SHA-256 {digest} differs from pinned {expected}"
-                )
-            paths[(dataset, name)] = path
-    return paths
+    return tables, provenance
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,32 +74,33 @@ class Data:
     breaks: dict[str, set[int]]  # unemployment break years by country
 
 
-def load_data(config: Mapping[str, Any], paths: Mapping[tuple[str, str], Path]) -> Data:
+def load_data(config: Mapping[str, Any], tables: Mapping[str, Sequence[Row]]) -> Data:
+    """Build the country-year panel of every variable from the curated Eurostat rows.
+
+    A row enters a variable when every filter matches and its value is present. Missing
+    values stay missing. For unemployment, years whose status flag contains "b" (a break
+    in series) are recorded so that changes across them can be excluded.
+    """
     years = list(range(int(config["first_year"]), int(config["last_year"]) + 1))
-    position = {str(y): i for i, y in enumerate(years)}
+    position = {y: i for i, y in enumerate(years)}
     countries = list(config["countries"])
     variables = cast(Mapping[str, Mapping[str, Any]], config["variables"])
     order = list(config["order"])
-    cache: dict[tuple[str, str], tuple[list[dict[str, Any]], dict[int, str]]] = {}
     levels: Panel = {}
     breaks: dict[str, set[int]] = {c: set() for c in countries}
     for key in order:
         spec = variables[key]
         if "derived" in spec:
             continue
-        source = (str(spec["dataset"]), str(spec["file"]))
-        if source not in cache:
-            cache[source] = read_jsonstat(paths[source])
-        rows, status = cache[source]
         filters = cast(Mapping[str, str], spec["filters"])
         panel = {c: cast(Series, [None] * len(years)) for c in countries}
-        for row in rows:
+        for row in tables[str(spec["input"])]:
             if row["geo"] not in panel or row["time"] not in position or row["value"] is None:
                 continue
             if any(row.get(k) != v for k, v in filters.items()):
                 continue
             panel[row["geo"]][position[row["time"]]] = float(row["value"])
-            if key == "une" and "b" in status.get(row["offset"], ""):
+            if key == "une" and "b" in (row.get("status") or ""):
                 breaks[row["geo"]].add(int(row["time"]))
         levels[key] = panel
     # Real expenditure growth: change in the log expenditure ratio plus log real GDP growth (%).
@@ -2180,19 +2168,15 @@ def main(
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--registry-root", type=Path, required=True)
+    parser.add_argument("--inputs", type=Path, required=True, help="runner's verified SDK report")
     parser.add_argument("--seed", type=int, default=20261208)
     parser.add_argument("--no-figures", action="store_true")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    paths = verified_inputs(args.registry_root, config)
-    data = load_data(config, paths)
+    tables, provenance = read_inputs(args.inputs, config)
+    data = load_data(config, tables)
     results = run(config, data, args.seed)
-    results["inputs"] = {
-        f"{dataset}/{name}": digest
-        for dataset, files in config["registry_files"].items()
-        for name, digest in files.items()
-    }
+    results["inputs"] = provenance
     results["seed"] = args.seed
     output: Path = args.output_dir
     (output / "results").mkdir(parents=True, exist_ok=True)
