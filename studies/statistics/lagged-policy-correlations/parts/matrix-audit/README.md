@@ -65,6 +65,15 @@ manifest is kept next to them as `publication/run-manifest.json`.
 
 ## Status
 
-Runner evidence pending the hosted publication of the `eu-fiscal-cycle` tables: the
-pins in `article-data.json` are the platform's preview identities, to be confirmed
-against hosted search before the run is recorded.
+Run and replay under the runner at source commit
+`42c975787d460c858415c44d4c14f9ca7291ef39`, with byte-identical manifests. The
+handoff's `publication.json` has SHA-256
+`99fd3943d71cffcb48084b6bd034a3888ded006902f597bd86bdd066c8c6bfa9`. Every number
+and the CSV are identical to the provisional run, and the figures are identical
+pixel for pixel. Only the provenance block of `estimates.json` changed: it now
+records the contract and the five table pins instead of the raw file digests.
+
+The pins in `article-data.json` are the platform's preview identities for the
+`eu-fiscal-cycle` job (catalogue `c6ba6c2c…`). Confirm them against hosted search
+once the control plane has published the job. If hosted identities differ, the
+contract changes and the run is repeated.
