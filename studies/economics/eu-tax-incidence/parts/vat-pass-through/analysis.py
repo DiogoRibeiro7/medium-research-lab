@@ -1,8 +1,10 @@
 """Part 2: how much of each EU product tax change reached consumer prices.
 
-The analysis reads the canonical Eurostat snapshot (monthly HICP and HICP at
-constant tax rates for 95 COICOP classes, EU-27, 2002 to 2025), verifies each
-file's SHA-256, derives the monthly mechanical tax shock as the difference
+The analysis reads monthly HICP and HICP at constant tax rates for 95 COICOP
+classes, EU-27, 2002 to 2025, either from the canonical Eurostat snapshot after
+checking each file's SHA-256 (--registry-root) or from the curated platform
+tables resolved offline from the part's article-data contract (--inputs). It
+derives the monthly mechanical tax shock as the difference
 between the log changes of the two indices, and runs the stacked event study
 recorded in the study README before the data were acquired.
 """
@@ -65,6 +67,73 @@ def verified_inputs(registry_root: Path, config: Mapping[str, Any]) -> dict[str,
     return paths
 
 
+# The contract names of the platform inputs. The prices and constant-tax tables
+# each append the three registry files of one index, in file order.
+INPUT_NAMES = ("prices", "constant_tax", "weights")
+Rows = list[dict[str, Any]]
+
+
+def read_parquet_rows(path: Path, columns: Sequence[str]) -> Rows:
+    """Return curated Silver rows in the shape read_jsonstat returns.
+
+    Only cells with a value are returned, as in read_jsonstat, and years become strings.
+    """
+    parquet = import_module("pyarrow.parquet")
+    table = parquet.read_table(path, columns=[c for c in columns if c != "status"])
+    rows: Rows = []
+    for record in table.to_pylist():
+        if record.get("value") is None:
+            continue
+        record["time"] = str(record["time"])
+        rows.append(record)
+    return rows
+
+
+def platform_rows(report_path: Path) -> dict[str, list[Rows]]:
+    """Read the verified Parquet files named in the runner's offline SDK report."""
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    datasets = cast(Mapping[str, Mapping[str, Any]], report["datasets"])
+    if set(datasets) != set(INPUT_NAMES):
+        raise ValueError(f"Expected platform inputs {sorted(INPUT_NAMES)}, got {sorted(datasets)}")
+    return {
+        name: [
+            read_parquet_rows(
+                Path(str(entry["path"])), cast(Sequence[str], entry["selected_columns"])
+            )
+        ]
+        for name, entry in datasets.items()
+    }
+
+
+def registry_rows(registry_root: Path, config: Mapping[str, Any]) -> dict[str, list[Rows]]:
+    """Read the pinned registry files, after their SHA-256 check."""
+    paths = verified_inputs(registry_root, config)
+    return {
+        "prices": [read_jsonstat(paths[n]) for n in config["index_files"]],
+        "constant_tax": [read_jsonstat(paths[n]) for n in config["constant_tax_files"]],
+        "weights": [read_jsonstat(paths[str(config["weights_file"])])],
+    }
+
+
+def input_rows(
+    config: Mapping[str, Any], registry_root: Path | None, inputs: Path | None
+) -> dict[str, list[Rows]]:
+    """The rows of each input, from the platform report or from the registry."""
+    if (registry_root is None) == (inputs is None):
+        raise ValueError("Select exactly one of --registry-root and --inputs")
+    return platform_rows(inputs) if inputs is not None else registry_rows(registry_root, config)
+
+
+def provenance(config: Mapping[str, Any], inputs: Path | None) -> dict[str, Any]:
+    """The input description recorded in estimates.json."""
+    if inputs is not None:
+        return {"platform_inputs": sorted(INPUT_NAMES)}
+    return {
+        "registry_dataset": config["registry_dataset"],
+        "registry_files": config["registry_files"],
+    }
+
+
 def month_range(first: str, last: str) -> list[str]:
     """Inclusive list of months written as YYYY-MM."""
     year, month = int(first[:4]), int(first[5:])
@@ -80,10 +149,17 @@ def month_range(first: str, last: str) -> list[str]:
 
 def load_logs(paths: Sequence[Path], months: Sequence[str]) -> dict[Key, list[float | None]]:
     """Log index by (geo, class), aligned to `months`, None where missing or non-positive."""
+    return logs_from_rows([read_jsonstat(path) for path in paths], months)
+
+
+def logs_from_rows(
+    groups: Sequence[Sequence[Mapping[str, Any]]], months: Sequence[str]
+) -> dict[Key, list[float | None]]:
+    """Log index by (geo, class) from row groups, as load_logs."""
     position = {m: i for i, m in enumerate(months)}
     result: dict[Key, list[float | None]] = {}
-    for path in paths:
-        for row in read_jsonstat(path):
+    for rows in groups:
+        for row in rows:
             value = row["value"]
             if value is None or row["time"] not in position:
                 continue
@@ -94,8 +170,12 @@ def load_logs(paths: Sequence[Path], months: Sequence[str]) -> dict[Key, list[fl
 
 
 def load_weights(path: Path) -> dict[tuple[str, str, str], float]:
+    return weights_from_rows(read_jsonstat(path))
+
+
+def weights_from_rows(rows: Sequence[Mapping[str, Any]]) -> dict[tuple[str, str, str], float]:
     weights: dict[tuple[str, str, str], float] = {}
-    for row in read_jsonstat(path):
+    for row in rows:
         if row["value"] is not None:
             weights[(row["geo"], row["coicop"], row["time"])] = float(row["value"])
     return weights
@@ -770,15 +850,17 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--registry-root", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--registry-root", type=Path)
+    source.add_argument("--inputs", type=Path, help="Offline SDK report written by the runner")
     parser.add_argument("--seed", type=int, default=20261208)
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    inputs = verified_inputs(args.registry_root, config)
+    rows = input_rows(config, args.registry_root, args.inputs)
     months = month_range(str(config["first_month"]), str(config["last_month"]))
-    price = load_logs([inputs[n] for n in config["index_files"]], months)
-    constant = load_logs([inputs[n] for n in config["constant_tax_files"]], months)
-    weights = load_weights(inputs[str(config["weights_file"])])
+    price = logs_from_rows(rows["prices"], months)
+    constant = logs_from_rows(rows["constant_tax"], months)
+    weights = weights_from_rows(rows["weights"][0])
     shock = shocks(price, constant)
     output: Path = args.output_dir
     (output / "results").mkdir(parents=True, exist_ok=True)
@@ -1066,8 +1148,7 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     estimates = {
         "study_id": "eu-tax-incidence",
         "analysis_id": "vat-pass-through",
-        "registry_dataset": config["registry_dataset"],
-        "registry_files": config["registry_files"],
+        **provenance(config, args.inputs),
         "seed": args.seed,
         "primary_classes": sorted(primary_classes),
         "sample": {

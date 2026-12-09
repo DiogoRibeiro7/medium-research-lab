@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "article_id": "eu-tax-incidence-soft-drink-taxes",
+  "datasets": [
+    {
+      "name": "prices",
+      "dataset_id": "eu-tax-incidence.prc_hicp_midx",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "d3f6645244ed1373dc1c6caa00fc1f8c167209460966792260a21b38c7b53240",
+      "columns": [
+        "coicop",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "constant_tax",
+      "dataset_id": "eu-tax-incidence.prc_hicp_cind",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "91815fb060e164d09e8205e687f384f98c79aaffcef50c599e88c7aa4b07d636",
+      "columns": [
+        "coicop",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "weights",
+      "dataset_id": "eu-tax-incidence.prc_hicp_inw",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "491ec834fc7ec5ce18e46f9eeaa9545551e1bbf8f0658d140157d5b25bba80e8",
+      "columns": [
+        "coicop",
+        "geo",
+        "time",
+        "value"
+      ]
+    }
+  ]
+}

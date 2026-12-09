@@ -1,6 +1,7 @@
 """Offline tests for the Part 2 VAT pass-through analysis of the eu-tax-incidence study."""
 
 import importlib.util
+import json
 import math
 import sys
 from pathlib import Path
@@ -121,3 +122,36 @@ def test_bootstrap_is_deterministic_for_a_seed() -> None:
     first = analysis.bootstrap(events, 19, 50, 7, [0.05, 0.95])
     second = analysis.bootstrap(events, 19, 50, 7, [0.05, 0.95])
     assert first == second
+
+
+def test_reads_curated_rows_like_jsonstat(tmp_path: Path) -> None:
+    arrow = pytest.importorskip("pyarrow")
+    parquet = pytest.importorskip("pyarrow.parquet")
+    table = arrow.table(
+        {
+            "coicop": ["CP0111", "CP0111", "CP0112"],
+            "geo": ["DE", "DE", "PL"],
+            "time": ["2020-06", "2020-07", "2020-07"],
+            "value": [101.5, None, 98.0],
+            "status": [None, "c", "p"],
+        }
+    )
+    path = tmp_path / "fixture.parquet"
+    parquet.write_table(table, path)
+    rows = analysis.read_parquet_rows(path, ["coicop", "geo", "time", "value", "status"])
+    assert rows == [
+        {"coicop": "CP0111", "geo": "DE", "time": "2020-06", "value": 101.5},
+        {"coicop": "CP0112", "geo": "PL", "time": "2020-07", "value": 98.0},
+    ]
+    logs = analysis.logs_from_rows([rows], ["2020-06", "2020-07"])
+    assert logs[("DE", "CP0111")][0] == pytest.approx(math.log(101.5))
+    assert logs[("DE", "CP0111")][1] is None
+
+
+def test_input_source_must_be_unique(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="exactly one"):
+        analysis.input_rows({}, tmp_path, tmp_path / "inputs.json")
+    report = tmp_path / "inputs.json"
+    report.write_text(json.dumps({"datasets": {"prices": {}}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Expected platform inputs"):
+        analysis.input_rows({}, None, report)

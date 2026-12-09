@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "study_id": "eu-tax-incidence",
+  "analysis_id": "soft-drink-taxes",
+  "data_mode": "platform",
+  "seed": 20261208,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/case-paths.csv",
+    "results/estimates.json",
+    "results/eu-events.csv",
+    "figures/soft-drink-prices-poland-spain/figure.json",
+    "figures/soft-drink-prices-poland-spain/medium.png",
+    "figures/soft-drink-prices-poland-spain/print.pdf",
+    "figures/soft-drink-tax-events/figure.json",
+    "figures/soft-drink-tax-events/medium.png",
+    "figures/soft-drink-tax-events/print.pdf"
+  ]
+}

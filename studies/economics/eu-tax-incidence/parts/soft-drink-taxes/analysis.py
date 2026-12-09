@@ -1,8 +1,9 @@
 """Part 4: how much of Poland's 2021 fee on sweetened drinks reached consumer prices.
 
-The analysis reuses the canonical Eurostat snapshot of Part 2 (monthly HICP and
-HICP at constant tax rates, ECOICOP version 1, EU-27, 2002 to 2025), verifies
-each file's SHA-256, and runs the design recorded in the study README before any
+The analysis reuses the inputs of Part 2 (monthly HICP and HICP at constant tax
+rates, ECOICOP version 1, EU-27, 2002 to 2025), from the canonical Eurostat
+snapshot after each file's SHA-256 check or from the curated platform tables of
+its article-data contract, and runs the design recorded in the study README before any
 cross-country price comparison: a synthetic control on the soft-drink class
 CP0122 for Poland (and Spain, which raised VAT on sweetened drinks in the same
 month), synthetic difference-in-differences and within-country checks, and an
@@ -472,16 +473,18 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--registry-root", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--registry-root", type=Path)
+    source.add_argument("--inputs", type=Path, help="Offline SDK report written by the runner")
     parser.add_argument("--seed", type=int, default=20261208)
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
     shared = part2()
-    inputs = shared.verified_inputs(args.registry_root, config)
+    rows = shared.input_rows(config, args.registry_root, args.inputs)
     months = shared.month_range(str(config["first_month"]), str(config["last_month"]))
-    price = shared.load_logs([inputs[n] for n in config["index_files"]], months)
-    constant = shared.load_logs([inputs[n] for n in config["constant_tax_files"]], months)
-    weights = shared.load_weights(inputs[str(config["weights_file"])])
+    price = shared.logs_from_rows(rows["prices"], months)
+    constant = shared.logs_from_rows(rows["constant_tax"], months)
+    weights = shared.weights_from_rows(rows["weights"][0])
     shock = shared.shocks(price, constant)
     pre_first, pre_last = (months.index(m) for m in config["pre_period"])
     pre = list(range(pre_first, pre_last + 1))
@@ -539,8 +542,7 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     estimates = {
         "study_id": "eu-tax-incidence",
         "analysis_id": "soft-drink-taxes",
-        "registry_dataset": config["registry_dataset"],
-        "registry_files": config["registry_files"],
+        **shared.provenance(config, args.inputs),
         "seed": args.seed,
         "cases": [{k: v for k, v in c.items() if k != "path"} for c in cases],
         "eu_panel": panel,
