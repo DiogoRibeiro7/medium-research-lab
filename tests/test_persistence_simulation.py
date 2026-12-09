@@ -4,6 +4,8 @@ import csv
 import json
 import math
 import runpy
+import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -130,3 +132,36 @@ def test_invalid_config(
     path.write_text(json.dumps(document | override), encoding="utf-8")
     with pytest.raises(ValueError):
         model["load_config"](path)
+
+
+def test_runner_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify a small complete experiment through the standard evidence runner."""
+    from medium_research.runner import run_experiment
+
+    root = STUDY.parents[2]
+    relative = STUDY.relative_to(root)
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    shutil.copytree(STUDY, checkout / relative, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(root / "src", checkout / "src", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy2(root / "poetry.lock", checkout / "poetry.lock")
+    (checkout / relative / "config.json").write_text(
+        json.dumps({"replications": 200, "horizons": [10, 20], "confidence": 0.95}),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "1")
+    for command in (
+        ["init", "-q"],
+        ["add", "."],
+        ["-c", "user.name=Fixture", "-c", "user.email=test@example.com", "-c",
+         "commit.gpgsign=false", "commit", "-qm", "persistence fixture"],
+    ):
+        subprocess.run(["git", "-C", str(checkout), *command], check=True, timeout=15)
+    spec = (relative / "run.json").as_posix()
+    first, replay = tmp_path / "first", tmp_path / "replay"
+    evidence = run_experiment(checkout, spec, first)
+    assert run_experiment(checkout, spec, replay, expected=evidence) == evidence
+    assert evidence["retrieval"] is None
+    for name in ("events.csv", "summary.json"):
+        assert (first / relative / name).read_bytes() == (replay / relative / name).read_bytes()
+    assert (first / "manifest.json").read_bytes() == (replay / "manifest.json").read_bytes()
