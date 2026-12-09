@@ -1,10 +1,12 @@
 """Part 1: who bore Romania's 2018 and Lithuania's 2019 shift of social contributions.
 
-The analysis reads the canonical Eurostat snapshot, verifies each file's SHA-256
-against the configuration, builds log labour cost indices rebased to the last
-pre-reform year, and estimates the pass-back share theta = 1 - g / m with a
-synthetic control, where g is the mean post-reform gap in log total labour cost
-and m the change that would occur if gross pay had not moved at all. The
+The analysis reads either the canonical Eurostat snapshot, verifying each file's
+SHA-256 against the configuration (--registry-root), or the curated platform
+tables resolved offline from the part's article-data contract (--inputs). It
+builds log labour cost indices rebased to the last pre-reform year, and
+estimates the pass-back share theta = 1 - g / m with a synthetic control, where
+g is the mean post-reform gap in log total labour cost and m the change that
+would occur if gross pay had not moved at all. The
 research design is recorded in the study README before data acquisition.
 """
 
@@ -55,6 +57,56 @@ def read_jsonstat(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+# The contract names of the platform inputs and the registry files they were curated from.
+INPUT_FILES = {
+    "labour_cost_index": "lc_lci_r2_q.json",
+    "labour_cost_levels": "lc_lci_lev.json",
+    "minimum_wages": "earn_mw_cur.json",
+}
+
+
+def read_parquet_rows(path: Path, columns: Sequence[str]) -> list[dict[str, Any]]:
+    """Return curated Silver rows in the shape read_jsonstat returns.
+
+    The curated tables keep every JSON-stat dimension, the value and the status. As in
+    read_jsonstat, only cells with a value are returned, years become strings and a
+    missing status becomes an empty flag.
+    """
+    parquet = import_module("pyarrow.parquet")
+    table = parquet.read_table(path, columns=list(columns))
+    rows: list[dict[str, Any]] = []
+    for record in table.to_pylist():
+        if record.get("value") is None:
+            continue
+        status = record.pop("status", None)
+        record["time"] = str(record["time"])
+        record["flag"] = "" if status is None else str(status)
+        rows.append(record)
+    return rows
+
+
+def platform_rows(report_path: Path) -> dict[str, list[dict[str, Any]]]:
+    """Read the verified Parquet files named in the runner's offline SDK report."""
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    datasets = cast(Mapping[str, Mapping[str, Any]], report["datasets"])
+    if set(datasets) != set(INPUT_FILES):
+        raise ValueError(f"Expected platform inputs {sorted(INPUT_FILES)}, got {sorted(datasets)}")
+    return {
+        name: read_parquet_rows(
+            Path(str(entry["path"])), cast(Sequence[str], entry["selected_columns"])
+        )
+        for name, entry in datasets.items()
+    }
+
+
+def registry_rows(
+    registry_root: Path, config: Mapping[str, Any]
+) -> dict[str, list[dict[str, Any]]]:
+    """Read the pinned registry files, after their SHA-256 check."""
+    paths = verified_inputs(registry_root, config)
+    return {name: read_jsonstat(paths[file]) for name, file in INPUT_FILES.items()}
+
+
 def verified_inputs(registry_root: Path, config: Mapping[str, Any]) -> dict[str, Path]:
     """Locate the registry files and refuse any whose SHA-256 differs from the pin."""
     folder = registry_root / "datasets" / str(config["registry_dataset"]) / "raw"
@@ -101,9 +153,13 @@ class Panel:
 
 
 def load_panel(path: Path) -> Panel:
+    return panel_from_rows(read_jsonstat(path))
+
+
+def panel_from_rows(rows: Sequence[Mapping[str, Any]]) -> Panel:
     values: dict[tuple[str, str, str, str], float] = {}
     flags: dict[tuple[str, str, str, str], str] = {}
-    for row in read_jsonstat(path):
+    for row in rows:
         if row["value"] is None:
             continue
         key = (row["geo"], row["nace_r2"], row["lcstruct"], row["time"])
@@ -387,9 +443,9 @@ def share_to_ratio_threshold(share_percent: float, points: float) -> float:
     return math.log(s1 / (1 - s1)) - math.log(s0 / (1 - s0))
 
 
-def lcs_shares(path: Path, activity: str) -> dict[str, dict[str, float]]:
+def lcs_shares(rows: Sequence[Mapping[str, Any]], activity: str) -> dict[str, dict[str, float]]:
     shares: dict[str, dict[str, float]] = {}
-    for row in read_jsonstat(path):
+    for row in rows:
         if (
             row["lcstruct"] == "D2-D4_MD5_RAT"
             and row["nace_r2"] == activity
@@ -400,10 +456,12 @@ def lcs_shares(path: Path, activity: str) -> dict[str, dict[str, float]]:
     return shares
 
 
-def lcs_levels(path: Path, activity: str) -> dict[str, dict[str, dict[str, float]]]:
+def lcs_levels(
+    rows: Sequence[Mapping[str, Any]], activity: str
+) -> dict[str, dict[str, dict[str, float]]]:
     """Hourly labour cost levels in national currency by geo, year and component."""
     levels: dict[str, dict[str, dict[str, float]]] = {}
-    for row in read_jsonstat(path):
+    for row in rows:
         if row["nace_r2"] == activity and row["unit"] == "NAC" and row["value"] is not None:
             levels.setdefault(row["geo"], {}).setdefault(row["time"], {})[row["lcstruct"]] = float(
                 row["value"]
@@ -412,8 +470,12 @@ def lcs_levels(path: Path, activity: str) -> dict[str, dict[str, dict[str, float
 
 
 def minimum_wages(path: Path) -> dict[str, dict[str, float]]:
+    return minimum_wages_from_rows(read_jsonstat(path))
+
+
+def minimum_wages_from_rows(rows: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, float]]:
     wages: dict[str, dict[str, float]] = {}
-    for row in read_jsonstat(path):
+    for row in rows:
         if row["currency"] == "NAC" and row["value"] is not None:
             wages.setdefault(row["geo"], {})[row["time"]] = float(row["value"])
     return wages
@@ -644,19 +706,25 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--registry-root", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--registry-root", type=Path)
+    source.add_argument("--inputs", type=Path, help="Offline SDK report written by the runner")
     parser.add_argument("--seed", type=int, default=None)
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    inputs = verified_inputs(args.registry_root, config)
-    panel = load_panel(inputs["lc_lci_r2_q.json"])
+    rows = (
+        platform_rows(args.inputs)
+        if args.inputs is not None
+        else registry_rows(args.registry_root, config)
+    )
+    panel = panel_from_rows(rows["labour_cost_index"])
     activity = str(config["activity"])
     output: Path = args.output_dir
     (output / "results").mkdir(parents=True, exist_ok=True)
 
     treated_codes = sorted(cast(Mapping[str, Any], config["treated"]))
     complete = complete_geos(panel, activity, config)
-    shares = lcs_shares(inputs["lc_lci_lev.json"], activity)
+    shares = lcs_shares(rows["labour_cost_levels"], activity)
     candidate = [g for g in complete if g not in treated_codes]
     median_share = median(shares[g]["2016"] for g in candidate if "2016" in shares.get(g, {}))
     threshold = share_to_ratio_threshold(median_share, float(config["donor_screen_share_points"]))
@@ -818,7 +886,7 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     )
 
     # Descriptive checks: observed non-wage share and minimum wages.
-    wages_min = minimum_wages(inputs["earn_mw_cur.json"])
+    wages_min = minimum_wages_from_rows(rows["minimum_wages"])
     descriptive: dict[str, Any] = {}
     for code in treated_codes:
         rates = config["treated"][code]
@@ -846,7 +914,7 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     # Composition check: other labour costs per unit of wages, from the 2016 survey levels
     # carried forward with the annual mean of each component index, against the statutory
     # employer rate. The difference is other labour cost that is not an employer contribution.
-    levels = lcs_levels(inputs["lc_lci_lev.json"], activity)
+    levels = lcs_levels(rows["labour_cost_levels"], activity)
     components = cast(Mapping[str, str], config["components"])
     for code in treated_codes:
         rates = config["treated"][code]
@@ -888,8 +956,14 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     estimates = {
         "study_id": "eu-tax-incidence",
         "analysis_id": "payroll-contribution-shift",
-        "registry_dataset": config["registry_dataset"],
-        "registry_files": config["registry_files"],
+        **(
+            {"platform_inputs": sorted(INPUT_FILES)}
+            if args.inputs is not None
+            else {
+                "registry_dataset": config["registry_dataset"],
+                "registry_files": config["registry_files"],
+            }
+        ),
         "donor_screen": {
             "median_2016_non_wage_share": median_share,
             "ln_ratio_threshold": threshold,

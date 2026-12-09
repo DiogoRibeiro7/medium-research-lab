@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "article_id": "eu-tax-incidence-payroll-contribution-shift",
+  "datasets": [
+    {
+      "name": "labour_cost_index",
+      "dataset_id": "eu-tax-incidence.lc_lci_r2_q",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "680a34d027c724eb098ccaf76c3d44e49d84904ed6f1314f7521d16e65cb1fb1",
+      "columns": [
+        "nace_r2",
+        "lcstruct",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    },
+    {
+      "name": "labour_cost_levels",
+      "dataset_id": "eu-tax-incidence.lc_lci_lev",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "60faaed1f455902c72e9ac6b3ef4f5ecac44a4cdc91a685002d328838b9d3cfa",
+      "columns": [
+        "unit",
+        "lcstruct",
+        "nace_r2",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    },
+    {
+      "name": "minimum_wages",
+      "dataset_id": "eu-wages-house-prices.earn_mw_cur",
+      "catalog_sha256": "b4604b34391562e8ffbbe3fb97d28ce0ae3ba11ae22daca50f38b3fa5ae44ec0",
+      "parquet_sha256": "990d490a8c2b3cf223200436bd60902cbb29e2ac3be1879b3f74b7beee4bb243",
+      "columns": [
+        "currency",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    }
+  ]
+}
