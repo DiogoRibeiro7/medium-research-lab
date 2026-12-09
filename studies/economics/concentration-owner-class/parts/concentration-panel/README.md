@@ -6,32 +6,40 @@ business statistics were acquired.
 
 ## Inputs
 
-Nine files from two registry snapshots, each pinned by SHA-256 in `config.json`:
+Nine tables curated by the data platform without changes into the
+`eu-business-size-owners` Silver namespace (registry commit
+`ce3b7ef13c641df0fcdd5c2447df0e64c6801325`):
 
-- `eurostat-business-size-self-employment-2026-12-09`: `sbs_sc_ind_r2.json`,
-  `sbs_sc_con_r2.json`, `sbs_sc_dt_r2.json`, `sbs_sc_1b_se_r2.json` (business
-  statistics by size class, 2008 to 2020), `sbs_sc_ovw.json` (from 2021),
-  `lfsa_esgan2.json`, `lfsa_egan2.json` (Labour Force Survey) and
-  `demo_pjanbroad.json` (population aged 15 to 64).
-- `ecb-banking-concentration-2026-12-09`: `ssi_concentration.csv` (CR5 and
-  Herfindahl index of credit institutions' total assets).
+- `sbs_sc_ind_r2`, `sbs_sc_con_r2`, `sbs_sc_dt_r2`, `sbs_sc_1b_se_r2` (business
+  statistics by size class, 2008 to 2020), `sbs_sc_ovw` (from 2021),
+  `lfsa_esgan2`, `lfsa_egan2` (Labour Force Survey) and `demo_pjanbroad`
+  (population aged 15 to 64), from `eurostat-business-size-self-employment-2026-12-09`
+- `ecb_ssi_concentration` (CR5 and Herfindahl index of credit institutions' total
+  assets), from `ecb-banking-concentration-2026-12-09`
 
-The analysis refuses any file whose digest differs from its pin.
+`article-data.json` pins each table by catalogue and Parquet SHA-256 and names the
+columns read. The runner resolves the contract offline through the platform SDK,
+which verifies every byte, and passes the report to the analysis with `--inputs`.
+A row enters only when its value is present, as in the provider's JSON-stat files.
+The inputs built from these tables are identical, value by value and flag by flag,
+to the ones the provisional run built from the raw registry files.
 
 ## Run
 
-From the repository root, with a checkout of the data registry that contains
-both snapshots:
+Install the platform and figure extras, make sure the nine pinned tables are in the
+SDK cache (resolve the contract once from the archive with the platform CLI), commit
+the study files, then from the repository root:
 
-    PYTHONPATH=src python studies/economics/concentration-owner-class/parts/concentration-panel/analysis.py \
-        --config studies/economics/concentration-owner-class/parts/concentration-panel/config.json \
-        --output-dir ../concentration-owner-class-run \
-        --registry-root ../data
+    poetry run medium-research run \
+        --spec studies/economics/concentration-owner-class/parts/concentration-panel/run.json \
+        --destination ../concentration-owner-class-run --timeout 300
+    poetry run medium-research reproduce \
+        --spec studies/economics/concentration-owner-class/parts/concentration-panel/run.json \
+        --destination ../concentration-owner-class-replay --timeout 300 \
+        --expected ../concentration-owner-class-run/manifest.json
 
-The seed is 20261209 and every wild cluster bootstrap uses 9,999 replications
-with Webb weights. The run takes under half a minute on one core. Add
-`--no-figures` to skip Matplotlib. Two runs with the same inputs give a
-byte-identical `results/estimates.json`.
+The seed is 20261209 (declared in `run.json`) and every wild cluster bootstrap uses
+9,999 replications with Webb weights. A replay must give a byte-identical manifest.
 
 Display equations are rendered from `equations-input.json` with
 `python -m medium_research.equations`.

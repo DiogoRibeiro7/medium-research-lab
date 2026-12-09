@@ -1,6 +1,8 @@
 """Market concentration and the owners of their own work in EU industries, 2008-2019.
 
-Reads pinned Eurostat and ECB snapshots from the data registry, verifies each file's SHA-256,
+Reads the nine eu-business-size-owners Silver tables (Eurostat business and labour force
+statistics, population and the ECB structural financial indicators) that the runner resolved
+offline through the platform SDK, pinned by catalogue and Parquet SHA-256 in article-data.json,
 builds a member state x NACE section x year panel of large-firm employment shares and owner
 counts, and applies the design recorded in the study README: description, fixed effects of
 increasing strictness, long differences, a leave-one-out shift-share instrument, lead placebos,
@@ -13,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import math
 from collections import defaultdict
@@ -29,45 +30,39 @@ from typing import Any, cast
 # Inputs
 
 
-def read_jsonstat(path: Path) -> list[dict[str, Any]]:
-    """Return JSON-stat 2.0 observations keyed by dimension, each with its status flag (or '')."""
-    document = json.loads(path.read_bytes())
-    ids: list[str] = document["id"]
-    sizes: list[int] = document["size"]
-    categories: list[list[str]] = []
-    for key in ids:
-        index = document["dimension"][key]["category"]["index"]
-        categories.append(list(index) if isinstance(index, list) else sorted(index, key=index.get))
-    strides = [1] * len(sizes)
-    for position in range(len(sizes) - 2, -1, -1):
-        strides[position] = strides[position + 1] * sizes[position + 1]
-    status: Mapping[str, str] = document.get("status", {})
-    rows: list[dict[str, Any]] = []
-    for key, value in document["value"].items():
-        offset = int(key)
-        row: dict[str, Any] = {
-            dim: cats[(offset // stride) % len(cats)]
-            for dim, stride, cats in zip(ids, strides, categories, strict=True)
+TableRow = Mapping[str, Any]
+
+
+def read_inputs(report_path: Path) -> tuple[dict[str, list[TableRow]], dict[str, Any]]:
+    """Read every pinned table from the runner's verified offline report.
+
+    The runner resolves the article-data contract through the platform SDK, which verifies the
+    catalogue and Parquet SHA-256 of each table before this script starts. Only the selected
+    columns are read. The returned provenance holds public identifiers only.
+    """
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    datasets = cast(Mapping[str, Mapping[str, Any]], report["datasets"])
+    parquet = import_module("pyarrow.parquet")
+    tables: dict[str, list[TableRow]] = {}
+    provenance: dict[str, Any] = {"contract_sha256": report["contract_sha256"]}
+    for alias in sorted(datasets):
+        entry = datasets[alias]
+        columns = list(entry["selected_columns"])
+        tables[alias] = parquet.read_table(entry["path"], columns=columns).to_pylist()
+        provenance[alias] = {
+            key: entry[key] for key in ("dataset_id", "catalog_sha256", "parquet_sha256")
         }
-        row["value"] = float(value)
-        row["flag"] = str(status.get(key, ""))
-        rows.append(row)
-    return rows
+    return tables, provenance
 
 
-def verified_inputs(registry_root: Path, config: Mapping[str, Any]) -> dict[str, Path]:
-    """Locate every pinned registry file and refuse any whose SHA-256 differs from the pin."""
-    paths: dict[str, Path] = {}
-    for dataset, files in cast(Mapping[str, Mapping[str, str]], config["registry_files"]).items():
-        for name, expected in files.items():
-            path = registry_root / "datasets" / dataset / "raw" / name
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            if digest != expected:
-                raise ValueError(
-                    f"{dataset}/{name}: SHA-256 {digest} differs from pinned {expected}"
-                )
-            paths[name] = path
-    return paths
+def observations(rows: Iterable[TableRow]) -> Iterable[TableRow]:
+    """Yield the rows that carry a value, as the provider's JSON-stat value map does."""
+    return (row for row in rows if row["value"] is not None)
+
+
+def flag(row: TableRow) -> str:
+    """The Eurostat status flag of a row, or '' when it has none."""
+    return str(row.get("status") or "")
 
 
 Key = tuple[str, str, int]  # (country, activity, year)
@@ -101,14 +96,19 @@ class Inputs:
 ECB_TO_EUROSTAT = {"GR": "EL"}
 
 
-def load_inputs(paths: Mapping[str, Path], config: Mapping[str, Any]) -> Inputs:
+def load_inputs(tables: Mapping[str, Sequence[TableRow]], config: Mapping[str, Any]) -> Inputs:
+    """Collect the values the panel uses, keyed by (country, activity, year).
+
+    A row enters only when its value is present. Eurostat status flags come from the status
+    column ('b' marks a break in series, 'u' low reliability).
+    """
     countries = set(config["countries"])
     data = Inputs()
 
     # Structural business statistics by size class, 2008-2020.
-    for name in cast(Mapping[str, str], config["old_sbs_files"]):
+    for name in cast(Mapping[str, str], config["old_sbs_tables"]):
         micro_parts: dict[Key, dict[str, float]] = defaultdict(dict)
-        for row in read_jsonstat(paths[name]):
+        for row in observations(tables[name]):
             if row["geo"] not in countries:
                 continue
             key = (row["geo"], row["nace_r2"], int(row["time"]))
@@ -123,7 +123,7 @@ def load_inputs(paths: Mapping[str, Path], config: Mapping[str, Any]) -> Inputs:
                 data.tur_large[key] = value
             elif indic == "V11110" and size in ("0-9", "0_1", "2-9"):
                 micro_parts[key][size] = value
-            if indic == "V16110" and size in ("TOTAL", "GE250") and "b" in row["flag"]:
+            if indic == "V16110" and size in ("TOTAL", "GE250") and "b" in flag(row):
                 data.sbs_break.add(key)
         for key, parts in micro_parts.items():
             if "0-9" in parts:
@@ -132,7 +132,7 @@ def load_inputs(paths: Mapping[str, Path], config: Mapping[str, Any]) -> Inputs:
                 data.micro[key] = parts["0_1"] + parts["2-9"]
 
     # Structural business statistics from 2021 (European business statistics regulation).
-    for row in read_jsonstat(paths["sbs_sc_ovw.json"]):
+    for row in observations(tables["sbs_sc_ovw"]):
         if row["geo"] not in countries:
             continue
         key = (row["geo"], row["nace_r2"], int(row["time"]))
@@ -145,32 +145,32 @@ def load_inputs(paths: Mapping[str, Path], config: Mapping[str, Any]) -> Inputs:
             data.new_micro[key] = row["value"]
 
     # Labour Force Survey.
-    for row in read_jsonstat(paths["lfsa_esgan2.json"]):
+    for row in observations(tables["lfsa_esgan2"]):
         if row["geo"] not in countries:
             continue
         key = (row["geo"], row["nace_r2"], int(row["time"]))
         target = {"SELF": data.self_all, "SELF_S": data.self_employers, "SELF_NS": data.self_solo}
         target[row["wstatus"]][key] = row["value"]
-        if row["wstatus"] == "SELF" and "u" in row["flag"]:
+        if row["wstatus"] == "SELF" and "u" in flag(row):
             data.lfs_unreliable.add(key)
-    for row in read_jsonstat(paths["lfsa_egan2.json"]):
+    for row in observations(tables["lfsa_egan2"]):
         if row["geo"] in countries:
             data.lfs_emp[(row["geo"], row["nace_r2"], int(row["time"]))] = row["value"]
-    for row in read_jsonstat(paths["demo_pjanbroad.json"]):
+    for row in observations(tables["demo_pjanbroad"]):
         if row["geo"] in countries:
             data.population[(row["geo"], int(row["time"]))] = row["value"]
 
     # ECB banking concentration, counterpart area A1 for the whole period.
-    with paths["ssi_concentration.csv"].open(encoding="utf-8", newline="") as handle:
-        for record in csv.DictReader(handle):
-            if record["COUNT_AREA"] != "A1" or not record["OBS_VALUE"]:
-                continue
-            geo = ECB_TO_EUROSTAT.get(record["REF_AREA"], record["REF_AREA"])
-            if geo not in countries:
-                continue
-            target_map = {"S10": data.cr5, "H10": data.hhi}.get(record["SSI_INDICATOR"])
-            if target_map is not None:
-                target_map[(geo, int(record["TIME_PERIOD"]))] = float(record["OBS_VALUE"])
+    for record in tables["ecb_ssi_concentration"]:
+        if record["COUNT_AREA"] != "A1" or record["OBS_VALUE"] is None:
+            continue
+        area = str(record["REF_AREA"])
+        geo = ECB_TO_EUROSTAT.get(area, area)
+        if geo not in countries:
+            continue
+        target_map = {"S10": data.cr5, "H10": data.hhi}.get(record["SSI_INDICATOR"])
+        if target_map is not None:
+            target_map[(geo, int(record["TIME_PERIOD"]))] = float(record["OBS_VALUE"])
     return data
 
 
@@ -1037,11 +1037,9 @@ def banking(data: Inputs, config: Mapping[str, Any], rng: Random) -> dict[str, A
     }
 
 
-def run(registry_root: Path, config: Mapping[str, Any]) -> dict[str, Any]:
-    paths = verified_inputs(registry_root, config)
-    data = load_inputs(paths, config)
+def run(data: Inputs, config: Mapping[str, Any], seed: int) -> dict[str, Any]:
     reps = int(config["bootstrap_replications"])
-    rng = Random(int(config["seed"]))
+    rng = Random(seed)
     first, last = config["main_window"]
     rows = as_rows(section_panel(data, config, range(first, last + 1)))
     results: dict[str, Any] = {
@@ -1528,14 +1526,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
-    parser.add_argument("--registry-root", required=True, type=Path)
+    parser.add_argument("--inputs", required=True, type=Path, help="runner's verified SDK report")
+    parser.add_argument("--seed", type=int, default=20261209)
     parser.add_argument("--no-figures", action="store_true")
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    results = run(args.registry_root, config)
+    tables, provenance = read_inputs(args.inputs)
+    results = run(load_inputs(tables, config), config, args.seed)
+    results["inputs"] = provenance
+    results["seed"] = args.seed
     cells = results.pop("long_difference_cells")
-    args.output_dir.mkdir(parents=True, exist_ok=False)
-    (args.output_dir / "results").mkdir()
+    (args.output_dir / "results").mkdir(parents=True, exist_ok=True)
     (args.output_dir / "results" / "estimates.json").write_text(
         json.dumps(results, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
     )
