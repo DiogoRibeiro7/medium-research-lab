@@ -614,6 +614,12 @@ def run_hungary(
     w = ameco["compensation"]["HUN"][year] / ameco["gdp"]["HUN"][year]
     tau0, tau1 = float(case["rate_before"]), float(case["rate_after"])
     b1 = 100 * r * (tau0 - tau1) / tau0 / w
+    # The top rate overstates the cut for profit taxed at 10 % before 2017. The
+    # government's ex ante costing gives the share of revenue the cut was
+    # expected to remove, which yields a lower benchmark with the same R and W.
+    costing = case["costing"]
+    cost_share = float(costing["revenue_cost_huf_bn"]) / float(costing["expected_revenue_huf_bn"])
+    b1_costed = 100 * r * cost_share / w
     ssc = contributions["HUN"]
     contribution_steps = {
         str(y): round(100 * math.log((100 + ssc[y - 1]) / (100 + ssc[y])), 2)
@@ -624,6 +630,9 @@ def run_hungary(
         "cit_revenue_share_gdp": round(100 * r, 3),
         "compensation_share_gdp": round(100 * w, 3),
         "b_theta": {str(t): round(t * b1, 2) for t in (0.25, 0.5, 1.0)},
+        "top_rate_revenue_share_cut": round(100 * (tau0 - tau1) / tau0, 1),
+        "costed_revenue_share_cut": round(100 * cost_share, 1),
+        "b_theta_costed": {str(t): round(t * b1_costed, 2) for t in (0.25, 0.5, 1.0)},
         "employer_rate": {
             str(y): ssc[y] for y in range(year - 1, int(case["last_quarter"][:4]) + 1)
         },

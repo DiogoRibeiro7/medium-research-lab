@@ -51,7 +51,12 @@
     "screen_years": [2015, 2019],
     "screen_threshold": 1.0,
     "rate_before": 19.0,
-    "rate_after": 9.0
+    "rate_after": 9.0,
+    "costing": {
+      "revenue_cost_huf_bn": 145.0,
+      "expected_revenue_huf_bn": 689.9,
+      "source": "Hungarian Government, Hungarian Outlook: Tax reduction and minimum wage increase in Hungary (2016): cost of the flat 9 % rate and corporate tax revenue in the 2016 Budget"
+    }
   },
   "bootstrap": {
     "replications": 999,

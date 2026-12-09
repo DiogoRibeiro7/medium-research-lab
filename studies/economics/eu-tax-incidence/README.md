@@ -1163,9 +1163,13 @@ countries:
 ### Provisional results (not runner evidence)
 
 - **Events.** 52 changes of at least 2 points from 2004 to 2017, 45 with
-  complete outcomes and controls, in 21 countries: 35 cuts and 10 rises. 8
-  bundled with a change in employer contributions, 4 without contribution
-  data (Bulgaria twice, Croatia, Romania).
+  complete outcomes and controls, in 21 countries: 35 cuts and 10 rises. The
+  7 events left out are all of 2004 (Bulgaria, Czechia, Hungary, Latvia,
+  Poland, Portugal, Slovakia): the control rule checks the rate in the year
+  before the window, and the OECD series starts in 2000, so no country
+  qualifies. Controls per event: 2 to 13, median 4. 8 bundled with a change
+  in employer contributions, 4 without contribution data (Bulgaria twice,
+  Croatia, Romania).
 - **Benchmark.** *b*(1) per point of cut, weighted like the estimate: 0.243
   log points (0.203 to 0.285). Median over events 0.234.
 - **Real compensation per employee, per point of cut.** +0.055 log points at
@@ -1195,7 +1199,11 @@ countries:
   pre-period RMSPE 2.1, rank 3 of 8.
 - **Hungary, benchmarks.** Corporate tax revenue 2.28 % of GDP and compensation
   42.9 % of GDP in 2016: *b*(0.25) = 0.7, *b*(0.5) = 1.4, *b*(1) = 2.8 log points.
-  Full pass-through of the contribution cut into gross pay: 3.97 log points in
+  The top rate implies a cut of 52.6 % of revenue. The government's ex ante
+  costing (HUF 145 billion against HUF 689.9 billion of revenue in the 2016
+  Budget) implies 21.0 %, and with it *b*(0.25) = 0.28, *b*(0.5) = 0.56,
+  *b*(1) = 1.12 log points (added after the first run, from the config's
+  `costing` entry). Full pass-through of the contribution cut into gross pay: 3.97 log points in
   2017, 2.05 in 2018, 0.83 in 2019 (6.85 in total). Minimum wage (HUF a month):
   111,000 in 2016, 127,500 in 2017, 138,000 in 2018, 149,000 in 2019.
   Corporate tax revenue: 2.28 % of GDP in 2016, 2.04 % in 2017, 1.32 % in 2018,
@@ -1204,5 +1212,5 @@ countries:
   the subset, and cuts follow periods of slow wage growth. The Hungarian gap
   in gross wages is real in size but measures the whole package. If workers
   bore all of the corporate tax cut, it would account for 2.8 of the 13.3 log
-  points by 2019.
+  points by 2019 at the top rate, or 1.1 on the government's costing.
 
