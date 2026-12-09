@@ -57,7 +57,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # The checked-out PR merge commit has both parents at depth two.
             changed=$(git diff --name-only "$BASE_SHA" HEAD)
-            if grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|src/medium_research/schemas/)' <<< "$changed"; then
+            if grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|studies/mathematics/mathematics-of-persistence/|tests/test_persistence_(simulation|evidence)\.py$|src/medium_research/schemas/)' <<< "$changed"; then
               integration=true
             fi
           elif [ "$REQUEST_INTEGRATION" = true ]; then
