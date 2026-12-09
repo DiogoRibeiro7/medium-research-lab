@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "lagged-policy-correlations",
+  "domain": "statistics",
+  "title": "Lagged correlation matrices for fiscal policy and macroeconomic outcomes in EU data",
+  "status": "active",
+  "questions": [
+    "What does a lagged Pearson correlation matrix of fiscal policy and macroeconomic indicators measure in an annual EU-27 panel, and which of its cells survive transformation, prewhitening, persistence-aware inference, common-shock removal, Granger tests in both directions and local projections?"
+  ]
+}

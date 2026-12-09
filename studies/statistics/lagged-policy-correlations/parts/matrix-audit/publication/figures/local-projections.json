@@ -1,0 +1,29 @@
+{
+  "alt_text": "Four panels of response paths over five years with three lines each; dropping lagged controls erases the debt and growth response, dropping year effects inflates the balance and growth response.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.76,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.3165354330708667,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Cumulative response from t - 1 to t + h to a one-unit change at t. Baseline: country and year fixed effects, two lags of the shock and of the response's change, 95% intervals from country-clustered errors with t(26) critical values. Conditional associations, not policy effects.",
+  "data_kind": "empirical",
+  "figure_id": "local-projections",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Local projections: three specifications, four relationships"
+}

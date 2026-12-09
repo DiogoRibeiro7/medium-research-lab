@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two panels of overlaid distributions. The null is wider in levels than in changes; in both panels the observed distribution has more mass above |r| = 0.4 than the null.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.0728346456692917,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Distribution of |r| over all 315 unique cells (ten indicators, lags -3 to 3) and 27 member states, against the same cells computed on AR-sieve surrogates: each series regenerated independently with its own fitted autoregression, 499 times.",
+  "data_kind": "empirical",
+  "figure_id": "null-calibration",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Observed correlations against unrelated series with the same persistence"
+}

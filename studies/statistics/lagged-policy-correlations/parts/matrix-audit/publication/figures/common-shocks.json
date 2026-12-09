@@ -1,0 +1,29 @@
+{
+  "alt_text": "Left: bars showing inflation and growth changes correlate across countries at about 0.6. Right: dots per pair; dropping 2020 moves the balance and growth correlation most.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Left: mean pairwise correlation across member states of each indicator's changes. Right: mean-group same-year correlation of four pairs when each year from 1996 to 2025 is dropped in turn (grey dots), with 2009 and 2020 marked; vertical line: all years.",
+  "data_kind": "empirical",
+  "figure_id": "common-shocks",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Common European shocks and single influential years"
+}

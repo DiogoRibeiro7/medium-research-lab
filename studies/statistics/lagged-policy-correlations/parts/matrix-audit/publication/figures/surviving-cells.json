@@ -1,0 +1,29 @@
+{
+  "alt_text": "Heatmap with 21 policy-outcome pairs as rows and horizons -3 to 3 as columns; the largest surviving values sit at h = 0, others at negative h and at h = 1 for unemployment.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 7.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 4.375984251968505,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mean over member states of corr(policy at t, outcome at t + h) after taking changes, removing year means and prewhitening each series by its own AR model. Numbers shown only where the panel z statistic passes Benjamini-Hochberg at 5% across all 315 cells. Positive h: policy moves first.",
+  "data_kind": "empirical",
+  "figure_id": "surviving-cells",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "What survives: policy and outcome cells after every correction"
+}

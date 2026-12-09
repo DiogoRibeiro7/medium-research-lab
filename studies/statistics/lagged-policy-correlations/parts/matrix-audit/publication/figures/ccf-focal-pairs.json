@@ -1,0 +1,29 @@
+{
+  "alt_text": "Six small panels of lines across horizons -5 to 5. Most peaks sit at h = 0; removing year means shrinks the balance and growth peak most.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.76,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.3165354330708667,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mean over member states of corr(policy at t, outcome at t + h). Positive h: the policy series moves first. Changes: first differences of ratios, growth and inflation rates as they are. Prewhitened: both series filtered by the policy series' own AR model. Band: \u00b11.96 standard errors across countries for the last version.",
+  "data_kind": "empirical",
+  "figure_id": "ccf-focal-pairs",
+  "schema_version": 1,
+  "source": "Eurostat (gov_10a_main, nama_10_gdp, prc_hicp_aind, lfsa_urgan, gov_10dd_edpt1), own calculations.",
+  "title": "Cross-correlation functions, mean over 27 member states"
+}
