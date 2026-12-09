@@ -1,0 +1,98 @@
+{
+  "analysis_id": "concentration-panel",
+  "artifacts": [
+    {
+      "path": "asset--figures--banking--figure.json",
+      "sha256": "8f5f83dbc5012df0979451e8252790883cf034db86f123e6b78bb1908aabda20",
+      "size_bytes": 1430,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/banking/figure.json"
+    },
+    {
+      "path": "asset--figures--banking--medium.png",
+      "sha256": "20a8b59fe63646f7a04611dd763ead76dd179b0a6394f9b16d248e26cc1405bc",
+      "size_bytes": 80689,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/banking/medium.png"
+    },
+    {
+      "path": "asset--figures--break-2018--figure.json",
+      "sha256": "6b0043b371e0dc22a9396957f69c46f9955ed9fbb6ee700a0181ef531b8475bd",
+      "size_bytes": 1245,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/break-2018/figure.json"
+    },
+    {
+      "path": "asset--figures--break-2018--medium.png",
+      "sha256": "7acb44ee767a247845351c11e91e4b91375a84407fad53c96c31ae994abe5fb9",
+      "size_bytes": 89518,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/break-2018/medium.png"
+    },
+    {
+      "path": "asset--figures--estimate-ladder--figure.json",
+      "sha256": "1a4c4327c98f7e6f82f10a60f1e03b479f1cc0d62d9c7181ad90e1fc109a4e08",
+      "size_bytes": 1531,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/estimate-ladder/figure.json"
+    },
+    {
+      "path": "asset--figures--estimate-ladder--medium.png",
+      "sha256": "5ed6d03c1b7fdd3b18cf4d7e7cd11af53a82400b69db2304ee60336a722afc75",
+      "size_bytes": 69146,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/estimate-ladder/medium.png"
+    },
+    {
+      "path": "asset--figures--industry-changes--figure.json",
+      "sha256": "3b96900b7b549996734b9fe800ec423a9e0ba3c4d6a5a61ced0e1a60c50ffcf8",
+      "size_bytes": 1526,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/industry-changes/figure.json"
+    },
+    {
+      "path": "asset--figures--industry-changes--medium.png",
+      "sha256": "56a54a18913314c46951fd14d1b7775b542640e69e869b1d9f689e7ecdf0a0a3",
+      "size_bytes": 82189,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/industry-changes/medium.png"
+    },
+    {
+      "path": "asset--figures--retail--figure.json",
+      "sha256": "6f1e1b4b3bea476affd7b7f6afde25b45890c1c97df04019f163fbdf29ddf773",
+      "size_bytes": 1381,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/retail/figure.json"
+    },
+    {
+      "path": "asset--figures--retail--medium.png",
+      "sha256": "2a1541d19cb75553651e9da8e6c04fa577730afa7e1a3c9016a48dc2e3e675d2",
+      "size_bytes": 124347,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/retail/medium.png"
+    },
+    {
+      "path": "asset--figures--timing--figure.json",
+      "sha256": "332a15b4df9e8f9436663d0cd14028c30f14053f52aaeffb3c7d6dfb5368d55e",
+      "size_bytes": 1276,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/timing/figure.json"
+    },
+    {
+      "path": "asset--figures--timing--medium.png",
+      "sha256": "89771a2213fc7c24d272fec0b843a93484836ba73e87c8c753fd5df2798f5659",
+      "size_bytes": 51394,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/timing/medium.png"
+    },
+    {
+      "path": "asset--results--estimates.json",
+      "sha256": "1d37193db13eda30709405ff8fb32e144a034d35dc263f27c2e7903c281fb414",
+      "size_bytes": 78172,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/results/estimates.json"
+    },
+    {
+      "path": "asset--results--long_difference_cells.csv",
+      "sha256": "40c4a63bfea4f81359a3242cf885e0ea43276f7b9702f7a62f4bb3fc74b73556",
+      "size_bytes": 19082,
+      "source_path": "studies/economics/concentration-owner-class/parts/concentration-panel/results/long_difference_cells.csv"
+    }
+  ],
+  "run_manifest": {
+    "path": "run-manifest.json",
+    "sha256": "f3c66355ab4488c8c44ed3a0989f81cb476fcd3b7f57bd6fc34b51981e6468cc",
+    "size_bytes": 9223
+  },
+  "run_specification": "studies/economics/concentration-owner-class/parts/concentration-panel/run.json",
+  "schema_version": 1,
+  "source_commit": "bbb399c21b087c1b847130ba5003a28d83b9f2cd",
+  "study_id": "concentration-owner-class"
+}

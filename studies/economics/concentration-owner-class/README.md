@@ -3,8 +3,8 @@
 Status: active. Design recorded before the business statistics were acquired.
 One article that tests a conjecture of the author's. The conjecture is stated
 as a conjecture, and the conclusion is drawn from what the tests show. The
-analysis has a provisional run outside the runner, see
-[the part README](parts/concentration-panel/README.md).
+analysis runs under the experiment runner on the published eu-business-size-owners
+platform tables, see [the part README](parts/concentration-panel/README.md).
 
 Notes added after acquisition and the first run, labelled as such in the
 outputs:

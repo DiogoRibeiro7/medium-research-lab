@@ -1676,6 +1676,54 @@
     "median_change_large_share": 1.2367638999778023,
     "share_cells_large_share_up": 0.5970873786407767
   },
+  "inputs": {
+    "contract_sha256": "2a2c0c73c3cff5e91de3bc06a30fc1438827303ae0920c0523663d4c7b391bd0",
+    "demo_pjanbroad": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.demo_pjanbroad",
+      "parquet_sha256": "352b8d2361c8078ab78862b1a65d7be4cc73e14565b7433e6199cce37fceee52"
+    },
+    "ecb_ssi_concentration": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.ecb_ssi_concentration",
+      "parquet_sha256": "2b577d57f80995e137312cc7997e4d285fe5ba2d1ecf84423f45e6046bdd9034"
+    },
+    "lfsa_egan2": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.lfsa_egan2",
+      "parquet_sha256": "7fb16b1f0e8db7807e55bc238b659c67f01e969c8be768ea1cced0b612046125"
+    },
+    "lfsa_esgan2": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.lfsa_esgan2",
+      "parquet_sha256": "6d0f5c983f806a58d7f1d578a300fb9f188907455e6d5d45bc262e3db7e13f06"
+    },
+    "sbs_sc_1b_se_r2": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_1b_se_r2",
+      "parquet_sha256": "0f0bfc4b446589a20431c91ddaf651c9f1cc76a3bacd88046a18cd817ef7df0f"
+    },
+    "sbs_sc_con_r2": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_con_r2",
+      "parquet_sha256": "58db1b0650ed688c3086e3ebc77276d25f015188f476956e3ef08004821ad94e"
+    },
+    "sbs_sc_dt_r2": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_dt_r2",
+      "parquet_sha256": "5498c8aa2609892becb3565312f71930661098e841051694684872afcd1479c3"
+    },
+    "sbs_sc_ind_r2": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_ind_r2",
+      "parquet_sha256": "3d7bd60ef7e580444711b99bb9d49e39d1229639683d0c986600e7573517d02e"
+    },
+    "sbs_sc_ovw": {
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_ovw",
+      "parquet_sha256": "f5df4b186a709c0439696eab1e7c63cba2e54052758d2a4ff562069ec29ad7c3"
+    }
+  },
   "long_differences": {
     "iv": {
       "employers_density": {
@@ -2678,6 +2726,7 @@
       "t": -1.2647870863147195
     }
   },
+  "seed": 20261209,
   "timing": {
     "large_share_on_lagged_owners": {
       "ci_high": 0.08471252884727742,
