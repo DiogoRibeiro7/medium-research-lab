@@ -19,7 +19,7 @@ inside each part rather than in a separate study.
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Provisional results |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Provisional results |
-| 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Planned |
+| 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Design recorded |
 
 Each part records its design here before data are acquired. Inputs follow
 the shared order: canonical registry snapshot, data-platform curation and an
@@ -998,3 +998,132 @@ estimates belong to the delivery of 12 October 2026.
   than the duty. The design cannot measure the seller share.
 - **VEFA.** +10.0 log points at *e* = −1 and +26.8 at *e* = 0, with pre-period
   months between −15.4 and +7.6: no information.
+
+## Part 6: corporate income tax, Hungary 2017
+
+Design recorded on 9 December 2026, before the OECD rate data were downloaded
+and before any outcome series was compared across countries. The legal
+facts below come from the Hungarian government's announcements of November
+2016 and tax advisers' summaries. AMECO and the Part 1 Eurostat snapshot were
+already in the registry. Only their variable lists were read.
+
+### Question
+
+What can aggregate EU data identify about the share *θ* of a corporate income
+tax change borne by workers, and what can they say about Hungary's 2017 cut?
+
+From 1 January 2017 Hungary replaced its corporate income tax of 10 % on the
+first HUF 500 million of profit and 19 % above with a flat 9 %, the lowest in
+the EU. The cut was part of a wage agreement signed with employers and unions
+on 24 November 2016, which also raised the minimum wage by 15 % in 2017 and 8 %
+in 2018, the guaranteed wage minimum for skilled workers by 25 % and 12 %, and
+cut the employer social contribution tax from 27 % to 22 % in 2017 and to 19.5
+or 20 % in 2018. The design has to say, before any estimate, what part of this
+bundle aggregate data can separate.
+
+### Benchmark
+
+If workers bear a share *θ* of a change in corporate tax revenue, the wage
+bill moves by *θ* times that change. With pre-reform corporate tax revenue *R*
+and compensation of employees *W*, both as shares of GDP in the year before
+the change, and a statutory rate moving from *τ*0 to *τ*1, the static
+benchmark for the change in log compensation per employee is
+
+*b*(*θ*) = *θ* × *R* × (*τ*0 − *τ*1) / *τ*0 / *W*.
+
+It holds the tax base fixed and treats the statutory rate as the marginal
+rate on all profit. For Hungary the top rate (19 %) overstates the cut for
+small firms (10 % to 9 %), so *b* is an upper value. *R* is AMECO's current
+taxes on income and wealth paid by corporations (UTYC), *W* its compensation
+of employees (UWCD), both over GDP (UVGD). Every estimate is reported against
+*b*(0.25), *b*(0.5) and *b*(1).
+
+### Data
+
+- **Statutory rates.** OECD Corporate Tax Statistics, combined statutory
+  corporate income tax rate (`DSD_TAX_CIT@DF_CIT`, measure `CIT_C`,
+  statutory, general government), 27 EU countries, annual. To be acquired.
+- **Employer contributions.** OECD Taxing Wages, employer social security
+  contributions and payroll taxes as a percentage of labour costs, single
+  person without children at the average wage (`DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP`,
+  `ERSSC_PT`, `PT_COS_LB`, `S_C0`, `AW100`). It covers the 22 EU countries
+  that are OECD members. To be acquired.
+- **Outcomes and shares.** AMECO autumn 2026 (registry
+  `ec-ameco-autumn-2026-2026-11-27`): nominal compensation per employee
+  (HWCDW), GDP deflator (PVGD), adjusted wage share (ALCD0), gross fixed
+  capital formation (UIGT), corporate tax revenue (UTYC), compensation of
+  employees (UWCD), GDP (UVGD). Years up to 2025 only (2026 to 2028 are
+  forecasts).
+- **Hungary case.** Part 1 snapshot `eurostat-payroll-contribution-shift-2026-12-08`:
+  labour cost index for wages and salaries (D11) and for other labour costs
+  (D12_D4_MD5), business economy B to N, seasonally and calendar adjusted,
+  2010-Q1 on, and monthly minimum wages.
+
+### Part A: EU panel, stacked event study
+
+- **Events.** A change of at least 2 points in the combined statutory rate
+  between two consecutive years, in an EU country. Event year *g* = first year
+  at the new rate. Primary events: 1999 to 2017, window *e* = −4 to +2, so
+  that no window reaches 2020 (job-retention schemes moved compensation per
+  employee in 2020 and 2021). Secondary: window to +4, events to 2015.
+- **Controls.** For each event, EU countries whose rate changed by less than
+  1 point in every year of the event window.
+- **Outcomes.** Log real compensation per employee (HWCDW / PVGD), adjusted
+  wage share (points), gross fixed capital formation over GDP (points) and
+  corporate tax revenue over GDP (points, the first stage). Each is taken as
+  the change from *e* = −1, minus the same change averaged over the controls.
+- **Scaling.** Effects are divided by the size of the cut in points (a cut is
+  positive), and the wage effect is also compared event by event with *b*(1),
+  giving an implied *θ*.
+- **Inference.** Bootstrap over countries (all events of a drawn country
+  enter together), 999 replications, seed 20261210, 90 % percentile
+  intervals. Placebo: the same estimator on false events, drawn at random
+  among country-years with no change of 1 point or more in the window.
+- **Bundling.** An event is bundled when the employer contribution rate
+  (Taxing Wages) moved by at least 1 point of labour costs in *g* − 1, *g* or
+  *g* + 1. Results are reported for all events and for unbundled events
+  with Taxing Wages coverage.
+- **Power.** Minimum detectable effect on log compensation per employee at
+  80 % power and 5 % two-sided, 2.8 times the bootstrap standard error,
+  against the median *b*(0.5) of the events.
+
+### Part B: Hungary 2017
+
+- **Outcome.** Log labour cost index for wages and salaries (D11), business
+  economy, quarterly, relative to its 2016 mean, and the same for other
+  labour costs (D12_D4_MD5), where the contribution cut should appear.
+- **Counterfactual.** Synthetic control (`medium_research.synthetic_control`),
+  pre-period 2010-Q1 to 2016-Q4, post-period 2017-Q1 to 2019-Q4. Donors: EU
+  countries with no change of 1 point or more in the statutory rate and no
+  change of 1 point or more in the employer contribution rate from 2015 to
+  2019. Placebo in space with the RMSPE ratio rank.
+- **Decomposition against benchmarks.** The Hungarian gap in wages and
+  salaries is set against *b*(*θ*) for *θ* = 0.25, 0.5 and 1, against the
+  rise in gross wages that would follow if employers passed the whole
+  contribution cut into gross pay (ln(1.27/1.22) in 2017 and ln(1.22/1.195)
+  or ln(1.22/1.20) in 2018, checked against Taxing Wages), and against the
+  minimum wage rises, which have no aggregate benchmark because the share of
+  workers at or near the minimum is not in these data.
+
+### What the design can and cannot identify
+
+The design states its limits before the data:
+
+- *θ* is identified in Part A only if countries did not change their
+  corporate tax in response to wage or profit trends, and if nothing else
+  that moves wages changed at the same time. Pre-event coefficients test the
+  first, the bundling split the second, but only for employer contributions.
+- Part B identifies the effect of the November 2016 package, not of its
+  corporate tax part. The corporate tax share of the Hungarian gap is
+  bounded only through the benchmark *b*(*θ*), not estimated.
+- Statutory rates are not effective rates. Allowances, the local business
+  tax on adjusted turnover (unchanged) and profit shifting break the link
+  between the statutory cut and the tax actually paid. The first stage on
+  corporate tax revenue shows how large that break is.
+
+### Limitations
+
+Annual national accounts, few events and countries that choose their tax
+rates. Compensation per employee mixes wages and employer contributions, so
+contribution cuts move it directly. The labour cost index covers the business
+economy only.
