@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "study_id": "eu-tax-incidence",
+  "analysis_id": "vat-pass-through",
+  "data_mode": "platform",
+  "seed": 20261208,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/estimates.json",
+    "results/events.csv",
+    "results/robustness.csv",
+    "figures/events-by-year/figure.json",
+    "figures/events-by-year/medium.png",
+    "figures/events-by-year/print.pdf",
+    "figures/germany-2020/figure.json",
+    "figures/germany-2020/medium.png",
+    "figures/germany-2020/print.pdf",
+    "figures/pass-through-by-division/figure.json",
+    "figures/pass-through-by-division/medium.png",
+    "figures/pass-through-by-division/print.pdf",
+    "figures/pass-through-by-horizon/figure.json",
+    "figures/pass-through-by-horizon/medium.png",
+    "figures/pass-through-by-horizon/print.pdf"
+  ]
+}
