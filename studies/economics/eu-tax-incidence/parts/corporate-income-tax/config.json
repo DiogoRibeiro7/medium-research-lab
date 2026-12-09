@@ -1,0 +1,60 @@
+{
+  "registry_files": {
+    "oecd-corporate-tax-employer-ssc-2026-12-09": {
+      "cit_combined_statutory_eu27.csv": "cdd1240dfe3142a3e0e5c5502f18dd8f8212338a6f7179e3d3b002e2d61605f0",
+      "employer_ssc_rate_aw100_single_eu.csv": "5e97b96312c5fcc15ecabcfffd55ffd420044633c1c73d7d402a6fabbb40ac12"
+    },
+    "ec-ameco-autumn-2026-2026-11-27": {
+      "ameco0.zip": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd"
+    },
+    "eurostat-payroll-contribution-shift-2026-12-08": {
+      "lc_lci_r2_q.json": "45ebb92345492917b5f07be84b5d477c3efdb9adfb69a263744dc0783f69d44e",
+      "earn_mw_cur.json": "66dfac601505a80a24b10d7ecf2ff0ea86d658bcbb2e9973a4ee18aaa7764564"
+    }
+  },
+  "files": {
+    "cit": "cit_combined_statutory_eu27.csv",
+    "contributions": "employer_ssc_rate_aw100_single_eu.csv",
+    "ameco": "ameco0.zip",
+    "lci": "lc_lci_r2_q.json",
+    "minimum_wages": "earn_mw_cur.json"
+  },
+  "ameco_codes": {
+    "pay": "1.0.0.0.HWCDW",
+    "deflator": "3.1.0.0.PVGD",
+    "wage_share": "1.0.0.0.ALCD0",
+    "gfcf": "1.0.0.0.UIGT",
+    "gdp": "1.0.0.0.UVGD",
+    "cit_revenue": "1.0.0.0.UTYC",
+    "compensation": "1.0.0.0.UWCD"
+  },
+  "last_year": 2025,
+  "panel": {
+    "event_threshold": 2.0,
+    "control_threshold": 1.0,
+    "bundling_threshold": 1.0,
+    "first_event": 2004,
+    "last_event": 2017,
+    "window": [-4, 2],
+    "placebo_draws": 999
+  },
+  "secondary_panel": {
+    "last_event": 2015,
+    "window": [-4, 4]
+  },
+  "hungary": {
+    "activity": "B-N",
+    "first_quarter": "2010-Q1",
+    "first_post_quarter": "2017-Q1",
+    "last_quarter": "2019-Q4",
+    "reference_year": 2016,
+    "screen_years": [2015, 2019],
+    "screen_threshold": 1.0,
+    "rate_before": 19.0,
+    "rate_after": 9.0
+  },
+  "bootstrap": {
+    "replications": 999,
+    "seed": 20261210
+  }
+}

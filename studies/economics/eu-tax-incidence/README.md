@@ -19,7 +19,7 @@ inside each part rather than in a separate study.
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Provisional results |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Provisional results |
-| 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Design recorded |
+| 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Provisional results |
 
 Each part records its design here before data are acquired. Inputs follow
 the shared order: canonical registry snapshot, data-platform curation and an
@@ -1127,3 +1127,82 @@ Annual national accounts, few events and countries that choose their tax
 rates. Compensation per employee mixes wages and employer contributions, so
 contribution cuts move it directly. The labour cost index covers the business
 economy only.
+
+### Changes made before any outcome was compared
+
+These follow from reading the two OECD responses (treatment and screening
+variables only), before any AMECO or labour cost series was compared across
+countries:
+
+- OECD Corporate Tax Statistics starts in 2000, and the combined-rate query
+  returns 26 EU countries (not Cyprus). Primary events therefore run from 2004
+  (so that *e* = −4 exists) to 2017.
+- The tax-wedge decomposition dataflow holds only 2025. The history of
+  employer contributions comes from the comparative indicators
+  (`DSD_TAX_WAGES_COMP@DF_TW_COMP`, measure `AV_R_EMPER_SSC`), as a percentage
+  of gross wage earnings rather than of labour costs. The bundling threshold
+  stays at 1 point, now of gross earnings.
+- Taxing Wages gives Hungary's employer rate as 28.5 % of gross earnings in
+  2016, 23.5 % in 2017, 21 % in 2018 and 20 % in 2019 (social contribution tax
+  plus the 1.5 % vocational training contribution). The contribution benchmark
+  uses these rates.
+
+### Status and reproduction
+
+- Inputs: registry `oecd-corporate-tax-employer-ssc-2026-12-09` (new, OECD),
+  `ec-ameco-autumn-2026-2026-11-27` and `eurostat-payroll-contribution-shift-2026-12-08`
+  (reused), pinned by SHA-256 in `parts/corporate-income-tax/config.json`.
+- `analysis.py --config … --registry-root ../data --output-dir …`. Two runs
+  produced byte-identical results and figures (seed 20261210). No `run.json`
+  yet, so the outputs are provisional.
+- Additions to the design, decided before the first run: the stack keeps
+  each outcome's own events (all four outcomes ended with the same 45), and
+  the isolated-event subset (no other change of 1 point or more in the
+  window) is reported next to the bundling split.
+
+### Provisional results (not runner evidence)
+
+- **Events.** 52 changes of at least 2 points from 2004 to 2017, 45 with
+  complete outcomes and controls, in 21 countries: 35 cuts and 10 rises. 8
+  bundled with a change in employer contributions, 4 without contribution
+  data (Bulgaria twice, Croatia, Romania).
+- **Benchmark.** *b*(1) per point of cut, weighted like the estimate: 0.243
+  log points (0.203 to 0.285). Median over events 0.234.
+- **Real compensation per employee, per point of cut.** +0.055 log points at
+  *e* = +2 (−0.190 to 0.306), +0.116 at *e* = 0, +0.163 at *e* = −4 (−0.303 to
+  0.576). Implied *θ* 0.23 (−0.80 to 1.26). Minimum detectable effect 0.419
+  per point, 3.6 times *b*(0.5). Placebo events: 90 % of false slopes between
+  −0.366 and 0.367, and 79 % at least as large as the estimate.
+- **Subsets.** Cuts only: −0.229 at *e* = +2 (−0.511 to 0.065), +0.236 at
+  *e* = −4. Unbundled with contribution data (33 events): −0.330 (−0.559 to
+  0.016), +0.430 at *e* = −4 (0.018 to 0.777). Isolated events (6): −0.207
+  (−0.644 to 0.018), +0.603 at *e* = −4 (0.378 to 0.913). Positive values at
+  *e* = −4 mean real pay grew more slowly than in the controls in the years
+  before a cut.
+- **Window to +4 (37 events to 2015).** +0.555 at *e* = +3 (0.003 to 1.128),
+  +0.430 at *e* = +4 (−0.069 to 0.988). Implied *θ* 1.67 (−0.34 to 3.42).
+- **Other outcomes, per point of cut, *e* = +2.** Corporate tax revenue −0.120
+  points of GDP (−0.169 to −0.079), against a mechanical 0.102. Adjusted wage
+  share +0.028 points (−0.084 to 0.149). Investment +0.216 points of GDP (0.007
+  to 0.446), flat before the change.
+- **Hungary in the panel.** Real compensation per employee −0.77 log points
+  relative to controls at *e* = +2 (compensation includes the employer
+  contribution that was cut).
+- **Hungary, labour cost index.** Donors: Austria, Czechia, Germany, Ireland,
+  Netherlands, Poland, Sweden. Wages and salaries: synthetic = Poland (weight
+  1), pre-period RMSPE 3.1, gap +5.3 log points in 2017, +8.9 in 2018, +13.3 in
+  2019, rank 3 of 8 (p = 0.375). Other labour costs: gap −8.9, −14.0, −8.1,
+  pre-period RMSPE 2.1, rank 3 of 8.
+- **Hungary, benchmarks.** Corporate tax revenue 2.28 % of GDP and compensation
+  42.9 % of GDP in 2016: *b*(0.25) = 0.7, *b*(0.5) = 1.4, *b*(1) = 2.8 log points.
+  Full pass-through of the contribution cut into gross pay: 3.97 log points in
+  2017, 2.05 in 2018, 0.83 in 2019 (6.85 in total). Minimum wage (HUF a month):
+  111,000 in 2016, 127,500 in 2017, 138,000 in 2018, 149,000 in 2019.
+  Corporate tax revenue: 2.28 % of GDP in 2016, 2.04 % in 2017, 1.32 % in 2018,
+  1.25 % in 2019.
+- **Reading.** The panel cannot tell *θ* = 0 from *θ* = 1, its sign depends on
+  the subset, and cuts follow periods of slow wage growth. The Hungarian gap
+  in gross wages is real in size but measures the whole package. If workers
+  bore all of the corporate tax cut, it would account for 2.8 of the 13.3 log
+  points by 2019.
+
