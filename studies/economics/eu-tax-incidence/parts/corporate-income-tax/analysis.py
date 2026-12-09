@@ -402,6 +402,17 @@ def run_panel(
     events_e = list(range(window[0], window[1] + 1))
     last = window[1]
 
+    def share(code: str, ev: Event) -> float:
+        """Series ``code`` as a percentage of GDP in the year before the event."""
+        return 100 * ameco[code][ev.country][ev.year - 1] / ameco["gdp"][ev.country][ev.year - 1]
+
+    shares = [(share("cit_revenue", ev), share("compensation", ev)) for ev in pay_stack.events]
+    peer_counts = [
+        len(controls(ev, rates, outcomes["real_pay"], window, control_threshold))
+        for ev in pay_stack.events
+    ]
+    last_effects = [effects[last] for effects in pay_stack.effects]
+
     def statistic(indices: Sequence[int]) -> dict[str, float | None]:
         result: dict[str, float | None] = {}
         keys = [(pay_stack.events[i].country, pay_stack.events[i].year) for i in indices]
@@ -487,6 +498,14 @@ def run_panel(
         },
         "benchmark_per_point_b1": intervals["benchmark_per_point"].as_json(100, 4),
         "median_benchmark_b1_per_point": round(median_bench, 4),
+        "median_cit_revenue_share_gdp": round(statistics.median(s[0] for s in shares), 2),
+        "median_compensation_share_gdp": round(statistics.median(s[1] for s in shares), 2),
+        "controls_per_event": {
+            "min": min(peer_counts),
+            "median": statistics.median(peer_counts),
+            "max": max(peer_counts),
+        },
+        "effect_real_pay_last_sd": round(statistics.pstdev(last_effects), 2),
         "implied_theta": intervals["implied_theta"].as_json(1, 2),
         "minimum_detectable_per_point": round(2.8 * se, 3),
         "minimum_detectable_over_b05": round(2.8 * se / (0.5 * median_bench), 1),

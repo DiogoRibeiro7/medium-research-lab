@@ -1167,7 +1167,10 @@ countries:
   7 events left out are all of 2004 (Bulgaria, Czechia, Hungary, Latvia,
   Poland, Portugal, Slovakia): the control rule checks the rate in the year
   before the window, and the OECD series starts in 2000, so no country
-  qualifies. Controls per event: 2 to 13, median 4. 8 bundled with a change
+  qualifies. Controls per event: 2 to 13, median 4. Median corporate tax
+  revenue 2.72 % of GDP and compensation 45.31 % of GDP in the year before
+  the event. Effects on real pay at *e* = +2 have a standard deviation of
+  7.28 log points across events. 8 bundled with a change
   in employer contributions, 4 without contribution data (Bulgaria twice,
   Croatia, Romania).
 - **Benchmark.** *b*(1) per point of cut, weighted like the estimate: 0.243
