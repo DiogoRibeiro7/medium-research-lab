@@ -8,6 +8,26 @@
   "article_data": null,
   "outputs": [
     "events.csv",
-    "summary.json"
+    "summary.json",
+    "thresholds.csv",
+    "stopping.csv",
+    "figures/learning/medium.png",
+    "figures/learning/print.pdf",
+    "figures/learning/figure.json",
+    "figures/diminishing-returns/medium.png",
+    "figures/diminishing-returns/print.pdf",
+    "figures/diminishing-returns/figure.json",
+    "figures/log-survival/medium.png",
+    "figures/log-survival/print.pdf",
+    "figures/log-survival/figure.json",
+    "figures/heterogeneity/medium.png",
+    "figures/heterogeneity/print.pdf",
+    "figures/heterogeneity/figure.json",
+    "figures/survivorship-selection/medium.png",
+    "figures/survivorship-selection/print.pdf",
+    "figures/survivorship-selection/figure.json",
+    "figures/optimal-stopping/medium.png",
+    "figures/optimal-stopping/print.pdf",
+    "figures/optimal-stopping/figure.json"
   ]
 }
