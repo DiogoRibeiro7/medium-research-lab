@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "mathematics-of-persistence",
+  "domain": "mathematics",
+  "title": "Sequential success, learning and the limits of persistence",
+  "status": "planned",
+  "questions": [
+    "How do conditional success hazards determine the distribution of time to first success?",
+    "When does indefinite persistence fail to guarantee eventual success?",
+    "How do latent heterogeneity, learning and attempt costs affect sequential decisions?"
+  ]
+}
