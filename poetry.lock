@@ -179,7 +179,7 @@ tests = ["pytest", "pytest-cov", "pytest-xdist"]
 
 [[package]]
 name = "data-platform-access"
-version = "0.2.0"
+version = "0.3.0"
 description = "The data access SDK of the data platform: discovery, verified retrieval of pinned versions and a verified offline cache."
 optional = true
 python-versions = ">=3.11,<3.15"
@@ -191,7 +191,7 @@ develop = false
 [package.dependencies]
 data-platform-connectors = {git = "https://github.com/DiogoRibeiro7/data-platform-connectors.git", tag = "v0.2.0", extras = ["s3"]}
 data-platform-core = {git = "https://github.com/DiogoRibeiro7/data-platform-core.git", tag = "v0.2.0"}
-data-platform-lakehouse = {git = "https://github.com/DiogoRibeiro7/data-platform-lakehouse.git", tag = "v0.2.0"}
+data-platform-lakehouse = {git = "https://github.com/DiogoRibeiro7/data-platform-lakehouse.git", tag = "v0.3.0"}
 DataExcept = "1.2.0"
 pyarrow = ">=17.0.0"
 
@@ -205,8 +205,8 @@ polars = ["polars (>=1.0,<3.0)"]
 [package.source]
 type = "git"
 url = "https://github.com/DiogoRibeiro7/data-platform-access.git"
-reference = "v0.2.0"
-resolved_reference = "fee8b35888138109f1995573165d2ab6361b734b"
+reference = "v0.3.0"
+resolved_reference = "8e4cd99eb463f722e52be3a1a42aa999a38bc033"
 
 [[package]]
 name = "data-platform-connectors"
@@ -267,7 +267,7 @@ resolved_reference = "c10ae7174bfaf6cacd7b73abdcecbe30e2725576"
 
 [[package]]
 name = "data-platform-lakehouse"
-version = "0.2.0"
+version = "0.3.0"
 description = "Raw mirrors, Silver curation, the content-addressed Parquet archive and Iceberg tables for the data platform."
 optional = true
 python-versions = ">=3.11,<3.15"
@@ -289,8 +289,8 @@ pyarrow = ["pyarrow (>=17.0.0)"]
 [package.source]
 type = "git"
 url = "https://github.com/DiogoRibeiro7/data-platform-lakehouse.git"
-reference = "v0.2.0"
-resolved_reference = "5acef0ce2e748388dfaba737f2c41bae3823c069"
+reference = "v0.3.0"
+resolved_reference = "268caddba8e01b06124a5506d66053c356ec2871"
 
 [[package]]
 name = "dataexcept"
@@ -1539,4 +1539,4 @@ platform = ["data-platform-access"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.15"
-content-hash = "a20cf21cbb0bbc4bf83164b8a05259bf9befcbc08bab7cfc91849c2b11c97874"
+content-hash = "053a15ffe978c173c73344d7d03d46d2e89819c0e2df1916d3d9b8886de30d45"
