@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two strips of dots. Cells flagged with a break jump by more, with a median above one point; unflagged cells sit close to zero.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Change in the large-firm share of persons employed from 2017 to 2018 in each member state and industry, split by whether Eurostat flags a break in series for 2018 (most often the move to the enterprise as statistical unit). Horizontal lines are medians.",
+  "data_kind": "empirical",
+  "figure_id": "break-2018",
+  "schema_version": 1,
+  "source": "Eurostat (sbs_sc_ind_r2, sbs_sc_con_r2, sbs_sc_dt_r2, sbs_sc_1b_se_r2, sbs_sc_ovw, lfsa_esgan2, lfsa_egan2, demo_pjanbroad) and ECB structural financial indicators (SSI), retrieved 9 December 2026; analysis by Diogo Ribeiro.",
+  "title": "Part of the rise in concentration is a change in how firms are counted"
+}

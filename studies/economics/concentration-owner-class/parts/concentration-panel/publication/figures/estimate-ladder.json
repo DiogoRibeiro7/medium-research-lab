@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two coefficient plots. On owners per person the estimates are negative in the loose specifications and cross zero once industry trends are removed or the window stops in 2017. On owners as a share of jobs every estimate is negative and most intervals exclude zero.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Change in owners associated with a 10-point rise in the large-firm share, 95% intervals clustered by member state. Left: self-employed per 1,000 people aged 15 to 64. Right: self-employed as a percent of the section's employment. Filled: 2008 to 2019. Hollow: 2008 to 2017, before the 2018 change of statistical unit. Long differences compare 2008-2009 with 2018-2019 (2016-2017 for the hollow markers).",
+  "data_kind": "empirical",
+  "figure_id": "estimate-ladder",
+  "schema_version": 1,
+  "source": "Eurostat (sbs_sc_ind_r2, sbs_sc_con_r2, sbs_sc_dt_r2, sbs_sc_1b_se_r2, sbs_sc_ovw, lfsa_esgan2, lfsa_egan2, demo_pjanbroad) and ECB structural financial indicators (SSI), retrieved 9 December 2026; analysis by Diogo Ribeiro.",
+  "title": "Counted per person, the link shrinks as the comparison tightens"
+}

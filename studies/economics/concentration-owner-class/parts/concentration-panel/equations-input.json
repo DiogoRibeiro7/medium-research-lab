@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "equations": [
+    {
+      "name": "panel-model",
+      "tex": "d_{cst}=\\beta\\,L_{cst}+\\alpha_{cs}+\\delta_{ct}+\\gamma_{st}+\\varepsilon_{cst}",
+      "alt_text": "Owners per 1,000 people aged 15 to 64 in country c, industry s and year t equal beta times the large-firm share L, plus a fixed effect for each country-industry cell, a country-by-year effect, an industry-by-year effect and an error."
+    },
+    {
+      "name": "long-difference-instrument",
+      "tex": "\\Delta d_{cs}=\\beta\\,\\Delta L_{cs}+\\alpha_{c}+u_{cs},\\qquad Z_{cs}=\\frac{1}{N_s-1}\\sum_{c'\\neq c}\\Delta L_{c's}",
+      "alt_text": "The change in owners per 1,000 in a country and industry equals beta times the change in the large-firm share plus a country effect and an error. The instrument Z is the average change in the large-firm share of the same industry in the other member states."
+    },
+    {
+      "name": "denominator",
+      "tex": "s_{cst}=100\\,\\frac{O_{cst}}{E_{cst}}=100\\,\\frac{d_{cst}}{e_{cst}}",
+      "alt_text": "The owners' share of jobs, s, is one hundred times owners O divided by employment E, which is the same as owners per 1,000 people, d, divided by jobs per 1,000 people, e."
+    }
+  ]
+}

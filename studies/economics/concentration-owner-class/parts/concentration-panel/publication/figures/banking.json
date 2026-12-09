@@ -1,0 +1,29 @@
+{
+  "alt_text": "Scatter of 26 member states sloping down. Greece, Cyprus, Spain and Italy sit far right with owners falling; most others cluster near no change in concentration with owners rising.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Member states, 2008 to 2019. Horizontal: change in the share of the five largest credit institutions in total assets (CR5, points). Vertical: change in self-employed persons outside agriculture, forestry and fishing per 1,000 people aged 15 to 64. Red: member states that went through a sovereign or banking crisis programme or bank restructuring after 2008 (EL, CY, ES, IT, PT, IE).",
+  "data_kind": "empirical",
+  "figure_id": "banking",
+  "schema_version": 1,
+  "source": "Eurostat (sbs_sc_ind_r2, sbs_sc_con_r2, sbs_sc_dt_r2, sbs_sc_1b_se_r2, sbs_sc_ovw, lfsa_esgan2, lfsa_egan2, demo_pjanbroad) and ECB structural financial indicators (SSI), retrieved 9 December 2026; analysis by Diogo Ribeiro.",
+  "title": "Banking concentrated most where the euro crisis hit, and owners fell there"
+}

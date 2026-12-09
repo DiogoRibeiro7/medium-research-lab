@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "concentration-owner-class",
+  "domain": "economics",
+  "title": "Market concentration and the owners of their own work in EU industries",
+  "status": "active",
+  "questions": [
+    "Between 2008 and 2019, did the number of people who own their own work fall more in the EU country-industry cells where firms with 250 or more persons employed took a larger share of employment, and does the answer survive fixed effects, long differences, a leave-one-out shift-share instrument, lead placebos, a change of denominator and a replication on the post-2021 statistics?"
+  ]
+}
