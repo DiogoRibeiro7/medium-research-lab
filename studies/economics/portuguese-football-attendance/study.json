@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "portuguese-football-attendance",
+  "domain": "economics",
+  "title": "Portuguese football attendance and the Big Three",
+  "status": "active",
+  "questions": [
+    "How does attendance at the same host club compare when Benfica, Porto and Sporting visit?",
+    "How much additional attendance is associated with each visitor relative to the same host-season's other league fixtures?",
+    "How sensitive are the descriptive comparisons to pandemic restrictions and missing observations?"
+  ]
+}

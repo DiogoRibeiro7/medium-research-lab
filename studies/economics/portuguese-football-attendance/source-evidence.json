@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "registry_commit": "7117f127259301faa40f461d4d09bccec7ef22b3",
+  "registry_record": "external/transfermarkt-games-2026-07-06/metadata.yaml",
+  "coverage_run": "https://github.com/DiogoRibeiro7/data/actions/runs/48414667439",
+  "coverage_artifact": "https://github.com/DiogoRibeiro7/data/actions/runs/48414667439/artifacts/16339348689",
+  "source_sha256": "142561989017d379bcf9e72bad0b87e0996bae0e7b710ebb3def9255f464c741",
+  "source_bytes": 4995595,
+  "competition_id": "PO1",
+  "total_matches": 3060,
+  "complete_schedule": true,
+  "seasons": [
+    {
+      "season_start": 2016,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 0,
+      "zero_attendance": 0,
+      "positive_attendance": 306,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2017,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 0,
+      "zero_attendance": 0,
+      "positive_attendance": 306,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2018,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 0,
+      "zero_attendance": 0,
+      "positive_attendance": 306,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2019,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 90,
+      "zero_attendance": 0,
+      "positive_attendance": 216,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2020,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 301,
+      "zero_attendance": 0,
+      "positive_attendance": 5,
+      "missing_stadium": 3,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2021,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 1,
+      "zero_attendance": 0,
+      "positive_attendance": 305,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2022,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 0,
+      "zero_attendance": 0,
+      "positive_attendance": 306,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2023,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 0,
+      "zero_attendance": 0,
+      "positive_attendance": 306,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2024,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 1,
+      "zero_attendance": 0,
+      "positive_attendance": 305,
+      "missing_stadium": 0,
+      "missing_date": 0
+    },
+    {
+      "season_start": 2025,
+      "matches": 306,
+      "clubs": 18,
+      "complete_round_robin": true,
+      "missing_attendance": 0,
+      "zero_attendance": 0,
+      "positive_attendance": 306,
+      "missing_stadium": 0,
+      "missing_date": 0
+    }
+  ]
+}
