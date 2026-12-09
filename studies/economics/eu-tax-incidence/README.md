@@ -180,9 +180,11 @@ precision. The result describes these two reforms, not payroll taxes in general.
       poetry run medium-research reproduce --spec studies/economics/eu-tax-incidence/parts/payroll-contribution-shift/run.json \
         --destination ../payroll-contribution-shift-replay --expected ../payroll-contribution-shift-run/manifest.json --timeout 300
 
-  The run and the replay produced the same manifest (SHA-256
+  At source commit `f914a750ef1cdc4f998a1085ab1e6bb5fee8e66a`, the run and the
+  replay produced the same manifest (SHA-256
   `d36b522169ab9ae4780ff09224477311942acf8849c7c2cf0fd672733c1377fa`, Python
-  3.13.18), with verified offline retrieval of all three tables. Every CSV and
+  3.13.18), with verified offline retrieval of all three tables. A run from a
+  later commit records that commit instead, so its manifest hash differs. Every CSV and
   figure is byte-identical to the provisional run on the registry files, and
   `estimates.json` differs only in its provenance keys. The numbers below are
   therefore unchanged, and now runner evidence. The cache was filled from a
