@@ -1,0 +1,29 @@
+{
+  "alt_text": "Arrows for about twenty member states. Most point right, towards a larger chain share, and many point down, towards fewer small retailers per person.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.224409448818898,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Retail trade (NACE G47) by member state, 2008 (start of arrow) to 2019 (head). Horizontal: share of persons employed in enterprises with 250 or more persons employed. Vertical: enterprises with 0 to 9 persons employed per 1,000 people aged 15 to 64. Slovakia is left out because its micro-enterprise count jumps sevenfold, a register change. Member states without both years are left out.",
+  "data_kind": "empirical",
+  "figure_id": "retail",
+  "schema_version": 1,
+  "source": "Eurostat (sbs_sc_ind_r2, sbs_sc_con_r2, sbs_sc_dt_r2, sbs_sc_1b_se_r2, sbs_sc_ovw, lfsa_esgan2, lfsa_egan2, demo_pjanbroad) and ECB structural financial indicators (SSI), retrieved 9 December 2026; analysis by Diogo Ribeiro.",
+  "title": "Retail: big chains gained and small shops thinned out"
+}

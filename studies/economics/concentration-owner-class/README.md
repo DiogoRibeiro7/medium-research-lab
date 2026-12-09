@@ -2,7 +2,26 @@
 
 Status: active. Design recorded before the business statistics were acquired.
 One article that tests a conjecture of the author's. The conjecture is stated
-as a conjecture, and the conclusion is drawn from what the tests show.
+as a conjecture, and the conclusion is drawn from what the tests show. The
+analysis has a provisional run outside the runner, see
+[the part README](parts/concentration-panel/README.md).
+
+Notes added after acquisition and the first run, labelled as such in the
+outputs:
+
+- Eurostat flags a break in series in 2018 for most member states' business
+  statistics, mainly the move to the enterprise as statistical unit. The
+  large-firm share jumps from 2017 to 2018 where the flag is set. Three checks
+  were added: the 2017-to-2018 jump in flagged and unflagged cells, every
+  fixed-effects specification on 2008 to 2017, and long differences and the
+  instrument on 2008-2009 to 2016-2017.
+- A regression with employment in the cell as a control, to show what the
+  accounting link between large-firm jobs and owners does to the estimate.
+- Retail alone, because the conjecture names it: the retail division (G47)
+  for small enterprises and the trade section for owners, with country and
+  year effects.
+- The banking correlation without Greece and Cyprus, the two points that
+  drive it.
 
 ## Starting point
 

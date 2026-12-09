@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three estimates. The one for the large-firm share two years later is the most negative; the current and two-years-earlier estimates are close to zero. All intervals cross zero.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "One regression of self-employed per 1,000 people aged 15 to 64 on the large-firm share two years later, in the same year and two years earlier, with cell and country x year effects, 2008 to 2019. Change per 10 points, 95% intervals clustered by member state.",
+  "data_kind": "empirical",
+  "figure_id": "timing",
+  "schema_version": 1,
+  "source": "Eurostat (sbs_sc_ind_r2, sbs_sc_con_r2, sbs_sc_dt_r2, sbs_sc_1b_se_r2, sbs_sc_ovw, lfsa_esgan2, lfsa_egan2, demo_pjanbroad) and ECB structural financial indicators (SSI), retrieved 9 December 2026; analysis by Diogo Ribeiro.",
+  "title": "No sign that owners decline after large firms gain"
+}

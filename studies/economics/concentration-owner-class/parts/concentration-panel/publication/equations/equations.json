@@ -1,0 +1,32 @@
+{
+  "dpi": 300,
+  "equations": [
+    {
+      "alt_text": "Owners per 1,000 people aged 15 to 64 in country c, industry s and year t equal beta times the large-firm share L, plus a fixed effect for each country-industry cell, a country-by-year effect, an industry-by-year effect and an error.",
+      "name": "panel-model",
+      "path": "panel-model.png",
+      "sha256": "6d24518f8bac281e29a24bda6f3677ec1c85431721d562d8450cdd8430bf1adf",
+      "size_bytes": 11293,
+      "tex": "d_{cst}=\\beta\\,L_{cst}+\\alpha_{cs}+\\delta_{ct}+\\gamma_{st}+\\varepsilon_{cst}"
+    },
+    {
+      "alt_text": "The change in owners per 1,000 in a country and industry equals beta times the change in the large-firm share plus a country effect and an error. The instrument Z is the average change in the large-firm share of the same industry in the other member states.",
+      "name": "long-difference-instrument",
+      "path": "long-difference-instrument.png",
+      "sha256": "57c5a5c19a33c43a1f647b60de4b37cc768a2e21e4bd30cb267afa1ea718b49e",
+      "size_bytes": 17418,
+      "tex": "\\Delta d_{cs}=\\beta\\,\\Delta L_{cs}+\\alpha_{c}+u_{cs},\\qquad Z_{cs}=\\frac{1}{N_s-1}\\sum_{c'\\neq c}\\Delta L_{c's}"
+    },
+    {
+      "alt_text": "The owners' share of jobs, s, is one hundred times owners O divided by employment E, which is the same as owners per 1,000 people, d, divided by jobs per 1,000 people, e.",
+      "name": "denominator",
+      "path": "denominator.png",
+      "sha256": "3445e24bec22f27886f5d6d38aabd81128a86d95fe5ab52067391a64f3708f94",
+      "size_bytes": 13228,
+      "tex": "s_{cst}=100\\,\\frac{O_{cst}}{E_{cst}}=100\\,\\frac{d_{cst}}{e_{cst}}"
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": "bc6023ae374f0625ae6679460deafde59bb9690ce0266bc23deab5ffc9500876",
+  "width_px": 1600
+}
