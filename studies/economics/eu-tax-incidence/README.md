@@ -1,8 +1,8 @@
 # Who pays a tax: statutory and economic incidence measured in EU data
 
-Status: active. Part 1 has runner evidence on curated platform inputs. Parts 2
-to 6 have provisional results from analyses run outside the runner, waiting for
-their own contracts (see each part's status).
+Status: active. Parts 1, 2 and 4 have runner evidence on curated platform
+inputs. Parts 3, 5 and 6 have provisional results from analyses run outside the
+runner, waiting for their own contracts (see each part's status).
 
 ## Programme
 
@@ -15,9 +15,9 @@ inside each part rather than in a separate study.
 | Part | Tax | Case | Planned method | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Runner evidence |
-| 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
+| 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Runner evidence |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
-| 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Provisional results |
+| 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Runner evidence |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Provisional results |
 | 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Provisional results |
 
@@ -347,14 +347,31 @@ happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
 
 - Canonical inputs: registry dataset `eurostat-hicp-constant-tax-2026-12-08`
   (seven Eurostat JSON-stat responses retrieved 2026-12-08, pinned by SHA-256 in
-  `parts/vat-pass-through/config.json`). As for Part 1, there is no `run.json`
-  until the data platform curates the files; outputs are provisional:
+  `parts/vat-pass-through/config.json`).
+- Platform inputs: `eu-tax-incidence.prc_hicp_midx`, `eu-tax-incidence.prc_hicp_cind`
+  and `eu-tax-incidence.prc_hicp_inw` (catalogue
+  `f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2`). The first
+  two append the three registry files of each index in file order. The contract
+  `parts/vat-pass-through/article-data.json` pins them with the columns used.
+- Runner evidence: `parts/vat-pass-through/run.json` (platform mode, seed 20261208,
+  15 declared outputs). With the tables in the shared cache:
+
+      poetry run medium-research run --spec studies/economics/eu-tax-incidence/parts/vat-pass-through/run.json \
+        --destination ../vat-pass-through-run --timeout 300
+      poetry run medium-research reproduce --spec studies/economics/eu-tax-incidence/parts/vat-pass-through/run.json \
+        --destination ../vat-pass-through-replay --expected ../vat-pass-through-run/manifest.json --timeout 300
+
+  At source commit `e1e1a20de7a255cb5b64c3570e2d731620ebb1bd`, the run and the
+  replay produced the same manifest (SHA-256 `393f6d36d4c000fde7ad2a4ae621e86d668ea5ecc57807a191eda383a2cf21d6`, Python 3.13.18), with
+  verified offline retrieval of all three tables. Every CSV and figure is
+  byte-identical to the provisional run on the registry files, and
+  `estimates.json` differs only in its provenance keys, so the numbers below are
+  unchanged. The cache was filled as for Part 1.
+- The registry mode remains for checks against the raw snapshot:
 
       poetry run python studies/economics/eu-tax-incidence/parts/vat-pass-through/analysis.py \
         --config studies/economics/eu-tax-incidence/parts/vat-pass-through/config.json \
-        --registry-root ../data --output-dir ../vat-pass-through-run
-
-  Two runs produced byte-identical outputs (bootstrap seed 20261208).
+        --registry-root ../data --output-dir ../vat-pass-through-check
 
 ### Deviations from the recorded design
 
@@ -382,7 +399,7 @@ happened in the EU from 2003 to 2025, which differ from a hypothetical reform.
    example (`example_event`, Estonia, bread and cereals, January 2024). These are
    descriptive and post-hoc. Earlier outputs are unchanged byte for byte.
 
-### Provisional results (not runner evidence)
+### Results (runner evidence)
 
 - **Sample.** 852 events (663 increases, 189 decreases) in 144 reform episodes in
   26 member states, median 16 controls, mean absolute shock 3.1 log points.
@@ -722,16 +739,34 @@ The HICP-CT assumes full and immediate pass-through item by item.
 - Canonical inputs: the Part 2 registry dataset `eurostat-hicp-constant-tax-2026-12-08`,
   pinned by the same SHA-256 values in `parts/soft-drink-taxes/config.json`. The
   data loading and the event estimator are imported from the Part 2 analysis, not
-  copied. No `run.json` yet, so outputs are provisional:
+  copied.
+- Platform inputs: `eu-tax-incidence.prc_hicp_midx`, `eu-tax-incidence.prc_hicp_cind`
+  and `eu-tax-incidence.prc_hicp_inw` (catalogue
+  `f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2`). The first
+  two append the three registry files of each index in file order. The contract
+  `parts/soft-drink-taxes/article-data.json` pins them with the columns used.
+- Runner evidence: `parts/soft-drink-taxes/run.json` (platform mode, seed 20261208,
+  9 declared outputs). With the tables in the shared cache:
+
+      poetry run medium-research run --spec studies/economics/eu-tax-incidence/parts/soft-drink-taxes/run.json \
+        --destination ../soft-drink-taxes-run --timeout 300
+      poetry run medium-research reproduce --spec studies/economics/eu-tax-incidence/parts/soft-drink-taxes/run.json \
+        --destination ../soft-drink-taxes-replay --expected ../soft-drink-taxes-run/manifest.json --timeout 300
+
+  At source commit `e1e1a20de7a255cb5b64c3570e2d731620ebb1bd`, the run and the
+  replay produced the same manifest (SHA-256 `69834a7735bb808ad54b054c3466b0166ccc1b89bd1195e60a5b518ef35fda26`, Python 3.13.18), with
+  verified offline retrieval of all three tables. Every CSV and figure is
+  byte-identical to the provisional run on the registry files, and
+  `estimates.json` differs only in its provenance keys, so the numbers below are
+  unchanged. The cache was filled as for Part 1.
+- The registry mode remains for checks against the raw snapshot:
 
       poetry run python studies/economics/eu-tax-incidence/parts/soft-drink-taxes/analysis.py \
         --config studies/economics/eu-tax-incidence/parts/soft-drink-taxes/config.json \
-        --registry-root ../data --output-dir ../soft-drink-taxes-run
-
-  Two runs produced byte-identical outputs (bootstrap seed 20261208).
+        --registry-root ../data --output-dir ../soft-drink-taxes-check
 - No deviations from the recorded design.
 
-### Provisional results (not runner evidence)
+### Results (runner evidence)
 
 - **Benchmark.** Cumulative constant-tax shock in 2021: Poland 9.44 log points,
   Spain 7.04. CP0122 weight in the 2020 HICP: Poland 13.1 ‰, Spain 9.1 ‰.
