@@ -37,6 +37,8 @@ class StoppingPolicy:
     Index zero denotes the first attempt, not the state after it.
     Values include the terminal zero at index N; continuation values and
     actions have length N. A true action means pay the cost and attempt.
+    The attempt limit is the shortest optimal planned cutoff, accounting for
+    certain success and ties. It is not the expected attempt count.
     States after certain success may be unreachable. They still have
     well-defined hypothetical values given the specified hazard sequence.
     """
@@ -44,23 +46,13 @@ class StoppingPolicy:
     values: tuple[float, ...]
     continuation_values: tuple[float, ...]
     continue_policy: tuple[bool, ...]
+    attempt_limit: int
 
     @property
     def initial_value(self) -> float:
         """Return the optimal expected incremental utility before any attempt."""
         return self.values[0]
 
-    @property
-    def attempt_limit(self) -> int:
-        """Return the first stopping boundary along the all-failure path.
-
-        Actual attempts also end at the first success. The boundary is a
-        maximum planned count, not the expected number of attempts.
-        """
-        return next(
-            (index for index, action in enumerate(self.continue_policy) if not action),
-            len(self.continue_policy),
-        )
 
 
 def optimal_stopping(
@@ -92,7 +84,17 @@ def optimal_stopping(
         policy[index] = value > 0
         values[index] = max(0.0, value)
 
-    return StoppingPolicy(tuple(values), tuple(continuation), tuple(policy))
+    # A certain success makes later states unreachable. Choose the shortest
+    # optimal fixed cutoff, with ties resolved in favor of stopping.
+    limit = 0
+    for hazard, action in zip(probabilities, policy, strict=True):
+        if not action:
+            break
+        limit += 1
+        if hazard == 1:
+            break
+
+    return StoppingPolicy(tuple(values), tuple(continuation), tuple(policy), limit)
 
 
 def fixed_horizon_values(
