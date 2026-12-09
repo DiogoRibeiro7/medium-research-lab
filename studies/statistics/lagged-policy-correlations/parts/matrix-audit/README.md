@@ -73,7 +73,10 @@ and the CSV are identical to the provisional run, and the figures are identical
 pixel for pixel. Only the provenance block of `estimates.json` changed: it now
 records the contract and the five table pins instead of the raw file digests.
 
-The pins in `article-data.json` are the platform's preview identities for the
-`eu-fiscal-cycle` job (catalogue `c6ba6c2c…`). Confirm them against hosted search
-once the control plane has published the job. If hosted identities differ, the
-contract changes and the run is repeated.
+The pins in `article-data.json` are the published identities. The control plane published
+the `eu-fiscal-cycle` job on 9 December 2026 (run 48376430245, push of its PR 43 at
+`aec16ab`). The hosted curation manifest
+`3010d043d932298fdb725924c996a3cd02904c0607519d3c7bc26360efa30368` and all five Parquet
+SHA-256 values, with their row counts, equal the pins, and the publish step accepts a
+catalogue only when it equals the preview `c6ba6c2c…` that the same engine gives for these
+inputs. The run and replay above therefore read the published bytes.
