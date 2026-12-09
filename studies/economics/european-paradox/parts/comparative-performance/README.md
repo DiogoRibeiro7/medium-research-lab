@@ -1,7 +1,9 @@
 # Part 1 — Is Europe really falling behind?
 
-Status: prospective measurement design. Registry metadata reviewed on
-8 December 2026; no empirical analysis yet.
+Status: design recorded; partial input availability verified on 9 December
+2026. See [data readiness](data-readiness.md) for exact reusable archive
+identities, missing indicators and a reader-compatibility blocker.
+No empirical analysis or complete runner input contract yet.
 
 ## Questions
 
