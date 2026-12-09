@@ -27,3 +27,35 @@ Implement typed functions, probability bounds and parameter validation; handle z
 Use the repository's locked environment, shared runner and evidence contracts. Record the run specification, code commit, seed, scenario definitions, attempted/completed/censored counts and output fingerprints. Produce analytical tables, simulation comparisons, cumulative-success and log-survival figures, mixture hazard curves and an optimal-stopping policy illustration. Verify the run and replay before staging publication artifacts.
 
 No external datasets, registry changes, provider access, or dataset pins are required for this mathematical study. Synthetic scenarios are not real-world estimates; assumptions about costs, feedback, ability and future opportunities must remain explicit. Survivorship selection can be illustrated through simulation but does not establish a causal claim about entrepreneurship or individual outcomes.
+
+## Run the synthetic experiment
+
+The configuration uses ten scenarios, seven horizons and 100,000 independent
+trajectories per scenario. The beta priors have the same mean (1%) and
+concentrations 10, 100 and 1,000. For beta mixtures, geometric inversion
+samples the first-success time conditional on one latent propensity per
+trajectory; this is distributionally equivalent to repeated independent
+uniform draws conditional on that propensity. Each scenario has its own
+deterministic random stream derived from the recorded seed.
+
+From a clean checkout in the locked environment:
+
+```bash
+poetry run pytest -q tests/test_persistence_simulation.py
+poetry run medium-research run --spec studies/mathematics/mathematics-of-persistence/run.json --destination ../persistence-run
+poetry run medium-research reproduce --spec studies/mathematics/mathematics-of-persistence/run.json --destination ../persistence-replay --expected ../persistence-run/manifest.json
+```
+
+The runner records the source commit, configuration and output hashes.
+`events.csv` contains first-success counts and a separate censoring row at
+the maximum horizon for each scenario, with latent propensity sums for
+mixtures. `summary.json` contains analytical and simulated probabilities,
+pointwise Wilson intervals, plug-in Monte Carlo standard errors, restricted
+mean waiting times and the selected versus unselected population's latent
+propensities. The full sample and successful subset must not be conflated.
+A zero plug-in standard error at a boundary does not imply zero uncertainty;
+the Wilson interval is retained. The intervals are pointwise, not simultaneous.
+
+Small offline tests exercise deterministic simulation, output reconstruction
+and runner replay. A full-size run and independent replay remain necessary
+before using these numbers as publication evidence.

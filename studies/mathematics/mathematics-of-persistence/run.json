@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "study_id": "mathematics-of-persistence",
+  "analysis_id": "mathematics-of-persistence",
+  "data_mode": "synthetic",
+  "seed": 20261209,
+  "configuration": "config.json",
+  "article_data": null,
+  "outputs": [
+    "events.csv",
+    "summary.json"
+  ]
+}
