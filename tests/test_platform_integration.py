@@ -39,9 +39,11 @@ def canonical(document: object) -> bytes:
     return (json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
 
-@pytest.fixture
-def cached_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> CachedFixture:
-    """Build a real two-row Parquet file and a v2 catalogue in an isolated cache."""
+@pytest.fixture(params=["csv", "xlsx-flat"])
+def cached_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest
+) -> CachedFixture:
+    """Build a real Parquet file with either supported source-format identity."""
     if find_spec("data_platform_access") is None:
         pytest.skip("Install the platform extra to exercise the actual SDK")
     # A broken installation must fail, not become a skipped integration test.
@@ -57,7 +59,10 @@ def cached_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> CachedFixt
     monkeypatch.setattr(socket, "create_connection", refuse_network)
     monkeypatch.setattr(socket, "getaddrinfo", refuse_network)
 
+    source_format = str(request.param)
+    # Only the archive reader runs here; source bytes are synthetic provenance.
     raw = b"year,value\n2020,1.5\n2021,2.5\n"
+    source_filename = "observations.csv" if source_format == "csv" else "observations.xlsx"
     table = arrow.Table.from_pydict(
         {"year": [2020, 2021], "value": [1.5, 2.5]},
         schema=arrow.schema([
@@ -88,7 +93,7 @@ def cached_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> CachedFixt
             "dataset_id": DATASET,
             "layer": "silver",
             "model_version": 1,
-            "format": "csv",
+            "format": source_format,
             "columns": [
                 {"name": "year", "type": "BIGINT", "nullable": False},
                 {"name": "value", "type": "DOUBLE", "nullable": True},
@@ -97,7 +102,7 @@ def cached_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> CachedFixt
             "rows": 2,
             "sources": [{
                 "dataset_id": "fixture",
-                "path": "datasets/fixture/raw/observations.csv",
+                "path": f"datasets/fixture/raw/{source_filename}",
                 "sha256": digest(raw),
                 "size_bytes": len(raw),
             }],

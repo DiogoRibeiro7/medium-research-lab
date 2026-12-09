@@ -1,7 +1,7 @@
 # Offline research inputs
 
 The research lab consumes existing article-data-v1 contracts through the
-released [data-platform-access v0.2.0](https://github.com/DiogoRibeiro7/data-platform-access/tree/v0.2.0)
+released [data-platform-access v0.3.0](https://github.com/DiogoRibeiro7/data-platform-access/tree/v0.3.0)
 SDK. The SDK remains responsible for validating contracts, resolving exact pins,
 verifying bytes and locating the shared cache. The research lab does not
 implement another data catalogue, downloader or storage connector.
@@ -35,11 +35,19 @@ The adapter returns the SDK's report and retrieval metadata unchanged.
 Keep machine-specific paths and any private data local. A later evidence
 contract will define which provenance fields can be published.
 
+The v0.3.0 access/lakehouse pair accepts curated catalogues from flat XLSX
+sources, including the historical GDP and population table. The other locked
+packages and optional group membership are retained. The upgraded Git pins
+match the platform's resolved package metadata; production-cache retrieval
+still requires an actual verified archive read.
+
 ## Verification and release gates
 
 The standard unit tests use an injected client and synthetic responses.
 The optional integration suite builds an isolated, two-row Parquet file and
-a compatible v2 catalogue with actual artifact and catalogue SHA-256 identities.
+compatible v2 catalogues with CSV and XLSX-flat source-format identities and
+actual artifact and catalogue SHA-256 identities. The XLSX test exercises
+catalogue reading, not workbook ingestion.
 Source lineage in this fixture is synthetic, not an accepted registry vintage.
 It exercises the installed SDK, including cache resolution, column selection,
 missing and corrupt files, disagreement between pins and catalogue, and a
