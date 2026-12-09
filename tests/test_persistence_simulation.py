@@ -136,6 +136,7 @@ def test_invalid_config(
 
 def test_runner_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Verify a small complete experiment through the standard evidence runner."""
+    pytest.importorskip("matplotlib.figure")
     from medium_research.runner import run_experiment
 
     root = STUDY.parents[2]
@@ -150,6 +151,9 @@ def test_runner_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         encoding="utf-8",
     )
     monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "1")
+    monkeypatch.setenv("PYTHONPATH", str(checkout / "src"))
+    monkeypatch.setenv("MPLBACKEND", "Agg")
+    monkeypatch.setenv("MPLCONFIGDIR", str(tmp_path / "mpl-cache"))
     for command in (
         ["init", "-q"],
         ["add", "."],
@@ -162,6 +166,7 @@ def test_runner_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     evidence = run_experiment(checkout, spec, first)
     assert run_experiment(checkout, spec, replay, expected=evidence) == evidence
     assert evidence["retrieval"] is None
-    for name in ("events.csv", "summary.json"):
+    declared = json.loads((checkout / spec).read_text(encoding="utf-8"))["outputs"]
+    for name in declared:
         assert (first / relative / name).read_bytes() == (replay / relative / name).read_bytes()
     assert (first / "manifest.json").read_bytes() == (replay / "manifest.json").read_bytes()
