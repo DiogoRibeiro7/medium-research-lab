@@ -973,7 +973,7 @@ estimates belong to the delivery of 12 October 2026.
   cohort: +21.7 in March, −39.4 in April, +15.6 in May. May minus June: +22.0 in
   April, −43.1 in May, +18.7 in June.
 - **Net and volume.** Sum over *e* = −2 to +2 of the proportional change: +9.3
-  % of one month's sales (2.4 to 16.1), about 6,200 deeds (2,300 to 9,900);
+  % of one month's sales (2.4 to 16.1), about 6,200 deeds (2,300 to 9,900),
   with never-treated controls only +12.1 % (−1.4 to 25.2). Mean change over *e*
   = +3 to +12: −0.2 log points (−2.4 to 2.3).
 - **Placebo (2024).** −1.8 log points in the month before the false date (−5.5
