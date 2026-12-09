@@ -1,0 +1,200 @@
+{
+  "entrypoint": {
+    "path": "studies/economics/concentration-owner-class/parts/concentration-panel/analysis.py",
+    "sha256": "79ff077dedced750f8318ece8125836eb429fe978ff29863013d62c080967e42",
+    "size_bytes": 62209
+  },
+  "evidence": {
+    "analysis_id": "concentration-panel",
+    "article_data": {
+      "path": "studies/economics/concentration-owner-class/parts/concentration-panel/article-data.json",
+      "sha256": "2a2c0c73c3cff5e91de3bc06a30fc1438827303ae0920c0523663d4c7b391bd0",
+      "size_bytes": 3888
+    },
+    "code_commit": "bbb399c21b087c1b847130ba5003a28d83b9f2cd",
+    "configuration": {
+      "path": "studies/economics/concentration-owner-class/parts/concentration-panel/config.json",
+      "sha256": "5181bc6cbfd15305a8753117934a97ac19161203adc4e98792e86389853da187",
+      "size_bytes": 1247
+    },
+    "data_mode": "platform",
+    "dependency_lock": {
+      "path": "poetry.lock",
+      "sha256": "3f496bed4672cd37f290de13a18e83fb4e2113b7400e19af0665899d0d042998",
+      "size_bytes": 155680
+    },
+    "outputs": [
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/banking/figure.json",
+        "sha256": "8f5f83dbc5012df0979451e8252790883cf034db86f123e6b78bb1908aabda20",
+        "size_bytes": 1430
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/banking/medium.png",
+        "sha256": "20a8b59fe63646f7a04611dd763ead76dd179b0a6394f9b16d248e26cc1405bc",
+        "size_bytes": 80689
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/banking/print.pdf",
+        "sha256": "ca65244502442b34227456a67a64b8fd7cf92a50920b0240e79c7907c9867ed9",
+        "size_bytes": 28042
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/break-2018/figure.json",
+        "sha256": "6b0043b371e0dc22a9396957f69c46f9955ed9fbb6ee700a0181ef531b8475bd",
+        "size_bytes": 1245
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/break-2018/medium.png",
+        "sha256": "7acb44ee767a247845351c11e91e4b91375a84407fad53c96c31ae994abe5fb9",
+        "size_bytes": 89518
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/break-2018/print.pdf",
+        "sha256": "359dc2e608df67104064189b6d45a311801483cb7bcbc4f9b1b3620d29c0737b",
+        "size_bytes": 24111
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/estimate-ladder/figure.json",
+        "sha256": "1a4c4327c98f7e6f82f10a60f1e03b479f1cc0d62d9c7181ad90e1fc109a4e08",
+        "size_bytes": 1531
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/estimate-ladder/medium.png",
+        "sha256": "5ed6d03c1b7fdd3b18cf4d7e7cd11af53a82400b69db2304ee60336a722afc75",
+        "size_bytes": 69146
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/estimate-ladder/print.pdf",
+        "sha256": "3736d236175fd07105ec5e317ecb926fd50a0e8d25ddfca5e4a88d2fc31bb1ea",
+        "size_bytes": 25517
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/industry-changes/figure.json",
+        "sha256": "3b96900b7b549996734b9fe800ec423a9e0ba3c4d6a5a61ced0e1a60c50ffcf8",
+        "size_bytes": 1526
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/industry-changes/medium.png",
+        "sha256": "56a54a18913314c46951fd14d1b7775b542640e69e869b1d9f689e7ecdf0a0a3",
+        "size_bytes": 82189
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/industry-changes/print.pdf",
+        "sha256": "979fd24ee316fe2d8bef1c5d97d7d98a53e1761993a41b97da15ec142c002232",
+        "size_bytes": 24482
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/retail/figure.json",
+        "sha256": "6f1e1b4b3bea476affd7b7f6afde25b45890c1c97df04019f163fbdf29ddf773",
+        "size_bytes": 1381
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/retail/medium.png",
+        "sha256": "2a1541d19cb75553651e9da8e6c04fa577730afa7e1a3c9016a48dc2e3e675d2",
+        "size_bytes": 124347
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/retail/print.pdf",
+        "sha256": "28f92ce709e157c0dfc9fc4fcc327f1c1bff4450dceadc503546391b9477598b",
+        "size_bytes": 27526
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/timing/figure.json",
+        "sha256": "332a15b4df9e8f9436663d0cd14028c30f14053f52aaeffb3c7d6dfb5368d55e",
+        "size_bytes": 1276
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/timing/medium.png",
+        "sha256": "89771a2213fc7c24d272fec0b843a93484836ba73e87c8c753fd5df2798f5659",
+        "size_bytes": 51394
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/figures/timing/print.pdf",
+        "sha256": "f2b47347b731a13dd9943bc52e9a0b27b17ab2b845d94027a80688e698d89be1",
+        "size_bytes": 19159
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/results/estimates.json",
+        "sha256": "1d37193db13eda30709405ff8fb32e144a034d35dc263f27c2e7903c281fb414",
+        "size_bytes": 78172
+      },
+      {
+        "path": "studies/economics/concentration-owner-class/parts/concentration-panel/results/long_difference_cells.csv",
+        "sha256": "40c4a63bfea4f81359a3242cf885e0ea43276f7b9702f7a62f4bb3fc74b73556",
+        "size_bytes": 19082
+      }
+    ],
+    "schema_version": 1,
+    "seed": 20261209,
+    "specification": {
+      "path": "studies/economics/concentration-owner-class/parts/concentration-panel/run.json",
+      "sha256": "b607a09328f23a2087d138c76c66efd8ef4ddff9fade027add321c342a76ba08",
+      "size_bytes": 985
+    },
+    "study": {
+      "path": "studies/economics/concentration-owner-class/study.json",
+      "sha256": "af1387c634a238a68a9779590583a2cd1d2ee3b5c3793002e4e4d9524269ab69",
+      "size_bytes": 605
+    },
+    "study_id": "concentration-owner-class"
+  },
+  "python_version": "3.13.18",
+  "retrieval": [
+    {
+      "artifact_sha256": "3d7bd60ef7e580444711b99bb9d49e39d1229639683d0c986600e7573517d02e",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_ind_r2",
+      "size_bytes": 506135
+    },
+    {
+      "artifact_sha256": "58db1b0650ed688c3086e3ebc77276d25f015188f476956e3ef08004821ad94e",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_con_r2",
+      "size_bytes": 77423
+    },
+    {
+      "artifact_sha256": "5498c8aa2609892becb3565312f71930661098e841051694684872afcd1479c3",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_dt_r2",
+      "size_bytes": 94323
+    },
+    {
+      "artifact_sha256": "0f0bfc4b446589a20431c91ddaf651c9f1cc76a3bacd88046a18cd817ef7df0f",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_1b_se_r2",
+      "size_bytes": 633439
+    },
+    {
+      "artifact_sha256": "f5df4b186a709c0439696eab1e7c63cba2e54052758d2a4ff562069ec29ad7c3",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.sbs_sc_ovw",
+      "size_bytes": 563379
+    },
+    {
+      "artifact_sha256": "6d0f5c983f806a58d7f1d578a300fb9f188907455e6d5d45bc262e3db7e13f06",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.lfsa_esgan2",
+      "size_bytes": 60798
+    },
+    {
+      "artifact_sha256": "7fb16b1f0e8db7807e55bc238b659c67f01e969c8be768ea1cced0b612046125",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.lfsa_egan2",
+      "size_bytes": 32018
+    },
+    {
+      "artifact_sha256": "352b8d2361c8078ab78862b1a65d7be4cc73e14565b7433e6199cce37fceee52",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.demo_pjanbroad",
+      "size_bytes": 3664
+    },
+    {
+      "artifact_sha256": "2b577d57f80995e137312cc7997e4d285fe5ba2d1ecf84423f45e6046bdd9034",
+      "catalog_sha256": "e5db6adc42af2948e6cadffa73a92f01aa364d1c0f4f4e4d29cd918e72dbcc03",
+      "dataset_id": "eu-business-size-owners.ecb_ssi_concentration",
+      "size_bytes": 16248
+    }
+  ],
+  "schema_version": 1
+}

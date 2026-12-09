@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "study_id": "concentration-owner-class",
+  "analysis_id": "concentration-panel",
+  "data_mode": "platform",
+  "seed": 20261209,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/estimates.json",
+    "results/long_difference_cells.csv",
+    "figures/banking/figure.json",
+    "figures/banking/medium.png",
+    "figures/banking/print.pdf",
+    "figures/break-2018/figure.json",
+    "figures/break-2018/medium.png",
+    "figures/break-2018/print.pdf",
+    "figures/estimate-ladder/figure.json",
+    "figures/estimate-ladder/medium.png",
+    "figures/estimate-ladder/print.pdf",
+    "figures/industry-changes/figure.json",
+    "figures/industry-changes/medium.png",
+    "figures/industry-changes/print.pdf",
+    "figures/retail/figure.json",
+    "figures/retail/medium.png",
+    "figures/retail/print.pdf",
+    "figures/timing/figure.json",
+    "figures/timing/medium.png",
+    "figures/timing/print.pdf"
+  ]
+}

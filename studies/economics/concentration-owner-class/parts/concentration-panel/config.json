@@ -1,19 +1,4 @@
 {
-  "registry_files": {
-    "eurostat-business-size-self-employment-2026-12-09": {
-      "sbs_sc_ind_r2.json": "86a94d3e0a51332079e38b929941e35c9ac888b144290e388040669c5dcb9970",
-      "sbs_sc_con_r2.json": "72b51d4bff0da8aa0e00a64b00ad9c3cf26c3c42d86b04b4f41fd71b5a927b37",
-      "sbs_sc_dt_r2.json": "9fc23f7d877d7624ea7cc2d2c744c30dc025b83e31b8113eaca0ed61771a3f5f",
-      "sbs_sc_1b_se_r2.json": "e7cf401cdc0d2190e9b604a7b9e00474ccd31b3685303f07685d1bc7f88925c9",
-      "sbs_sc_ovw.json": "4ac584721bed1d8bcf81f216b65e125af5c1e8936431941297371d9d21037db0",
-      "lfsa_esgan2.json": "a5e7d896c3f2fa1e8b6dcc357bdde9eb4adec18347c18fd66ec1fc1454e8bbe0",
-      "lfsa_egan2.json": "8b5b9da4bba4668c3eebb61fdad290627baa0d438845ba7deca7f90a0c15c46e",
-      "demo_pjanbroad.json": "030fafa43b7f58c15c2a040588f4c55f5b6929fc0ff809c78f6fa8c03f11b208"
-    },
-    "ecb-banking-concentration-2026-12-09": {
-      "ssi_concentration.csv": "5ef075a1af75b222815bdc71dcd51a1d22ebd4edc287887a84f1c739ae43c396"
-    }
-  },
   "countries": [
     "AT",
     "BE",
@@ -57,11 +42,11 @@
     "M": "Professional, scientific and technical",
     "N": "Administrative and support services"
   },
-  "old_sbs_files": {
-    "sbs_sc_ind_r2.json": "B-E",
-    "sbs_sc_con_r2.json": "F",
-    "sbs_sc_dt_r2.json": "G",
-    "sbs_sc_1b_se_r2.json": "H-N"
+  "old_sbs_tables": {
+    "sbs_sc_ind_r2": "B-E",
+    "sbs_sc_con_r2": "F",
+    "sbs_sc_dt_r2": "G",
+    "sbs_sc_1b_se_r2": "H-N"
   },
   "main_window": [
     2008,
@@ -92,6 +77,5 @@
     ]
   },
   "retail_division": "G47",
-  "seed": 20261209,
   "bootstrap_replications": 9999
 }
