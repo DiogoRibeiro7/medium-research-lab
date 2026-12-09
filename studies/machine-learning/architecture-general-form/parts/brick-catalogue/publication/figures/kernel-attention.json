@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three panels. Left: grey training points around a sine wave with a blue curve and an orange dashed curve lying exactly on top of each other. Middle: a heat map whose bright band runs diagonally, each query weighting nearby training rows. Right: a log-log line falling from about 0.2 at 10 units to about 0.006 at 10,000 units, parallel to a reference line of slope minus one half.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.36,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 1.9346456692913387,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "(a) A Gaussian kernel smoother (bandwidth 0.06) on 40 noisy points from a sine wave, and the same smoother computed as softmax attention with the test points as queries, the training points as keys and their labels as values. (b) The attention weights. (c) Random Fourier features: mean absolute error of the approximated kernel matrix against the number of frozen random units, 20 draws per size.",
+  "data_kind": "synthetic",
+  "figure_id": "kernel-attention",
+  "schema_version": 1,
+  "source": "Computed by the author on simulated data.",
+  "title": "A kernel smoother is attention over the training rows"
+}

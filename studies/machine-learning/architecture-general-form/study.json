@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "architecture-general-form",
+  "domain": "machine-learning",
+  "title": "A general form for model architectures: neural networks and classical machine learning built from one set of components",
+  "status": "active",
+  "questions": [
+    "Can the named neural network architectures (MLP, CNN, LSTM, Transformer, MLP-Mixer, FNet, PoolFormer, ConvNeXt, Mamba, mixture-of-experts and hybrid models) and the named classical models (logistic regression, generalised additive models, decision trees, random forests, gradient boosting, nearest neighbours, kernel machines, random features) be written as different fillings of one block with a small number of slots, and which identities between them can be checked numerically?"
+  ]
+}

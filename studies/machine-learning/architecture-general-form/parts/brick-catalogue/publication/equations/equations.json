@@ -1,0 +1,120 @@
+{
+  "dpi": 300,
+  "equations": [
+    {
+      "alt_text": "The model f is a feature map E, followed by blocks B one to B L applied in turn, followed by a readout R.",
+      "name": "general-form",
+      "path": "general-form.png",
+      "sha256": "aeeb89c9c7772b4c9c3b2a89425cf8037d0272b78f69ef15338c5a1e4fdb5a02",
+      "size_bytes": 7401,
+      "tex": "f \\;=\\; R \\circ B_L \\circ \\cdots \\circ B_2 \\circ B_1 \\circ E"
+    },
+    {
+      "alt_text": "Inside a block, H equals X plus the mixer across positions applied to the normalised X, and the block output equals H plus the mixer within positions applied to the normalised H.",
+      "name": "block",
+      "path": "block.png",
+      "sha256": "c202cfa74e1eb60df4e9fffb2a36887be99691d9cbd2088b311099c62d1d0f05",
+      "size_bytes": 12682,
+      "tex": "H = X + M_{\\mathrm{pos}}\\bigl(N(X)\\bigr), \\qquad B(X) = H + M_{\\mathrm{ch}}\\bigl(N(H)\\bigr)"
+    },
+    {
+      "alt_text": "The mixer across positions multiplies X on the left by an n by n matrix A, which may depend on X, and on the right by a value matrix W V.",
+      "name": "token-mixer",
+      "path": "token-mixer.png",
+      "sha256": "6e1acfd4bcb8038e13d20a3260ba31bf6dac41e2d9cf323f096b531698e15556",
+      "size_bytes": 13468,
+      "tex": "M_{\\mathrm{pos}}(X) = A(X)\\,X\\,W_V, \\qquad A(X) \\in \\mathbb{R}^{n \\times n}"
+    },
+    {
+      "alt_text": "For attention, A of X is the row-wise softmax of queries X W Q times the transpose of keys X W K, divided by the square root of the key dimension.",
+      "name": "attention",
+      "path": "attention.png",
+      "sha256": "1ff7df96f421dfa1ceebbf90e4665b6931933d3f08dae10df0bc9e30a0d80933",
+      "size_bytes": 21318,
+      "tex": "A(X) = \\operatorname{softmax}\\!\\left(\\frac{(X W_Q)(X W_K)^{\\top}}{\\sqrt{d_k}}\\right)"
+    },
+    {
+      "alt_text": "A state space layer updates a hidden state h t from the previous state and the current input and reads out y t. Unrolled, its mixing matrix has entry i j equal to C i times the product of the state matrices from position j plus one to i, times B j, when i is at least j, and zero above the diagonal.",
+      "name": "state-space",
+      "path": "state-space.png",
+      "sha256": "afa46cacf8ac75d2d84fd0c6e8b210f11ec2b26fd5ad306e9717f8fc95bed3da",
+      "size_bytes": 22444,
+      "tex": "h_t = \\bar{A}_t\\, h_{t-1} + \\bar{B}_t\\, x_t, \\qquad y_t = C_t\\, h_t \\\\ \\Longrightarrow\\quad A_{ij} = C_i\\, \\bar{A}_i \\cdots \\bar{A}_{j+1}\\, \\bar{B}_j \\ \\ (i \\ge j), \\qquad A_{ij} = 0 \\ \\ (i < j)"
+    },
+    {
+      "alt_text": "The mixer within a position is a two-layer perceptron, W 2 applied to sigma of W 1 x. Its gated version multiplies sigma of W 1 x elementwise by a second linear map W 3 x before applying W 2.",
+      "name": "channel-mixer",
+      "path": "channel-mixer.png",
+      "sha256": "0a37ea72df36ce5d36adaf21481b572c15dbe45dcb010302854b0bddeae26d6e",
+      "size_bytes": 22895,
+      "tex": "M_{\\mathrm{ch}}(x) = W_2\\, \\sigma(W_1 x) \\\\ M_{\\mathrm{ch}}^{\\mathrm{gated}}(x) = W_2\\bigl(\\sigma(W_1 x) \\odot W_3 x\\bigr)"
+    },
+    {
+      "alt_text": "Routing: the output is a sum over experts of a gate weight pi e of x times the expert's output f e of x, with non-negative gate weights that sum to one.",
+      "name": "routing",
+      "path": "routing.png",
+      "sha256": "43aeaf9e8f0485d3847242e305763bc699bd52ccf2214b2469b4101845f5d2e0",
+      "size_bytes": 14847,
+      "tex": "y = \\sum_{e=1}^{E} \\pi_e(x)\\, f_e(x), \\qquad \\pi_e(x) \\ge 0, \\quad \\sum_{e=1}^{E} \\pi_e(x) = 1"
+    },
+    {
+      "alt_text": "A decision tree is a sum over leaves of a leaf value c times the indicator that x falls in the leaf's region, and each indicator is a product, along the path to the leaf, of indicators that a feature is above or below a threshold.",
+      "name": "tree",
+      "path": "tree.png",
+      "sha256": "c00a97e30f8211a83c410cf36cb6fbb3039a4e4f3465ac0747c18dd489499fc4",
+      "size_bytes": 28397,
+      "tex": "f(x) = \\sum_{\\ell} c_\\ell\\, \\mathbf{1}\\{x \\in R_\\ell\\} \\\\ \\mathbf{1}\\{x \\in R_\\ell\\} = \\prod_{s \\in \\mathrm{path}(\\ell)} \\mathbf{1}\\{\\pm(x_{j_s} - t_s) > 0\\}"
+    },
+    {
+      "alt_text": "Gradient boosting adds to the previous model a small step nu times a new learner h m of x. A residual network adds to the previous representation z a block f l of that representation.",
+      "name": "boosting-residual",
+      "path": "boosting-residual.png",
+      "sha256": "7f9ca15168fdede8d09d3931ff436ae97eb7c474711f3078cb5b108982fa2b1c",
+      "size_bytes": 12406,
+      "tex": "F_m(x) = F_{m-1}(x) + \\nu\\, h_m(x) \\qquad\\text{and}\\qquad z_l = z_{l-1} + f_l(z_{l-1})"
+    },
+    {
+      "alt_text": "A kernel machine predicts at x with a weighted sum, over the N training rows, of the kernel between each training row and x.",
+      "name": "kernel-machine",
+      "path": "kernel-machine.png",
+      "sha256": "493574c098c69385b85be88552257a8dcfec9b5bb644fe99e5860332b1adb2a1",
+      "size_bytes": 11229,
+      "tex": "f(x) = \\sum_{i=1}^{N} \\alpha_i\\, k(x_i, x)"
+    },
+    {
+      "alt_text": "The Gaussian kernel smoother is a weighted average of training labels with weights proportional to the exponential of minus the squared distance over two h squared. The same weights are a softmax over training rows of the dot product of x and x i over h squared minus the squared norm of x i over two h squared.",
+      "name": "kernel-attention",
+      "path": "kernel-attention.png",
+      "sha256": "d4a62cd9aa737e4a7eb602313df734480733594d8bfbf4e19811580e6d12e535",
+      "size_bytes": 38238,
+      "tex": "\\hat{f}(x) &= \\frac{\\sum_i e^{-\\lVert x - x_i \\rVert^2 / 2h^2}\\, y_i}{\\sum_j e^{-\\lVert x - x_j \\rVert^2 / 2h^2}} \\\\ &= \\sum_i \\operatorname{softmax}_i\\!\\left(\\frac{x^{\\top} x_i}{h^2} - \\frac{\\lVert x_i \\rVert^2}{2h^2}\\right) y_i"
+    },
+    {
+      "alt_text": "Random features approximate the kernel by the inner product of z of x and z of x prime, where z of x is the square root of two over D times the cosine of a random matrix Omega times x plus a random phase b.",
+      "name": "random-features",
+      "path": "random-features.png",
+      "sha256": "4694f4aabad8b667ea9a3e8f6d0d53d785c3b8dea45c3e08a16dbf6077d50edc",
+      "size_bytes": 15316,
+      "tex": "k(x, x') \\approx z(x)^{\\top} z(x'), \\qquad z(x) = \\sqrt{2/D}\\, \\cos(\\Omega x + b)"
+    },
+    {
+      "alt_text": "Permutation equivariance: permuting the positions of the input permutes the output in the same way, for every permutation matrix P.",
+      "name": "equivariance",
+      "path": "equivariance.png",
+      "sha256": "cd3ec8ce1174dec0501a00c90e24c82023a8412cb85655942963e935639e4903",
+      "size_bytes": 13648,
+      "tex": "f(P X) = P\\, f(X) \\quad \\text{for every permutation matrix } P"
+    },
+    {
+      "alt_text": "An additive model is a sum of one-variable functions, one per feature. A Kolmogorov-Arnold layer computes each output as a sum of one-variable functions of the inputs, one function for every input-output pair.",
+      "name": "additive",
+      "path": "additive.png",
+      "sha256": "c38707d9612cb5d6c14ad43a995153a7476b9f51fbc35cfb4b5e7afb33cc0359",
+      "size_bytes": 14652,
+      "tex": "f(x) = \\sum_{j=1}^{d} f_j(x_j), \\qquad x_{l+1,\\,i} = \\sum_{j} \\phi_{l,i,j}(x_{l,\\,j})"
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": "1eecf124f622cc83e9fed69b37e369789d11d20937e01e18a963102ff3933568",
+  "width_px": 1600
+}
