@@ -18,7 +18,7 @@ inside each part rather than in a separate study.
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Provisional results |
-| 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Design recorded |
+| 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Provisional results |
 | 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Planned |
 
 Each part records its design here before data are acquired. Inputs follow
@@ -892,3 +892,109 @@ month-to-month noise of a département median, so the price question may only
 yield a bound. The rise was adopted almost everywhere, which leaves few never
 treated départements. DVF deliveries revise the whole history, so the
 estimates belong to the delivery of 12 October 2026.
+
+### Status and reproduction
+
+- Rate tables: registry datasets `dgfip-dmto-rate-table-2025-04-01-archived`,
+  `-2025-05-01-archived` and `-2025-06-01-archived` (removed from impots.gouv.fr,
+  stored from the Internet Archive) and `dgfip-dmto-rate-tables-2026-12-08`
+  (February and May 2026). SHA-256 pins and the source of each cohort are in
+  `parts/property-transfer-duties/config.json` (`rate_tables`, `cohort_sources`).
+  The 2025 tables give the date from which each département's article 116 rate
+  applies. The 2026 tables give rates only.
+- DVF: external reference `dgfip-demandes-de-valeurs-foncieres` in the registry
+  (no bytes, personal data). The four files of the delivery of 12 October 2026
+  matched the SHA-1 published by data.gouv.fr and are pinned by SHA-256 in the
+  config.
+- Aggregate: `prepare.py` run by `.github/workflows/eu-tax-incidence-dvf.yml` on a
+  GitHub-hosted runner (run 48189904753, pushed to
+  `prepare/eu-tax-incidence-part5-dvf`). The artifact store was not reachable from
+  the analysis environment, so the aggregate was taken from the job log, where it
+  is printed gzipped and base64-encoded with its SHA-256, and checked against the
+  pin (`aggregate_sha256`). The aggregate (10,930 cells, no cell-level price
+  statistics below 11 sales) is kept in a private cache, not in Git:
+
+      poetry run python studies/economics/eu-tax-incidence/parts/property-transfer-duties/analysis.py \
+        --config studies/economics/eu-tax-incidence/parts/property-transfer-duties/config.json \
+        --aggregate /private/cache/dvf_residential_monthly.csv \
+        --registry-root ../data --output-dir ../property-transfer-duties-run
+
+  Two runs produced byte-identical results and figures (bootstrap seed 20261209).
+  No `run.json` yet, so the outputs are provisional.
+
+### Deviations from the recorded design
+
+- **Calendar.** A first run used a calendar transcribed from press lists while the
+  DGFiP tables were being acquired. The tables confirmed it except for Eure,
+  which rose between March and May 2026, not in January 2026. Eure is coded at
+  the earliest possible month (2026-03), so it is a control only up to January
+  2026. The 2026-01 cohort (Ain, Tarn-et-Garonne, Martinique, La Réunion) is
+  inferred from the tables and the calendar of article 116, III: at 5 % in the
+  February 2026 table, not in the June 2025 table.
+- **Rhône.** DVF codes the Rhône and the Métropole de Lyon as 69, but the Rhône
+  rose on 1 April 2025 and the Métropole on 1 May 2025. Département 69 is left
+  out.
+- **Window.** The design used 2026-04 to 2026-06 only if not visibly
+  incomplete. National counts for those months are in line with a year earlier
+  (61,963, 53,665 and 66,207 sales against 67,804, 53,652 and 73,276), so the
+  window ends in 2026-05: the May 2026 table is the latest, and Cantal's 5 %
+  ends on 31 May 2026.
+- **Stagger.** The May minus June and April minus June comparisons were added
+  to the planned April minus May comparison.
+- **Prices, added after the first run.** Never-treated controls only, the
+  geometric mean of price per m² instead of the median, the pooled estimate
+  leaving out each never-treated département in turn, and a late pre-window
+  (*e* = −6 to −3). They were added because the first price estimate was
+  larger than full seller incidence could produce.
+- **VEFA.** Single-dwelling VEFA sales are about 1,200 a month in France, and
+  their monthly differences swing by 15 to 30 log points before the rise, so
+  the planned placebo has no power and is reported only for completeness.
+- **Pre-period check.** Because 2024 is a reference year, pre-period
+  differences in 2024 are compressed towards zero. The placebo with every
+  cohort moved back twelve months (reference 2023) is the informative check.
+
+### Provisional results (not runner evidence)
+
+- **Calendar.** 26 départements in DVF rose on 1 April 2025, 41 on 1 May, 11 on
+  1 June, 4 on 1 January 2026 and Eure in spring 2026. Never treated by May
+  2026: Hautes-Alpes, Alpes-Maritimes, Ardèche, Charente, Drôme, Indre, Lozère,
+  Oise, Hautes-Pyrénées, Saône-et-Loire, Guadeloupe. Benchmark: 0.48 log
+  points (total duty 5.807 % to 6.319 %).
+- **Sample.** 96 départements in the sales outcome, 94 for house prices and 90
+  for flat prices. 2024: 407,735 sales of single houses and 306,828 of single
+  flats (existing dwellings).
+- **Timing (2025 cohorts, 90 % intervals).** Log sales +21.9 log points in the
+  month before the rise (19.7 to 24.3), −19.4 in the month of the rise (−22.3
+  to −16.4), −0.2 in the next month, +2.4 in the one after. In sales: 13,355
+  more deeds in the month before (12,077 to 14,602), 9,103 fewer in the month
+  of the rise. Never-treated controls only: +22.6 and −20.4. Sales-weighted:
+  +23.9 and −20.2. Houses +22.8 and −21.8, flats +23.2 and −18.1.
+- **One-month stagger (no never-treated départements).** April minus May
+  cohort: +21.7 in March, −39.4 in April, +15.6 in May. May minus June: +22.0 in
+  April, −43.1 in May, +18.7 in June.
+- **Net and volume.** Sum over *e* = −2 to +2 of the proportional change: +9.3
+  % of one month's sales (2.4 to 16.1), about 6,200 deeds (2,300 to 9,900);
+  with never-treated controls only +12.1 % (−1.4 to 25.2). Mean change over *e*
+  = +3 to +12: −0.2 log points (−2.4 to 2.3).
+- **Placebo (2024).** −1.8 log points in the month before the false date (−5.5
+  to 1.4), −1.1 in the month of it, +1.3 over months 3 to 12.
+- **Larger dose (Morbihan, 3.80 % to 5 %, dose 1.16 log points).** +53.8 log
+  points in April 2025 (49.7 to 57.9), −44.1 in May, −18.4 in June, −11.7 in
+  July, +1.4 over months 3 to 12. Per log point of duty: 46 against 45 for the
+  main cohorts.
+- **2026-01 cohort (four départements).** +14.2 in December 2025 (4.9 to 23.6),
+  −20.4 in January 2026 (−35.1 to −3.3).
+- **Prices, months 4 to 12.** Pooled −1.60 log points (−3.16 to −0.03), houses
+  −0.91 (−2.72 to 0.86), flats −2.52 (−4.59 to −0.32). Implied seller share
+  3.3. Minimum detectable effect 2.68 log points, 5.5 times the full-incidence
+  benchmark. Placebo 2024: pooled −0.09 (−1.53 to 1.29).
+- **Prices, checks.** Never-treated controls only: pooled −1.81 (−3.62 to −0.08),
+  but flats were already −1.87 below the never-treated in the late pre-window
+  (−3.82 to −0.06) and −1.13 over *e* = −12 to −4. Geometric mean: pooled −1.04
+  (−2.48 to 0.37), houses +0.10. Leaving out one never-treated département:
+  −1.16 to −2.00. Sales-weighted: pooled −1.98 (−3.17 to −0.80). Reading: the
+  price gap is larger than the duty could produce and partly predates the
+  rise, so it reflects the départements that did not raise the duty rather
+  than the duty. The design cannot measure the seller share.
+- **VEFA.** +10.0 log points at *e* = −1 and +26.8 at *e* = 0, with pre-period
+  months between −15.4 and +7.6: no information.
