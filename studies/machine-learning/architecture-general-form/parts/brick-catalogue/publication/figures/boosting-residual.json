@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three panels sharing a y axis. Left: boosting curves move from a flat line toward the wavy target, step by step. Middle: the end-to-end network's intermediate readouts are far from the target and only the last one fits. Right: the block-by-block network's readouts approach the target one block after another, like the boosting curves.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.36,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 1.9346456692913387,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "200 noisy points from sin(2x) + 0.3x (dotted). (a) Gradient boosting with depth-2 trees and shrinkage 0.3, partial sums after 0, 1, 3, 10 and 40 rounds. (b) A residual network with 8 tanh blocks (stream width 8, 3 hidden units per block) trained end to end, readout applied to the running sum after each block. (c) The same network, same initial weights, trained one block at a time against a fixed readout.",
+  "data_kind": "synthetic",
+  "figure_id": "boosting-residual",
+  "schema_version": 1,
+  "source": "Computed by the author on simulated data.",
+  "title": "Boosting and residual networks share the sum"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "equations": [
+    {
+      "name": "general-form",
+      "tex": "f \\;=\\; R \\circ B_L \\circ \\cdots \\circ B_2 \\circ B_1 \\circ E",
+      "alt_text": "The model f is a feature map E, followed by blocks B one to B L applied in turn, followed by a readout R."
+    },
+    {
+      "name": "block",
+      "tex": "H = X + M_{\\mathrm{pos}}\\bigl(N(X)\\bigr), \\qquad B(X) = H + M_{\\mathrm{ch}}\\bigl(N(H)\\bigr)",
+      "alt_text": "Inside a block, H equals X plus the mixer across positions applied to the normalised X, and the block output equals H plus the mixer within positions applied to the normalised H."
+    },
+    {
+      "name": "token-mixer",
+      "tex": "M_{\\mathrm{pos}}(X) = A(X)\\,X\\,W_V, \\qquad A(X) \\in \\mathbb{R}^{n \\times n}",
+      "alt_text": "The mixer across positions multiplies X on the left by an n by n matrix A, which may depend on X, and on the right by a value matrix W V."
+    },
+    {
+      "name": "attention",
+      "tex": "A(X) = \\operatorname{softmax}\\!\\left(\\frac{(X W_Q)(X W_K)^{\\top}}{\\sqrt{d_k}}\\right)",
+      "alt_text": "For attention, A of X is the row-wise softmax of queries X W Q times the transpose of keys X W K, divided by the square root of the key dimension."
+    },
+    {
+      "name": "state-space",
+      "tex": "h_t = \\bar{A}_t\\, h_{t-1} + \\bar{B}_t\\, x_t, \\qquad y_t = C_t\\, h_t \\\\ \\Longrightarrow\\quad A_{ij} = C_i\\, \\bar{A}_i \\cdots \\bar{A}_{j+1}\\, \\bar{B}_j \\ \\ (i \\ge j), \\qquad A_{ij} = 0 \\ \\ (i < j)",
+      "alt_text": "A state space layer updates a hidden state h t from the previous state and the current input and reads out y t. Unrolled, its mixing matrix has entry i j equal to C i times the product of the state matrices from position j plus one to i, times B j, when i is at least j, and zero above the diagonal."
+    },
+    {
+      "name": "channel-mixer",
+      "tex": "M_{\\mathrm{ch}}(x) = W_2\\, \\sigma(W_1 x) \\\\ M_{\\mathrm{ch}}^{\\mathrm{gated}}(x) = W_2\\bigl(\\sigma(W_1 x) \\odot W_3 x\\bigr)",
+      "alt_text": "The mixer within a position is a two-layer perceptron, W 2 applied to sigma of W 1 x. Its gated version multiplies sigma of W 1 x elementwise by a second linear map W 3 x before applying W 2."
+    },
+    {
+      "name": "routing",
+      "tex": "y = \\sum_{e=1}^{E} \\pi_e(x)\\, f_e(x), \\qquad \\pi_e(x) \\ge 0, \\quad \\sum_{e=1}^{E} \\pi_e(x) = 1",
+      "alt_text": "Routing: the output is a sum over experts of a gate weight pi e of x times the expert's output f e of x, with non-negative gate weights that sum to one."
+    },
+    {
+      "name": "tree",
+      "tex": "f(x) = \\sum_{\\ell} c_\\ell\\, \\mathbf{1}\\{x \\in R_\\ell\\} \\\\ \\mathbf{1}\\{x \\in R_\\ell\\} = \\prod_{s \\in \\mathrm{path}(\\ell)} \\mathbf{1}\\{\\pm(x_{j_s} - t_s) > 0\\}",
+      "alt_text": "A decision tree is a sum over leaves of a leaf value c times the indicator that x falls in the leaf's region, and each indicator is a product, along the path to the leaf, of indicators that a feature is above or below a threshold."
+    },
+    {
+      "name": "boosting-residual",
+      "tex": "F_m(x) = F_{m-1}(x) + \\nu\\, h_m(x) \\qquad\\text{and}\\qquad z_l = z_{l-1} + f_l(z_{l-1})",
+      "alt_text": "Gradient boosting adds to the previous model a small step nu times a new learner h m of x. A residual network adds to the previous representation z a block f l of that representation."
+    },
+    {
+      "name": "kernel-machine",
+      "tex": "f(x) = \\sum_{i=1}^{N} \\alpha_i\\, k(x_i, x)",
+      "alt_text": "A kernel machine predicts at x with a weighted sum, over the N training rows, of the kernel between each training row and x."
+    },
+    {
+      "name": "kernel-attention",
+      "tex": "\\hat{f}(x) &= \\frac{\\sum_i e^{-\\lVert x - x_i \\rVert^2 / 2h^2}\\, y_i}{\\sum_j e^{-\\lVert x - x_j \\rVert^2 / 2h^2}} \\\\ &= \\sum_i \\operatorname{softmax}_i\\!\\left(\\frac{x^{\\top} x_i}{h^2} - \\frac{\\lVert x_i \\rVert^2}{2h^2}\\right) y_i",
+      "alt_text": "The Gaussian kernel smoother is a weighted average of training labels with weights proportional to the exponential of minus the squared distance over two h squared. The same weights are a softmax over training rows of the dot product of x and x i over h squared minus the squared norm of x i over two h squared."
+    },
+    {
+      "name": "random-features",
+      "tex": "k(x, x') \\approx z(x)^{\\top} z(x'), \\qquad z(x) = \\sqrt{2/D}\\, \\cos(\\Omega x + b)",
+      "alt_text": "Random features approximate the kernel by the inner product of z of x and z of x prime, where z of x is the square root of two over D times the cosine of a random matrix Omega times x plus a random phase b."
+    },
+    {
+      "name": "equivariance",
+      "tex": "f(P X) = P\\, f(X) \\quad \\text{for every permutation matrix } P",
+      "alt_text": "Permutation equivariance: permuting the positions of the input permutes the output in the same way, for every permutation matrix P."
+    },
+    {
+      "name": "additive",
+      "tex": "f(x) = \\sum_{j=1}^{d} f_j(x_j), \\qquad x_{l+1,\\,i} = \\sum_{j} \\phi_{l,i,j}(x_{l,\\,j})",
+      "alt_text": "An additive model is a sum of one-variable functions, one per feature. A Kolmogorov-Arnold layer computes each output as a sum of one-variable functions of the inputs, one function for every input-output pair."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "alt_text": "Diagram with a row of boxes, input, feature map, a dashed frame repeated L times holding normalisation, mixing across positions, an addition, normalisation and mixing within a position with skip connections drawn above, then a readout. Below, five boxes list the pieces for each slot: feature maps, mixers across positions, mixers within a position, joins and sharing patterns.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "The general block: a feature map, then L repetitions of normalise, mix across positions, add, normalise, mix within each position, add, then a readout. The boxes below list pieces that fill each slot.",
+  "data_kind": "theoretical",
+  "figure_id": "general-block",
+  "schema_version": 1,
+  "source": "Author's diagram.",
+  "title": "One block, five slots"
+}

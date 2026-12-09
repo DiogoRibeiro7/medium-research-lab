@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot matrix with 25 models as rows, ordered by year from logistic regression (1958) to the Kolmogorov-Arnold network (2024), and 17 kinds of piece as columns. Classical models use few columns, mostly linear maps, split indicators, sums, averages and routing. Neural models after 2016 share a core of embedding, linear map, nonlinearity, depth, sum and normalisation, and differ mainly in the across-positions columns.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 7.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 4.375984251968505,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Which kinds of piece each named model uses, at the resolution of this figure. Orange: classical machine learning. Blue: neural networks. Years are first publication. Columns are grouped into feature maps, mixing within a position, mixing across positions and joins.",
+  "data_kind": "theoretical",
+  "figure_id": "bill-of-materials",
+  "schema_version": 1,
+  "source": "Author's classification of the cited papers.",
+  "title": "Bill of materials"
+}

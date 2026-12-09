@@ -1,0 +1,29 @@
+{
+  "alt_text": "Eight heat maps of 16 by 16 matrices. Top row: average pooling minus the input, a band of three diagonals; convolution, a band of five diagonals; the real part of the Fourier transform, a dense cosine pattern; graph propagation, a sparse symmetric pattern. Bottom row, all lower triangular: a time-invariant state space model with block rank 4; a selective state space model with block rank 2; linear attention with block rank 3; softmax attention with block rank 8.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mixing matrices for 16 positions. Top row: patterns fixed before the input is seen. Bottom row: causal mixers for ordered sequences. Red positive, blue negative, each panel scaled to its own largest entry. The dashed square is the lower-left 8 \u00d7 8 block whose rank is printed.",
+  "data_kind": "synthetic",
+  "figure_id": "token-mixers",
+  "schema_version": 1,
+  "source": "Computed by the author with seeded random weights.",
+  "title": "Every way of mixing positions is an n \u00d7 n matrix"
+}
