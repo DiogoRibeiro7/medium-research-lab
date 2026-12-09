@@ -4287,11 +4287,32 @@
     }
   },
   "inputs": {
-    "eurostat-debt-adjustment-incidence-2026-12-01/prc_hicp_aind.json": "bdb9ceab6bff24d7dd4d8095926228d2d1f3d633804497cd6e99a631df3aed98",
-    "eurostat-government-spending-gdp-2026-11-28/fiscal.json": "79b09a14b89cf193b4d228e7d598a81389e041e3f8b3ff85a3efe56e3e16addb",
-    "eurostat-government-spending-gdp-2026-11-28/growth.json": "86872573b552ba3cdb4ea4b61b3032fdd31bc3ac78a7b6ded8edbeccb8b3c463",
-    "eurostat-unemployment-gross-debt-2026-12-08/gov_10dd_edpt1.json": "f70f10824e9f5e288114934095577b50438c10de3796a2410b402847736cae05",
-    "eurostat-unemployment-gross-debt-2026-12-08/lfsa_urgan.json": "691b7d5c0482c0e31a90d9a0b0af04d7ccb581067bfe40b623b3f69f5b04b283"
+    "contract_sha256": "a03abc5acae9f0d6d119863bac85edb2ec3d7fdd548e8ceae5d1ccee1140c6be",
+    "debt": {
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "dataset_id": "eu-fiscal-cycle.gov_10dd_edpt1",
+      "parquet_sha256": "dec6d31e6064dc28e78c21ca7fa209e5bf86f95ef725e70dacfc04f0d5384eeb"
+    },
+    "government": {
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "dataset_id": "eu-fiscal-cycle.gov_10a_main",
+      "parquet_sha256": "6be27490cadc98658cf2d661d61251ce23a62a73041e2073b7cbf831e1ed101d"
+    },
+    "growth": {
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "dataset_id": "eu-fiscal-cycle.nama_10_gdp",
+      "parquet_sha256": "1ea269f169e154947c78604cc9b83eb85303ee20c2e3d8447e126537d159a26b"
+    },
+    "prices": {
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "dataset_id": "eu-fiscal-cycle.prc_hicp_aind",
+      "parquet_sha256": "3bdcfc6d43cbafbde250d619f4b5282a8129f368aafc3f71c4fc455bb5e2a8b6"
+    },
+    "unemployment": {
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "dataset_id": "eu-fiscal-cycle.lfsa_urgan",
+      "parquet_sha256": "b863d857e8430c6ddd28ec9627f196c3cca0ca4020a9dccb5f0ba62d5aa0c5ba"
+    }
   },
   "leave_one_year_out": {
     "bal-gdp": {

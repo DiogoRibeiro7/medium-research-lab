@@ -1,0 +1,158 @@
+{
+  "analysis_id": "matrix-audit",
+  "artifacts": [
+    {
+      "path": "asset--figures--ccf-focal-pairs--figure.json",
+      "sha256": "690b292306c231af520fd56d7c6eeb73ff8fa81d053874f50befd9ab3de53752",
+      "size_bytes": 1194,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/ccf-focal-pairs/figure.json"
+    },
+    {
+      "path": "asset--figures--ccf-focal-pairs--medium.png",
+      "sha256": "3c45440be8bd51e033ff31b600dde500391b0d22826c0ee12f420e6fd5863d1e",
+      "size_bytes": 237615,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/ccf-focal-pairs/medium.png"
+    },
+    {
+      "path": "asset--figures--common-shocks--figure.json",
+      "sha256": "49936ad19106422d4753576278bd30d6485fc686a0fa6b63181aa8e48c3e959e",
+      "size_bytes": 1147,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/common-shocks/figure.json"
+    },
+    {
+      "path": "asset--figures--common-shocks--medium.png",
+      "sha256": "94086e1060cea2518daa692ccb4f2b887a213ff791379ec238253f6c5232e4b2",
+      "size_bytes": 107187,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/common-shocks/medium.png"
+    },
+    {
+      "path": "asset--figures--dashboard-matrix-portugal--figure.json",
+      "sha256": "d1ac668eb492eed47bef8e08808eb14ad6c572fb995d4ff1cfeaa28b46a5bdf0",
+      "size_bytes": 1101,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/dashboard-matrix-portugal/figure.json"
+    },
+    {
+      "path": "asset--figures--dashboard-matrix-portugal--medium.png",
+      "sha256": "ab695a3363bb14ff3db5622a76f92010bbe9a952859a817f9713c137258fa993",
+      "size_bytes": 187328,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/dashboard-matrix-portugal/medium.png"
+    },
+    {
+      "path": "asset--figures--debt-growth-direction--figure.json",
+      "sha256": "6313fad9ac72f4099aa8b59554640ec03eb3a904f56586d696725177484f93ed",
+      "size_bytes": 1162,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/debt-growth-direction/figure.json"
+    },
+    {
+      "path": "asset--figures--debt-growth-direction--medium.png",
+      "sha256": "869e13e2428deeeba3ebd72036f0916f2b7dc83cb11db909a4eb877549f7cdca",
+      "size_bytes": 59407,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/debt-growth-direction/medium.png"
+    },
+    {
+      "path": "asset--figures--flag-shares--figure.json",
+      "sha256": "60d308f286a31fa9c2b838e512fa2498e4e78e36ccc00e2ed6a47a33f74a7108",
+      "size_bytes": 1196,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/flag-shares/figure.json"
+    },
+    {
+      "path": "asset--figures--flag-shares--medium.png",
+      "sha256": "6052205808c38a7c8fadb0a59c2adcf03955e04fdbd3872717412fb8596393f6",
+      "size_bytes": 80177,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/flag-shares/medium.png"
+    },
+    {
+      "path": "asset--figures--granger-both-directions--figure.json",
+      "sha256": "6f6e6e819d28c9ddb0728fc1e4a4eb50d3ab8f11bca0a32e45ae31b5f3a0e5f7",
+      "size_bytes": 1062,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/granger-both-directions/figure.json"
+    },
+    {
+      "path": "asset--figures--granger-both-directions--medium.png",
+      "sha256": "84b367809dc240fe43313d695e824eaf8de141af66957709bedd823efa5d5583",
+      "size_bytes": 75502,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/granger-both-directions/medium.png"
+    },
+    {
+      "path": "asset--figures--lag-similarity--figure.json",
+      "sha256": "1df776e9ec0d42b2c7a2b7c4e4fe0a9ada6fbd9eb39c5207e8d243a97f0d5d1e",
+      "size_bytes": 1073,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/lag-similarity/figure.json"
+    },
+    {
+      "path": "asset--figures--lag-similarity--medium.png",
+      "sha256": "0ed1fa6d73517c7efd065f8cdf7a6c99efa1ad9b0368eefce1f0a91f6e32ad9f",
+      "size_bytes": 81983,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/lag-similarity/medium.png"
+    },
+    {
+      "path": "asset--figures--local-projections--figure.json",
+      "sha256": "6b937b137500f89dc5e6e20de856a4a976dbeff1b50badc1b9e79de478f48107",
+      "size_bytes": 1209,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/local-projections/figure.json"
+    },
+    {
+      "path": "asset--figures--local-projections--medium.png",
+      "sha256": "3d36d598a47fcac1b7917a303ac8cb6474974fdeabc709248e8115f4bdb9667c",
+      "size_bytes": 174272,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/local-projections/medium.png"
+    },
+    {
+      "path": "asset--figures--null-calibration--figure.json",
+      "sha256": "10e06bae15d0ca3cd135dc3399e754f471ee56d37fb9482bd96777f145a83cfc",
+      "size_bytes": 1155,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/null-calibration/figure.json"
+    },
+    {
+      "path": "asset--figures--null-calibration--medium.png",
+      "sha256": "683f9a599ad9a648c8b84596450a0318e89dc4a2eee212ea0fe06fa290904c17",
+      "size_bytes": 58212,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/null-calibration/medium.png"
+    },
+    {
+      "path": "asset--figures--persistence-by-variable--figure.json",
+      "sha256": "b646930327343158b1022755f75605a6f4c44095da8335e019d09e44934ad6eb",
+      "size_bytes": 1079,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/persistence-by-variable/figure.json"
+    },
+    {
+      "path": "asset--figures--persistence-by-variable--medium.png",
+      "sha256": "f49e1001e45b732c263dbadf6e8b677277f24c7fe54e802dc9516feae4d87084",
+      "size_bytes": 82664,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/persistence-by-variable/medium.png"
+    },
+    {
+      "path": "asset--figures--surviving-cells--figure.json",
+      "sha256": "539079237b12e19c9e89f9b7609b86b6c498546e490b0d9644d84805f38e5b82",
+      "size_bytes": 1195,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/surviving-cells/figure.json"
+    },
+    {
+      "path": "asset--figures--surviving-cells--medium.png",
+      "sha256": "8ec8ee66d31deb27b8ddd3a68d0bd63890f89130ae93f1da2ee9de6bb318a73a",
+      "size_bytes": 137468,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/figures/surviving-cells/medium.png"
+    },
+    {
+      "path": "asset--results--estimates.json",
+      "sha256": "786775e392d3d636a6b738f49d6161ba1f81944b7b9fb5e8a3716864ee052280",
+      "size_bytes": 530964,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/results/estimates.json"
+    },
+    {
+      "path": "asset--results--surviving_cells.csv",
+      "sha256": "3bd9ff8c159c80a5801966e4dc61594666b2355c163e82defcf85b0e0ec490f1",
+      "size_bytes": 76788,
+      "source_path": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/results/surviving_cells.csv"
+    }
+  ],
+  "run_manifest": {
+    "path": "run-manifest.json",
+    "sha256": "95b761470047f2edbe1f6bd210139c2ef35511801353063cf741cb097724a87a",
+    "size_bytes": 11825
+  },
+  "run_specification": "studies/statistics/lagged-policy-correlations/parts/matrix-audit/run.json",
+  "schema_version": 1,
+  "source_commit": "42c975787d460c858415c44d4c14f9ca7291ef39",
+  "study_id": "lagged-policy-correlations"
+}

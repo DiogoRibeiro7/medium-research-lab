@@ -2,8 +2,9 @@
 
 Status: active. Design recorded before the EU data were acquired. One
 methods article, no thesis: each method is applied to the same panel and
-the conclusion is drawn from what the methods show. The analysis has a
-provisional run outside the runner, see [the part README](parts/matrix-audit/README.md).
+the conclusion is drawn from what the methods show. The analysis runs under
+the experiment runner on curated platform inputs, see
+[the part README](parts/matrix-audit/README.md).
 
 Note added after acquisition: `une_rt_a` now starts in 2009 for most member
 states, so unemployment comes from the Labour Force Survey table `lfsa_urgan`
@@ -57,7 +58,10 @@ where a series starts later.
 The first three reuse verified registry snapshots
 (`eurostat-government-spending-gdp-2026-11-28` and
 `eurostat-debt-adjustment-incidence-2026-12-01`). Unemployment and debt are
-a new registry snapshot. Every input file is pinned by SHA-256.
+a new registry snapshot. The data platform curates the five files, as
+published, into the `eu-fiscal-cycle` Silver tables (registry commit
+`0feb04e`), and the analysis reads them through its pinned
+`article-data.json`, by catalogue and Parquet SHA-256.
 
 ### Ten variables
 

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "article_id": "lagged-policy-correlations",
+  "datasets": [
+    {
+      "name": "debt",
+      "dataset_id": "eu-fiscal-cycle.gov_10dd_edpt1",
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "parquet_sha256": "dec6d31e6064dc28e78c21ca7fa209e5bf86f95ef725e70dacfc04f0d5384eeb",
+      "columns": [
+        "unit",
+        "na_item",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "government",
+      "dataset_id": "eu-fiscal-cycle.gov_10a_main",
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "parquet_sha256": "6be27490cadc98658cf2d661d61251ce23a62a73041e2073b7cbf831e1ed101d",
+      "columns": [
+        "unit",
+        "na_item",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "growth",
+      "dataset_id": "eu-fiscal-cycle.nama_10_gdp",
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "parquet_sha256": "1ea269f169e154947c78604cc9b83eb85303ee20c2e3d8447e126537d159a26b",
+      "columns": [
+        "unit",
+        "na_item",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "prices",
+      "dataset_id": "eu-fiscal-cycle.prc_hicp_aind",
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "parquet_sha256": "3bdcfc6d43cbafbde250d619f4b5282a8129f368aafc3f71c4fc455bb5e2a8b6",
+      "columns": [
+        "unit",
+        "coicop",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "unemployment",
+      "dataset_id": "eu-fiscal-cycle.lfsa_urgan",
+      "catalog_sha256": "c6ba6c2c1909290ea1cd6f0413e507ee79932d706ae909bc67d878766e24b6b0",
+      "parquet_sha256": "b863d857e8430c6ddd28ec9627f196c3cca0ca4020a9dccb5f0ba62d5aa0c5ba",
+      "columns": [
+        "unit",
+        "sex",
+        "age",
+        "citizen",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    }
+  ]
+}
