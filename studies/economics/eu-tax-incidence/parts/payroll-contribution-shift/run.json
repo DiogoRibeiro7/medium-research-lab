@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "study_id": "eu-tax-incidence",
+  "analysis_id": "payroll-contribution-shift",
+  "data_mode": "platform",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/donor_screen.csv",
+    "results/estimates.json",
+    "results/gaps.csv",
+    "results/robustness.csv",
+    "results/sections.csv",
+    "figures/labour-cost-paths/medium.png",
+    "figures/labour-cost-paths/print.pdf",
+    "figures/labour-cost-paths/figure.json",
+    "figures/component-gaps/medium.png",
+    "figures/component-gaps/print.pdf",
+    "figures/component-gaps/figure.json",
+    "figures/romania-sections/medium.png",
+    "figures/romania-sections/print.pdf",
+    "figures/romania-sections/figure.json"
+  ]
+}

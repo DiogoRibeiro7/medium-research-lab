@@ -1,8 +1,8 @@
 # Who pays a tax: statutory and economic incidence measured in EU data
 
-Status: active. Part 1 has a recorded design, a canonical data snapshot and a
-provisional analysis run outside the runner; its formal runner evidence waits
-for data-platform curation (see Part 1 status below).
+Status: active. Part 1 has runner evidence on curated platform inputs. Parts 2
+to 6 have provisional results from analyses run outside the runner, waiting for
+their own contracts (see each part's status).
 
 ## Programme
 
@@ -14,7 +14,7 @@ inside each part rather than in a separate study.
 
 | Part | Tax | Case | Planned method | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Provisional results |
+| 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Runner evidence |
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Provisional results |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Provisional results |
@@ -161,16 +161,42 @@ precision. The result describes these two reforms, not payroll taxes in general.
 - Canonical inputs: registry dataset `eurostat-payroll-contribution-shift-2026-12-08`
   (three Eurostat JSON-stat responses retrieved 2026-12-08). The analysis checks
   each file's SHA-256 against `parts/payroll-contribution-shift/config.json`.
-- Data-platform curation and the `article-data.json` contract do not exist yet,
-  so there is no `run.json` and no runner manifest. Until then the analysis runs
-  directly against a verified registry checkout and its outputs are provisional:
+- Platform inputs: the data platform curates two of the three files in the
+  `eu-tax-incidence` namespace (catalogue
+  `f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2`, registry
+  commit `0c5ae37`): `eu-tax-incidence.lc_lci_r2_q` and `eu-tax-incidence.lc_lci_lev`.
+  Minimum wages reuse `eu-wages-house-prices.earn_mw_cur` (catalogue
+  `b4604b34391562e8ffbbe3fb97d28ce0ae3ba11ae22daca50f38b3fa5ae44ec0`): the same
+  Eurostat release, and every one of the 1,836 cells of the payroll snapshot's
+  `earn_mw_cur.json` is in it with the same value and flag. The contract
+  `parts/payroll-contribution-shift/article-data.json` pins the catalogue and
+  Parquet SHA-256 of each table and the columns used.
+- Runner evidence: `parts/payroll-contribution-shift/run.json` (platform mode,
+  14 declared outputs). With the three tables in the shared cache:
 
-      poetry sync --extras figures
+      poetry sync --extras platform --extras figures
+      poetry run medium-research run --spec studies/economics/eu-tax-incidence/parts/payroll-contribution-shift/run.json \
+        --destination ../payroll-contribution-shift-run --timeout 300
+      poetry run medium-research reproduce --spec studies/economics/eu-tax-incidence/parts/payroll-contribution-shift/run.json \
+        --destination ../payroll-contribution-shift-replay --expected ../payroll-contribution-shift-run/manifest.json --timeout 300
+
+  At source commit `f914a750ef1cdc4f998a1085ab1e6bb5fee8e66a`, the run and the
+  replay produced the same manifest (SHA-256
+  `d36b522169ab9ae4780ff09224477311942acf8849c7c2cf0fd672733c1377fa`, Python
+  3.13.18), with verified offline retrieval of all three tables. A run from a
+  later commit records that commit instead, so its manifest hash differs. Every CSV and
+  figure is byte-identical to the provisional run on the registry files, and
+  `estimates.json` differs only in its provenance keys. The numbers below are
+  therefore unchanged, and now runner evidence. The cache was filled from a
+  local archive rebuilt with the platform's own curation and archival commands:
+  its curation manifest (`818a2477…09c5`) and the seven Parquet hashes equal
+  those of the hosted publication of 9 December 2026 (control-plane run
+  48376430245), which accepted the job.
+- The registry mode remains for checks against the raw snapshot:
+
       poetry run python studies/economics/eu-tax-incidence/parts/payroll-contribution-shift/analysis.py \
         --config studies/economics/eu-tax-incidence/parts/payroll-contribution-shift/config.json \
-        --registry-root ../data --output-dir ../payroll-contribution-shift-run
-
-  Two runs in the same environment produced byte-identical outputs.
+        --registry-root ../data --output-dir ../payroll-contribution-shift-check
 - The synthetic control solver (`medium_research.synthetic_control`) is an exact
   primal active-set method on the simplex, with placebo-in-space inference.
 
@@ -196,7 +222,7 @@ precision. The result describes these two reforms, not payroll taxes in general.
    Romania's estimate is reported with this caveat, and Lithuania is read through
    wages. This is a judgement made after seeing the data and is flagged as such.
 
-### Provisional results (not runner evidence)
+### Results (runner evidence)
 
 - **Romania** (fallback specification, as the rule required: plain pre-period
   RMSPE 0.024 against a threshold of 0.015): *theta* = 1.12, placebo range 0.84 to

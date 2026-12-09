@@ -85,6 +85,34 @@ def test_reads_jsonstat_rows(tmp_path: Path) -> None:
     }
 
 
+def test_reads_curated_rows_like_jsonstat(tmp_path: Path) -> None:
+    arrow = pytest.importorskip("pyarrow")
+    parquet = pytest.importorskip("pyarrow.parquet")
+    table = arrow.table(
+        {
+            "geo": ["RO", "RO", "LT"],
+            "time": [2016, 2017, 2017],
+            "value": [1.0, None, 4.0],
+            "status": [None, "c", "b"],
+        }
+    )
+    path = tmp_path / "fixture.parquet"
+    parquet.write_table(table, path)
+    rows = analysis.read_parquet_rows(path, ["geo", "time", "value", "status"])
+    # A status without a value is not a JSON-stat value cell, so it is left out.
+    assert rows == [
+        {"geo": "RO", "time": "2016", "value": 1.0, "flag": ""},
+        {"geo": "LT", "time": "2017", "value": 4.0, "flag": "b"},
+    ]
+
+
+def test_platform_report_must_name_every_input(tmp_path: Path) -> None:
+    report = tmp_path / "inputs.json"
+    report.write_text(json.dumps({"datasets": {"labour_cost_index": {}}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Expected platform inputs"):
+        analysis.platform_rows(report)
+
+
 def test_refuses_unpinned_registry_bytes(tmp_path: Path) -> None:
     folder = tmp_path / "datasets" / "example" / "raw"
     folder.mkdir(parents=True)
