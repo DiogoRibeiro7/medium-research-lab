@@ -10,13 +10,14 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 from hazards import FirstSuccessDistribution, inverse_square_eventual_success
+from stopping import fixed_horizon_values, optimal_stopping
+
 from medium_research.visualisation import (
     ExportableFigure,
     FigureMetadata,
     FigureProfile,
     export_pair,
 )
-from stopping import fixed_horizon_values, optimal_stopping
 
 if TYPE_CHECKING:
     from analysis import HorizonSummary, Scenario
