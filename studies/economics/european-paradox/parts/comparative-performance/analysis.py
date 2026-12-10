@@ -27,9 +27,10 @@ from medium_research.visualisation import (
 Row = Mapping[str, object]
 Tables = Mapping[str, Sequence[Row]]
 Key = tuple[str, int]
-EU = tuple(
-    "AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX "
-    "MLT NLD POL PRT ROU SVK SVN ESP SWE".split()
+EU = (
+    "AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN",
+    "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX",
+    "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE",
 )
 EU_SENSITIVITY = tuple(c for c in EU if c not in {"IRL", "LUX"})
 PRIMARY = ("EU27", "USA", "CHN", "PRT")
@@ -39,8 +40,11 @@ EUROPE = (*EU, "EU27", "ISL", "NOR", "CHE")
 GEOGRAPHIES = tuple(sorted(set(COUNTRIES) | set(EUROPE) | {"EU27-ex-ie-lu", "EUU"}))
 EUROSTAT_CODES = dict(
     zip(
-        "AT BE BG HR CY CZ DK EE FI FR DE EL HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE"
-        " IS NO CH EU27_2020".split(),
+        (
+            "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "EL",
+            "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+            "SI", "ES", "SE", "IS", "NO", "CH", "EU27_2020",
+        ),
         (*EU, "ISL", "NOR", "CHE", "EU27"),
         strict=True,
     )
@@ -591,12 +595,12 @@ def render(panel: Panel, years: Sequence[int], anchors: Sequence[int], output: P
                 ax.bar([j + (i - 1) * 0.24 for j in range(len(rows))], vals,
                        width=0.23, label=label)
             ax.set_xticks(range(len(rows)), PRIMARY)
-            ax.set_xlabel(f"{start}–{end}")
+            ax.set_xlabel(f"{start}-{end}")
             ax.legend(loc="best")
         else:
             ax.text(0.5, 0.5, "No common observations", transform=ax.transAxes, ha="center")
         ax.axhline(0, linewidth=0.7, color="grey")
-        ax.set_ylabel("Log change × 100")
+        ax.set_ylabel("Log change x 100")
         if profile.show_title:
             ax.set_title("Accounting for growth, with a reconciliation residual")
         return cast(ExportableFigure, figure)
@@ -616,7 +620,7 @@ def render(panel: Panel, years: Sequence[int], anchors: Sequence[int], output: P
             ("eurostat_aic_volume", "Actual consumption (EU=100)"),
             ("median_income", "Median income (PPS)"),
             ("healthy_life_years", "Healthy life years"),
-            ("life_satisfaction", "Life satisfaction (0–10)"),
+            ("life_satisfaction", "Life satisfaction (0-10)"),
         )
         for ax, (metric, label) in zip(axes.flat, measures, strict=True):
             period = common_year(panel, (metric,), ("EU27", "PRT"), years)
