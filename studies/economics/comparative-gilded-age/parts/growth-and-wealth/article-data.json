@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "article_id": "comparative-gilded-age-growth-and-wealth",
+  "datasets": [
+    {
+      "name": "maddison",
+      "dataset_id": "historical-economics.gdp_population",
+      "catalog_sha256": "2993f3356dd405dc638f9cdcf48552da1fa632228f0fcac2813e6a3a15b51e42",
+      "parquet_sha256": "377f8dca9ccfdbcd008ca67b23b4b1bceae13d2560499a428d1ea1514779fc47",
+      "columns": [
+        "countrycode",
+        "country",
+        "year",
+        "gdppc"
+      ]
+    },
+    {
+      "name": "wealth",
+      "dataset_id": "historical-economics.wealth_top10",
+      "catalog_sha256": "a16250478321df551b2ee2941d67a114d5ee0919d77060ad2decdc7c4c7ffbbc",
+      "parquet_sha256": "e66d044ed0ae6185c0b08cc1fb0a4f037cdb5e0bde0f6183c75b45967ed128b9",
+      "columns": [
+        "ccode",
+        "country_name",
+        "year",
+        "wealth_top10_percent",
+        "source_row"
+      ]
+    }
+  ]
+}
