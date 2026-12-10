@@ -3,7 +3,8 @@ name: Study release
 # Owner-dispatched release of one study analysis, following the publication handoff
 # (docs/architecture/publication-handoff.md): run the analysis, replay it, prepare the handoff
 # from the two bundles, and publish the selected assets as a GitHub release whose tag targets
-# the exact commit that produced them. Dispatching is the owner's explicit publication action.
+# the exact commit that produced them. A preview-only dispatch instead stages selected
+# evidence as a short-lived Actions artifact; it does not create a release or tag.
 # It never runs on a schedule or on pull requests, and an existing tag is never reused or its
 # assets replaced: a new version of the evidence gets a new tag.
 #
@@ -36,6 +37,10 @@ on:
         description: Analysis timeout in seconds
         type: string
         default: "120"
+      preview_only:
+        description: Run, replay and upload a review artifact without publishing a release
+        type: boolean
+        default: false
       platform_lab_commit:
         description: For a platform-mode analysis, the full data-platform-lab commit whose jobs curate its inputs
         type: string
@@ -64,6 +69,7 @@ jobs:
       EXTRAS: ${{ inputs.extras }}
       ANALYSIS_TIMEOUT: ${{ inputs.timeout }}
       PLATFORM_LAB_COMMIT: ${{ inputs.platform_lab_commit }}
+      PREVIEW_ONLY: ${{ inputs.preview_only }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -109,7 +115,7 @@ jobs:
             echo "platform_lab_commit is only for a platform-mode analysis"
             exit 1
           fi
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" > /dev/null 2>&1; then
+          if [[ "$PREVIEW_ONLY" != true ]] && gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" > /dev/null 2>&1; then
             echo "tag $TAG already exists: a new version needs a new tag"
             exit 1
           fi
@@ -147,7 +153,29 @@ jobs:
           poetry run medium-research handoff --bundle "$work/run" --replay "$work/replay" \
             --destination "$work/publication" "${includes[@]}"
 
+      - name: Upload the preview handoff
+        if: ${{ inputs.preview_only }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: study-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release/publication/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Summarise the preview
+        if: ${{ inputs.preview_only }}
+        run: |
+          {
+            echo '## Evidence preview (not released)'
+            echo
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo "- Specification: \`$SPEC\`"
+            echo '- Download the preview artifact to inspect the verified handoff.'
+            echo '- No tag or release was created.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Publish the release
+        if: ${{ !inputs.preview_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

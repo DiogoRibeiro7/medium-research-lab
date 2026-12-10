@@ -86,18 +86,34 @@ the shared runner, and writes coverage, aligned comparison and summary
 files. The [run specification](run.json) declares only these outputs.
 Tests use synthetic data, not historical source values.
 
-Before empirical execution and publication, obtain the applicable
-original source citations from the pinned MPD workbook's Sources
-sheet, as required by the [MPD citation guidance](https://research.rug.nl/en/datasets/maddison-project-database-2023/)
-for graphs and small country subsets. Cite Bolt and van Zanden
-(2024), DOI [10.1111/joes.12618](https://doi.org/10.1111/joes.12618),
-as well as the original papers. Review the wealth source definitions
-and retain the OECD chapter citation. The public study does not
-contain private manuscripts or infrastructure credentials.
+The [source bibliography review](source-bibliography.md) records the
+applicable entries from both MPD source sheets and the wealth compilation's
+country-level source notes. Resolve the remaining short citation and review
+all attributions before publication. The public study does not contain
+private manuscripts or infrastructure credentials.
 
-With the source bibliography reviewed, verified inputs cached and
-the dependency lock installed, run the common runner from a clean
-commit and replay against its manifest. Then prepare the publication
-figures (indexed GDP, wealth benchmarks, aligned changes and coverage)
-and release only verified outputs. No figure, source data or
-empirical result is included in this initial implementation.
+## Empirical preview
+
+Use the existing [Study release workflow](../../../../../.github/workflows/study-release.yml)
+with preview_only enabled, on main after the reviewed changes merge. The
+following inputs run and replay the numerical analysis against the pinned
+archive identities without creating a release or tag:
+
+| Input | Value |
+| --- | --- |
+| spec | `studies/economics/comparative-gilded-age/parts/growth-and-wealth/run.json` |
+| include | `results/coverage.csv results/comparisons.csv results/summary.json` |
+| tag | `comparative-gilded-age-growth-wealth-v1` |
+| extras | `platform` |
+| timeout | `120` |
+| platform_lab_commit | `89cfa42fdf9bcde2b3d3c4acdd0658eb68ccd632` |
+| preview_only | `true` |
+
+The platform commit contains the two recipes and their independently pinned
+registry commits. The existing rebuild script must resolve the exact accepted
+hashes before the runner can execute. Inspect the preview artifact and review
+its coverage and comparison results before implementing publication figures
+(indexed GDP, wealth benchmarks, aligned changes and coverage). An Actions
+artifact in this public repository is not confidential; only the declared
+public-source research outputs are selected here. A successful preview is
+not a scientific approval or a publication release.
