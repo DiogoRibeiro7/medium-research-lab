@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "study_id": "comparative-gilded-age",
+  "analysis_id": "growth-and-wealth",
+  "data_mode": "platform",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/coverage.csv",
+    "results/comparisons.csv",
+    "results/summary.json"
+  ]
+}

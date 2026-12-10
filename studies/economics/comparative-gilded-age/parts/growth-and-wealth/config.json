@@ -1,0 +1,32 @@
+{
+  "start": 1870,
+  "end": 1910,
+  "tolerance": 5,
+  "context_year": 1913,
+  "countries": [
+    {
+      "code": "GBR",
+      "wealth_code": "826",
+      "name": "United Kingdom",
+      "primary": true
+    },
+    {
+      "code": "FRA",
+      "wealth_code": "250",
+      "name": "France",
+      "primary": true
+    },
+    {
+      "code": "USA",
+      "wealth_code": "840",
+      "name": "United States",
+      "primary": true
+    },
+    {
+      "code": "SWE",
+      "wealth_code": "752",
+      "name": "Sweden",
+      "primary": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "comparative-gilded-age",
+  "domain": "economics",
+  "title": "Comparative Gilded Ages: economic growth, ownership and concentration",
+  "status": "active",
+  "questions": [
+    "How did real GDP per capita and the share of wealth held by the richest tenth change over comparable prewar intervals in Britain, France and the United States?",
+    "Do the descriptive patterns extend to Sweden, and how sensitive are they to source quality and benchmark choices?"
+  ]
+}
