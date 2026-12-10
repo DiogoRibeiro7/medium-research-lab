@@ -1,6 +1,7 @@
 """Offline tests for the Part 3 fuel excise analysis of the eu-tax-incidence study."""
 
 import importlib.util
+import json
 import math
 import sys
 import zipfile
@@ -215,3 +216,90 @@ def test_first_week_averaging_and_without_first_week() -> None:
     assert record["first_week_averaging"]["days_before_change"] == 3
     assert record["first_week_averaging"]["gap"] == pytest.approx(600 / 7)
     assert record["sensitivity_without_first_week"]["theta"] == pytest.approx(1.0, abs=0.05)
+
+
+def _price_table(stem: str, weeks: list[date]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for index, week in enumerate(weeks):
+        for geo in ("IT", "FR", "EU"):
+            rows.append(
+                {
+                    "date": week,
+                    "geo": geo,
+                    "series": f"{stem}_diesel",
+                    "value": 1500.0 + index,
+                }
+            )
+        rows.append({"date": week, "geo": "IT", "series": f"{stem}_LPG", "value": 700.0})
+    rows.append({"date": weeks[1], "geo": "IT", "series": f"{stem}_euro95", "value": 0.0})
+    rows.append({"date": weeks[2], "geo": "IT", "series": f"{stem}_euro95", "value": None})
+    rows.append({"date": weeks[0], "geo": "IT", "series": f"{stem}_euro95", "value": 1700.0})
+    return rows
+
+
+PANEL_CONFIG: dict[str, Any] = {
+    "products": {"euro95": "Petrol", "diesel": "Diesel"},
+    "excluded_geos": ["EU"],
+    "first_week": "2021-01-04",
+}
+
+
+def test_panel_from_curated_rows() -> None:
+    weeks = [date(2020, 12, 28), date(2021, 1, 4), date(2021, 1, 11), date(2021, 1, 25)]
+    panel = analysis.panel_from_rows(
+        _price_table("price_with_tax", weeks),
+        _price_table("price_wo_tax", weeks),
+        PANEL_CONFIG,
+    )
+    assert panel.weeks == weeks[1:]
+    assert set(panel.with_tax) == {("IT", "diesel"), ("FR", "diesel"), ("IT", "euro95")}
+    assert panel.net[("FR", "diesel")] == [1501.0, 1502.0, 1503.0]
+    # Zero and null prices are gaps, as in the workbook reader; the week before the
+    # first one is dropped.
+    assert panel.with_tax[("IT", "euro95")] == [None, None, None]
+
+
+def test_panel_from_rows_refuses_mismatched_weeks() -> None:
+    weeks = [date(2021, 1, 4), date(2021, 1, 11), date(2021, 1, 18)]
+    other = [date(2021, 1, 4), date(2021, 1, 11), date(2021, 1, 25)]
+    with pytest.raises(ValueError, match="different weeks"):
+        analysis.panel_from_rows(
+            _price_table("price_with_tax", weeks), _price_table("price_wo_tax", other), PANEL_CONFIG
+        )
+    uneven = [date(2021, 1, 4), date(2021, 1, 11), date(2021, 1, 13)]
+    with pytest.raises(ValueError, match="weekly sequence"):
+        analysis.panel_from_rows(
+            _price_table("price_with_tax", uneven),
+            _price_table("price_wo_tax", uneven),
+            PANEL_CONFIG,
+        )
+
+
+def test_vat_from_curated_rows() -> None:
+    rows = [
+        {"geo": "IT", "product": "euro95", "value": 22.0},
+        {"geo": "IT", "product": "diesel", "value": 22.0},
+        {"geo": "IT", "product": "heating_oil", "value": 22.0},
+        {"geo": "IT", "product": "fuel_oil_1", "value": 10.0},
+        {"geo": "FR", "product": "diesel", "value": None},
+    ]
+    rates = analysis.vat_from_rows(rows, ["euro95", "diesel"])
+    assert rates == {("IT", "euro95"): pytest.approx(0.22), ("IT", "diesel"): pytest.approx(0.22)}
+
+
+def test_platform_rows_reads_the_report(tmp_path: Path) -> None:
+    arrow = pytest.importorskip("pyarrow")
+    parquet = pytest.importorskip("pyarrow.parquet")
+    datasets: dict[str, dict[str, Any]] = {}
+    for name in analysis.INPUT_NAMES:
+        path = tmp_path / f"{name}.parquet"
+        parquet.write_table(arrow.table({"geo": ["IT"], "value": [1.0], "extra": ["x"]}), path)
+        datasets[name] = {"path": str(path), "selected_columns": ["geo", "value"]}
+    report = tmp_path / "inputs.json"
+    report.write_text(json.dumps({"datasets": datasets}), encoding="utf-8")
+    rows = analysis.platform_rows(report)
+    assert rows["vat"] == [{"geo": "IT", "value": 1.0}]
+    del datasets["vat"]
+    report.write_text(json.dumps({"datasets": datasets}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Expected platform inputs"):
+        analysis.platform_rows(report)

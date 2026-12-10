@@ -1,11 +1,13 @@
 """Part 3: how much of Italy's fuel excise changes reached pump prices.
 
-The analysis reads the canonical Weekly Oil Bulletin snapshot (weekly prices of
-petroleum products with and without taxes, EU member states, from 2005, and the
-current duties and taxes workbook), verifies each file's SHA-256, recovers
-Italy's excise in force in each reporting week from its prices, and runs the
-synthetic difference-in-differences recorded in the study README before the
-data were acquired. Workbooks are read with the standard library only.
+The analysis reads the Weekly Oil Bulletin (weekly prices of petroleum products
+with and without taxes, EU member states, from 2005, and the current VAT rates
+of the duties and taxes workbook), either as the curated platform tables named
+in the runner's offline report (``--inputs``) or as the canonical registry
+workbooks after their SHA-256 check (``--registry-root``, read with the standard
+library only). It recovers Italy's excise in force in each reporting week from
+its prices and runs the synthetic difference-in-differences recorded in the
+study README before the data were acquired.
 """
 
 import argparse
@@ -27,6 +29,10 @@ from xml.etree import ElementTree
 from medium_research.synthetic_did import SyntheticDiDFit, fit, placebo
 
 Key = tuple[str, str]  # (geo, product)
+Rows = list[dict[str, Any]]
+
+#: Curated tables named in ``article-data.json`` and the runner's report.
+INPUT_NAMES = ("prices_with_tax", "prices_wo_tax", "vat")
 
 MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 RELS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
@@ -160,23 +166,72 @@ def _price_sheet(
     return weeks, series
 
 
-def load_panel(path: Path, config: Mapping[str, Any]) -> Panel:
-    """Read prices with and without taxes for the configured products."""
-    products = list(cast(Mapping[str, str], config["products"]))
-    excluded = set(cast(Sequence[str], config["excluded_geos"]))
-    first = date.fromisoformat(str(config["first_week"]))
-    weeks, with_tax = _price_sheet(
-        path, "Prices with taxes", "price_with_tax", products, excluded, first
-    )
-    weeks_net, net = _price_sheet(
-        path, "Prices wo taxes", "price_wo_tax", products, excluded, first
-    )
+def _price_rows(
+    rows: Sequence[Mapping[str, Any]],
+    stem: str,
+    products: Sequence[str],
+    excluded: set[str],
+    first: date,
+) -> tuple[list[date], dict[Key, list[float | None]]]:
+    """The weeks and series of a curated price table, as ``_price_sheet`` reads its sheet.
+
+    The table holds every reporting week of every column of the sheet (null where the cell
+    is empty), so its weeks and (geo, product) keys are the sheet's.
+    """
+    wanted = {f"{stem}_{product}": product for product in products}
+    weeks = sorted({cast(date, row["date"]) for row in rows if row["date"] >= first})
+    position = {week: index for index, week in enumerate(weeks)}
+    series: dict[Key, list[float | None]] = {}
+    for row in rows:
+        product = wanted.get(str(row["series"]))
+        if product is None or row["geo"] in excluded:
+            continue
+        values = series.setdefault((str(row["geo"]), product), [None] * len(weeks))
+        index = position.get(row["date"])
+        value = row["value"]
+        if index is not None and isinstance(value, float) and value > 0:
+            values[index] = value
+    return weeks, series
+
+
+def _checked_panel(
+    weeks: list[date],
+    with_tax: dict[Key, list[float | None]],
+    weeks_net: list[date],
+    net: dict[Key, list[float | None]],
+) -> Panel:
     if weeks != weeks_net:
         raise ValueError("Price sheets cover different weeks")
     for previous, current in pairwise(weeks):
         if (current - previous).days % 7 or current <= previous:
             raise ValueError(f"Reporting dates are not a weekly sequence at {current}")
     return Panel(weeks, with_tax, net)
+
+
+def _panel_settings(config: Mapping[str, Any]) -> tuple[list[str], set[str], date]:
+    products = list(cast(Mapping[str, str], config["products"]))
+    excluded = set(cast(Sequence[str], config["excluded_geos"]))
+    return products, excluded, date.fromisoformat(str(config["first_week"]))
+
+
+def load_panel(path: Path, config: Mapping[str, Any]) -> Panel:
+    """Read prices with and without taxes for the configured products."""
+    products, excluded, first = _panel_settings(config)
+    weeks, with_tax = _price_sheet(
+        path, "Prices with taxes", "price_with_tax", products, excluded, first
+    )
+    weeks_net, net = _price_sheet(
+        path, "Prices wo taxes", "price_wo_tax", products, excluded, first
+    )
+    return _checked_panel(weeks, with_tax, weeks_net, net)
+
+
+def panel_from_rows(with_tax: Rows, without_tax: Rows, config: Mapping[str, Any]) -> Panel:
+    """The same panel from the curated price tables."""
+    products, excluded, first = _panel_settings(config)
+    weeks, gross = _price_rows(with_tax, "price_with_tax", products, excluded, first)
+    weeks_net, net = _price_rows(without_tax, "price_wo_tax", products, excluded, first)
+    return _checked_panel(weeks, gross, weeks_net, net)
 
 
 def missing_weeks(weeks: Sequence[date]) -> list[str]:
@@ -190,10 +245,44 @@ def missing_weeks(weeks: Sequence[date]) -> list[str]:
     return gaps
 
 
+VAT_PRODUCTS = ("euro95", "diesel", "heating_oil")  # columns C to E of the VAT sheet
+
+
+def vat_from_rows(rows: Sequence[Mapping[str, Any]], products: Sequence[str]) -> dict[Key, float]:
+    """Current VAT rates from the curated VAT table, as ``load_vat`` reads the sheet."""
+    rates: dict[Key, float] = {}
+    for row in rows:
+        value = row["value"]
+        product = row["product"]
+        if product in VAT_PRODUCTS and product in products and isinstance(value, float):
+            rates[(str(row["geo"]), str(product))] = value / 100.0
+    return rates
+
+
+def read_parquet_rows(path: Path, columns: Sequence[str]) -> Rows:
+    """Rows of a verified curated Parquet file, with the selected columns."""
+    parquet = import_module("pyarrow.parquet")
+    return cast(Rows, parquet.read_table(path, columns=list(columns)).to_pylist())
+
+
+def platform_rows(report_path: Path) -> dict[str, Rows]:
+    """Read the verified Parquet files named in the runner's offline SDK report."""
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    datasets = cast(Mapping[str, Mapping[str, Any]], report["datasets"])
+    if set(datasets) != set(INPUT_NAMES):
+        raise ValueError(f"Expected platform inputs {sorted(INPUT_NAMES)}, got {sorted(datasets)}")
+    return {
+        name: read_parquet_rows(
+            Path(str(entry["path"])), cast(Sequence[str], entry["selected_columns"])
+        )
+        for name, entry in datasets.items()
+    }
+
+
 def load_vat(path: Path, products: Sequence[str]) -> dict[Key, float]:
     """Current VAT rate (as a fraction) by country and product, from the duties workbook."""
     rows = read_sheet(path, "VAT")
-    order = ["euro95", "diesel", "heating_oil"]
+    order = list(VAT_PRODUCTS)
     rates: dict[Key, float] = {}
     for row in rows:
         if row and isinstance(row[0], str) and re.fullmatch(r"[A-Z]{2}_", row[0]):
@@ -833,13 +922,26 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--registry-root", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--registry-root", type=Path)
+    source.add_argument("--inputs", type=Path, help="Offline SDK report written by the runner")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    inputs = verified_inputs(args.registry_root, config)
-    panel = load_panel(inputs[str(config["history_file"])], config)
     products = list(cast(Mapping[str, str], config["products"]))
-    vat = load_vat(inputs[str(config["duties_file"])], products)
+    provenance: dict[str, Any]
+    if args.registry_root is not None:
+        inputs = verified_inputs(args.registry_root, config)
+        panel = load_panel(inputs[str(config["history_file"])], config)
+        vat = load_vat(inputs[str(config["duties_file"])], products)
+        provenance = {
+            "registry_dataset": config["registry_dataset"],
+            "registry_files": config["registry_files"],
+        }
+    else:
+        rows = platform_rows(args.inputs)
+        panel = panel_from_rows(rows["prices_with_tax"], rows["prices_wo_tax"], config)
+        vat = vat_from_rows(rows["vat"], products)
+        provenance = {"platform_inputs": sorted(rows)}
     treated = str(config["treated"])
     italy_vat = float(config["treated_vat"])
     excise = {
@@ -928,8 +1030,7 @@ def main(argv: Sequence[str] | None = None, *, with_figures: bool = True) -> int
     estimates = {
         "study_id": "eu-tax-incidence",
         "analysis_id": "fuel-excise-pass-through",
-        "registry_dataset": config["registry_dataset"],
-        "registry_files": config["registry_files"],
+        **provenance,
         "weeks": [panel.weeks[0].isoformat(), panel.weeks[-1].isoformat(), len(panel.weeks)],
         "missing_weeks": missing_weeks(panel.weeks),
         "episodes": [{k: v for k, v in r.items() if k != "path"} for r in records],

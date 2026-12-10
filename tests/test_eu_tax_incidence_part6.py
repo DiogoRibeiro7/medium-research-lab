@@ -2,6 +2,7 @@
 
 import importlib.util
 import io
+import json
 import math
 import sys
 import zipfile
@@ -128,3 +129,56 @@ def test_outcomes_from_ameco() -> None:
     assert out["real_pay"]["HUN"][2016] == pytest.approx(100 * math.log(2.0))
     assert out["investment"]["HUN"][2016] == pytest.approx(20.0)
     assert out["cit"]["HUN"][2016] == pytest.approx(2.0)
+
+
+def test_ameco_rows_match_the_zip_reader(tmp_path: Path) -> None:
+    module = load()
+    text = (
+        "CODE;COUNTRY;SUB-CHAPTER;TITLE;UNIT;2015;2016;2027;\n"
+        "HUN.1.0.0.0.HWCDW;Hungary;x;Pay;HUF;10;11;12;\n"
+        "ROM.1.0.0.0.HWCDW;Romania;x;Pay;RON;5;NA;7;\n"
+        "EU27.1.0.0.0.HWCDW;EU;x;Pay;EUR;1;1;1;\n"
+        "HUN.1.1.0.0.OVGD;Hungary;x;GDP;HUF;3;4;5;\n"
+    )
+    path = tmp_path / "ameco0.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("AMECO7.TXT", text.encode("latin-1"))
+    # The curated table holds one row per non-missing value, AMECO's codes split.
+    rows = [
+        {"geo": "HUN", "variable": "1.0.0.0.HWCDW", "year": 2015, "value": 10.0},
+        {"geo": "HUN", "variable": "1.0.0.0.HWCDW", "year": 2016, "value": 11.0},
+        {"geo": "HUN", "variable": "1.0.0.0.HWCDW", "year": 2027, "value": 12.0},
+        {"geo": "ROM", "variable": "1.0.0.0.HWCDW", "year": 2015, "value": 5.0},
+        {"geo": "ROM", "variable": "1.0.0.0.HWCDW", "year": 2027, "value": 7.0},
+        {"geo": "EU27", "variable": "1.0.0.0.HWCDW", "year": 2015, "value": 1.0},
+        {"geo": "HUN", "variable": "1.1.0.0.OVGD", "year": 2015, "value": 3.0},
+    ]
+    codes = {"pay": "1.0.0.0.HWCDW"}
+    assert module.ameco_from_rows(rows, codes, 2025) == module.ameco_series(path, codes, 2025)
+
+
+def test_oecd_rows_match_the_csv_reader(tmp_path: Path) -> None:
+    module = load()
+    path = tmp_path / "cit.csv"
+    path.write_text(
+        "﻿REF_AREA,MEASURE,TIME_PERIOD,OBS_VALUE\n"
+        "HUN,CIT_C,2016,19\nHUN,CIT_C,2017,9\nHUN,CIT_C,2018,\nPOL,OTHER,2017,1\n",
+        encoding="utf-8",
+    )
+    rows = [
+        {"REF_AREA": "HUN", "MEASURE": "CIT_C", "TIME_PERIOD": "2016", "OBS_VALUE": 19.0},
+        {"REF_AREA": "HUN", "MEASURE": "CIT_C", "TIME_PERIOD": "2017", "OBS_VALUE": 9.0},
+        {"REF_AREA": "HUN", "MEASURE": "CIT_C", "TIME_PERIOD": "2018", "OBS_VALUE": None},
+        {"REF_AREA": "POL", "MEASURE": "OTHER", "TIME_PERIOD": "2017", "OBS_VALUE": 1.0},
+    ]
+    expected = {"HUN": {2016: 19.0, 2017: 9.0}}
+    assert module.oecd_series(path, "CIT_C") == expected
+    assert module.oecd_series_from_rows(rows, "CIT_C") == expected
+
+
+def test_platform_report_must_name_every_input(tmp_path: Path) -> None:
+    module = load()
+    report = tmp_path / "inputs.json"
+    report.write_text(json.dumps({"datasets": {"cit": {}, "ameco": {}}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Expected platform inputs"):
+        module.read_platform(report)

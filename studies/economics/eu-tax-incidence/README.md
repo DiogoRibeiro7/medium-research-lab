@@ -1,8 +1,7 @@
 # Who pays a tax: statutory and economic incidence measured in EU data
 
-Status: active. Parts 1, 2, 4 and 5 have runner evidence on curated platform
-inputs. Parts 3 and 6 have provisional results from analyses run outside the
-runner, waiting for their own contracts (see each part's status).
+Status: active. All six parts have runner evidence on curated platform
+inputs. Parts 1, 2, 4 and 5 are released, Parts 3 and 6 are not yet.
 
 ## Programme
 
@@ -16,10 +15,10 @@ inside each part rather than in a separate study.
 | --- | --- | --- | --- | --- |
 | 1 | Social contributions | Romania 2018, Lithuania 2019 | Synthetic control | Runner evidence |
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Runner evidence |
-| 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
+| 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Runner evidence |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Runner evidence |
 | 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Runner evidence |
-| 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Provisional results |
+| 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Runner evidence |
 
 Each part records its design here before data are acquired. Inputs follow
 the shared order: canonical registry snapshot, data-platform curation and an
@@ -50,8 +49,7 @@ Parts 1, 2 and 4 use the same command with their own `run.json` and the tags
 At data-platform-lab `0bf1261`, the script rebuilt all three catalogues with the
 contracts' hashes on Python 3.11 and Poetry 2.2.1, as on the hosted runner, and
 the four parts ran, replayed and passed the handoff in 10 to 42 seconds, with
-outputs byte-identical to their runner evidence. Parts 3 and 6 have no `run.json`
-yet and are not released.
+outputs byte-identical to their runner evidence.
 
 Released on 10 December 2026 from source commit `05f96034a3677bad1cd368186e2612840b071127`
 (Python 3.11.18), inputs rebuilt by data-platform-lab `0bf1261`:
@@ -71,6 +69,20 @@ runner, so their bytes differ from the evidence runs while showing the same valu
 (the font and operating-system condition in the figure guide). The first dispatch
 (run 48563709905) stopped before publishing, because the registry's mirror script
 needs PyYAML, fixed in #49.
+
+Parts 3 and 6 read the Oil Bulletin and AMECO tables of the job
+`eu-tax-incidence-oil-bulletin-ameco`, which needs the lakehouse adapters of
+data-platform-lab `89cfa42` (#219), so they are dispatched with that commit:
+
+    spec=studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/run.json
+    gh workflow run study-release.yml -R DiogoRibeiro7/medium-research-lab -f spec="$spec" -f include="$(jq -r '.outputs | join(" ")' "$spec")" -f tag=eu-tax-incidence-fuel-excise-pass-through-v1 -f extras="figures platform" -f timeout=600 -f platform_lab_commit=89cfa42fdf9bcde2b3d3c4acdd0658eb68ccd632
+
+Part 6 uses the same command with `parts/corporate-income-tax/run.json` and the
+tag `eu-tax-incidence-corporate-income-tax-v1`. At `89cfa42` the script rebuilt
+the three catalogues of the two contracts (`ffc3d41c…`, `f75a45cf…` and
+`b4604b34…`) with the contracts' hashes on Python 3.11 and Poetry 2.2.1, and the
+two parts ran, replayed and passed the handoff in 11 and 19 seconds, with every
+result file and `figure.json` byte-identical to their runner evidence.
 
 ## Part 1: a payroll tax that changed only its payer
 
@@ -622,16 +634,38 @@ average, and stocks bought at the old duty can delay adjustment for some days.
 - Canonical inputs: registry dataset `ec-weekly-oil-bulletin-2026-12-08` (price
   history workbook, duties and taxes workbook and the Italian methodological
   note, acquired in GitHub Actions on 2026-12-08 and pinned by SHA-256 in
-  `parts/fuel-excise-pass-through/config.json`). The workbooks are read with
-  the standard library. As for Parts 1 and 2 there is no `run.json` until the
-  data platform curates the files, so outputs are provisional:
+  `parts/fuel-excise-pass-through/config.json`).
+- Platform inputs: the job `eu-tax-incidence-oil-bulletin-ameco` (data-platform-lab
+  #219, control plane #69, registry commit `0d0b467`) curates the two price sheets
+  and the three tax sheets with the lakehouse's Oil Bulletin adapters (catalogue
+  `ffc3d41c7c7055659943927fe22fc23c9b8cfca97edbd02af3c406d3ca65148e`). Each price
+  table has one row per reporting week and column of its sheet (213,525 rows,
+  empty cells kept as nulls), so its weeks and series are the sheet's. The contract
+  `parts/fuel-excise-pass-through/article-data.json` pins
+  `eu-tax-incidence.oil_bulletin_prices_with_tax`, `oil_bulletin_prices_wo_tax` and
+  `oil_bulletin_vat` with the columns used.
+- Runner evidence: `parts/fuel-excise-pass-through/run.json` (platform mode, no
+  seed, 12 declared outputs). With the tables in the shared cache:
 
-      poetry run python studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/analysis.py \
-        --config studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/config.json \
-        --registry-root ../data --output-dir ../fuel-excise-run
+      poetry run medium-research run --spec studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/run.json --destination ../fuel-excise-pass-through-run --timeout 600
+      poetry run medium-research reproduce --spec studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/run.json --destination ../fuel-excise-pass-through-replay --expected ../fuel-excise-pass-through-run/manifest.json --timeout 600
 
-  Two runs produced byte-identical outputs. The estimator is
-  `medium_research.synthetic_did` with its own tests.
+  At source commit `d50e0044ccb26a71b7e82c95f3385e7f0d73d2c9`, the run and the
+  replay produced the same manifest (SHA-256
+  `d583bf1c57a198b0fa9f0b6b2d01f8aed59d9b3b0a7048f44ea490e32ef0c87d`, Python
+  3.13.18), with verified offline retrieval of the three tables. Both CSV files and
+  every figure are byte-identical to the provisional run on the registry
+  workbooks, and `estimates.json` differs only in its provenance keys, so the
+  numbers below are unchanged. The cache was filled by
+  `.github/scripts/platform-inputs.sh` at data-platform-lab `89cfa42`, which
+  rebuilt the tables from the public registry and checked every hash against the
+  contract.
+- The registry mode remains for checks against the raw workbooks, which are
+  read with the standard library:
+
+      poetry run python studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/analysis.py --config studies/economics/eu-tax-incidence/parts/fuel-excise-pass-through/config.json --registry-root ../data --output-dir ../fuel-excise-check
+
+  The estimator is `medium_research.synthetic_did` with its own tests.
 
 ### Deviations from the recorded design
 
@@ -662,7 +696,7 @@ average, and stocks bought at the old duty can delay adjustment for some days.
    74.6. The fits are repeated without the first post week and reported as a
    sensitivity. The first-week gaps are therefore not read as stock effects.
 
-### Provisional results (not runner evidence)
+### Results (runner evidence)
 
 Theta = 1 + tau / Δe, primary windows, placebo standard errors in brackets.
 
@@ -1282,18 +1316,40 @@ countries:
 
 ### Status and reproduction
 
-- Inputs: registry `oecd-corporate-tax-employer-ssc-2026-12-09` (new, OECD),
-  `ec-ameco-autumn-2026-2026-11-27` and `eurostat-payroll-contribution-shift-2026-12-08`
-  (reused), pinned by SHA-256 in `parts/corporate-income-tax/config.json`.
-- `analysis.py --config … --registry-root ../data --output-dir …`. Two runs
-  produced byte-identical results and figures (seed 20261210). No `run.json`
-  yet, so the outputs are provisional.
+- Canonical inputs: registry `oecd-corporate-tax-employer-ssc-2026-12-09` (new,
+  OECD), `ec-ameco-autumn-2026-2026-11-27` and
+  `eurostat-payroll-contribution-shift-2026-12-08` (reused), pinned by SHA-256 in
+  `parts/corporate-income-tax/config.json`.
+- Platform inputs: `eu-tax-incidence.oecd_cit_statutory`,
+  `eu-tax-incidence.oecd_employer_ssc_aw100` and `eu-tax-incidence.lc_lci_r2_q`
+  (catalogue `f75a45cf…77eb2`), `eu-wages-house-prices.earn_mw_cur` (catalogue
+  `b4604b34…44ec0`, as in Part 1) and `eu-tax-incidence.ameco` (catalogue
+  `ffc3d41c…148e`). The AMECO table is curated by the job
+  `eu-tax-incidence-oil-bulletin-ameco` with the lakehouse's AMECO adapter: one
+  row per published value of the 18 chapter files (1,459,930 rows), with the
+  code split into country and variable. The contract
+  `parts/corporate-income-tax/article-data.json` pins the five tables with the
+  columns used.
+- Runner evidence: `parts/corporate-income-tax/run.json` (platform mode, seed
+  20261210, 7 declared outputs). With the tables in the shared cache:
+
+      poetry run medium-research run --spec studies/economics/eu-tax-incidence/parts/corporate-income-tax/run.json --destination ../corporate-income-tax-run --timeout 600
+      poetry run medium-research reproduce --spec studies/economics/eu-tax-incidence/parts/corporate-income-tax/run.json --destination ../corporate-income-tax-replay --expected ../corporate-income-tax-run/manifest.json --timeout 600
+
+  At source commit `d50e0044ccb26a71b7e82c95f3385e7f0d73d2c9`, the run and the
+  replay produced the same manifest (SHA-256
+  `e0905ae3c7665a393789cf169ea7b83262b406ce5dd26e322c0c4a1ae2f503e1`, Python
+  3.13.18), with verified offline retrieval of the five tables. `results.json`
+  and every figure are byte-identical to the provisional run on the registry
+  files, so the numbers below are unchanged. The cache was filled as for Part 3.
+- The registry mode remains: `analysis.py --config … --registry-root ../data
+  --output-dir …`.
 - Additions to the design, decided before the first run: the stack keeps
   each outcome's own events (all four outcomes ended with the same 45), and
   the isolated-event subset (no other change of 1 point or more in the
   window) is reported next to the bundling split.
 
-### Provisional results (not runner evidence)
+### Results (runner evidence)
 
 - **Events.** 52 changes of at least 2 points from 2004 to 2017, 45 with
   complete outcomes and controls, in 21 countries: 35 cuts and 10 rises. The
