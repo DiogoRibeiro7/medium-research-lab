@@ -1,6 +1,6 @@
 # Part 1 — Data readiness
 
-Reviewed 9 December 2026. The input inventory advances the design without
+Initial review 9 December 2026; archive acceptance updated 10 December 2026. The input inventory advances the design without
 creating a second copy of any source dataset. Publication receipts confirm
 specific curated versions, not the current contents of every provider or
 the completeness of the eventual analysis panel.
@@ -58,35 +58,74 @@ The retained v1 GDP-resilience catalogue identifies
 Its canonical [WDI source record](https://github.com/DiogoRibeiro7/data/blob/ce3cc0995411c124534408e2086772275ee2c7c8/datasets/world-bank-wdi-gdp-resilience-2026-11-26/metadata.yaml)
 contains the population and GDP snapshots at WDI release 2026-11-11.
 The [existing consumer record](https://github.com/DiogoRibeiro7/data/blob/main/consumers/data-platform-lab/world-bank-wdi-gdp-resilience-2026-11-26.yaml)
-records verified earlier local integration. This catalogue is a reuse
-candidate: fresh archive read-back in the lab is not yet demonstrated.
+records verified earlier local integration. The platform's access-scenario A report on 9 December 2026 verified the
+same 1,023-row Parquet identity on a canonical archive read and on a
+subsequent offline cache read. The base v1 catalogue above is the pin in
+this article contract, not the serving-placement catalogue. Combined
+resolution of all nine inputs in the research lab remains pending.
 Do not confuse its current-PPP output with constant-PPP output. Build the
 fixed EU-27 population from its members; the table has no published EU
 aggregate row. Do not fetch population again unless vintage or coverage
 review establishes a real gap.
 
-The Eurostat quality-of-life and income/consumption/wealth snapshots are
-canonical raw inputs already in the registry. Compatible curated archive
-pins have not yet been established in this review. Curate the required
-tables upstream if they are absent.
+## Newly accepted comparative inputs
 
-## Reader compatibility blocker
+On 10 December 2026 the corrected registry ingestion job completed and
+read back all six tables using least-privilege read access. Its source
+registry revision is `c7383b80d9d3e904bf086567bac8455f67913d1d`.
+The catalogue identity is `1656001049baec9cdc9304e40c10de47fafc3f81dfbbe5d45b1d29a52233a111`. All six Parquet objects
+were reused; the corrected registry metadata produced an accepted
+catalogue. The publication and read-back receipts agree on every identity.
 
-The lab currently locks data-platform-access and data-platform-lakehouse
-at v0.2.0. The v0.2.0 generic catalogue parser does not accept
-`xlsx-flat`. The [lakehouse v0.3.0 parser](https://github.com/DiogoRibeiro7/data-platform-lakehouse/blob/v0.3.0/src/data_platform_lakehouse/archive/generic.py)
-accepts it. Upgrade the compatible access/lakehouse pair to the release
-used to publish the workbook, preserve core/connectors compatibility, and
-validate the committed lock and offline cache retrieval. Do not recurate
-the workbook to avoid this reader mismatch, bypass verification or
-hand-edit a catalogue. No SDK upgrade is claimed by this record.
+| Contract alias | Curated rows | Bytes |
+| --- | ---: | ---: |
+| comparative_wdi | 5952 | 37416 |
+| ppp | 2480 | 7031 |
+| median_income | 335 | 3148 |
+| life_expectancy | 310 | 2618 |
+| healthy_life_years | 910 | 4016 |
+| life_satisfaction | 211 | 3027 |
 
-## Missing modern indicators
+The exact selected columns, catalogue hashes and Parquet hashes are in
+[article-data.json](article-data.json). The additional canonical
+[income, consumption and wealth snapshot](https://github.com/DiogoRibeiro7/data/tree/main/datasets/eurostat-income-consumption-wealth-2026-12-01)
+is not required for this initial comparison: it is an experimental
+resource-share series, rather than a harmonised international inequality
+panel. No new curation or ingestion is required for it at this stage.
 
-Use the existing registry acquisition workflow's reviewed
-`european-paradox` profile (pending merge and execution). The candidate
-requests only the missing named WDI series, using fixed EU-27 members,
-the published EU aggregate, US, China, UK and Japan over 1995–2025:
+### Source lineage and coverage
+
+- [WDI comparative snapshot](https://github.com/DiogoRibeiro7/data/blob/c7383b80d9d3e904bf086567bac8455f67913d1d/datasets/world-bank-wdi-european-paradox-2026-12-09/metadata.yaml):
+  all six original observation responses use release 2026-11-11.
+  There are 5,660 observed cells and 292 explicit nulls, out of 5,952
+  requested cells; no absent keys. GDP, employment and age composition
+  have 992 observations each; consumption has 984, Gini 740 and life
+  expectancy 960. The survey-based Gini has no EU aggregate.
+- [Eurostat quality-of-life snapshot](https://github.com/DiogoRibeiro7/data/blob/c7383b80d9d3e904bf086567bac8455f67913d1d/datasets/eurostat-europe-quality-of-life-2026-12-01/metadata.yaml):
+  five existing original JSON-stat responses; retain dimensions, units and
+  status flags. The coverage of the specific analytical selections is
+  not inferred from the total table row counts.
+
+The updated contract has nine tables in four distinct catalogues. The
+curated row counts describe all stored rows, including earlier years,
+unused indicators, missing values and other dimensions. They are not a
+balanced analysis sample.
+
+## Reader compatibility resolved
+
+Lab PR [35](https://github.com/DiogoRibeiro7/medium-research-lab/pull/35)
+upgraded access and lakehouse to v0.3.0. Integration
+[CI run 48365333165](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48365333165)
+passed the XLSX-flat catalogue reader regression checks. The curated
+Maddison workbook therefore needs no conversion to a different format.
+The test is synthetic; it does not prove that the real nine-table
+contract has been loaded into the research cache.
+
+## Modern indicators and remaining measurement limits
+
+The reviewed registry snapshot supplies the six WDI series from the
+acquired `european-paradox` profile, fixed EU-27 members, the published
+EU aggregate, US, China, UK and Japan over 1995–2025:
 
 - `NY.GDP.MKTP.PP.KD`: real total GDP, constant 2021 PPP dollars.
 - `NE.CON.PRVT.PP.KD`: real household and NPISH final consumption, constant
@@ -100,23 +139,41 @@ the published EU aggregate, US, China, UK and Japan over 1995–2025:
   Retain survey coverage and income-versus-consumption comparability
   limitations; do not aggregate country Ginis into an EU Gini.
 
-Check the candidate's actual source release against 2026-11-11 before
-joining existing series. Verify source definitions, file integrity,
-coverage and redistribution terms before promoting exact bytes.
+The candidate matches the existing WDI release date. The exact raw
+bytes and redistribution terms were reviewed before registration.
+Check compatible statistical definitions and coverage before joining
+series.
 Harmonised international median income and hours worked remain open
 feasibility questions. Keep European-only comparisons when broader
 comparability cannot be justified.
 
-## Acceptance
+## Offline resolution and next analysis
 
-1. Review the acquired candidate; register only verified new snapshots.
-2. Resolve the SDK compatibility issue and verify the accepted archive
-   pins through the updated reader.
-3. Reuse existing curated national accounts and curate any missing
-   necessary tables through the shared platform.
-4. Finalise compatible geography, unit, vintage and missingness rules;
-   create the complete article-data contract and run specification only
-   when their inputs are verified.
+Resolve the complete contract into the verified research cache through
+the shared data platform's curated-read access, separately from the
+analysis process. The research lab consumes only the offline cache.
+The current public study-release rebuild script discovers generic
+recipes in a public platform-lab revision; it does not automatically
+reconstruct this mixed v1/v2 contract and the newer native control-plane
+recipe. Do not give the public repository archive credentials or bypass
+hash verification. Use an authorised prepared cache for the first run;
+a public release requires an independently reviewed reproducible input
+delivery path.
 
-Do not infer observations from row counts. No complete observation
-coverage audit, empirical estimate or runner replay has been performed.
+The next implementation will validate country/year keys, select explicit
+indicator and unit dimensions, report missing and flagged observations,
+and construct the fixed EU-27 population-weighted panels. For the WDI
+GDP-per-worker decomposition, compare the independently reported GDP
+per worker with the implied value using the employment-to-population
+proxy; report residual inconsistency, not a forced identity.
+
+Harmonised international median income and hours worked are not
+established by these inputs. Eurostat medians, AIC and well-being remain
+separate European comparisons; do not infer international medians from
+household consumption. Do not average national Ginis to infer an EU Gini.
+
+All nine pins are grounded in accepted source identities and their
+selected columns were checked against catalogue/read-back descriptions.
+The lab has not yet resolved the complete contract offline, and no
+empirical estimate, run specification, analysis replay or publication
+handoff is claimed by this commit.

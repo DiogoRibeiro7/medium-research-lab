@@ -1,7 +1,8 @@
 # The European Paradox
 
-Status: planned. Research design and canonical-registry discovery only.
-No empirical results or verified curated input contracts are claimed.
+Status: active. Part 1 has a recorded design and exact accepted archive
+input identities. Study-level offline resolution and empirical analysis
+remain pending.
 
 The programme compares economic performance, innovation, human-capital
 allocation and living standards across Europe, the United States and China.
@@ -11,7 +12,7 @@ The research supports standalone publications; manuscripts remain separate.
 
 | Part | Research focus | Initial design | Status |
 | --- | --- | --- | --- |
-| 1 | Is Europe really falling behind? | Comparative measurement and growth accounting | [Design recorded](parts/comparative-performance/README.md) |
+| 1 | Is Europe really falling behind? | Comparative measurement and growth accounting | [Inputs pinned](parts/comparative-performance/README.md) |
 | 2 | Innovation, commercialisation and scale | Harmonised indicators | Planned |
 | 3 | Taxation, regulation and fragmentation | Comparative institutional analysis; evaluate causal identification | Planned |
 | 4 | Skilled emigration and mobility | Migration flows, stocks and selection | Planned |

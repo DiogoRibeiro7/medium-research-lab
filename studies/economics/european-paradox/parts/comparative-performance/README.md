@@ -1,9 +1,9 @@
 # Part 1 — Is Europe really falling behind?
 
-Status: design recorded; partial input availability verified on 9 December
-2026. See [data readiness](data-readiness.md) for exact reusable archive
-identities, missing indicators and a reader-compatibility blocker.
-No empirical analysis or complete runner input contract yet.
+Status: design recorded and nine curated input identities pinned on
+10 December 2026. See [data readiness](data-readiness.md) and
+[article-data.json](article-data.json). Offline resolution of the full
+contract and empirical analysis remain pending.
 
 ## Questions
 

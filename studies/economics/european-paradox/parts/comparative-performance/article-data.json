@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "article_id": "european-paradox-comparative-performance",
+  "datasets": [
+    {
+      "name": "maddison",
+      "dataset_id": "historical-economics.gdp_population",
+      "catalog_sha256": "2993f3356dd405dc638f9cdcf48552da1fa632228f0fcac2813e6a3a15b51e42",
+      "parquet_sha256": "377f8dca9ccfdbcd008ca67b23b4b1bceae13d2560499a428d1ea1514779fc47",
+      "columns": [
+        "countrycode",
+        "country",
+        "region",
+        "year",
+        "gdppc",
+        "pop"
+      ]
+    },
+    {
+      "name": "national_accounts",
+      "dataset_id": "gdp-resilience.country_economy_year",
+      "catalog_sha256": "a015be95b133b5e9015c6add818d174011d5e9da0535a1816c18839895b2382a",
+      "parquet_sha256": "0c70515b85fc1d1535afeeae452cc4f67bf649c73b93c942c63453b085e7d1a4",
+      "columns": [
+        "country_iso3",
+        "year",
+        "population",
+        "population_presence",
+        "real_gdp_2015_usd",
+        "real_gdp_presence",
+        "gdp_ppp_intl_dollars"
+      ]
+    },
+    {
+      "name": "productivity",
+      "dataset_id": "pay-gap-decomposition.world_bank_wdi",
+      "catalog_sha256": "6d76e689ae12a455af32d58619e63d43c4e0e65ff9236c24a3d9a517437599f0",
+      "parquet_sha256": "8a3d9861d297bcbea8fc1d01b4e52984d4b892b69cccaa4795b1268a973e4e41",
+      "columns": [
+        "indicator_id",
+        "country_id",
+        "countryiso3code",
+        "date",
+        "value",
+        "unit",
+        "obs_status"
+      ]
+    },
+    {
+      "name": "comparative_wdi",
+      "dataset_id": "european-paradox.world_bank_wdi",
+      "catalog_sha256": "1656001049baec9cdc9304e40c10de47fafc3f81dfbbe5d45b1d29a52233a111",
+      "parquet_sha256": "3ddc268a94c16c52f2ae498da9ab84dd4bad840e8ec54a51a8a577bf045c0c6f",
+      "columns": [
+        "indicator_id",
+        "country_id",
+        "countryiso3code",
+        "date",
+        "value",
+        "unit",
+        "obs_status"
+      ]
+    },
+    {
+      "name": "ppp",
+      "dataset_id": "european-paradox.prc_ppp_ind",
+      "catalog_sha256": "1656001049baec9cdc9304e40c10de47fafc3f81dfbbe5d45b1d29a52233a111",
+      "parquet_sha256": "538e6ef2e82ec22f38d57bd1834336db0ade197c7169c54fd62bcd0a10e83d56",
+      "columns": [
+        "freq",
+        "na_item",
+        "ppp_cat",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    },
+    {
+      "name": "median_income",
+      "dataset_id": "european-paradox.ilc_di03",
+      "catalog_sha256": "1656001049baec9cdc9304e40c10de47fafc3f81dfbbe5d45b1d29a52233a111",
+      "parquet_sha256": "71e06611da79aad4fb1b8771333d0417f6ecf3d960d8ccb49375e62d1a40b429",
+      "columns": [
+        "freq",
+        "age",
+        "sex",
+        "statinfo",
+        "unit",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    },
+    {
+      "name": "life_expectancy",
+      "dataset_id": "european-paradox.demo_mlexpec",
+      "catalog_sha256": "1656001049baec9cdc9304e40c10de47fafc3f81dfbbe5d45b1d29a52233a111",
+      "parquet_sha256": "c78ebb37501f0c73981e4e9eaea4cabb7ec5404acc4dade8eeb3a1c91d7dc361",
+      "columns": [
+        "freq",
+        "unit",
+        "sex",
+        "age",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    },
+    {
+      "name": "healthy_life_years",
+      "dataset_id": "european-paradox.hlth_hlye",
+      "catalog_sha256": "1656001049baec9cdc9304e40c10de47fafc3f81dfbbe5d45b1d29a52233a111",
+      "parquet_sha256": "224269d6af3365056da76cf22a24dc1707b914194a2167dbc3ceec3d1b5155d1",
+      "columns": [
+        "freq",
+        "unit",
+        "sex",
+        "hlth_hle",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    },
+    {
+      "name": "life_satisfaction",
+      "dataset_id": "european-paradox.ilc_pw01",
+      "catalog_sha256": "1656001049baec9cdc9304e40c10de47fafc3f81dfbbe5d45b1d29a52233a111",
+      "parquet_sha256": "0274113f966e9f966b7b553a3c51ab1f6c2ef5846f56b8b80f777e88d8f4fbac",
+      "columns": [
+        "freq",
+        "statinfo",
+        "unit",
+        "isced11",
+        "life_sat",
+        "sex",
+        "age",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    }
+  ]
+}
