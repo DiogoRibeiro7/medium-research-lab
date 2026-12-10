@@ -50,14 +50,18 @@ jobs:
       - name: Select validation scope
         id: scope
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           REQUEST_INTEGRATION: ${{ inputs.integration || false }}
         run: |
           integration=false
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            # The checked-out PR merge commit has both parents at depth two.
-            changed=$(git diff --name-only "$BASE_SHA" HEAD)
-            if grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|studies/economics/european-paradox/|tests/test_european_paradox\.py$|studies/mathematics/mathematics-of-persistence/|tests/test_persistence_(simulation|evidence)\.py$|src/medium_research/schemas/)' <<< "$changed"; then
+            # Compare the actual checked-out PR merge against its first parent.
+            # The event's base SHA can be stale if main advances while CI is queued.
+            # If no merge parent/diff is available, validate both optional extras.
+            if ! git rev-parse --verify 'HEAD^2^{commit}' >/dev/null 2>&1 ||
+               ! changed=$(git diff --name-only HEAD^1 HEAD); then
+              echo "::warning::Cannot determine PR scope; running full integration validation."
+              integration=true
+            elif grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|studies/economics/european-paradox/|tests/test_european_paradox\.py$|studies/mathematics/mathematics-of-persistence/|tests/test_persistence_(simulation|evidence)\.py$|src/medium_research/schemas/)' <<< "$changed"; then
               integration=true
             fi
           elif [ "$REQUEST_INTEGRATION" = true ]; then
