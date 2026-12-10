@@ -13,7 +13,9 @@
 # and Parquet SHA-256 against the contract: a rebuild that differs from the published bytes
 # fails here. Point DATA_PLATFORM_CACHE_DIR at WORK/cache to run the analysis.
 #
-# It needs git, jq and Poetry, reads only public repositories and writes only under WORK.
+# It needs git, jq and Poetry, reads only public repositories and writes only under WORK. The
+# registry's mirror script, which builds each job's expected inventory, runs in its own small
+# environment with the registry's declared requirements (requirements-dev.txt at that commit).
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -65,6 +67,8 @@ mapfile -t jobs < <(printf '%s\n' "${jobs[@]}" | sort -u)
 # Each job's curation, offline, into one local archive.
 registry="$work/registry"
 git init -q "$registry"
+tools="$work/registry-tools"
+"$python" -m venv "$tools"
 for job in "${jobs[@]}"; do
   name=$(basename "$job" .job.json)
   commit=$(jq -er .registry_commit "$job")
@@ -75,9 +79,10 @@ for job in "${jobs[@]}"; do
     git -C "$registry" fetch -q --depth 1 https://github.com/DiogoRibeiro7/data.git "$commit"
     git -C "$registry" worktree add -q --detach "$checkout" "$commit"
   fi
+  "$tools/bin/python" -m pip install -q --disable-pip-version-check -r "$checkout/requirements-dev.txt"
   out="$work/jobs/$name"
   mkdir -p "$out"
-  (cd "$lab" && "$python" scripts/registry_ingest_inputs.py --job "configs/research-ingest/$name.job.json" \
+  (cd "$lab" && "$tools/bin/python" scripts/registry_ingest_inputs.py --job "configs/research-ingest/$name.job.json" \
     --registry-root "$checkout" --work "$out/work" --cache-root "$out/cache") > "$out/inputs.json"
   field() { jq -er --arg key "$1" '.[$key]' "$out/inputs.json"; }
   "$cli" generic-curate --recipe "$(field recipe)" --manifest "$(field inventory)" \
