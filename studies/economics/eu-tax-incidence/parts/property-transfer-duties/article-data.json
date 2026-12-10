@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "article_id": "eu-tax-incidence-property-transfer-duties",
+  "datasets": [
+    {
+      "name": "dvf_aggregate",
+      "dataset_id": "eu-tax-incidence.dvf_residential_monthly",
+      "catalog_sha256": "e247dab1ea02f56c6a609812e1fcdb40dd805a4dbe2b1ae36b8cdab52b96052a",
+      "parquet_sha256": "f4fd8b7207333abe40c8267b38306d2f361a0946536df34c344800103f35ff59",
+      "columns": [
+        "departement",
+        "month",
+        "nature",
+        "type",
+        "sales",
+        "median_price_m2",
+        "mean_log_price_m2"
+      ]
+    }
+  ]
+}

@@ -3,12 +3,14 @@
 From 1 April 2025 each département could raise its registration duty on sales of
 existing buildings from 4.50 % to 5 % (article 116 of the 2025 finance act), with
 first-time buyers exempt. The rises took effect on 1 April, 1 May or 1 June 2025,
-on 1 January 2026, or not at all. The analysis reads the DVF aggregate written by
-``prepare.py`` (single-dwelling sales by département, deed month, nature and type),
-checks its SHA-256, and runs the design recorded in the study README: cohort-by-month
-differences against never-treated and not-yet-treated départements, each outcome
-taken relative to its own département-and-calendar-month mean over 2023 and 2024,
-with a cluster bootstrap over départements.
+on 1 January 2026, or not at all. The analysis reads the registry's DVF aggregate
+(single-dwelling sales by département, deed month, nature and type), either as the
+curated platform table named in the runner's offline report (``--inputs``) or as the
+registry CSV after its SHA-256 check (``--registry-root``), and runs the design
+recorded in the study README: cohort-by-month differences against never-treated and
+not-yet-treated départements, each outcome taken relative to its own
+département-and-calendar-month mean over 2023 and 2024, with a cluster bootstrap over
+départements.
 """
 
 from __future__ import annotations
@@ -28,6 +30,10 @@ from typing import Any, cast
 
 Panel = dict[str, dict[str, float]]
 Sample = Mapping[str, Sequence[str]]
+Rows = list[dict[str, str]]
+
+#: Name of the curated DVF table in ``article-data.json`` and the runner's report.
+INPUT_NAME = "dvf_aggregate"
 
 
 # ---------------------------------------------------------------------------
@@ -69,6 +75,52 @@ def verified_aggregate(path: Path, expected: str) -> list[dict[str, str]]:
         raise ValueError(f"{path.name}: SHA-256 {digest} differs from pinned {expected}")
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def registry_aggregate(registry_root: Path, config: Mapping[str, Any]) -> Rows:
+    """Rows of the registry's DVF aggregate, after the SHA-256 check."""
+    path = (
+        registry_root
+        / "datasets"
+        / str(config["aggregate_dataset"])
+        / "derived"
+        / str(config["aggregate_file"])
+    )
+    return verified_aggregate(path, str(config["aggregate_sha256"]))
+
+
+def as_csv_text(value: object) -> str:
+    """Write a curated cell as the aggregate CSV's reader sees it: blank for null."""
+    if value is None:
+        return ""
+    if isinstance(value, float):
+        return repr(value)
+    return str(value)
+
+
+def read_parquet_rows(path: Path, columns: Sequence[str]) -> Rows:
+    """Rows of the curated DVF table, in the shape of the aggregate CSV's rows.
+
+    Every cell becomes text, nulls (suppressed statistics) become blanks, and
+    numbers are written so that ``float`` reads back the stored value exactly.
+    """
+    parquet = import_module("pyarrow.parquet")
+    table = parquet.read_table(path, columns=list(columns))
+    return [
+        {name: as_csv_text(value) for name, value in record.items()} for record in table.to_pylist()
+    ]
+
+
+def platform_aggregate(report_path: Path) -> Rows:
+    """Read the verified Parquet file named in the runner's offline SDK report."""
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    datasets = cast(Mapping[str, Mapping[str, Any]], report["datasets"])
+    if set(datasets) != {INPUT_NAME}:
+        raise ValueError(f"Expected platform input {INPUT_NAME!r}, got {sorted(datasets)}")
+    entry = datasets[INPUT_NAME]
+    return read_parquet_rows(
+        Path(str(entry["path"])), cast(Sequence[str], entry["selected_columns"])
+    )
 
 
 def count_panel(rows: Sequence[Mapping[str, str]], nature: str, types: Sequence[str]) -> Panel:
@@ -770,15 +822,21 @@ def vefa_statistics(
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--aggregate", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--registry-root", type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--registry-root", type=Path)
+    source.add_argument("--inputs", type=Path, help="Offline SDK report written by the runner")
+    parser.add_argument("--seed", type=int, help="Bootstrap seed (default: the config's)")
     parser.add_argument("--no-figures", action="store_true")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    if args.seed is not None:
+        config["bootstrap"] = {**config["bootstrap"], "seed": args.seed}
     if args.registry_root is not None:
         verify_rate_tables(args.registry_root, config)
-    rows = verified_aggregate(args.aggregate, config["aggregate_sha256"])
+        rows = registry_aggregate(args.registry_root, config)
+    else:
+        rows = platform_aggregate(args.inputs)
     results = run(config, rows)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "results.json").write_text(

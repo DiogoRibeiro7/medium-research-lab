@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.util
+import json
 import math
 import random
 import sys
@@ -157,3 +158,67 @@ def test_aggregate_checksum_is_enforced(tmp_path: Path) -> None:
     assert module.verified_aggregate(path, digest) == [{"departement": "01", "month": "2025-01"}]
     with pytest.raises(ValueError, match="differs"):
         module.verified_aggregate(path, "0" * 64)
+
+
+def test_registry_aggregate_reads_the_pinned_registry_file(tmp_path: Path) -> None:
+    module = load()
+    folder = tmp_path / "datasets" / "dvf-aggregate" / "derived"
+    folder.mkdir(parents=True)
+    (folder / "aggregate.csv").write_text("departement,sales\n2A,3\n")
+    digest = hashlib.sha256((folder / "aggregate.csv").read_bytes()).hexdigest()
+    pins = {"aggregate_dataset": "dvf-aggregate", "aggregate_file": "aggregate.csv"}
+    rows = module.registry_aggregate(tmp_path, {**pins, "aggregate_sha256": digest})
+    assert rows == [{"departement": "2A", "sales": "3"}]
+    with pytest.raises(ValueError, match="differs"):
+        module.registry_aggregate(tmp_path, {**pins, "aggregate_sha256": "0" * 64})
+
+
+def test_curated_rows_read_like_the_aggregate_csv(tmp_path: Path) -> None:
+    arrow = pytest.importorskip("pyarrow")
+    parquet = pytest.importorskip("pyarrow.parquet")
+    module = load()
+    table = arrow.table(
+        {
+            "departement": ["01", "2A"],
+            "month": ["2025-04", "2025-05"],
+            "nature": ["sale", "vefa"],
+            "type": ["house", "flat"],
+            "sales": arrow.array([42, 7], type=arrow.int32()),
+            "median_price_m2": [2104.5, None],
+            "mean_log_price_m2": [7.651234567890123, None],
+        }
+    )
+    path = tmp_path / "dvf.parquet"
+    parquet.write_table(table, path)
+    columns = ["departement", "month", "nature", "type", "sales", "median_price_m2"]
+    rows = module.read_parquet_rows(path, columns)
+    assert rows == [
+        {
+            "departement": "01",
+            "month": "2025-04",
+            "nature": "sale",
+            "type": "house",
+            "sales": "42",
+            "median_price_m2": "2104.5",
+        },
+        {
+            "departement": "2A",
+            "month": "2025-05",
+            "nature": "vefa",
+            "type": "flat",
+            "sales": "7",
+            "median_price_m2": "",
+        },
+    ]
+    full = module.read_parquet_rows(path, [*columns, "mean_log_price_m2"])
+    assert float(full[0]["mean_log_price_m2"]) == 7.651234567890123
+    assert module.count_panel(rows, "sale", ["house"]) == {"01": {"2025-04": 42.0}}
+    assert module.price_panel(rows, "vefa", "flat") == {}
+
+    report = tmp_path / "inputs.json"
+    entry = {"path": str(path), "selected_columns": columns}
+    report.write_text(json.dumps({"datasets": {"dvf_aggregate": entry}}), encoding="utf-8")
+    assert module.platform_aggregate(report) == rows
+    report.write_text(json.dumps({"datasets": {"other": entry}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Expected platform input"):
+        module.platform_aggregate(report)
