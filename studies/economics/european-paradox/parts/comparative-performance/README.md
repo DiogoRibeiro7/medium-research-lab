@@ -2,8 +2,8 @@
 
 Status: design recorded and nine curated input identities pinned on
 10 December 2026. See [data readiness](data-readiness.md) and
-[article-data.json](article-data.json). Offline resolution of the full
-contract and empirical analysis remain pending.
+[article-data.json](article-data.json). Analysis code and run specification are implemented. Offline resolution
+of the full contract and the first empirical run remain pending.
 
 ## Questions
 
@@ -120,3 +120,27 @@ with aggregation, identity, missingness and unit mismatch checks.
 Add the common run specification only with verified inputs and declared
 outputs. Run and replay from a clean commit, then stage reviewed Medium
 and print assets. No empirical conclusion is established by this design.
+
+## Execute and reproduce
+
+With the nine exact catalogue and Parquet identities prepared in the shared
+verified cache, use the normal platform-mode runner from a clean checkout:
+
+```bash
+poetry sync --extras platform --extras figures
+poetry run medium-research run --spec studies/economics/european-paradox/parts/comparative-performance/run.json --destination ../european-paradox-run --timeout 120
+poetry run medium-research reproduce --spec studies/economics/european-paradox/parts/comparative-performance/run.json --destination ../european-paradox-replay --expected ../european-paradox-run/manifest.json --timeout 120
+```
+
+The analysis reads only the runner's verified Parquet report. Outputs are
+`results/panel.csv` (long-form annual grid with source flags),
+`results/coverage.csv` (observed, null, absent and flagged counts), and
+`results/summary.json` (common-year growth, member distributions, EU total
+reconciliation, accounting residuals and dated welfare comparisons). For
+derived series, null means missing or invalid required inputs; the coverage
+grid includes years and geographies outside some source scopes. All six
+figures have separate Medium PNG, print PDF and metadata assets. The
+current-PPP and current-PPS levels are not used to calculate real growth.
+The ratio of PPP-valued household consumption to PPP-valued output is a
+volume comparison, not a nominal national-accounts expenditure share.
+No empirical estimates have been produced or reviewed yet.

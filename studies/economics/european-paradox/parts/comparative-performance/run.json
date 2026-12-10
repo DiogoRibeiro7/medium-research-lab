@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "study_id": "european-paradox",
+  "analysis_id": "comparative-performance",
+  "data_mode": "platform",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/panel.csv",
+    "results/coverage.csv",
+    "results/summary.json",
+    "figures/real-output/figure.json",
+    "figures/real-output/medium.png",
+    "figures/real-output/print.pdf",
+    "figures/relative-output/figure.json",
+    "figures/relative-output/medium.png",
+    "figures/relative-output/print.pdf",
+    "figures/historical-output/figure.json",
+    "figures/historical-output/medium.png",
+    "figures/historical-output/print.pdf",
+    "figures/growth-accounting/figure.json",
+    "figures/growth-accounting/medium.png",
+    "figures/growth-accounting/print.pdf",
+    "figures/household-consumption/figure.json",
+    "figures/household-consumption/medium.png",
+    "figures/household-consumption/print.pdf",
+    "figures/european-welfare/figure.json",
+    "figures/european-welfare/medium.png",
+    "figures/european-welfare/print.pdf"
+  ]
+}

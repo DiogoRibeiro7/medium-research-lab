@@ -12,7 +12,7 @@ The research supports standalone publications; manuscripts remain separate.
 
 | Part | Research focus | Initial design | Status |
 | --- | --- | --- | --- |
-| 1 | Is Europe really falling behind? | Comparative measurement and growth accounting | [Inputs pinned](parts/comparative-performance/README.md) |
+| 1 | Is Europe really falling behind? | Comparative measurement and growth accounting | [Analysis implemented; run pending](parts/comparative-performance/README.md) |
 | 2 | Innovation, commercialisation and scale | Harmonised indicators | Planned |
 | 3 | Taxation, regulation and fragmentation | Comparative institutional analysis; evaluate causal identification | Planned |
 | 4 | Skilled emigration and mobility | Migration flows, stocks and selection | Planned |
