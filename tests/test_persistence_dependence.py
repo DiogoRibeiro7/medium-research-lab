@@ -3,6 +3,7 @@
 import math
 import runpy
 from fractions import Fraction
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -48,7 +49,7 @@ def test_equal_mean_heterogeneity(models: dict[str, Any]) -> None:
         assert mixture.marginal_probability == pytest.approx(0.01)
         assert mixture.cumulative_success(1) == pytest.approx(0.01)
         hazards = [mixture.predictive_hazard(k) for k in range(500)]
-        assert all(left > right for left, right in zip(hazards[:-1], hazards[1:], strict=True))
+        assert all(left > right for left, right in pairwise(hazards))
         distribution = models["FirstSuccessDistribution"](hazards)
         for n in (10, 100, 500):
             assert mixture.log_survival(n) == pytest.approx(distribution.log_survival[n])

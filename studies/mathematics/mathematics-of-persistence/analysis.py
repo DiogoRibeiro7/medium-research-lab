@@ -12,6 +12,7 @@ from random import Random
 from statistics import NormalDist
 
 from dependence import BetaBernoulliMixture
+from evidence import write_figures, write_tables
 from hazards import (
     FirstSuccessDistribution,
     additive_hazard,
@@ -297,6 +298,8 @@ def main() -> None:
     config = load_config(args.config)
     events, summaries = simulate(config, args.seed)
     write_outputs(args.output_dir, config, args.seed, events, summaries)
+    write_tables(args.output_dir, scenarios(1000))
+    write_figures(args.output_dir / "figures", scenarios(config.horizons[-1]), summaries)
 
 
 if __name__ == "__main__":

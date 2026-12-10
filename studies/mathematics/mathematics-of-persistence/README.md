@@ -41,7 +41,8 @@ deterministic random stream derived from the recorded seed.
 From a clean checkout in the locked environment:
 
 ```bash
-poetry run pytest -q tests/test_persistence_simulation.py
+poetry sync --extras figures
+poetry run pytest -q tests/test_persistence_simulation.py tests/test_persistence_evidence.py
 poetry run medium-research run --spec studies/mathematics/mathematics-of-persistence/run.json --destination ../persistence-run
 poetry run medium-research reproduce --spec studies/mathematics/mathematics-of-persistence/run.json --destination ../persistence-replay --expected ../persistence-run/manifest.json
 ```
@@ -59,3 +60,20 @@ the Wilson interval is retained. The intervals are pointwise, not simultaneous.
 Small offline tests exercise deterministic simulation, output reconstruction
 and runner replay. A full-size run and independent replay remain necessary
 before using these numbers as publication evidence.
+
+## Publication tables and figures
+
+The experiment also exports `thresholds.csv` (50 threshold searches up to
+1,000 attempts, distinguishing unattainable targets from targets beyond the
+search horizon) and `stopping.csv` (every cutoff from 0 to 100 for rewards
+of 100 and per-attempt costs 0.5, 1, 2 and 5). All utilities are illustrative,
+not empirical. Infinite-horizon success probabilities are theoretical, not
+extrapolated simulation results.
+
+The six figure directories contain a Medium PNG, a print PDF and metadata.
+They compare learning, decreasing hazards, log survival, latent
+heterogeneity, outcome selection and optimal stopping. Figures show
+analytical curves; the simulation summary separately records sampling error.
+Install the locked figures extra before running or replaying. Review the
+outputs and their matching replay before dispatching the existing
+`study-release.yml` workflow. No release is created automatically.
