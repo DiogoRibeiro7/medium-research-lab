@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "study_id": "eu-tax-incidence",
+  "analysis_id": "property-transfer-duties",
+  "data_mode": "platform",
+  "seed": 20261209,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results.json",
+    "figures/transfer-duty-one-month-stagger/figure.json",
+    "figures/transfer-duty-one-month-stagger/medium.png",
+    "figures/transfer-duty-one-month-stagger/print.pdf",
+    "figures/transfer-duty-price-test/figure.json",
+    "figures/transfer-duty-price-test/medium.png",
+    "figures/transfer-duty-price-test/print.pdf",
+    "figures/transfer-duty-sales-event-study/figure.json",
+    "figures/transfer-duty-sales-event-study/medium.png",
+    "figures/transfer-duty-sales-event-study/print.pdf"
+  ]
+}
