@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "study_id": "eu-tax-incidence",
+  "analysis_id": "fuel-excise-pass-through",
+  "data_mode": "platform",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/estimates.json",
+    "results/gaps.csv",
+    "results/italy-excise-spells.csv",
+    "figures/italy-2022-net-price-gap/figure.json",
+    "figures/italy-2022-net-price-gap/medium.png",
+    "figures/italy-2022-net-price-gap/print.pdf",
+    "figures/italy-2026-net-price-gap/figure.json",
+    "figures/italy-2026-net-price-gap/medium.png",
+    "figures/italy-2026-net-price-gap/print.pdf",
+    "figures/pass-through-estimates/figure.json",
+    "figures/pass-through-estimates/medium.png",
+    "figures/pass-through-estimates/print.pdf"
+  ]
+}

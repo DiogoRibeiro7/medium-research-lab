@@ -11,6 +11,10 @@ salaries, and for other labour costs, around the package of November 2016 (flat
 9 % corporate tax, employer contribution cut, minimum wage rises), and sets the
 gap against the benchmarks of each part of the package. The design is in the
 study README.
+
+Inputs are the curated platform tables named in the runner's offline report
+(``--inputs``) or the canonical registry files after their SHA-256 check
+(``--registry-root``).
 """
 
 from __future__ import annotations
@@ -36,6 +40,8 @@ from typing import Any, cast
 from medium_research.synthetic_control import placebo_test
 
 PART1_PATH = Path(__file__).resolve().parents[1] / "payroll-contribution-shift" / "analysis.py"
+#: Curated tables named in ``article-data.json`` and the runner's report.
+INPUT_NAMES = ("cit", "contributions", "ameco", "labour_cost_index", "minimum_wages")
 Series = dict[str, dict[int, float]]
 
 
@@ -79,6 +85,53 @@ def oecd_series(path: Path, measure: str) -> Series:
                 row["OBS_VALUE"]
             )
     return result
+
+
+def oecd_series_from_rows(rows: Sequence[Mapping[str, Any]], measure: str) -> Series:
+    """The same series from a curated OECD table (SDMX-CSV code columns)."""
+    result: Series = {}
+    for row in rows:
+        if row["MEASURE"] != measure or row["OBS_VALUE"] is None:
+            continue
+        result.setdefault(str(row["REF_AREA"]), {})[int(row["TIME_PERIOD"])] = float(
+            row["OBS_VALUE"]
+        )
+    return result
+
+
+def ameco_from_rows(
+    rows: Sequence[Mapping[str, Any]], codes: Mapping[str, str], last_year: int
+) -> dict[str, Series]:
+    """The same AMECO series from the curated AMECO table (one row per value)."""
+    wanted = {suffix: name for name, suffix in codes.items()}
+    result: dict[str, Series] = {name: {} for name in codes}
+    for row in rows:
+        name = wanted.get(str(row["variable"]))
+        geo = str(row["geo"])
+        if name is None or len(geo) != 3 or int(row["year"]) > last_year:
+            continue
+        iso = "ROU" if geo == "ROM" else geo
+        result[name].setdefault(iso, {})[int(row["year"])] = float(row["value"])
+    return result
+
+
+def read_platform(report_path: Path) -> dict[str, list[dict[str, Any]]]:
+    """Read the verified Parquet files named in the runner's offline SDK report."""
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    datasets = cast(Mapping[str, Mapping[str, Any]], report["datasets"])
+    if set(datasets) != set(INPUT_NAMES):
+        raise ValueError(f"Expected platform inputs {sorted(INPUT_NAMES)}, got {sorted(datasets)}")
+    parquet = import_module("pyarrow.parquet")
+    p1 = part1()
+    rows: dict[str, list[dict[str, Any]]] = {}
+    for name, entry in datasets.items():
+        path = Path(str(entry["path"]))
+        columns = list(cast(Sequence[str], entry["selected_columns"]))
+        if name in {"labour_cost_index", "minimum_wages"}:
+            rows[name] = p1.read_parquet_rows(path, columns)  # read_jsonstat's row shape
+        else:
+            rows[name] = parquet.read_table(path, columns=columns).to_pylist()
+    return rows
 
 
 def ameco_series(path: Path, codes: Mapping[str, str], last_year: int) -> dict[str, Series]:
@@ -581,15 +634,15 @@ def run_hungary(
     rates: Series,
     contributions: Series,
     ameco: Mapping[str, Series],
-    lci_path: Path,
-    minimum_wage_path: Path,
+    panel: Any,
+    minimum_wages: Mapping[str, Mapping[str, float]],
 ) -> dict[str, Any]:
+    """``panel`` is Part 1's labour cost index panel, ``minimum_wages`` its wages by country."""
     p1 = part1()
     case = config["hungary"]
     quarters = p1.quarter_range(case["first_quarter"], case["last_quarter"])
     pre = quarters.index(case["first_post_quarter"])
     reference = [i for i, q in enumerate(quarters) if q.startswith(str(case["reference_year"]))]
-    panel = p1.load_panel(lci_path)
     donors = hungary_donors(config, rates, contributions)
     result: dict[str, Any] = {"donors": donors}
     for component in ("D11", "D12_D4_MD5"):
@@ -644,7 +697,7 @@ def run_hungary(
         str(y): round(100 * math.log((100 + ssc[y - 1]) / (100 + ssc[y])), 2)
         for y in range(year + 1, int(case["last_quarter"][:4]) + 1)
     }
-    mw = p1.minimum_wages(minimum_wage_path).get("HU", {})
+    mw = minimum_wages.get("HU", {})
     result["benchmarks"] = {
         "cit_revenue_share_gdp": round(100 * r, 3),
         "compensation_share_gdp": round(100 * w, 3),
@@ -666,14 +719,51 @@ def run_hungary(
     return result
 
 
-def run(config: Mapping[str, Any], paths: Mapping[str, Path]) -> dict[str, Any]:
-    rates = oecd_series(paths[config["files"]["cit"]], "CIT_C")
-    contributions = oecd_series(paths[config["files"]["contributions"]], "AV_R_EMPER_SSC")
-    ameco = ameco_series(
-        paths[config["files"]["ameco"]],
-        cast(Mapping[str, str], config["ameco_codes"]),
-        int(config["last_year"]),
+@dataclass(frozen=True, slots=True)
+class Inputs:
+    """Everything the analysis reads, whichever the source."""
+
+    rates: Series
+    contributions: Series
+    ameco: dict[str, Series]
+    panel: Any
+    minimum_wages: Mapping[str, Mapping[str, float]]
+
+
+def registry_inputs(config: Mapping[str, Any], paths: Mapping[str, Path]) -> Inputs:
+    p1 = part1()
+    files = cast(Mapping[str, str], config["files"])
+    return Inputs(
+        oecd_series(paths[files["cit"]], "CIT_C"),
+        oecd_series(paths[files["contributions"]], "AV_R_EMPER_SSC"),
+        ameco_series(
+            paths[files["ameco"]],
+            cast(Mapping[str, str], config["ameco_codes"]),
+            int(config["last_year"]),
+        ),
+        p1.load_panel(paths[files["lci"]]),
+        p1.minimum_wages(paths[files["minimum_wages"]]),
     )
+
+
+def platform_inputs(config: Mapping[str, Any], report_path: Path) -> Inputs:
+    p1 = part1()
+    rows = read_platform(report_path)
+    return Inputs(
+        oecd_series_from_rows(rows["cit"], "CIT_C"),
+        oecd_series_from_rows(rows["contributions"], "AV_R_EMPER_SSC"),
+        ameco_from_rows(
+            rows["ameco"],
+            cast(Mapping[str, str], config["ameco_codes"]),
+            int(config["last_year"]),
+        ),
+        p1.panel_from_rows(rows["labour_cost_index"]),
+        p1.minimum_wages_from_rows(rows["minimum_wages"]),
+    )
+
+
+def run(config: Mapping[str, Any], inputs: Inputs) -> dict[str, Any]:
+    rates, contributions, ameco = inputs.rates, inputs.contributions, inputs.ameco
     return {
         "panel": run_panel(config, rates, contributions, ameco),
         "secondary_panel": run_panel(
@@ -687,8 +777,8 @@ def run(config: Mapping[str, Any], paths: Mapping[str, Path]) -> dict[str, Any]:
             rates,
             contributions,
             ameco,
-            paths[config["files"]["lci"]],
-            paths[config["files"]["minimum_wages"]],
+            inputs.panel,
+            inputs.minimum_wages,
         ),
         "hungary_rates": {str(y): v for y, v in sorted(rates["HUN"].items())},
     }
@@ -697,12 +787,21 @@ def run(config: Mapping[str, Any], paths: Mapping[str, Path]) -> dict[str, Any]:
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--registry-root", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--registry-root", type=Path)
+    source.add_argument("--inputs", type=Path, help="Offline SDK report written by the runner")
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--seed", type=int, help="Bootstrap seed (default: the config's)")
     parser.add_argument("--no-figures", action="store_true")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    results = run(config, verified(args.registry_root, config))
+    if args.seed is not None:
+        config["bootstrap"] = {**config["bootstrap"], "seed": args.seed}
+    if args.registry_root is not None:
+        inputs = registry_inputs(config, verified(args.registry_root, config))
+    else:
+        inputs = platform_inputs(config, args.inputs)
+    results = run(config, inputs)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "results.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

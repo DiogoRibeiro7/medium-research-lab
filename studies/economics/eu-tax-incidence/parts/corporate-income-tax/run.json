@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "study_id": "eu-tax-incidence",
+  "analysis_id": "corporate-income-tax",
+  "data_mode": "platform",
+  "seed": 20261210,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results.json",
+    "figures/corporate-tax-eu-event-study/figure.json",
+    "figures/corporate-tax-eu-event-study/medium.png",
+    "figures/corporate-tax-eu-event-study/print.pdf",
+    "figures/corporate-tax-hungary-labour-costs/figure.json",
+    "figures/corporate-tax-hungary-labour-costs/medium.png",
+    "figures/corporate-tax-hungary-labour-costs/print.pdf"
+  ]
+}

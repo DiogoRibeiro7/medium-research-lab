@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "article_id": "eu-tax-incidence-corporate-income-tax",
+  "datasets": [
+    {
+      "name": "cit",
+      "dataset_id": "eu-tax-incidence.oecd_cit_statutory",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "30f4334f219aba4a2014580882645d940c6061e1d56a76b00582aa062b66ac16",
+      "columns": [
+        "REF_AREA",
+        "MEASURE",
+        "TIME_PERIOD",
+        "OBS_VALUE"
+      ]
+    },
+    {
+      "name": "contributions",
+      "dataset_id": "eu-tax-incidence.oecd_employer_ssc_aw100",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "13a8e6c992949a3704e0407bb45f420fecfeed7612025f81f073901dd043c878",
+      "columns": [
+        "REF_AREA",
+        "MEASURE",
+        "TIME_PERIOD",
+        "OBS_VALUE"
+      ]
+    },
+    {
+      "name": "ameco",
+      "dataset_id": "eu-tax-incidence.ameco",
+      "catalog_sha256": "ffc3d41c7c7055659943927fe22fc23c9b8cfca97edbd02af3c406d3ca65148e",
+      "parquet_sha256": "871868f7b647a282d76d9bdccbef984f4a7eab251a2da24ad7a89062b949203e",
+      "columns": [
+        "geo",
+        "variable",
+        "year",
+        "value"
+      ]
+    },
+    {
+      "name": "labour_cost_index",
+      "dataset_id": "eu-tax-incidence.lc_lci_r2_q",
+      "catalog_sha256": "f75a45cfac56ce3ce17f09deb7a0d525035ad2be50afc85b952430ba73877eb2",
+      "parquet_sha256": "680a34d027c724eb098ccaf76c3d44e49d84904ed6f1314f7521d16e65cb1fb1",
+      "columns": [
+        "nace_r2",
+        "lcstruct",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    },
+    {
+      "name": "minimum_wages",
+      "dataset_id": "eu-wages-house-prices.earn_mw_cur",
+      "catalog_sha256": "b4604b34391562e8ffbbe3fb97d28ce0ae3ba11ae22daca50f38b3fa5ae44ec0",
+      "parquet_sha256": "990d490a8c2b3cf223200436bd60902cbb29e2ac3be1879b3f74b7beee4bb243",
+      "columns": [
+        "currency",
+        "geo",
+        "time",
+        "value",
+        "status"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "article_id": "eu-tax-incidence-fuel-excise-pass-through",
+  "datasets": [
+    {
+      "name": "prices_with_tax",
+      "dataset_id": "eu-tax-incidence.oil_bulletin_prices_with_tax",
+      "catalog_sha256": "ffc3d41c7c7055659943927fe22fc23c9b8cfca97edbd02af3c406d3ca65148e",
+      "parquet_sha256": "ca9fc95c39aba20f8e43d542fac75e7d78099acad6ad885a99a49b950c812a64",
+      "columns": [
+        "date",
+        "geo",
+        "series",
+        "value"
+      ]
+    },
+    {
+      "name": "prices_wo_tax",
+      "dataset_id": "eu-tax-incidence.oil_bulletin_prices_wo_tax",
+      "catalog_sha256": "ffc3d41c7c7055659943927fe22fc23c9b8cfca97edbd02af3c406d3ca65148e",
+      "parquet_sha256": "5e53b2242ee6ecf1daed1e4c2928dee0d884aa2d3780e0d59d84ed632091021d",
+      "columns": [
+        "date",
+        "geo",
+        "series",
+        "value"
+      ]
+    },
+    {
+      "name": "vat",
+      "dataset_id": "eu-tax-incidence.oil_bulletin_vat",
+      "catalog_sha256": "ffc3d41c7c7055659943927fe22fc23c9b8cfca97edbd02af3c406d3ca65148e",
+      "parquet_sha256": "d53aab9d1614686e4d37b409c4d682477b9755303765387c305ffa1e90d5bca0",
+      "columns": [
+        "geo",
+        "product",
+        "value"
+      ]
+    }
+  ]
+}
