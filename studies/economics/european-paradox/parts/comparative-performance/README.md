@@ -141,4 +141,6 @@ derived series, null means missing or invalid required inputs; the coverage
 grid includes years and geographies outside some source scopes. All six
 figures have separate Medium PNG, print PDF and metadata assets. The
 current-PPP and current-PPS levels are not used to calculate real growth.
+The ratio of PPP-valued household consumption to PPP-valued output is a
+volume comparison, not a nominal national-accounts expenditure share.
 No empirical estimates have been produced or reviewed yet.

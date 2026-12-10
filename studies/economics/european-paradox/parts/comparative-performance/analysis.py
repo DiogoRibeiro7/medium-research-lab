@@ -17,7 +17,12 @@ from pathlib import Path
 from statistics import median
 from typing import cast
 
-from medium_research.visualisation import ExportableFigure, FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    ExportableFigure,
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+)
 
 Row = Mapping[str, object]
 Tables = Mapping[str, Sequence[Row]]
@@ -57,7 +62,7 @@ UNITS = {
     "real_consumption_ppp": "constant 2021 international dollars",
     "real_gdp_pc": "constant 2021 international dollars/person",
     "consumption_pc": "constant 2021 international dollars/person",
-    "consumption_gdp_pct": "percent of GDP",
+    "consumption_output_volume_ratio_pct": "PPP consumption/output volume ratio, times 100",
     "real_gdp_2015_usd_pc": "constant 2015 US dollars/person; within-country growth",
     "current_ppp_pc": "current international dollars/person; same-year levels only",
     "maddison_gdp_pc": "Maddison 2023 real GDP/person (source units)",
@@ -296,7 +301,7 @@ def derive(panel: Panel, years: Sequence[int]) -> None:
             consumption = panel["real_consumption_ppp"].get(key, Cell(None))
             panel["real_gdp_pc"][key] = ratio(gdp, pop)
             panel["consumption_pc"][key] = ratio(consumption, pop)
-            panel["consumption_gdp_pct"][key] = ratio(consumption, gdp, scale=100.0)
+            panel["consumption_output_volume_ratio_pct"][key] = ratio(consumption, gdp, scale=100.0)
             panel["implied_productivity"][key] = ratio(
                 gdp, panel["employment_proxy"].get(key, Cell(None))
             )
@@ -418,15 +423,21 @@ def summary(
             ),
         })
     welfare: dict[str, object] = {}
-    for metric in ("consumption_pc", "consumption_gdp_pct", "survey_gini",
+    for metric in ("consumption_pc", "consumption_output_volume_ratio_pct", "survey_gini",
                    "wdi_life_expectancy", *EUROSTAT_METRICS):
         geos = EUROPE if metric in EUROSTAT_METRICS else COUNTRIES
         comparison = ("EU27", "PRT") if metric in EUROSTAT_METRICS else (
             ("USA", "CHN", "PRT") if metric == "survey_gini" else PRIMARY
         )
+        period = common_year(panel, (metric,), comparison, years)
         welfare[metric] = {
-            "common_year": common_year(panel, (metric,), comparison, years),
-            "latest_by_geography": latest_values(panel, metric, geos, years),
+            "common_year": period,
+            "common_year_values": (
+                {} if period is None else {g: value(panel, metric, g, period) for g in comparison}
+            ),
+            "latest_by_geography": latest_values(
+                panel, metric, tuple(dict.fromkeys((*comparison, *geos))), years
+            ),
         }
     distribution: dict[str, object] = {}
     for metric in ("real_gdp_pc", "maddison_gdp_pc", "consumption_pc"):
@@ -454,6 +465,7 @@ def summary(
             "Gini income and consumption concepts can differ; no constructed EU Gini.",
             "Eurostat AIC, PPS median income and health comparisons are Europe-only.",
             "Current PPP and PPS levels are not real growth measures.",
+            "The PPP consumption/output volume ratio is not a nominal expenditure share.",
             "No internationally harmonised hours or median disposable income panel.",
         ],
     }
@@ -540,7 +552,9 @@ def render(panel: Panel, years: Sequence[int], anchors: Sequence[int], output: P
                     current = value(panel, metric, geo, period)
                     if relative:
                         reference = value(panel, metric, "USA", period)
-                        current = None if current is None or not reference else 100 * current / reference
+                        current = (
+                            None if current is None or not reference else 100 * current / reference
+                        )
                     points.append(math.nan if current is None else current)
                 ax.plot(years, points, label=geo)
             ax.set_xlabel("Year")

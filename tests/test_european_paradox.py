@@ -64,7 +64,9 @@ def test_duplicate_is_refused() -> None:
 
 def test_accounting_reconciles_independent_productivity() -> None:
     cell = analysis.Cell
-    panel = {metric: {} for metric in analysis.UNITS}
+    panel: dict[str, dict[tuple[str, int], object]] = {
+        metric: {} for metric in analysis.UNITS
+    }
     for period, gdp, workers in ((2000, 100.0, 20.0), (2019, 200.0, 25.0)):
         key = ("PRT", period)
         panel["population"][key] = cell(50.0)
@@ -99,7 +101,7 @@ def test_common_year_and_growth_do_not_mix_endpoints() -> None:
 
 
 def test_wdi_units_and_eurostat_dimension_selection() -> None:
-    tables = {alias: [] for alias in analysis.ALIASES}
+    tables: dict[str, list[dict[str, object]]] = {alias: [] for alias in analysis.ALIASES}
     tables["comparative_wdi"] = [{
         "indicator_id": "NY.GDP.MKTP.PP.KD", "countryiso3code": "PRT",
         "date": 2024, "value": 500.0, "unit": "", "obs_status": "e",
@@ -131,7 +133,9 @@ def test_declared_outputs_match_figure_names() -> None:
 def test_figures_and_tables_are_deterministic(tmp_path: Path) -> None:
     pytest.importorskip("matplotlib")
     cell = analysis.Cell
-    panel = {metric: {} for metric in analysis.UNITS}
+    panel: dict[str, dict[tuple[str, int], object]] = {
+        metric: {} for metric in analysis.UNITS
+    }
     years = (2000, 2019)
     for period in years:
         for geo in analysis.COUNTRIES:
