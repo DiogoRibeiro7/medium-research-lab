@@ -1,7 +1,7 @@
 # Who pays a tax: statutory and economic incidence measured in EU data
 
-Status: active. Parts 1, 2 and 4 have runner evidence on curated platform
-inputs. Parts 3, 5 and 6 have provisional results from analyses run outside the
+Status: active. Parts 1, 2, 4 and 5 have runner evidence on curated platform
+inputs. Parts 3 and 6 have provisional results from analyses run outside the
 runner, waiting for their own contracts (see each part's status).
 
 ## Programme
@@ -18,7 +18,7 @@ inside each part rather than in a separate study.
 | 2 | VAT | Germany 2020 cut and reversal | Stacked event study against HICP at constant tax rates | Runner evidence |
 | 3 | Fuel excise | Italy, 2022 and 2026 cuts | Synthetic difference-in-differences, EU Weekly Oil Bulletin | Provisional results |
 | 4 | Sugar-sweetened beverage taxes | Poland 2021 | Synthetic control on HICP soft-drink prices | Runner evidence |
-| 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Provisional results |
+| 5 | Property transfer duties | France, 2025 départemental rise | Staggered difference-in-differences on DVF transactions | Runner evidence |
 | 6 | Corporate income tax | Hungary 2017 | Event study, identification limits | Provisional results |
 
 Each part records its design here before data are acquired. Inputs follow
@@ -856,8 +856,10 @@ article 116 does not change. They are the placebo outcome.
   `dgfip-demandes-de-valeurs-foncieres`. DVF contains personal data (DGFiP:
   no re-identification, no indexing by search engines), so the raw files are
   never committed, here or in the public registry.
-- Preparation (`parts/property-transfer-duties/prepare.py`): reads the zipped
-  files after checking their SHA-256, rebuilds sales by grouping rows on
+- Preparation (the registry's `scripts/aggregate_dvf_residential.py`, first
+  written here as `prepare.py` and moved to the registry unchanged in its
+  logic): reads the zipped files after checking their SHA-1 and SHA-256,
+  rebuilds sales by grouping rows on
   département, commune, deed date, nature, price and disposition number, and
   keeps sales with exactly one dwelling (house or flat), with or without
   outbuildings or land, no commercial premises, a positive price and a
@@ -965,23 +967,47 @@ estimates belong to the delivery of 12 October 2026.
   applies. The 2026 tables give rates only.
 - DVF: external reference `dgfip-demandes-de-valeurs-foncieres` in the registry
   (no bytes, personal data). The four files of the delivery of 12 October 2026
-  matched the SHA-1 published by data.gouv.fr and are pinned by SHA-256 in the
-  config.
-- Aggregate: `prepare.py` run by `.github/workflows/eu-tax-incidence-dvf.yml` on a
-  GitHub-hosted runner (run 48189904753, pushed to
-  `prepare/eu-tax-incidence-part5-dvf`). The artifact store was not reachable from
-  the analysis environment, so the aggregate was taken from the job log, where it
-  is printed gzipped and base64-encoded with its SHA-256, and checked against the
-  pin (`aggregate_sha256`). The aggregate (10,930 cells, no cell-level price
-  statistics below 11 sales) is kept in a private cache, not in Git:
+  matched the SHA-1 published by data.gouv.fr and are pinned by SHA-1 and SHA-256
+  in the registry's aggregation script.
+- Aggregate: registry dataset `dgfip-dvf-residential-monthly-2026-10-12`
+  (`derived/dvf_residential_monthly.csv`, data #412, merged as `fbc707f`), the
+  same bytes as the aggregate first built here (`aggregate_sha256` in the config).
+  The registry's pull request check downloaded the four DVF files on a
+  GitHub-hosted runner, rebuilt the aggregate and its profile, and found both
+  byte-identical to the stored files. It has 10,930 cells and no price or area
+  statistic below 11 priced sales.
+- Platform table: `eu-tax-incidence.dvf_residential_monthly`, curated from that
+  CSV by the job `eu-tax-incidence-dvf` (data-platform-lab #215, control plane
+  #51) and published on 9 December 2026 (catalogue
+  `e247dab1ea02f56c6a609812e1fcdb40dd805a4dbe2b1ae36b8cdab52b96052a`, Parquet
+  `f4fd8b72…5ff59`). The contract `parts/property-transfer-duties/article-data.json`
+  pins it with the seven columns used.
+- Runner evidence: `parts/property-transfer-duties/run.json` (platform mode,
+  seed 20261209, 10 declared outputs). With the table in the shared cache:
+
+      poetry run medium-research run --spec studies/economics/eu-tax-incidence/parts/property-transfer-duties/run.json \
+        --destination ../property-transfer-duties-run --timeout 300
+      poetry run medium-research reproduce --spec studies/economics/eu-tax-incidence/parts/property-transfer-duties/run.json \
+        --destination ../property-transfer-duties-replay --expected ../property-transfer-duties-run/manifest.json --timeout 300
+
+  At source commit `bde18582a35978a3b59b2497c7306d9a243bceb0`, the run and the
+  replay produced the same manifest (SHA-256
+  `df94778dcfa30318564d680b5670568539655dcbe0882e2f9e18acfccca72579`, Python
+  3.13.18), with verified offline retrieval of the table. `results.json` and
+  every figure are byte-identical to the provisional run on the aggregate, so
+  the numbers below are unchanged. The cache was filled as for Part 1, from a
+  local archive whose curation manifest (`5e6ba84e…1fde`) and Parquet hash equal
+  those of the hosted publication (control-plane run 48422594261).
+- The registry mode remains for checks against the registry files (aggregate
+  and rate tables):
 
       poetry run python studies/economics/eu-tax-incidence/parts/property-transfer-duties/analysis.py \
         --config studies/economics/eu-tax-incidence/parts/property-transfer-duties/config.json \
-        --aggregate /private/cache/dvf_residential_monthly.csv \
-        --registry-root ../data --output-dir ../property-transfer-duties-run
+        --registry-root ../data --output-dir ../property-transfer-duties-check
 
-  Two runs produced byte-identical results and figures (bootstrap seed 20261209).
-  No `run.json` yet, so the outputs are provisional.
+  The first aggregate was built by `prepare.py` in a GitHub-hosted workflow of
+  this repository (run 48189904753). The script and its workflow were removed
+  once the registry held the aggregate.
 
 ### Deviations from the recorded design
 
@@ -1014,7 +1040,7 @@ estimates belong to the delivery of 12 October 2026.
   differences in 2024 are compressed towards zero. The placebo with every
   cohort moved back twelve months (reference 2023) is the informative check.
 
-### Provisional results (not runner evidence)
+### Results (runner evidence)
 
 - **Calendar.** 26 départements in DVF rose on 1 April 2025, 41 on 1 May, 11 on
   1 June, 4 on 1 January 2026 and Eure in spring 2026. Never treated by May
