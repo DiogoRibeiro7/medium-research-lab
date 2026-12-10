@@ -53,6 +53,25 @@ the four parts ran, replayed and passed the handoff in 10 to 42 seconds, with
 outputs byte-identical to their runner evidence. Parts 3 and 6 have no `run.json`
 yet and are not released.
 
+Released on 10 December 2026 from source commit `05f96034a3677bad1cd368186e2612840b071127`
+(Python 3.11.18), inputs rebuilt by data-platform-lab `0bf1261`:
+
+- [`eu-tax-incidence-payroll-contribution-shift-v1`](https://github.com/DiogoRibeiro7/medium-research-lab/releases/tag/eu-tax-incidence-payroll-contribution-shift-v1),
+  `publication.json` SHA-256 `8ebe9e826e382cfed407cf480782261741b6e00ba3d7ae40e3b9bc6c604988d8`
+- [`eu-tax-incidence-vat-pass-through-v1`](https://github.com/DiogoRibeiro7/medium-research-lab/releases/tag/eu-tax-incidence-vat-pass-through-v1),
+  `publication.json` SHA-256 `316b516e6abe1bcee8ea480edbb6582ad4369cf48879def3ad105342415bf671`
+- [`eu-tax-incidence-soft-drink-taxes-v1`](https://github.com/DiogoRibeiro7/medium-research-lab/releases/tag/eu-tax-incidence-soft-drink-taxes-v1),
+  `publication.json` SHA-256 `0f9236e2f2566eb978dcbfe5d22739e827c7f1a30f1bcac85e7a4d07f8498f28`
+- [`eu-tax-incidence-property-transfer-duties-v1`](https://github.com/DiogoRibeiro7/medium-research-lab/releases/tag/eu-tax-incidence-property-transfer-duties-v1),
+  `publication.json` SHA-256 `394e8a73ef6b720dae9de2893fd40a6c7aa9b7e8e5ebca3e9862edec4623931f`
+
+Every result file and `figure.json` in the four releases is byte-identical to the
+runner evidence above. The PNG and PDF figures were rendered on the hosted Ubuntu
+runner, so their bytes differ from the evidence runs while showing the same values
+(the font and operating-system condition in the figure guide). The first dispatch
+(run 48563709905) stopped before publishing, because the registry's mirror script
+needs PyYAML, fixed in #49.
+
 ## Part 1: a payroll tax that changed only its payer
 
 ### Question
