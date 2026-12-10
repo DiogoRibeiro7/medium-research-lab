@@ -177,3 +177,11 @@ selected columns were checked against catalogue/read-back descriptions.
 The lab has not yet resolved the complete contract offline, and no
 empirical estimate, run specification, analysis replay or publication
 handoff is claimed by this commit.
+
+## Implementation
+
+The study now has a deterministic platform-mode analysis and declared run
+specification. Synthetic tests exercise complete-member weighting, missingness,
+unit and dimension checks, duplicate refusal, common endpoints, and the
+independent-productivity reconciliation. Actual nine-table offline resolution,
+execution and replay are still required; no results are claimed.
