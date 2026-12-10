@@ -1,7 +1,7 @@
 # Offline research inputs
 
 The research lab consumes existing article-data-v1 contracts through the
-released [data-platform-access v0.3.0](https://github.com/DiogoRibeiro7/data-platform-access/tree/v0.3.0)
+released [data-platform-access v0.3.1](https://github.com/DiogoRibeiro7/data-platform-access/tree/v0.3.1)
 SDK. The SDK remains responsible for validating contracts, resolving exact pins,
 verifying bytes and locating the shared cache. The research lab does not
 implement another data catalogue, downloader or storage connector.
@@ -9,6 +9,11 @@ implement another data catalogue, downloader or storage connector.
 Install the optional platform extra when working with actual data:
 
     poetry install --extras platform
+
+The extra installs data-platform-access v0.3.1 with core v0.2.1, connectors
+v0.2.1 and lakehouse v0.3.1. These tags are licensed under the
+[PolyForm Noncommercial License 1.0.0](https://github.com/DiogoRibeiro7/data-platform-access/blob/v0.3.1/LICENSE);
+this repository's own code stays under the MIT License.
 
 Keep standard development and unrelated PRs lightweight: the extra is not installed by default. The committed Poetry lock covers the optional dependency. Changes to the data boundary, runner, execution contracts, reference study, figure infrastructure or dependencies exercise the optional platform and figures extras in the same CI job.
 
@@ -35,11 +40,12 @@ The adapter returns the SDK's report and retrieval metadata unchanged.
 Keep machine-specific paths and any private data local. A later evidence
 contract will define which provenance fields can be published.
 
-The v0.3.0 access/lakehouse pair accepts curated catalogues from flat XLSX
-sources, including the historical GDP and population table. The other locked
-packages and optional group membership are retained. The upgraded Git pins
-match the platform's resolved package metadata; production-cache retrieval
-still requires an actual verified archive read.
+The v0.3.1 access/lakehouse pair (the v0.3.0 code, retagged) accepts curated
+catalogues from flat XLSX sources, including the historical GDP and
+population table. The other locked packages and optional group membership
+are retained. The upgraded Git pins match the platform's resolved package
+metadata; production-cache retrieval still requires an actual verified
+archive read.
 
 ## Verification and release gates
 
