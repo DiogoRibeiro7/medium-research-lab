@@ -86,7 +86,27 @@ gh workflow run study-release.yml -R DiogoRibeiro7/medium-research-lab \
   -f tag=data-platform-architecture-package-graph-v1
 ```
 
-Each include is a declared output file; directories are not accepted. Enabling GitHub's
+Each include is a declared output file; directories are not accepted.
+
+A platform-mode analysis reads curated tables, and the workflow holds no credential to fetch
+them. Give `platform_lab_commit`, a full commit of the public
+[data-platform-lab](https://github.com/DiogoRibeiro7/data-platform-lab), and the `platform`
+extra. [`platform-inputs.sh`](../../.github/scripts/platform-inputs.sh) then finds, at that
+commit, the research-ingest job whose recipe defines each dataset of the run's
+`article-data.json`, checks out the public data registry at the job's pinned commit, repeats
+the job's curation offline into a local archive and resolves the contract from it into the
+cache the runner reads. The resolution fails unless every catalogue and Parquet SHA-256 equals
+the contract's pins, so the release uses the same bytes as the published tables or does not
+happen. The release notes name the commit. The script runs the same way locally:
+
+```bash
+.github/scripts/platform-inputs.sh studies/economics/eu-tax-incidence/parts/property-transfer-duties/run.json \
+  0bf12616ca76c3ad7734a5c1f905d988f0164d5d ../platform-inputs
+DATA_PLATFORM_CACHE_DIR=../platform-inputs/cache poetry run medium-research run \
+  --spec studies/economics/eu-tax-incidence/parts/property-transfer-duties/run.json --destination ../run
+```
+
+Enabling GitHub's
 immutable releases for the repository adds a platform guarantee on top of the workflow's
 own refusal to reuse a tag. The review of numbers, figures and licences before dispatch
 stays with the owner.

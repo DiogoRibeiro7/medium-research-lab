@@ -6,6 +6,12 @@ name: Study release
 # the exact commit that produced them. Dispatching is the owner's explicit publication action.
 # It never runs on a schedule or on pull requests, and an existing tag is never reused or its
 # assets replaced: a new version of the evidence gets a new tag.
+#
+# A platform-mode analysis reads curated tables, which no credential here can fetch. For one,
+# give the public data-platform-lab commit whose research-ingest jobs curate them:
+# .github/scripts/platform-inputs.sh rebuilds those tables from the public data registry and
+# resolves the run's article-data.json into an offline cache, which fails unless every catalogue
+# and Parquet SHA-256 equals the contract's pins.
 
 on:
   workflow_dispatch:
@@ -30,6 +36,10 @@ on:
         description: Analysis timeout in seconds
         type: string
         default: "120"
+      platform_lab_commit:
+        description: For a platform-mode analysis, the full data-platform-lab commit whose jobs curate its inputs
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -43,7 +53,7 @@ jobs:
     # Only from main, and only while the repository is public (hosted runner, public assets).
     if: ${{ github.ref == 'refs/heads/main' && !github.event.repository.private }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
     env:
@@ -53,6 +63,7 @@ jobs:
       TAG: ${{ inputs.tag }}
       EXTRAS: ${{ inputs.extras }}
       ANALYSIS_TIMEOUT: ${{ inputs.timeout }}
+      PLATFORM_LAB_COMMIT: ${{ inputs.platform_lab_commit }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -87,6 +98,17 @@ jobs:
               exit 1
             fi
           done
+          commit_re='^[0-9a-f]{40}$'
+          if [[ "$(jq -er .data_mode "$SPEC")" == platform ]]; then
+            [[ "$PLATFORM_LAB_COMMIT" =~ $commit_re ]] || {
+              echo "a platform-mode analysis needs platform_lab_commit, a full commit"
+              exit 1
+            }
+            [[ " $EXTRAS " == *" platform "* ]] || { echo "a platform-mode analysis needs the platform extra"; exit 1; }
+          elif [[ -n "$PLATFORM_LAB_COMMIT" ]]; then
+            echo "platform_lab_commit is only for a platform-mode analysis"
+            exit 1
+          fi
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" > /dev/null 2>&1; then
             echo "tag $TAG already exists: a new version needs a new tag"
             exit 1
@@ -103,6 +125,14 @@ jobs:
           extras=()
           for extra in $EXTRAS; do extras+=(--extras "$extra"); done
           poetry sync --no-interaction "${extras[@]}"
+
+      - name: Rebuild the pinned platform inputs
+        if: ${{ inputs.platform_lab_commit != '' }}
+        run: |
+          inputs="$RUNNER_TEMP/platform-inputs"
+          PYTHON="$(command -v python)" .github/scripts/platform-inputs.sh \
+            "$SPEC" "$PLATFORM_LAB_COMMIT" "$inputs"
+          echo "DATA_PLATFORM_CACHE_DIR=$inputs/cache" >> "$GITHUB_ENV"
 
       - name: Run, replay and prepare the handoff
         run: |
@@ -129,6 +159,9 @@ jobs:
             echo
             echo "- Source commit: \`$GITHUB_SHA\`"
             echo "- Run specification: \`$SPEC\`"
+            if [[ -n "$PLATFORM_LAB_COMMIT" ]]; then
+              echo "- Inputs: curated tables rebuilt from the public data registry by data-platform-lab \`$PLATFORM_LAB_COMMIT\`, verified against \`$(jq -er .article_data "$SPEC")\`"
+            fi
             echo "- \`publication.json\` SHA-256: \`$digest\`"
             echo "- Python: $python_version"
             echo

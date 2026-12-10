@@ -26,6 +26,33 @@ the shared order: canonical registry snapshot, data-platform curation and an
 `article-data.json` contract resolved offline by the runner. Manuscripts stay
 in the private editorial repository.
 
+### Releases
+
+A part with runner evidence is released by the owner-dispatched
+[`study-release`](../../../.github/workflows/study-release.yml) workflow, one
+tag per part, with every declared output as an asset. Its inputs are curated
+tables, so the dispatch names the data-platform-lab commit whose jobs curate
+them (`eu-tax-incidence`, `eu-wages-house-prices` for Part 1's minimum wages,
+and `eu-tax-incidence-dvf`). The workflow rebuilds them from the public data
+registry and refuses to run unless every pin of the part's `article-data.json`
+matches ([publication handoff](../../../docs/architecture/publication-handoff.md)).
+For Part 5:
+
+    spec=studies/economics/eu-tax-incidence/parts/property-transfer-duties/run.json
+    gh workflow run study-release.yml -R DiogoRibeiro7/medium-research-lab \
+      -f spec="$spec" -f include="$(jq -r '.outputs | join(" ")' "$spec")" \
+      -f tag=eu-tax-incidence-property-transfer-duties-v1 -f extras="figures platform" \
+      -f timeout=600 -f platform_lab_commit=0bf12616ca76c3ad7734a5c1f905d988f0164d5d
+
+Parts 1, 2 and 4 use the same command with their own `run.json` and the tags
+`eu-tax-incidence-payroll-contribution-shift-v1`,
+`eu-tax-incidence-vat-pass-through-v1` and `eu-tax-incidence-soft-drink-taxes-v1`.
+At data-platform-lab `0bf1261`, the script rebuilt all three catalogues with the
+contracts' hashes on Python 3.11 and Poetry 2.2.1, as on the hosted runner, and
+the four parts ran, replayed and passed the handoff in 10 to 42 seconds, with
+outputs byte-identical to their runner evidence. Parts 3 and 6 have no `run.json`
+yet and are not released.
+
 ## Part 1: a payroll tax that changed only its payer
 
 ### Question
