@@ -75,8 +75,8 @@ Existing programmes in Medium-Blog or another companion continue there.
 GitHub, from `main`, when the owner dispatches it: install the locked environment with the
 analysis's extras, run, replay, prepare the handoff with the named outputs, and create a
 release whose tag targets the exact commit, with every handoff file as an asset and the
-SHA-256 of `publication.json` in the notes. Dispatching it is the explicit publication
-action. It refuses a tag that already exists, so a new version of the evidence always gets
+SHA-256 of `publication.json` in the notes. A dispatch with `preview_only=false`
+(the existing default) is the explicit publication action. It refuses a tag that already exists, so a new version of the evidence always gets
 a new tag and no asset is replaced. For example:
 
 ```bash
@@ -87,6 +87,15 @@ gh workflow run study-release.yml -R DiogoRibeiro7/medium-research-lab \
 ```
 
 Each include is a declared output file; directories are not accepted.
+
+Set `preview_only=true` to perform the same input verification, run, replay and
+handoff without creating any Git tag or release. The selected handoff is uploaded
+as a seven-day Actions artifact named `study-preview-<run id>-<attempt>`.
+A syntactically valid tag is still required by the dispatch form but is not used
+or reserved in this mode. The artifact and run logs are not confidential in a
+public repository; never select private or unapproved data for upload. Inspect
+the outputs, source attributions, manifest and licences before dispatching an
+actual release. This is a manual preview, not a new routine CI job.
 
 A platform-mode analysis reads curated tables, and the workflow holds no credential to fetch
 them. Give `platform_lab_commit`, a full commit of the public
