@@ -1,0 +1,29 @@
+{
+  "alt_text": "Four rising curves over 365 days. Customers with one past purchase day reach 38% after a year, those with ten or more 95%, most of them within the first month.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of customers with a purchase before 9 December 2010 who bought again within t days of that date, by the number of distinct days on which they had bought in the year before. Nobody is censored before 365 days, because the data run exactly 365 days past the cutoff. Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "return-by-frequency",
+  "schema_version": 1,
+  "source": "Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "title": "Time to the next purchase after 9 December 2010, by past purchase days"
+}

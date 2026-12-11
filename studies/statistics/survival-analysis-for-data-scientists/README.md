@@ -1,0 +1,36 @@
+# Survival analysis for data scientists
+
+Status: active. Part 1 has a first run on pinned registry inputs.
+
+## Programme
+
+A new series, one survival-analysis method per part, each on public data and
+written as a Medium article before it becomes a chapter of the author's book
+*Survival Analysis for Data Scientists* (decided 11 December 2026). The book
+also takes six existing articles whose companions stay where they are
+(Medium-Blog): Kaplan-Meier with few events (frontier AI records),
+piecewise-constant hazards and restricted means from published tables (new
+hires), rates over exposure (franchise relocations), competing risks (market
+pioneers), and two parts on mixture cure models. This study holds only the new
+parts. As in the energy-chain series, each part states its question and lets
+the data answer it, without a thesis.
+
+| Part | Method | Data | Status |
+| --- | --- | --- | --- |
+| 1 | Right censoring, Kaplan-Meier, churn labels | Online Retail II (UCI) | First run |
+| 2 | Left truncation and delayed entry | Backblaze drive statistics | Planned |
+| 3 | Cox model and proportional hazards | Backblaze drive statistics | Planned |
+| 4 | Time-varying covariates and immortal time | Stack Exchange data dump | Planned |
+| 5 | Parametric and AFT models, extrapolation | To be chosen | Planned |
+| 6 | Recurrent events | NHTSA recalls, EU Safety Gate | Planned |
+| 7 | Multi-state models | CPS flows, Eurostat LFS flows | Planned |
+| 8 | Frailty | Eurostat business demography, US BDS | Planned |
+| 9 | Survival machine learning | Backblaze SMART statistics | Planned |
+| 10 | Evaluating survival predictions | To be chosen | Planned |
+| 11 | Hazard ratios and causal effects | NHANES linked mortality | Planned |
+
+Each part records its design in its own README before results are reported,
+reads pinned registry files whose SHA-256 it checks before reading, and draws
+its figures twice from the same results, for Medium and for print.
+
+- [Part 1, right censoring and churn labels](parts/censoring-churn/README.md)

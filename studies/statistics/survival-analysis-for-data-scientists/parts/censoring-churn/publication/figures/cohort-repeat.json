@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two panels of lines by month from December 2010 to November 2011. Up to August 2011 the three estimates coincide. In the last months the naive line falls away, to 26% at 90 days for November, while the other two stop where no customer was followed long enough.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of new customers who made a second purchase within 30 days (left) and 90 days (right) of the first, by month of the first purchase, computed three ways: counting customers not yet seen again as non-repeaters (naive), keeping only customers followed for the whole window (complete cases), and Kaplan-Meier with a 95% interval. December 2011 (28 customers, at most 8 days of data) is left out. Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "cohort-repeat",
+  "schema_version": 1,
+  "source": "Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "title": "Share buying again within 30 and 90 days, by month of first purchase"
+}

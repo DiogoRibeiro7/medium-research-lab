@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "survival-analysis-for-data-scientists",
+  "domain": "statistics",
+  "title": "Survival analysis for data scientists: one method per part, on public data",
+  "status": "active",
+  "questions": [
+    "Part 1: In two years of transactions of a UK online retailer, how far do fixed-window churn labels and the classifiers trained on them misstate the time to a customer's next purchase, compared with the Kaplan-Meier estimator under right censoring?"
+  ]
+}
