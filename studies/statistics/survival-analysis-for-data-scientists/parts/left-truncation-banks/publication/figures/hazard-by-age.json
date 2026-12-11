@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dots with intervals for seven age bands. With delayed entry the rate rises from 2.6 at ages 0 to 2 to 15.5 at 3 to 5 and falls to 1.6 past 100. The naive rates are three to five times lower at ages below 50.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Failures of US commercial banks per 1,000 bank-years by age band, 1977 to 2026, with 95% intervals on a logarithmic axis: exposure counted from each bank's entry age (delayed entry), exposure counted from founding (naive), and banks founded from 1977 only. Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-by-age",
+  "schema_version": 1,
+  "source": "Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "title": "Failures per 1,000 bank-years by age: what counting from founding hides"
+}

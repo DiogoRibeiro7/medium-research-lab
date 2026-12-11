@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "5cbe5c6e680acca772155ae15fdb6962c04b2208",
+  "registry_commit_note": "Commit on branch acquire/fdic-bankfind, where GitHub Actions stored the snapshot; repin to the main commit after merge.",
+  "snapshot_date": "2026-12-11",
+  "fdic_institutions": [
+    {
+      "path": "datasets/fdic-bankfind-institutions-failures-2026-12-11/raw/institutions-1.json",
+      "sha256": "0b84dd4b648b802a60dc28acb8430207b489451cc0eeca006bee64c6172d5872"
+    },
+    {
+      "path": "datasets/fdic-bankfind-institutions-failures-2026-12-11/raw/institutions-2.json",
+      "sha256": "c1c6a4ef8ca2dea8feeca18c709291afdb2961d9161cbe3e767aa365f1171eeb"
+    },
+    {
+      "path": "datasets/fdic-bankfind-institutions-failures-2026-12-11/raw/institutions-3.json",
+      "sha256": "9dfa2e99caf59970283b7f8cb182ab1ef5a1355864a57cc980034b5514075d9f"
+    },
+    {
+      "path": "datasets/fdic-bankfind-institutions-failures-2026-12-11/raw/institutions-4.json",
+      "sha256": "8d498d68d60d5014f7af3f89cded9631522e9372482099b8d8ef393961723481"
+    }
+  ],
+  "fdic_failures": {
+    "path": "datasets/fdic-bankfind-institutions-failures-2026-12-11/raw/failures.json",
+    "sha256": "98f8a869723c11698ed6600bb8fd1b9a40a48eb33a88fbbef8d5c2b7e9a39ab6"
+  },
+  "citation": "Federal Deposit Insurance Corporation, BankFind Suite API (institutions and failures), https://api.fdic.gov/banks/docs/",
+  "licence": "US public domain"
+}

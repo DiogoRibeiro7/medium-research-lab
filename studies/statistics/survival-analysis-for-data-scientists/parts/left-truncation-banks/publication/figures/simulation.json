@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three curves by age. The delayed-entry estimate lies on the true curve. The naive estimate sits above both at every age, by about ten points at age 50.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "40,000 simulated banks founded uniformly between 1850 and 2026, with a known piecewise-constant failure hazard and other exits at 2% a year, observed only if alive on 1 January 1977 or founded later (19,569 banks). The true share without a failure by age, the delayed-entry estimate and the naive estimate that counts every bank from founding.",
+  "data_kind": "synthetic",
+  "figure_id": "simulation",
+  "schema_version": 1,
+  "source": "Simulation in analysis.py, seed 2026.",
+  "title": "A known answer: simulated banks observed only from 1977"
+}

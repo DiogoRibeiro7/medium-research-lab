@@ -1,0 +1,29 @@
+{
+  "alt_text": "Bar chart by year. Orange bars for unlinked failures fill the years from 1934 to 1969, highest in the late 1930s. From the 1970s the bars are blue, linked, with a tall peak from 1985 to 1992 and a second one from 2009 to 2011.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Failures of commercial banks (national, state member and state non-member charters) in the FDIC's failure list, 1934 to 2026, split by whether the failure carries a certificate number found in the FDIC's institutions file. Before 1970 none does, so the banks that failed are missing from the population the failures should be counted against. The analysis window opens on 1 January 1977. Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "failures-by-year",
+  "schema_version": 1,
+  "source": "Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "title": "Commercial-bank failures per year, and whether the bank is in the FDIC's records"
+}
