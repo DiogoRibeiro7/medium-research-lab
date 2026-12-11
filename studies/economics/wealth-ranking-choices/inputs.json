@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "d88265c8dd15011d4bba234732017719a1bf9737",
-  "registry_commit_note": "Commit on branch acquire/wealth-ranking-conversions; repin to the main commit after merge. The OECD file is unchanged from main c0f9704.",
+  "registry_commit": "603d01addfa950022dbfe0439c239a457197ae0f",
+  "registry_commit_note": "Merge commit of data pull request 422 on main. The first run used d88265c8dd15011d4bba234732017719a1bf9737 from the acquisition branch, now in main's history; every pinned file has the same digest at both commits.",
   "oecd_wealth_distribution": {
     "path": "datasets/oecd-household-distribution-sector-debt-2026-12-01/raw/wealth_distribution.csv",
     "sha256": "68cc5def69127beddc260c2344f7fdc9d211aebdb2d334038cd2598263c4fde7"

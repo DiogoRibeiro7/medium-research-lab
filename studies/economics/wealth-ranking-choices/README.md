@@ -129,9 +129,13 @@ poetry run pytest -q tests/test_wealth_ranking_choices.py
   Danish definition was not checked here, so this is a likely explanation, not a
   verified one.
 
-## Provisional results
+## Results
 
-`publication/results` and `publication/figures` hold the first run on the
-registry branch commit in `inputs.json`. Repin `inputs.json` to the registry
-main commit after the acquisition is merged and rerun; the input digests must
-not change.
+`publication/results` and `publication/figures` hold the run on the registry
+inputs pinned in `inputs.json`. The first run read the acquisition branch commit
+`d88265c8dd15011d4bba234732017719a1bf9737`. After data pull request 422 merged,
+`inputs.json` was repinned to the main merge commit
+`603d01addfa950022dbfe0439c239a457197ae0f` and the analysis rerun: all eleven
+input files have the same SHA-256 at both commits, and `results.json` and the
+three rank tables are byte-identical to the first run. The figures are drawn
+from `results.json`, so they are unchanged.
