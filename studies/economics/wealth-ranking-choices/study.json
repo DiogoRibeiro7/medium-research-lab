@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "wealth-ranking-choices",
+  "domain": "economics",
+  "title": "How defensible measurement choices reorder country rankings of household wealth",
+  "status": "active",
+  "questions": [
+    "Among the European markets and the United States that appear in both UBS Global Wealth Report 2026 top-30 tables, how far does each country's rank move across the statistic (mean or median), the currency basis (market exchange rate or PPP), the population unit (adult, person, household), net or gross wealth, and the source (UBS model estimates or OECD household surveys)?",
+    "Which of those choices moves the ranking most, holding the others fixed?",
+    "How much of the United States' move from 2nd by mean to 28th by median survives inside a fixed comparison set?"
+  ]
+}

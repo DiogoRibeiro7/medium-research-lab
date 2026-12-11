@@ -1,0 +1,17 @@
+iso3,UBS/mean/adult/market/net,UBS/median/adult/market/net,UBS/mean/person/market/net,OECD/mean/household/market/net,OECD/median/household/market/net,OECD/mean/person/market/net,UBS/mean/adult/ppp_gdp/net,UBS/median/adult/ppp_gdp/net,UBS/mean/person/ppp_gdp/net,OECD/mean/household/ppp_gdp/net,OECD/median/household/ppp_gdp/net,OECD/mean/person/ppp_gdp/net,UBS/mean/adult/ppp_consumption/net,UBS/median/adult/ppp_consumption/net,UBS/mean/person/ppp_consumption/net,OECD/mean/household/ppp_consumption/net,OECD/median/household/ppp_consumption/net,OECD/mean/person/ppp_consumption/net
+AUT,12,13,12,10,8,9,12,14,12,11,11,9,11,14,11,9,9,8
+BEL,6,2,6,4,2,4,4,2,4,4,2,3,5,2,5,3,2,3
+DEU,7,16,7,8,12,5,9,16,8,9,14,6,8,16,7,8,13,4
+DNK,3,3,3,13,16,12,3,3,3,14,16,13,3,3,3,14,16,13
+ESP,10,9,9,11,9,13,6,5,6,7,7,10,6,5,6,7,5,10
+FIN,14,11,14,14,13,14,15,12,16,15,15,15,15,11,15,15,15,15
+FRA,8,8,8,12,11,11,8,6,9,12,10,11,9,6,10,12,11,11
+GBR,11,7,13,3,3,3,13,9,14,3,3,5,12,9,13,4,3,7
+GRC,16,15,16,16,15,16,16,13,15,16,13,16,16,13,16,16,14,16
+IRL,9,10,10,5,4,10,11,11,11,6,5,12,13,12,14,11,6,12
+ITA,13,5,11,6,6,7,10,4,10,5,4,4,10,4,9,5,4,5
+LUX,2,1,2,1,1,1,2,1,2,1,1,1,2,1,2,1,1,1
+NLD,5,6,5,9,10,8,5,8,5,8,8,7,4,7,4,6,8,6
+NOR,4,4,4,7,5,6,7,7,7,10,6,8,7,8,8,10,7,9
+PRT,15,12,15,15,14,15,14,10,13,13,9,14,14,10,12,13,12,14
+USA,1,14,1,2,7,2,1,15,1,2,12,2,1,15,1,2,10,2

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "d88265c8dd15011d4bba234732017719a1bf9737",
+  "registry_commit_note": "Commit on branch acquire/wealth-ranking-conversions; repin to the main commit after merge. The OECD file is unchanged from main c0f9704.",
+  "oecd_wealth_distribution": {
+    "path": "datasets/oecd-household-distribution-sector-debt-2026-12-01/raw/wealth_distribution.csv",
+    "sha256": "68cc5def69127beddc260c2344f7fdc9d211aebdb2d334038cd2598263c4fde7"
+  },
+  "world_bank_wdi": {
+    "PA.NUS.PPP": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/PA.NUS.PPP.json",
+      "sha256": "6c449ac61f2b59d05706c66098d225477e4116fa26254542d5bb2d6aba8b17e1"
+    },
+    "PA.NUS.PRVT.PP": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/PA.NUS.PRVT.PP.json",
+      "sha256": "282e1222aca161a8f40e3670ea355c7f19987e093b36fddb228a42bbb4cf286d"
+    },
+    "PA.NUS.FCRF": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/PA.NUS.FCRF.json",
+      "sha256": "9c96fc27f4f9696db05699c0b7aad7f900a8b4b82b1f172dff5d77d3f03dac0e"
+    },
+    "SP.POP.TOTL": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/SP.POP.TOTL.json",
+      "sha256": "6cb672802a94c9c89ac255f5cc3238981b7796d164fe91d27f41be321fae01e3"
+    },
+    "SP.POP.TOTL.FE.IN": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/SP.POP.TOTL.FE.IN.json",
+      "sha256": "69bfc4e4956a8b38a178235ef6edf69faa023f9dfa35db28fc734cc7a30822d3"
+    },
+    "SP.POP.TOTL.MA.IN": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/SP.POP.TOTL.MA.IN.json",
+      "sha256": "ad1791e26175285224ccc6dbc52f9a38964b61efb927364c025fd04b2d36da95"
+    },
+    "SP.POP.0014.TO": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/SP.POP.0014.TO.json",
+      "sha256": "9104fdfe87996a73bee0817ac881a6af61006c69b9ff81d53fe6baa3be674ed7"
+    },
+    "SP.POP.1519.FE.5Y": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/SP.POP.1519.FE.5Y.json",
+      "sha256": "119af920fb1dbef2aab013060a9786868f7c5be4b9c69ebfa0bd428570ab00f8"
+    },
+    "SP.POP.1519.MA.5Y": {
+      "path": "datasets/world-bank-wdi-wealth-ranking-conversions-2026-12-11/raw/SP.POP.1519.MA.5Y.json",
+      "sha256": "044bf621db70dfdb14f0b30eca4fede061842677a9645ef9f5eea50c63689c56"
+    }
+  },
+  "ecb_year_end": {
+    "path": "datasets/ecb-euro-reference-rates-2025-year-end-2026-12-11/raw/exr-2025-12-15-to-2025-12-31.csv",
+    "sha256": "568329ce538bce561efaa519d9463fdc8ff84f9604bbcc7d831554045d84d974"
+  }
+}

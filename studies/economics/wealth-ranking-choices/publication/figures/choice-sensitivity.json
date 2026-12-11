@@ -1,0 +1,29 @@
+{
+  "alt_text": "Horizontal bars. Switching source or statistic moves countries by more than two and a half places on average, the currency basis by about one, the population unit by less than one, and net or gross wealth by a fraction of a place.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Average number of places a country moves when one choice changes and every other choice is held fixed, over the 16 countries covered by both sources; the largest single move is printed next to each bar. Net or gross wealth is measured on the 9 countries for which UBS publishes a debt share. Sources: UBS Global Wealth Report 2026 (pp. 14, 18); OECD Wealth Distribution Database; World Bank WDI; ECB. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "choice-sensitivity",
+  "schema_version": 1,
+  "source": "Sources: UBS Global Wealth Report 2026 (pp. 14, 18); OECD Wealth Distribution Database; World Bank WDI; ECB. Own calculations.",
+  "title": "Which choice moves the ranking most"
+}

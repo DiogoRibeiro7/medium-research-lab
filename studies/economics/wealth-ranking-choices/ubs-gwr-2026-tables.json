@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "source": {
+    "title": "UBS Global Wealth Report 2026",
+    "publisher": "UBS Switzerland AG",
+    "published": "2026-06-30",
+    "url": "https://www.ubs.com/content/dam/assets/wm/static/gwr/global-wealth-report-en-2026.pdf",
+    "sha256": "735bfe334413aa72826f68c97f7573dc151caf627cb771b5a332c4631aab4825",
+    "bytes": 3894886,
+    "pdf_metadata": "Title 'Global Wealth Report 2026', keywords BR-374334, 46 pages, modified 2026-07-02",
+    "obtained": "Copy downloaded by the author on 11 December 2026; not redistributed",
+    "transcription": "Parsed from pdftotext -layout output of pages 14 and 18 and checked against the rendered page 14; values as printed",
+    "notes": [
+      "Wealth per adult (aged 20 and over), net of debt, in US dollars at end-2025 exchange rates (page 38: values usually expressed in US dollars using end-period exchange rates).",
+      "Private pension fund assets are included; entitlements to state pensions are not, unless fully funded (page 38).",
+      "Each table lists the top 30 of the markets covered; markets outside the top 30 have no value here.",
+      "The debt table on page 18 lists 28 markets selected by UBS; Norway is mentioned in the text as above a quarter of gross wealth but has no table value."
+    ]
+  },
+  "average_per_adult_usd": {
+    "page": 14,
+    "table": "Wealth per adult: the top 30",
+    "rows": [
+      {
+        "rank": 1,
+        "market": "Switzerland",
+        "iso3": "CHE",
+        "usd": 910382
+      },
+      {
+        "rank": 2,
+        "market": "United States",
+        "iso3": "USA",
+        "usd": 696277
+      },
+      {
+        "rank": 3,
+        "market": "Luxembourg",
+        "iso3": "LUX",
+        "usd": 654732
+      },
+      {
+        "rank": 4,
+        "market": "Hong Kong SAR",
+        "iso3": "HKG",
+        "usd": 648267
+      },
+      {
+        "rank": 5,
+        "market": "Australia",
+        "iso3": "AUS",
+        "usd": 616306
+      },
+      {
+        "rank": 6,
+        "market": "Singapore",
+        "iso3": "SGP",
+        "usd": 527217
+      },
+      {
+        "rank": 7,
+        "market": "Denmark",
+        "iso3": "DNK",
+        "usd": 523344
+      },
+      {
+        "rank": 8,
+        "market": "New Zealand",
+        "iso3": "NZL",
+        "usd": 449852
+      },
+      {
+        "rank": 9,
+        "market": "Norway",
+        "iso3": "NOR",
+        "usd": 425391
+      },
+      {
+        "rank": 10,
+        "market": "Netherlands",
+        "iso3": "NLD",
+        "usd": 415287
+      },
+      {
+        "rank": 11,
+        "market": "Belgium",
+        "iso3": "BEL",
+        "usd": 407920
+      },
+      {
+        "rank": 12,
+        "market": "Sweden",
+        "iso3": "SWE",
+        "usd": 406406
+      },
+      {
+        "rank": 13,
+        "market": "Canada",
+        "iso3": "CAN",
+        "usd": 399886
+      },
+      {
+        "rank": 14,
+        "market": "Germany",
+        "iso3": "DEU",
+        "usd": 346613
+      },
+      {
+        "rank": 15,
+        "market": "France",
+        "iso3": "FRA",
+        "usd": 341359
+      },
+      {
+        "rank": 16,
+        "market": "Taiwan",
+        "iso3": "TWN",
+        "usd": 332533
+      },
+      {
+        "rank": 17,
+        "market": "Ireland",
+        "iso3": "IRL",
+        "usd": 314167
+      },
+      {
+        "rank": 18,
+        "market": "Israel",
+        "iso3": "ISR",
+        "usd": 312108
+      },
+      {
+        "rank": 19,
+        "market": "South Korea",
+        "iso3": "KOR",
+        "usd": 311260
+      },
+      {
+        "rank": 20,
+        "market": "Spain",
+        "iso3": "ESP",
+        "usd": 306412
+      },
+      {
+        "rank": 21,
+        "market": "United Kingdom",
+        "iso3": "GBR",
+        "usd": 292808
+      },
+      {
+        "rank": 22,
+        "market": "Austria",
+        "iso3": "AUT",
+        "usd": 279989
+      },
+      {
+        "rank": 23,
+        "market": "Italy",
+        "iso3": "ITA",
+        "usd": 279439
+      },
+      {
+        "rank": 24,
+        "market": "Japan",
+        "iso3": "JPN",
+        "usd": 211846
+      },
+      {
+        "rank": 25,
+        "market": "Finland",
+        "iso3": "FIN",
+        "usd": 209135
+      },
+      {
+        "rank": 26,
+        "market": "Portugal",
+        "iso3": "PRT",
+        "usd": 195761
+      },
+      {
+        "rank": 27,
+        "market": "Qatar",
+        "iso3": "QAT",
+        "usd": 188505
+      },
+      {
+        "rank": 28,
+        "market": "Malta",
+        "iso3": "MLT",
+        "usd": 163655
+      },
+      {
+        "rank": 29,
+        "market": "United Arab Emirates",
+        "iso3": "ARE",
+        "usd": 157612
+      },
+      {
+        "rank": 30,
+        "market": "Greece",
+        "iso3": "GRC",
+        "usd": 143343
+      }
+    ]
+  },
+  "median_per_adult_usd": {
+    "page": 14,
+    "table": "Wealth per adult: the top 30",
+    "rows": [
+      {
+        "rank": 1,
+        "market": "Luxembourg",
+        "iso3": "LUX",
+        "usd": 394005
+      },
+      {
+        "rank": 2,
+        "market": "Belgium",
+        "iso3": "BEL",
+        "usd": 277166
+      },
+      {
+        "rank": 3,
+        "market": "Australia",
+        "iso3": "AUS",
+        "usd": 210783
+      },
+      {
+        "rank": 4,
+        "market": "New Zealand",
+        "iso3": "NZL",
+        "usd": 206617
+      },
+      {
+        "rank": 5,
+        "market": "Denmark",
+        "iso3": "DNK",
+        "usd": 203771
+      },
+      {
+        "rank": 6,
+        "market": "Hong Kong SAR",
+        "iso3": "HKG",
+        "usd": 187968
+      },
+      {
+        "rank": 7,
+        "market": "Canada",
+        "iso3": "CAN",
+        "usd": 147811
+      },
+      {
+        "rank": 8,
+        "market": "Switzerland",
+        "iso3": "CHE",
+        "usd": 145555
+      },
+      {
+        "rank": 9,
+        "market": "Norway",
+        "iso3": "NOR",
+        "usd": 140003
+      },
+      {
+        "rank": 10,
+        "market": "Japan",
+        "iso3": "JPN",
+        "usd": 135745
+      },
+      {
+        "rank": 11,
+        "market": "Italy",
+        "iso3": "ITA",
+        "usd": 131001
+      },
+      {
+        "rank": 12,
+        "market": "Netherlands",
+        "iso3": "NLD",
+        "usd": 127407
+      },
+      {
+        "rank": 13,
+        "market": "United Kingdom",
+        "iso3": "GBR",
+        "usd": 125335
+      },
+      {
+        "rank": 14,
+        "market": "France",
+        "iso3": "FRA",
+        "usd": 121898
+      },
+      {
+        "rank": 15,
+        "market": "Malta",
+        "iso3": "MLT",
+        "usd": 114033
+      },
+      {
+        "rank": 16,
+        "market": "Taiwan",
+        "iso3": "TWN",
+        "usd": 113137
+      },
+      {
+        "rank": 17,
+        "market": "Spain",
+        "iso3": "ESP",
+        "usd": 111575
+      },
+      {
+        "rank": 18,
+        "market": "South Korea",
+        "iso3": "KOR",
+        "usd": 101739
+      },
+      {
+        "rank": 19,
+        "market": "Ireland",
+        "iso3": "IRL",
+        "usd": 98413
+      },
+      {
+        "rank": 20,
+        "market": "Singapore",
+        "iso3": "SGP",
+        "usd": 96434
+      },
+      {
+        "rank": 21,
+        "market": "Qatar",
+        "iso3": "QAT",
+        "usd": 95499
+      },
+      {
+        "rank": 22,
+        "market": "Finland",
+        "iso3": "FIN",
+        "usd": 89695
+      },
+      {
+        "rank": 23,
+        "market": "Sweden",
+        "iso3": "SWE",
+        "usd": 84039
+      },
+      {
+        "rank": 24,
+        "market": "Israel",
+        "iso3": "ISR",
+        "usd": 83843
+      },
+      {
+        "rank": 25,
+        "market": "Slovenia",
+        "iso3": "SVN",
+        "usd": 81366
+      },
+      {
+        "rank": 26,
+        "market": "Portugal",
+        "iso3": "PRT",
+        "usd": 76978
+      },
+      {
+        "rank": 27,
+        "market": "Austria",
+        "iso3": "AUT",
+        "usd": 71378
+      },
+      {
+        "rank": 28,
+        "market": "United States",
+        "iso3": "USA",
+        "usd": 68998
+      },
+      {
+        "rank": 29,
+        "market": "Greece",
+        "iso3": "GRC",
+        "usd": 59162
+      },
+      {
+        "rank": 30,
+        "market": "Germany",
+        "iso3": "DEU",
+        "usd": 53485
+      }
+    ]
+  },
+  "financial_assets_share_of_gross_wealth": {
+    "page": 18,
+    "table": "Financial and non-financial wealth: the breakdown",
+    "unit": "percent",
+    "rows": [
+      {
+        "market": "Israel",
+        "iso3": "ISR",
+        "percent": 82.1
+      },
+      {
+        "market": "Taiwan",
+        "iso3": "TWN",
+        "percent": 80.8
+      },
+      {
+        "market": "South Africa",
+        "iso3": "ZAF",
+        "percent": 79.5
+      },
+      {
+        "market": "United States",
+        "iso3": "USA",
+        "percent": 78.9
+      },
+      {
+        "market": "Qatar",
+        "iso3": "QAT",
+        "percent": 76.7
+      },
+      {
+        "market": "Brazil",
+        "iso3": "BRA",
+        "percent": 73.3
+      },
+      {
+        "market": "Hong Kong SAR",
+        "iso3": "HKG",
+        "percent": 69.3
+      },
+      {
+        "market": "Japan",
+        "iso3": "JPN",
+        "percent": 68.9
+      },
+      {
+        "market": "Canada",
+        "iso3": "CAN",
+        "percent": 66.2
+      },
+      {
+        "market": "Switzerland",
+        "iso3": "CHE",
+        "percent": 65.3
+      },
+      {
+        "market": "Singapore",
+        "iso3": "SGP",
+        "percent": 63.8
+      },
+      {
+        "market": "United Arab Emirates",
+        "iso3": "ARE",
+        "percent": 59.2
+      },
+      {
+        "market": "Saudi Arabia",
+        "iso3": "SAU",
+        "percent": 58.6
+      },
+      {
+        "market": "United Kingdom",
+        "iso3": "GBR",
+        "percent": 55.9
+      },
+      {
+        "market": "Cyprus",
+        "iso3": "CYP",
+        "percent": 55.1
+      },
+      {
+        "market": "South Korea",
+        "iso3": "KOR",
+        "percent": 54.9
+      },
+      {
+        "market": "Mainland China",
+        "iso3": "CHN",
+        "percent": 51.9
+      },
+      {
+        "market": "Italy",
+        "iso3": "ITA",
+        "percent": 50.9
+      },
+      {
+        "market": "France",
+        "iso3": "FRA",
+        "percent": 46.9
+      },
+      {
+        "market": "Australia",
+        "iso3": "AUS",
+        "percent": 46.6
+      },
+      {
+        "market": "Mexico",
+        "iso3": "MEX",
+        "percent": 44.3
+      },
+      {
+        "market": "Germany",
+        "iso3": "DEU",
+        "percent": 43.6
+      },
+      {
+        "market": "Poland",
+        "iso3": "POL",
+        "percent": 43.2
+      },
+      {
+        "market": "Portugal",
+        "iso3": "PRT",
+        "percent": 37.0
+      },
+      {
+        "market": "Greece",
+        "iso3": "GRC",
+        "percent": 36.1
+      },
+      {
+        "market": "Spain",
+        "iso3": "ESP",
+        "percent": 31.4
+      },
+      {
+        "market": "Russia",
+        "iso3": "RUS",
+        "percent": 31.2
+      },
+      {
+        "market": "India",
+        "iso3": "IND",
+        "percent": 25.8
+      }
+    ]
+  },
+  "debt_share_of_gross_wealth": {
+    "page": 18,
+    "table": "Financial and non-financial wealth: the breakdown",
+    "unit": "percent",
+    "rows": [
+      {
+        "market": "Brazil",
+        "iso3": "BRA",
+        "percent": 23.4
+      },
+      {
+        "market": "Cyprus",
+        "iso3": "CYP",
+        "percent": 20.7
+      },
+      {
+        "market": "Switzerland",
+        "iso3": "CHE",
+        "percent": 20.5
+      },
+      {
+        "market": "United Kingdom",
+        "iso3": "GBR",
+        "percent": 20.0
+      },
+      {
+        "market": "Canada",
+        "iso3": "CAN",
+        "percent": 18.2
+      },
+      {
+        "market": "Australia",
+        "iso3": "AUS",
+        "percent": 18.0
+      },
+      {
+        "market": "Israel",
+        "iso3": "ISR",
+        "percent": 14.4
+      },
+      {
+        "market": "South Africa",
+        "iso3": "ZAF",
+        "percent": 14.0
+      },
+      {
+        "market": "France",
+        "iso3": "FRA",
+        "percent": 13.7
+      },
+      {
+        "market": "Qatar",
+        "iso3": "QAT",
+        "percent": 12.7
+      },
+      {
+        "market": "Japan",
+        "iso3": "JPN",
+        "percent": 11.9
+      },
+      {
+        "market": "Taiwan",
+        "iso3": "TWN",
+        "percent": 11.9
+      },
+      {
+        "market": "Singapore",
+        "iso3": "SGP",
+        "percent": 11.8
+      },
+      {
+        "market": "Portugal",
+        "iso3": "PRT",
+        "percent": 11.4
+      },
+      {
+        "market": "South Korea",
+        "iso3": "KOR",
+        "percent": 11.3
+      },
+      {
+        "market": "Germany",
+        "iso3": "DEU",
+        "percent": 11.0
+      },
+      {
+        "market": "United States",
+        "iso3": "USA",
+        "percent": 10.9
+      },
+      {
+        "market": "Mainland China",
+        "iso3": "CHN",
+        "percent": 10.6
+      },
+      {
+        "market": "Greece",
+        "iso3": "GRC",
+        "percent": 9.4
+      },
+      {
+        "market": "Poland",
+        "iso3": "POL",
+        "percent": 9.4
+      },
+      {
+        "market": "Italy",
+        "iso3": "ITA",
+        "percent": 8.9
+      },
+      {
+        "market": "India",
+        "iso3": "IND",
+        "percent": 8.2
+      },
+      {
+        "market": "Russia",
+        "iso3": "RUS",
+        "percent": 8.0
+      },
+      {
+        "market": "Spain",
+        "iso3": "ESP",
+        "percent": 7.6
+      },
+      {
+        "market": "Hong Kong SAR",
+        "iso3": "HKG",
+        "percent": 7.4
+      },
+      {
+        "market": "United Arab Emirates",
+        "iso3": "ARE",
+        "percent": 6.0
+      },
+      {
+        "market": "Saudi Arabia",
+        "iso3": "SAU",
+        "percent": 5.9
+      },
+      {
+        "market": "Mexico",
+        "iso3": "MEX",
+        "percent": 5.2
+      }
+    ]
+  }
+}
