@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two lines against the window from 30 to 365 days. The share of churned labels that were wrong falls from 53% to 21%. The share of active labels that were wrong rises from 20% to 36%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "The 4282 customers with a purchase before 9 December 2010, labelled churned if their last purchase was more than w days before that date. For each window w: the share of customers labelled churned who bought again within the next 365 days, and the share labelled active who did not. Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "label-backtest",
+  "schema_version": 1,
+  "source": "Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "title": "Churn labels set on 9 December 2010, checked against the following year"
+}

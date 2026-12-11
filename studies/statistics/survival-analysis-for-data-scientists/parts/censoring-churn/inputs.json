@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "9fd5349fe4ecdac9e80657aa0e697e8f1674fb2c",
+  "registry_commit_note": "Data main on 11 December 2026. The workbook has been unchanged since main c0f9704.",
+  "online_retail_ii": {
+    "path": "datasets/online-retail-ii/raw/online_retail_II.xlsx",
+    "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "citation": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D",
+    "licence": "CC BY 4.0"
+  }
+}

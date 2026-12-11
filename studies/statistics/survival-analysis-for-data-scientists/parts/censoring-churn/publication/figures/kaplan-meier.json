@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two rising curves over 365 days. The Kaplan-Meier curve reaches 44% at 90 days and 74% at 365. The naive share rises more slowly and flattens near 52%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of the 1613 new customers with a second purchase within t days of the first: Kaplan-Meier estimate with a 95% log-log interval, and the share of all customers seen to buy again by day t, which treats every censored customer as a customer who never returns. The Kaplan-Meier median is 114 days. Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "kaplan-meier",
+  "schema_version": 1,
+  "source": "Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "title": "Time to a second purchase: Kaplan-Meier against the share seen so far"
+}

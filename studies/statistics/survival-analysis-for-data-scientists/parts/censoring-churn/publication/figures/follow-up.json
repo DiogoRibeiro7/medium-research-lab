@@ -1,0 +1,29 @@
+{
+  "alt_text": "Scatter plot. Blue dots for customers who bought again fill the area below a falling diagonal line that marks the end of the data. Orange rings for customers not yet seen again lie on that line, and the line falls towards zero for customers who arrived in late 2011.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Each of the 1613 customers whose first purchase fell between 1 December 2010 and 9 December 2011: the date of the first purchase and the days until the second (839 customers) or until the data end on 9 December 2011 (774 customers, censored). Censored customers sit on the line, and customers who arrived late cannot sit above it. Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "follow-up",
+  "schema_version": 1,
+  "source": "Source: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Own calculations.",
+  "title": "Each new customer, followed until a second purchase or the end of the data"
+}
