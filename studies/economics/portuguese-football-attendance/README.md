@@ -62,6 +62,27 @@ coverage receipt. Verify those inputs separately before conditional models
 or economic scenarios. Do not treat ticket sales, attendance and unique
 supporters as interchangeable measures.
 
+## Publication figures
+
+[figures.py](figures.py) draws the Medium figures from the aggregate summary
+written by `analysis.py` and from [source-evidence.json](source-evidence.json).
+It never reads match-level data, refuses a summary whose source digest differs
+from the pin, and writes each figure as a Medium PNG, a print PDF and its
+metadata through `medium_research.visualisation.export_pair`:
+
+```bash
+poetry run python studies/economics/portuguese-football-attendance/figures.py --summary /path/to/private/attendance-summary.json --output /path/to/new-figures-dir
+```
+
+Five figures: `attendance-coverage` (recorded and missing attendance by season,
+from the coverage receipt), `seasonal-means`, `paired-outcomes`,
+`benfica-gap-by-season` and `increment-over-ordinary` (from the summary).
+Published copies live in [publication/figures](publication/figures). The
+coverage figure depends only on the committed receipt and is already there.
+The other four are added once they are drawn from the verified aggregate
+summary of the pinned file; they are never drawn from synthetic or
+hand-typed numbers.
+
 ## Offline checks
 
 From the repository root:

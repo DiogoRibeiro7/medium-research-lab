@@ -1,0 +1,29 @@
+{
+  "alt_text": "Stacked bars for ten seasons, each 306 matches tall. All are fully recorded except 2019/20, with 90 missing, and 2020/21, with 301 missing.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Primeira Liga regular-season matches by season, split into matches with a recorded attendance and matches where the field is empty. Every season has 306 matches. Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "data_kind": "empirical",
+  "figure_id": "attendance-coverage",
+  "schema_version": 1,
+  "source": "Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "title": "Attendance is recorded for almost every match except in 2019/20 and 2020/21"
+}
