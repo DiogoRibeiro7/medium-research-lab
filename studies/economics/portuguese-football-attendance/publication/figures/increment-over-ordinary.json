@@ -1,0 +1,29 @@
+{
+  "alt_text": "Left, three bars for the pooled increment: about 5,000 for Benfica, 4,000 for Porto and 3,500 for Sporting. Right, three lines by season, all well above zero in every season.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Attendance when each club visited minus the mean attendance at the same host's fourteen home matches against the other visitors in that season. Left: the eight primary seasons pooled (118 host-seasons with every match recorded). Right: by season. A descriptive contrast, not a causal effect. Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "data_kind": "empirical",
+  "figure_id": "increment-over-ordinary",
+  "schema_version": 1,
+  "source": "Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "title": "How far above the host's ordinary crowd each visit was"
+}
