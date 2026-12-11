@@ -448,6 +448,8 @@ def analyse(
             "failures": sum(event),
             "dropped": dropped,
             "alive_at_window_start": sum(1 for b in banks if b.entry == WINDOW_START),
+            "other_exits_in_window": sum(1 for b in banks if not b.failed and b.exit < snapshot),
+            "open_at_snapshot": sum(1 for b in banks if not b.failed and b.exit >= snapshot),
             "entered_after_age_1": sum(1 for a in entry if a > 1),
             "founded_in_window": len(de_novo),
             "founded_in_window_failures": sum(event[i] for i in de_novo),

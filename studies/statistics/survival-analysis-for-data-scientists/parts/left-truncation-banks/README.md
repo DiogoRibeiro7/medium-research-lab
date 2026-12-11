@@ -55,7 +55,8 @@ runs give byte-identical results.
   51 of 53 linked. 1977 to 2026: 1,964, all linked.
 - 20,816 commercial banks under observation, 1,963 failures. 14,346 were
   alive on 1 January 1977 and enter late; 6,047 were founded from 1977
-  (831 failures). Median entry age 34.5 years.
+  (831 failures). Median entry age 34.5 years. Other exits in the window,
+  mostly mergers, 15,136, and 3,717 banks open on 11 December 2026.
 - Exposure: 457,006 bank-years with delayed entry, 1,265,115 counted from
   founding.
 - Share without a failure, delayed entry against naive: age 10, 90.3%

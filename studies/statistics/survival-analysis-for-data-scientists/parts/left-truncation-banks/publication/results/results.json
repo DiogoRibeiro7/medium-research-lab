@@ -14,7 +14,9 @@
   "founded_before_1900": 3067,
   "founded_in_window": 6047,
   "founded_in_window_failures": 831,
-  "n": 20816
+  "n": 20816,
+  "open_at_snapshot": 3717,
+  "other_exits_in_window": 15136
  },
  "data": {
   "assistance": 593,
