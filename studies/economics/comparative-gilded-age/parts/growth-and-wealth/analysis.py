@@ -10,7 +10,14 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from importlib import import_module
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
+
+from medium_research.visualisation import (
+    ExportableFigure,
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+)
 
 Key = tuple[str, int]
 Record = Mapping[str, object]
@@ -326,6 +333,257 @@ def write_results(design: Design, panel: Panel, output: Path) -> None:
     )
 
 
+
+def indexed_gdp(
+    panel: Panel, code: str, start: int, years: Sequence[int]
+) -> list[float]:
+    """Index to the selected common start; preserve gaps and missing baselines."""
+    baseline = panel.gdp.get((code, start))
+    result: list[float] = []
+    for year in years:
+        value = panel.gdp.get((code, year))
+        result.append(
+            100.0 * value / baseline
+            if baseline is not None and value is not None
+            else math.nan
+        )
+    return result
+
+
+def country_label(country: Country) -> str:
+    """Distinguish the contextual case consistently across figures."""
+    return country.name if country.primary else f"{country.name} (context)"
+
+
+def write_figures(design: Design, panel: Panel, output: Path) -> None:
+    """Render the declared evidence in both publication profiles without imputation."""
+    figure_module = import_module("matplotlib.figure")
+    colors = ("#0072B2", "#D55E00", "#009E73", "#CC79A7")
+    markers = ("o", "s", "^", "D")
+    windows = common_windows(design, panel)
+    first, last = design.start - design.tolerance, design.context_year
+    years = list(range(first, last + 1))
+    source_gdp = "Maddison Project Database 2023 (doi:10.34894/INZBF2)."
+    source_wealth = "Alfani and Schifano, DataverseNL v1.2 (doi:10.34894/AYMP5W)."
+    source_both = f"{source_gdp} {source_wealth}"
+    destination = output / "figures"
+    destination.mkdir(parents=True, exist_ok=True)
+
+    def new_figure(profile: FigureProfile) -> Any:
+        return figure_module.Figure(
+            figsize=(profile.width_inches, profile.height_inches), layout="constrained"
+        )
+
+    def unavailable(axes: Any, message: str) -> None:
+        axes.set_axis_off()
+        axes.text(0.5, 0.5, message, ha="center", va="center", transform=axes.transAxes)
+
+    def gdp_draw(profile: FigureProfile) -> ExportableFigure:
+        figure = new_figure(profile)
+        axes = figure.add_subplot(111)
+        if not windows:
+            unavailable(axes, "No common benchmark window; no comparable index.")
+        else:
+            start, end = windows[0]
+            series_years = list(range(start, last + 1))
+            for i, country in enumerate(design.countries):
+                values = indexed_gdp(panel, country.code, start, series_years)
+                label = country_label(country)
+                if panel.gdp.get((country.code, start)) is None:
+                    label += " — no baseline"
+                axes.plot(
+                    series_years,
+                    values,
+                    color=colors[i % len(colors)],
+                    linestyle="-" if country.primary else "--",
+                    label=label,
+                )
+            axes.axhline(100, color="0.5", linewidth=0.7)
+            axes.axvspan(end, last, color="0.92", zorder=0)
+            axes.set(
+                xlabel="Year (grey: context after paired endpoint)",
+                ylabel=f"Real GDP per capita ({start} = 100)",
+                xlim=(start, last),
+            )
+            axes.legend(loc="upper left", frameon=False)
+        if profile.show_title:
+            axes.set_title("Real output per person")
+        return cast(ExportableFigure, figure)
+
+    def wealth_draw(profile: FigureProfile) -> ExportableFigure:
+        figure = new_figure(profile)
+        axes = figure.add_subplot(111)
+        for i, country in enumerate(design.countries):
+            present = [year for year in years if (country.code, year) in panel.wealth]
+            axes.scatter(
+                present,
+                [panel.wealth[country.code, year] for year in present],
+                color=colors[i % len(colors)],
+                marker=markers[i % len(markers)],
+                label=country_label(country),
+            )
+        if windows:
+            start, end = windows[0]
+            axes.axvline(start, color="0.6", linewidth=0.8, linestyle=":")
+            axes.axvline(end, color="0.6", linewidth=0.8, linestyle=":")
+        axes.set(
+            xlabel="Source benchmark year",
+            ylabel="Wealth held by richest 10% (%)",
+            xlim=(first, last),
+            ylim=(0, 100),
+        )
+        axes.legend(loc="lower center", ncol=2, frameon=False)
+        if profile.show_title:
+            axes.set_title("Wealth concentration at source benchmarks")
+        return cast(ExportableFigure, figure)
+
+    def changes_draw(profile: FigureProfile) -> ExportableFigure:
+        figure = new_figure(profile)
+        if not windows:
+            axes = figure.add_subplot(111)
+            unavailable(axes, "No common benchmark window; no paired estimates.")
+        else:
+            start, end = windows[0]
+            rows = compare(design, panel, windows[:1])
+            axes = figure.subplots(1, 2, sharey=True)
+            labels = [country_label(country) for country in design.countries]
+            positions = list(range(len(labels)))
+            for axis, key, label in (
+                (axes[0], "gdp_growth_percent", "Real GDP per capita\ngrowth (%)"),
+                (axes[1], "wealth_change_pp", "Top 10% wealth\nchange (pp)"),
+            ):
+                for i, row in enumerate(rows):
+                    value = row[key]
+                    if row["status"] != "complete" or value is None:
+                        axis.text(
+                            0.5, i, "N/A", ha="center", va="center",
+                            transform=axis.get_yaxis_transform(),
+                        )
+                        continue
+                    assert isinstance(value, float)
+                    axis.barh(
+                        i,
+                        value,
+                        color=colors[i % len(colors)],
+                        hatch=None if design.countries[i].primary else "//",
+                    )
+                axis.axvline(0, color="0.4", linewidth=0.8)
+                axis.set(xlabel=label, yticks=positions, yticklabels=labels)
+            axes[0].invert_yaxis()
+            axes[1].tick_params(labelleft=False)
+            if profile.show_title:
+                figure.suptitle(f"Aligned changes, {start}–{end}")
+        return cast(ExportableFigure, figure)
+
+    def coverage_draw(profile: FigureProfile) -> ExportableFigure:
+        figure = new_figure(profile)
+        axes = figure.add_subplot(111)
+        matrix: list[list[int]] = []
+        labels: list[str] = []
+        for country in design.countries:
+            matrix.extend(
+                [
+                    [int(panel.gdp.get((country.code, year)) is not None) for year in years],
+                    [int((country.code, year) in panel.wealth) for year in years],
+                ]
+            )
+            code = country.code if country.primary else f"{country.code} (context)"
+            labels.extend([f"{code} GDP", f"{code} wealth"])
+        listed_colormap = import_module("matplotlib.colors").ListedColormap
+        image = axes.imshow(
+            matrix,
+            aspect="auto",
+            interpolation="nearest",
+            cmap=listed_colormap(["#E5E7EB", "#0072B2"]),
+            vmin=0,
+            vmax=1,
+            extent=(first - 0.5, last + 0.5, len(labels) - 0.5, -0.5),
+        )
+        axes.set(
+            xlabel="Year",
+            yticks=list(range(len(labels))),
+            yticklabels=labels,
+            xticks=list(range(design.start, design.end + 1, 10)),
+        )
+        colorbar = figure.colorbar(image, ax=axes, ticks=[0, 1], shrink=0.75)
+        colorbar.ax.set_yticklabels(["Absent", "Present"])
+        if profile.show_title:
+            axes.set_title("Historical source coverage")
+        return cast(ExportableFigure, figure)
+
+    interval = f"{windows[0][0]}–{windows[0][1]}" if windows else "no common window"
+    sensitivity = (
+        "Only one eligible common window; endpoint sensitivity is unavailable."
+        if len(windows) == 1
+        else (
+            f"{len(windows)} eligible common windows; see comparisons.csv for alternatives."
+            if windows
+            else "No eligible common window; no paired estimates."
+        )
+    )
+    definitions = (
+        (
+            FigureMetadata(
+                "indexed-gdp",
+                "Real output per person",
+                f"Index to the common start ({interval}); gaps remain missing. "
+                "Years after the selected endpoint are context only. "
+                "National-account averages are not median income.",
+                "Country-level indexed real GDP per capita; Sweden is contextual. "
+                "If no common window exists, the figure reports it instead of an index.",
+                source_gdp,
+                "empirical",
+            ),
+            gdp_draw,
+            0.7,
+        ),
+        (
+            FigureMetadata(
+                "wealth-benchmarks",
+                "Wealth concentration at source benchmarks",
+                "Top-decile wealth shares as supplied by the historical compilation. "
+                "Points may include upstream reconstructed estimates; no new interpolation. "
+                "Dotted vertical lines mark the selected common endpoints when available.",
+                "Discrete country-year wealth shares on a zero-to-100 percent axis.",
+                source_wealth,
+                "empirical",
+            ),
+            wealth_draw,
+            0.7,
+        ),
+        (
+            FigureMetadata(
+                "aligned-changes",
+                "Aligned growth and wealth concentration changes",
+                f"Selected interval: {interval}. {sensitivity} "
+                "GDP growth is in percent; wealth change is in percentage points. "
+                "Sweden is contextual, not a fourth primary case. Descriptive only.",
+                "Separate horizontal bar panels show GDP growth and wealth share changes "
+                "on distinct scales; incomplete comparisons are marked N/A.",
+                source_both,
+                "empirical",
+            ),
+            changes_draw,
+            0.8,
+        ),
+        (
+            FigureMetadata(
+                "source-coverage",
+                "Historical source coverage",
+                f"Presence of retained values in the complete {first}–{last} grid. "
+                "Presence does not certify direct observation, harmonisation or quality.",
+                "Eight rows show GDP and wealth availability by country and year.",
+                source_both,
+                "empirical",
+            ),
+            coverage_draw,
+            0.75,
+        ),
+    )
+    for metadata, draw, ratio in definitions:
+        export_pair(destination, metadata, draw, height_ratio=ratio)
+
+
 def read_inputs(report_path: Path) -> dict[str, list[Row]]:
     """Consume only the runner's verified offline input report."""
     report = mapping(json.loads(report_path.read_text(encoding="utf-8")))
@@ -354,6 +612,7 @@ def main() -> int:
     inputs = read_inputs(args.inputs)
     panel = build_panel(design, inputs["maddison"], inputs["wealth"])
     write_results(design, panel, args.output_dir)
+    write_figures(design, panel, args.output_dir)
     return 0
 
 

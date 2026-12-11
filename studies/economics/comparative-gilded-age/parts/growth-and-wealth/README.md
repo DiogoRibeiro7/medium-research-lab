@@ -1,7 +1,8 @@
 # Growth and wealth concentration, 1870–1910
 
-Status: analysis specification and exact accepted data pins recorded on
-10 December 2026. No empirical result or publication figure is claimed here.
+Status: numerical preview completed on 11 December 2026. The publication
+figure implementation is ready for run/replay and visual review; final evidence
+release and citation approval remain pending.
 
 ## Question and scope
 
@@ -83,7 +84,8 @@ territorial comparability and source uncertainty before interpretation.
 
 The numerical analysis reads verified local Parquet paths through
 the shared runner, and writes coverage, aligned comparison and summary
-files. The [run specification](run.json) declares only these outputs.
+files and four publication figure bundles. The [run specification](run.json)
+declares every numerical, PNG, PDF and metadata output.
 Tests use synthetic data, not historical source values.
 
 The [source bibliography review](source-bibliography.md) records the
@@ -92,28 +94,54 @@ country-level source notes. Resolve the remaining short citation and review
 all attributions before publication. The public study does not contain
 private manuscripts or infrastructure credentials.
 
-## Empirical preview
+## Numerical preview and publication figures
+
+The [numerical preview](https://github.com/DiogoRibeiro7/medium-research-lab/actions/runs/48803817904)
+used source commit `506359f38fb0633029b04438628d22057a34a4ab`.
+The coverage grid contains 196 country-years. All four countries have both
+endpoint estimates for 1870 and 1910. There is only one eligible common
+interval, so endpoint sensitivity cannot be assessed in this design.
+This is a descriptive finding for the selected cases, not a causal result.
+
+The four figures use the same validated panel and common-window algorithm
+as the numerical evidence:
+
+- `indexed-gdp`: real GDP per person indexed to the selected common start;
+  the post-endpoint years are shaded as context and missing values break lines.
+- `wealth-benchmarks`: discrete source points with no new interpolation.
+- `aligned-changes`: separate percent and percentage-point axes, with Sweden
+  explicitly contextual and missing comparisons marked N/A.
+- `source-coverage`: presence of each retained measure, not source quality.
+
+Each bundle contains a 1440-pixel Medium PNG, a 117 mm print PDF and
+`figure.json` with source, caption and alt text. No figure is a claim of
+causality or upstream data harmonisation.
+
+## Figure evidence preview
 
 Use the existing [Study release workflow](../../../../../.github/workflows/study-release.yml)
 with preview_only enabled, on main after the reviewed changes merge. The
-following inputs run and replay the numerical analysis against the pinned
+following inputs run and replay the numerical and figure analysis against the pinned
 archive identities without creating a release or tag:
 
 | Input | Value |
 | --- | --- |
 | spec | `studies/economics/comparative-gilded-age/parts/growth-and-wealth/run.json` |
-| include | `results/coverage.csv results/comparisons.csv results/summary.json` |
+| include | The full space-separated list below |
 | tag | `comparative-gilded-age-growth-wealth-v1` |
-| extras | `platform` |
+| extras | `platform figures` |
 | timeout | `120` |
 | platform_lab_commit | `89cfa42fdf9bcde2b3d3c4acdd0658eb68ccd632` |
 | preview_only | `true` |
 
+Paste the following single line into the include input:
+
+    results/coverage.csv results/comparisons.csv results/summary.json figures/indexed-gdp/medium.png figures/indexed-gdp/print.pdf figures/indexed-gdp/figure.json figures/wealth-benchmarks/medium.png figures/wealth-benchmarks/print.pdf figures/wealth-benchmarks/figure.json figures/aligned-changes/medium.png figures/aligned-changes/print.pdf figures/aligned-changes/figure.json figures/source-coverage/medium.png figures/source-coverage/print.pdf figures/source-coverage/figure.json
+
 The platform commit contains the two recipes and their independently pinned
 registry commits. The existing rebuild script must resolve the exact accepted
-hashes before the runner can execute. Inspect the preview artifact and review
-its coverage and comparison results before implementing publication figures
-(indexed GDP, wealth benchmarks, aligned changes and coverage). An Actions
+hashes before the runner can execute. Inspect both figure profiles for readability and confirm that the numerical
+results match the initial preview before releasing any evidence. An Actions
 artifact in this public repository is not confidential; only the declared
 public-source research outputs are selected here. A successful preview is
 not a scientific approval or a publication release.

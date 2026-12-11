@@ -9,6 +9,18 @@
   "outputs": [
     "results/coverage.csv",
     "results/comparisons.csv",
-    "results/summary.json"
+    "results/summary.json",
+    "figures/indexed-gdp/medium.png",
+    "figures/indexed-gdp/print.pdf",
+    "figures/indexed-gdp/figure.json",
+    "figures/wealth-benchmarks/medium.png",
+    "figures/wealth-benchmarks/print.pdf",
+    "figures/wealth-benchmarks/figure.json",
+    "figures/aligned-changes/medium.png",
+    "figures/aligned-changes/print.pdf",
+    "figures/aligned-changes/figure.json",
+    "figures/source-coverage/medium.png",
+    "figures/source-coverage/print.pdf",
+    "figures/source-coverage/figure.json"
   ]
 }
