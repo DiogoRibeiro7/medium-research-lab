@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot chart. Every mean puts the United States 1st or 2nd. The medians put it between 7th and 15th, with the OECD household medians the most favourable.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.915354330708662,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Rank of the United States within the 16 countries covered by both UBS and the OECD Wealth Distribution Database, under each specification. UBS: 2025, per adult or per person. OECD: household surveys, US 2022, per household or per person. Sources: UBS Global Wealth Report 2026 (pp. 14, 18); OECD Wealth Distribution Database; World Bank WDI; ECB. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "us-ranks",
+  "schema_version": 1,
+  "source": "Sources: UBS Global Wealth Report 2026 (pp. 14, 18); OECD Wealth Distribution Database; World Bank WDI; ECB. Own calculations.",
+  "title": "The United States among 16 countries, under each way of measuring"
+}

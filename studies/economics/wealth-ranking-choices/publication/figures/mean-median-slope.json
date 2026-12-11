@@ -1,0 +1,29 @@
+{
+  "alt_text": "Slope chart of nineteen countries. The United States falls from 2nd by mean to 17th by median. Portugal moves from 17th to 15th.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 7.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 4.375984251968505,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "European markets and the United States that appear in both UBS 2026 top-30 tables, ranked within this set by average (left) and median (right) wealth per adult, US dollars at end-2025 exchange rates. Sources: UBS Global Wealth Report 2026 (pp. 14, 18); OECD Wealth Distribution Database; World Bank WDI; ECB. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "mean-median-slope",
+  "schema_version": 1,
+  "source": "Sources: UBS Global Wealth Report 2026 (pp. 14, 18); OECD Wealth Distribution Database; World Bank WDI; ECB. Own calculations.",
+  "title": "The same nineteen countries, ranked by mean and by median wealth per adult"
+}
