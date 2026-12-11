@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three horizontal bars split by outcome. Benfica against Porto: 80 Benfica, 1 tie, 39 Porto. Benfica against Sporting: 89, 2, 29. Porto against Sporting: 70, 0, 50.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.36,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 1.9346456692913387,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "For each pair of visitors, the number of the 120 matched host-seasons in the eight primary seasons (2016/17 to 2018/19 and 2021/22 to 2025/26) in which each club's visit recorded the larger crowd, and the ties. Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "data_kind": "empirical",
+  "figure_id": "paired-outcomes",
+  "schema_version": 1,
+  "source": "Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "title": "Head to head at the same ground: 120 host-seasons, 2016/17 to 2025/26"
+}

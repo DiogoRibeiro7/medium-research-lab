@@ -2,6 +2,7 @@
 
 import runpy
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -75,3 +76,63 @@ def test_rejects_unverified_input(tmp_path: Path) -> None:
         module["load_matches"](path)
     with pytest.raises(ValueError, match="schedule"):
         module["validate_schedule"]([])
+
+
+FIGURES = STUDY.parent / "figures.py"
+
+
+def synthetic_summary(module: dict[str, Any]) -> dict[str, Any]:
+    """An aggregate summary in the analysis schema, built from synthetic blocks only."""
+    block = module["HostBlock"]
+    summarize = module["summarize"]
+    blocks = [
+        block(season, host, (900 + host, 800 + season % 7, 700 + host), 400.0)
+        for season in range(2016, 2026)
+        if season not in (2019, 2020)
+        for host in range(15)
+    ]
+    blocks += [block(2019, host, (500, 400, 300), None) for host in range(4)]
+    primary = [s for s in range(2016, 2026) if s not in (2019, 2020)]
+    return {
+        "schema_version": 1,
+        "source_sha256": module["SOURCE_SHA256"],
+        "source_bytes": module["SOURCE_BYTES"],
+        "primary": summarize(blocks, primary),
+        "sensitivity_excluding_2021": summarize(blocks, [s for s in primary if s != 2021]),
+        "by_season": [summarize(blocks, [s]) for s in range(2016, 2026)],
+    }
+
+
+def test_figures_from_aggregate_summary(tmp_path: Path) -> None:
+    """Every figure renders from the aggregate schema, never from match rows."""
+    pytest.importorskip("matplotlib")
+    import json
+
+    analysis = runpy.run_path(str(STUDY))
+    figures = runpy.run_path(str(FIGURES))
+    summary_path = tmp_path / "summary.json"
+    summary_path.write_text(json.dumps(synthetic_summary(analysis)), encoding="utf-8")
+    output = tmp_path / "figures"
+    assert figures["main"](["--summary", str(summary_path), "--output", str(output)]) == 0
+    expected = {
+        "attendance-coverage",
+        "seasonal-means",
+        "paired-outcomes",
+        "benfica-gap-by-season",
+        "increment-over-ordinary",
+    }
+    assert {path.name for path in output.iterdir()} == expected
+    for name in expected:
+        assert (output / name / "medium.png").stat().st_size > 0
+        assert (output / name / "print.pdf").stat().st_size > 0
+
+
+def test_figures_reject_unpinned_summary(tmp_path: Path) -> None:
+    """A summary from any other source file is refused before drawing."""
+    import json
+
+    figures = runpy.run_path(str(FIGURES))
+    path = tmp_path / "summary.json"
+    path.write_text(json.dumps({"schema_version": 1, "source_sha256": "0" * 64}), "utf-8")
+    with pytest.raises(ValueError, match="pinned source"):
+        figures["load_summary"](path)

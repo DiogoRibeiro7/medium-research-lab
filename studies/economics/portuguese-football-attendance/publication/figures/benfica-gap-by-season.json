@@ -1,0 +1,29 @@
+{
+  "alt_text": "Paired bars for eight seasons. Benfica's lead over both rivals is positive in most seasons, negative against Porto in 2021/22, negative against Sporting in 2024/25, and close to zero against Porto in 2025/26.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mean difference per host between the attendance when Benfica visited and the attendance when Porto or Sporting visited the same club in the same season. Below zero, the rival drew more on average. Seasons without fifteen complete comparisons are left out. Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "data_kind": "empirical",
+  "figure_id": "benfica-gap-by-season",
+  "schema_version": 1,
+  "source": "Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "title": "Benfica's lead at the same hosts, season by season"
+}

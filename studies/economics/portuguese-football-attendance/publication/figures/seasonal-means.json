@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three lines for Benfica, Porto and Sporting across eight seasons with a gap for 2019/20 and 2020/21. Benfica is highest in most seasons, Porto is highest in 2021/22 and Sporting in 2024/25, and Benfica and Porto are almost level in 2025/26.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mean recorded attendance when each club visited the same fifteen home clubs in a season (all fixtures except the matches among the three). Seasons without fifteen complete comparisons (2019/20 and 2020/21) are left out. Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "data_kind": "empirical",
+  "figure_id": "seasonal-means",
+  "schema_version": 1,
+  "source": "Source: transfermarkt-datasets (derived from Transfermarkt), snapshot of 6 July 2026. Author's calculations.",
+  "title": "Mean attendance at the same fifteen hosts, by visiting club"
+}
