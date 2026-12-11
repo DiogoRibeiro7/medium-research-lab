@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import runpy
 from pathlib import Path
 
@@ -128,3 +129,55 @@ def test_missing_and_zero_are_distinct() -> None:
     panel = ANALYSIS["build_panel"](design, gdp, zero)
     assert panel.complete("GBR", 1870)
     assert panel.wealth["GBR", 1870] == 0.0
+
+def test_indexed_gdp_preserves_gaps_and_missing_baselines() -> None:
+    design = ANALYSIS["Design"].from_config(CONFIG)
+    gdp, wealth = fixture()
+    panel = ANALYSIS["build_panel"](design, gdp, wealth)
+    values = ANALYSIS["indexed_gdp"](panel, "GBR", 1870, [1870, 1871, 1910, 1913])
+    assert values[0] == 100.0
+    assert math.isnan(values[1])
+    assert values[2:] == [200.0, 210.0]
+    assert all(
+        math.isnan(value)
+        for value in ANALYSIS["indexed_gdp"](panel, "GBR", 1871, [1870, 1910])
+    )
+
+
+@pytest.mark.parametrize("common_window", [True, False])
+def test_publication_figures_replay_and_match_spec(
+    tmp_path: Path, common_window: bool
+) -> None:
+    pytest.importorskip("matplotlib.figure")
+    design = ANALYSIS["Design"].from_config(CONFIG)
+    gdp, wealth = fixture()
+    if not common_window:
+        wealth = [row for row in wealth if row["year"] != 1910]
+    panel = ANALYSIS["build_panel"](design, gdp, wealth)
+    assert bool(ANALYSIS["common_windows"](design, panel)) is common_window
+    first, second = tmp_path / "first", tmp_path / "second"
+    for destination in (first, second):
+        ANALYSIS["write_results"](design, panel, destination)
+        ANALYSIS["write_figures"](design, panel, destination)
+    spec = json.loads((PART / "run.json").read_text(encoding="utf-8"))
+    actual = {p.relative_to(first).as_posix() for p in first.rglob("*") if p.is_file()}
+    assert actual == set(spec["outputs"])
+    for name in sorted(actual):
+        contents = (first / name).read_bytes()
+        assert contents == (second / name).read_bytes(), name
+        if name.endswith(".png"):
+            assert contents.startswith(b"\x89PNG\r\n\x1a\n")
+            assert int.from_bytes(contents[16:20], "big") == 1440
+        elif name.endswith(".pdf"):
+            assert contents.startswith(b"%PDF-")
+        elif name.endswith("figure.json"):
+            metadata = json.loads(contents)
+            assert metadata["data_kind"] == "empirical"
+            assert metadata["source"] and metadata["caption"] and metadata["alt_text"]
+    caption = json.loads(
+        (first / "figures/aligned-changes/figure.json").read_text(encoding="utf-8")
+    )["caption"]
+    if common_window:
+        assert "Only one eligible common window" in caption
+    else:
+        assert "No eligible common window" in caption
