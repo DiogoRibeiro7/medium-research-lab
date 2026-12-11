@@ -1,8 +1,8 @@
 # Growth and wealth concentration, 1870–1910
 
-Status: numerical preview completed on 11 December 2026. The publication
-figure implementation is ready for run/replay and visual review; final evidence
-release and citation approval remain pending.
+Status: numerical and figure previews completed and reviewed on 11 December
+2026. Evidence integrity, coverage, estimands, both figure profiles and source
+bibliography have been checked. Owner approval and formal release remain pending.
 
 ## Question and scope
 
@@ -90,8 +90,9 @@ Tests use synthetic data, not historical source values.
 
 The [source bibliography review](source-bibliography.md) records the
 applicable entries from both MPD source sheets and the wealth compilation's
-country-level source notes. Resolve the remaining short citation and review
-all attributions before publication. The public study does not contain
+country-level source notes, including the resolved Maddison (1995a) reference.
+The [evidence review](evidence-review.md) records the verified results, visual
+checks and mandatory attribution for editorial use. The public study does not contain
 private manuscripts or infrastructure credentials.
 
 ## Numerical preview and publication figures
@@ -117,12 +118,14 @@ Each bundle contains a 1440-pixel Medium PNG, a 117 mm print PDF and
 `figure.json` with source, caption and alt text. No figure is a claim of
 causality or upstream data harmonisation.
 
-## Figure evidence preview
+## Reviewed figure preview and evidence release
 
 Use the existing [Study release workflow](../../../../../.github/workflows/study-release.yml)
-with preview_only enabled, on main after the reviewed changes merge. The
-following inputs run and replay the numerical and figure analysis against the pinned
-archive identities without creating a release or tag:
+on main after the review is merged. The following inputs run and replay the
+numerical and figure analysis against the pinned archive identities. With
+`preview_only` enabled, this stages an artifact; with it disabled, this
+creates the immutable versioned evidence release. The owner must explicitly
+choose release mode.
 
 | Input | Value |
 | --- | --- |
@@ -132,7 +135,7 @@ archive identities without creating a release or tag:
 | extras | `platform figures` |
 | timeout | `120` |
 | platform_lab_commit | `89cfa42fdf9bcde2b3d3c4acdd0658eb68ccd632` |
-| preview_only | `true` |
+| preview_only | `false` for the approved release; `true` for another preview |
 
 Paste the following single line into the include input:
 
@@ -140,8 +143,9 @@ Paste the following single line into the include input:
 
 The platform commit contains the two recipes and their independently pinned
 registry commits. The existing rebuild script must resolve the exact accepted
-hashes before the runner can execute. Inspect both figure profiles for readability and confirm that the numerical
-results match the initial preview before releasing any evidence. An Actions
+hashes before the runner can execute. The reviewed preview is documented in
+[evidence-review.md](evidence-review.md). Compare the release asset hashes with
+that review and keep the release's exact code commit and manifest when citing it. An Actions
 artifact in this public repository is not confidential; only the declared
 public-source research outputs are selected here. A successful preview is
 not a scientific approval or a publication release.

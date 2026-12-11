@@ -3,6 +3,8 @@
 Reviewed on 10 December 2026 against the exact registry workbook and the
 wealth compilation's methodology. This is a bibliography and provenance
 review, not verification of the curated Parquet bytes or computed results.
+Updated on 11 December 2026 with the resolved short reference and links to the
+separate [empirical evidence review](evidence-review.md).
 
 ## Real GDP per capita
 
@@ -44,9 +46,11 @@ normalised):
 - Sutch, R. (2006). National income and product. In *Historical Statistics
   of the United States: Earliest Time to the Present*, Cambridge University
   Press, III-23–25 (as listed in the workbook).
-- Maddison, A. (1995a). The workbook gives only this short reference for US
-  GDP movements. Retain the source label and resolve its full bibliographic
-  identity against Maddison's original bibliography before final publication.
+- Maddison, A. (1995a). *Monitoring the World Economy 1820–1992*.
+  OECD Development Centre, Paris. Resolved using Maddison (2001),
+  [The World Economy: A Millennial Perspective](https://doi.org/10.1787/9789264189980-en),
+  Appendix A, p. 179 (the matching US GDP source and population adjustment)
+  and bibliography, p. 375 (the full 1995a entry). The source label is retained.
 - Schön, L., and Krantz, O. (2015). *New Swedish Historical National Accounts
   since the 16th Century in Constant and Current Prices*. Lund Papers in
   Economic History, no. 140.
@@ -99,11 +103,12 @@ population. Do not infer the distribution of GDP growth from a wealth share.
   commit and record overlapping source periods.
 - [x] Review the wealth compilation's definitions, country source notes and
   uncertainty conventions.
-- [ ] Rebuild and verify both accepted catalogue and Parquet identities.
-- [ ] Run and replay the numerical analysis and inspect actual coverage,
+- [x] Rebuild and verify both accepted catalogue and Parquet identities.
+- [x] Run and replay the numerical analysis and inspect actual coverage,
   source row identifiers, benchmark selection and computed values.
-- [ ] Resolve the remaining bibliographic short reference, review attribution
+- [x] Resolve the remaining bibliographic short reference, review attribution
   in captions and inspect any publication figures.
 - [ ] Approve the reviewed evidence for release separately.
 
-No new historical data, unverified numeric claim or manuscript is included here.
+The empirical and attribution review is recorded in [evidence-review.md](evidence-review.md).
+No manuscript is included here.
