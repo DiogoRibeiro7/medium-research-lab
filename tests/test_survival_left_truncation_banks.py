@@ -91,6 +91,32 @@ def test_build_banks_entry_exit_and_drops() -> None:
     assert second.exit_age == pytest.approx(4.75, abs=0.01)
 
 
+def test_a_later_window_drops_banks_that_left_before_it() -> None:
+    institutions = [
+        {
+            "CERT": 1,
+            "BKCLASS": "NM",
+            "ESTYMD": "01/01/1950",
+            "INSDATE": "01/01/1950",
+            "ENDEFYMD": "12/31/9999",
+        },
+        {
+            "CERT": 2,
+            "BKCLASS": "N",
+            "ESTYMD": "01/01/1980",
+            "INSDATE": "01/01/1980",
+            "ENDEFYMD": "01/01/1990",
+        },
+    ]
+    rows = M["window_sensitivity"](
+        institutions, {2: date(1990, 1, 1)}, date(2026, 12, 11), starts=(1977, 1995)
+    )
+    assert [(r["window_start"], r["banks"], r["failures"]) for r in rows] == [
+        (1977, 2, 1),
+        (1995, 1, 0),
+    ]
+
+
 def test_rates_and_lexis_split_share_the_same_exposure() -> None:
     bank = M["Bank"](1, date(1950, 1, 1), date(1977, 1, 1), date(2010, 7, 1), True)
     entry, exit_ = [bank.entry_age], [bank.exit_age]

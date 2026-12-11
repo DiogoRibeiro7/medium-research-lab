@@ -15,14 +15,18 @@ FDIC BankFind Suite (US public domain), read from the registry snapshot
 and the FDIC's list of 4,120 failures and assistance transactions. The data
 registry acquired both in GitHub Actions on 11 December 2026. Part 2 was
 planned on Backblaze drive statistics. Those need a curation job in
-data-platform-lab, which this session could not reach, and the author chose
-the FDIC data instead (11 December 2026).
+data-platform-lab that was not ready, and the author chose the FDIC data
+instead (11 December 2026).
 
 ## Design
 
 - **Population.** Commercial banks: national, state member and state
-  non-member charters (`BKCLASS` N, SM, NM). Savings associations are left
-  out because their insurance moved from FSLIC to the FDIC in 1989.
+  non-member charters (`BKCLASS` N, SM, NM), by the class in the
+  institutions file. The other 6,140 institutions are left out: 5,946
+  savings associations, savings banks and other savings institutions
+  (savings associations were insured by the FSLIC until 1989) and 194 in
+  smaller classes. One 1993 failure recorded as a commercial bank at failure
+  belongs to an institution classed as a savings bank and is left out with it.
 - **Event.** A failure in the FDIC's list (`RESTYPE` FAILURE), joined on the
   certificate number. Mergers and every other exit are censored at the end
   date, so the curves are failure-free survival with other exits censored
@@ -47,7 +51,8 @@ the FDIC data instead (11 December 2026).
 ## Results
 
 `publication/results/results.json` holds every number, from the snapshot at
-registry commit `5cbe5c6` (acquisition branch). `publication/figures` holds
+registry commit `5cbe5c6` (acquisition branch, to be repinned to main once merged).
+`publication/figures` holds
 six figures, each drawn for Medium (PNG) and for print (PDF, 117 mm). Two
 runs give byte-identical results.
 
@@ -69,6 +74,11 @@ runs give byte-identical results.
 - By period: 10.0 per 1,000 bank-years in 1984 to 1993 and 9.29 in 2008 to
   2014, 0.47 to 1.13 in the quiet periods. The peak age band is 3 to 5 in
   the first crisis (32.2) and 6 to 10 in the second (25.3).
+- Window opened in other years (delayed entry): 1970, 21,661 banks, 2,014
+  failures, 91.5% without a failure at 10 and 76.2% at 50, peak 13.6 at 3
+  to 5. 1985, 18,827 banks, 1,771 failures, 88.0% and 66.6%, peak 19.3.
+  1995, 12,918 banks, 517 failures, 94.5% and 79.2%, peak 8.7 at 6 to 10.
+  The shape holds, the level follows the calendar years inside the window.
 - Simulation (40,000 banks, 19,569 observed): true share without a failure
   at age 50 0.720, delayed entry 0.719, naive 0.828.
 

@@ -406,6 +406,33 @@ def curve_summary(curve: Sequence[Step]) -> dict[str, Any]:
     return {"at": at, "grid": grid}
 
 
+def window_sensitivity(
+    institutions: Sequence[Mapping[str, Any]],
+    failed_on: Mapping[int, date],
+    snapshot: date,
+    starts: Sequence[int] = (1970, 1977, 1985, 1995),
+) -> list[dict[str, Any]]:
+    """The delayed-entry estimates with the window opened in other years."""
+    out = []
+    for year in starts:
+        banks, _ = build_banks(institutions, failed_on, snapshot, date(year, 1, 1))
+        entry = [b.entry_age for b in banks]
+        exit_ = [b.exit_age for b in banks]
+        event = [b.failed for b in banks]
+        curve = product_limit(entry, exit_, event)
+        out.append(
+            {
+                "window_start": year,
+                "banks": len(banks),
+                "failures": sum(event),
+                "survival_10": survival_at(curve, 10),
+                "survival_50": survival_at(curve, 50),
+                "hazard": band_rates(entry, exit_, event),
+            }
+        )
+    return out
+
+
 def analyse(
     institutions: Sequence[Mapping[str, Any]],
     failures: Sequence[Mapping[str, Any]],
@@ -486,6 +513,7 @@ def analyse(
         "lexis_rates": lexis_rates(banks),
         "lexis_surface": lexis_surface(banks),
         "simulation": simulate(),
+        "window_sensitivity": window_sensitivity(institutions, failed_on, snapshot),
     }
 
 
