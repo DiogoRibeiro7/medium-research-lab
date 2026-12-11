@@ -472,7 +472,7 @@ def write_figures(design: Design, panel: Panel, output: Path) -> None:
             axes[0].invert_yaxis()
             axes[1].tick_params(labelleft=False)
             if profile.show_title:
-                figure.suptitle(f"Aligned changes, {start}–{end}")
+                figure.suptitle(f"Aligned changes, {start}-{end}")
         return cast(ExportableFigure, figure)
 
     def coverage_draw(profile: FigureProfile) -> ExportableFigure:
@@ -511,7 +511,7 @@ def write_figures(design: Design, panel: Panel, output: Path) -> None:
             axes.set_title("Historical source coverage")
         return cast(ExportableFigure, figure)
 
-    interval = f"{windows[0][0]}–{windows[0][1]}" if windows else "no common window"
+    interval = f"{windows[0][0]}-{windows[0][1]}" if windows else "no common window"
     sensitivity = (
         "Only one eligible common window; endpoint sensitivity is unavailable."
         if len(windows) == 1
@@ -570,7 +570,7 @@ def write_figures(design: Design, panel: Panel, output: Path) -> None:
             FigureMetadata(
                 "source-coverage",
                 "Historical source coverage",
-                f"Presence of retained values in the complete {first}–{last} grid. "
+                f"Presence of retained values in the complete {first}-{last} grid. "
                 "Presence does not certify direct observation, harmonisation or quality.",
                 "Eight rows show GDP and wealth availability by country and year.",
                 source_both,
