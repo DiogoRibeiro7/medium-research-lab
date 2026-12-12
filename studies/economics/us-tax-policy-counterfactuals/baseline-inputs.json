@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "dataset": "us-federal-fiscal-macro-baseline-2026-12-12",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e",
+  "record": "datasets/us-federal-fiscal-macro-baseline-2026-12-12/metadata.yaml",
+  "target": "us-tax-policy-baseline",
+  "files": [
+    {
+      "path": "raw/omb/hist_fy2027.zip",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/omb/hist_fy2027.zip",
+      "bytes": 1103048,
+      "sha256": "7a5033e6ef074e190442084a1af528fd459040a951e06659432f5bb4ec01ef9d"
+    },
+    {
+      "path": "raw/treasury/debt_to_penny_2026-09-30.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/treasury/debt_to_penny_2026-09-30.json",
+      "bytes": 1760,
+      "sha256": "29dfe77ec8d025edf66f01733299d0e1a4c8f875ccb23b6c6e3d16c1933f0385"
+    },
+    {
+      "path": "raw/treasury/mts_table_2_2026-09-30.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/treasury/mts_table_2_2026-09-30.json",
+      "bytes": 12894,
+      "sha256": "25b5fa3c324d3fad958a415ae6d3a53e5acea657097fc8d64957292f5089f783"
+    },
+    {
+      "path": "raw/treasury/mts_table_3_2026-09-30.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/treasury/mts_table_3_2026-09-30.json",
+      "bytes": 40003,
+      "sha256": "ebce8ea991901df523a57a19034a3b1c7d6aec9783de87987c5d09de363af8d3"
+    },
+    {
+      "path": "raw/treasury/mts_table_5_2026-09-30.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/treasury/mts_table_5_2026-09-30.json",
+      "bytes": 696716,
+      "sha256": "f4f6246300d5d53c465bc53858a8a8049771d652228122dd344f6483853c3f5a"
+    },
+    {
+      "path": "raw/treasury/mts_table_6_2026-09-30.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/treasury/mts_table_6_2026-09-30.json",
+      "bytes": 38956,
+      "sha256": "70a2c11cc394150ed989c75e0690c235c945740412021432d8a4f1057e86347f"
+    },
+    {
+      "path": "raw/fred/FYGFDPUB.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/FYGFDPUB.csv",
+      "bytes": 1559,
+      "sha256": "fb7e7ee9f6aec35362bdb6846ae02a63db9e3411e68f94336aec5a6677c85b4e"
+    },
+    {
+      "path": "raw/fred/FYFR.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/FYFR.csv",
+      "bytes": 2363,
+      "sha256": "aa88f694d57ca32fa5eafc6e3f8db6a2bee8ada285c21a7afd4e89590608404e"
+    },
+    {
+      "path": "raw/fred/FYONET.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/FYONET.csv",
+      "bytes": 2369,
+      "sha256": "70e766e28da72e6a1ff901f13118a96e5e947b2f4735fa8c0d749361f3091260"
+    },
+    {
+      "path": "raw/fred/GDP.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/GDP.csv",
+      "bytes": 6419,
+      "sha256": "4d486572ad2e9611d2739aa0d9cd0a2f146bcf78b74a8f7fc2eef6fdd2400be7"
+    },
+    {
+      "path": "raw/fred/GDPC1.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/GDPC1.csv",
+      "bytes": 6548,
+      "sha256": "594247814923b76d0e9bc868d8e4f8c7fe67c7353cb6f98230c031690c23f6aa"
+    },
+    {
+      "path": "raw/fred/GPDIC1.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/GPDIC1.csv",
+      "bytes": 6261,
+      "sha256": "642c285d620cc32e1e35501ff4bc4c036ba2cbca91c33a313cf977d1352de210"
+    },
+    {
+      "path": "raw/fred/PCECC96.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/PCECC96.csv",
+      "bytes": 6498,
+      "sha256": "d9201dea998417afd2db28faae7463727b50575853775025704574432e1d6efe"
+    },
+    {
+      "path": "raw/fred/GDPDEF.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/GDPDEF.csv",
+      "bytes": 5803,
+      "sha256": "f887848c64efee21318470b6e5c637edbde85503ef0d5893128c2a3f8cf74eff"
+    },
+    {
+      "path": "raw/fred/W006RC1Q027SBEA.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/W006RC1Q027SBEA.csv",
+      "bytes": 6134,
+      "sha256": "abaef7bb3eaad8332c68fa3d726500168a21345b2f11af15ec8c8c735a4132a3"
+    },
+    {
+      "path": "raw/fred/A074RC1Q027SBEA.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/A074RC1Q027SBEA.csv",
+      "bytes": 6073,
+      "sha256": "3de5deba9c251ba3dc5fe610708cf9c9302588cf9991459e23404fba0585eb40"
+    },
+    {
+      "path": "raw/fred/B075RC1Q027SBEA.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/B075RC1Q027SBEA.csv",
+      "bytes": 5911,
+      "sha256": "6f6d1e9ec79c276d891c10e584f44b4b7ac1452adab0f342936334dbf430eb54"
+    },
+    {
+      "path": "raw/fred/PAYEMS.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/PAYEMS.csv",
+      "bytes": 16773,
+      "sha256": "dd1c260698bf2d5c3b939796ac1c0af8d8fe5ef53ecc3572a2800ced8bf7a0de"
+    },
+    {
+      "path": "raw/fred/FEDFUNDS.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/57c29dbacb8ffd6c8fbd0d7eeb98b84d4a222b2e/datasets/us-federal-fiscal-macro-baseline-2026-12-12/raw/fred/FEDFUNDS.csv",
+      "bytes": 13959,
+      "sha256": "74680b2d09bb28f90fb30c1c09e93ac2d443de1b7345ba5a9112b3eca9be0a25"
+    }
+  ]
+}
