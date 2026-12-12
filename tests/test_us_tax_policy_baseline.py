@@ -138,10 +138,11 @@ def test_omb_fiscal_units_and_stock_flow_residual(
 
 def test_treasury_requires_complete_exact_page(tmp_path: Path) -> None:
     path = tmp_path / "table.json"
+    meta = {"count": 1, "total-count": 1, "total-pages": 1}
     document = {
         "data": [{"record_date": "2026-09-30", "classification_desc": "Total Receipts",
                   "current_fytd_budget_amt": "1234567890.12"}],
-        "meta": {"count": 1, "total-count": 1, "total-pages": 1},
+        "meta": meta,
     }
     path.write_text(json.dumps(document), encoding="utf-8")
     rows = BASELINE["treasury_rows"](path)
@@ -150,7 +151,7 @@ def test_treasury_requires_complete_exact_page(tmp_path: Path) -> None:
     ) == Decimal("1234567890.12")
     with pytest.raises(ValueError, match="Expected one Treasury total"):
         BASELINE["one_amount"](rows + rows, "Total Receipts", "current_fytd_budget_amt")
-    document["meta"]["total-pages"] = 2
+    meta["total-pages"] = 2
     path.write_text(json.dumps(document), encoding="utf-8")
     with pytest.raises(ValueError, match="Incomplete or unexpected"):
         BASELINE["treasury_rows"](path)
