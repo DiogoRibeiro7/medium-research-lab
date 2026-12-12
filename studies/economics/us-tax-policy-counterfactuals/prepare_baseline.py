@@ -75,7 +75,7 @@ def quarter_months(start: date) -> tuple[date, date, date]:
     """A calendar-quarter observation is dated on its first day."""
     if start.month not in (1, 4, 7, 10) or start.day != 1:
         raise ValueError(f"Not a quarter start: {start}")
-    return tuple(date(start.year, start.month + i, 1) for i in range(3))  # type: ignore[return-value]
+    return (start, date(start.year, start.month + 1, 1), date(start.year, start.month + 2, 1))
 
 
 def complete_mean(values: list[Decimal | None]) -> Decimal | None:
