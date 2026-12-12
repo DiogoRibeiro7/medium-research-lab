@@ -1,7 +1,7 @@
 # Failure, information and identifiability
 
-Status: theoretical design and exact mathematical implementation; simulation and
-intervention evidence pending.
+Status: analytical and synthetic implementations complete for review; locked CI,
+full-run evidence, figure generation and publication handoff pending.
 
 Research programme: [mathematics-of-persistence](../../README.md).
 The first article's [released evidence](https://github.com/DiogoRibeiro7/medium-research-lab/releases/tag/mathematics-of-persistence-v1)
@@ -86,7 +86,7 @@ In B the posterior is Beta(1+s,b+f), with predictive probability
 (1+s)/(b+s+f+1). Histories containing a success can distinguish the models.
 This additional observation scheme is not part of the original censored data.
 
-## Planned synthetic experiments
+## Synthetic experiment design
 
 - Exact arithmetic checks of telescoping survival, integrated beta
   probabilities, right-censored likelihood and the two intervention responses.
@@ -97,8 +97,10 @@ This additional observation scheme is not part of the original censored data.
   sample counts. Use seed 20261212, 100,000 trajectories per mechanism and
   horizons 10, 20, 50, 100, 200 and 500.
 - Randomized landmark experiment at n = 100 and m = 100, with sensitivity to
-  n in {10, 50, 100, 200} and m in {10, 50, 100, 200}. Simulate selected
-  individuals under B using Beta(1,b+n), not the original unselected prior.
+  n in {10, 50, 100, 200} and m in {10, 50, 100, 200}. Under B, simulate
+  enrollment with one Beta(1,b) draw per individual, then retain that exact
+  propensity for every eligible survivor. Selection on the baseline failures
+  induces Beta(1,b+n), without redrawing propensities for treatment.
   Record enrollment, eligibility, assignment, successes, censoring and
   Monte Carlo uncertainty. Estimate reset-minus-control risk differences and
   compare them against the exact conditional estimands.
@@ -107,11 +109,55 @@ This additional observation scheme is not part of the original censored data.
   specified above. Report the assumptions separately from the primary
   first-success observation scheme.
 
-Outputs should include analytical probability and intervention tables,
-simulation counts and summaries, overlapping observational survival curves
-and divergent intervention curves. Use the existing locked environment,
-shared runner and publication handoff. No new dependencies, workflows or
-external datasets are required for the analytical core.
+The numerical run produces analytical probabilities, intervention tables,
+counts and summaries; overlapping observational survival curves and divergent
+intervention curves are planned for the next evidence step. Use the existing
+locked environment, shared runner and publication handoff. No new dependencies,
+workflows or external datasets are required.
+
+## Statistical power and execution
+
+The primary randomized landmark has n = 100 previous failures and m = 100
+additional attempts. Use a two-sided pooled two-proportion score test with
+alpha = 0.05. Estimate finite-sample rejection frequencies from 2,000
+independent trials per mechanism and per eligible arm size (50, 100, 150,
+200, 300 and 500). For mechanism B, rejection frequency estimates type-I
+error, not power against a nonzero effect. The independent binomial arm
+counts are valid marginally because each eligible individual's entire
+follow-up is reduced to one binary endpoint.
+
+For each sensitivity cell, report approximate 80% and 90% power
+requirements under the alternative, using the normal approximation to the
+pooled score test. Search integer eligible sample sizes up to one million
+per arm. A true null is marked as a null effect, not an infinite numerical
+sample size. Enrollment is calculated from expected eligibility; it does not
+guarantee sufficient recruitment or perfectly balanced random arms.
+
+The observational and landmark simulations use 100,000 enrolled trajectories
+per mechanism and per cohort. Landmark cohorts are independent across n;
+follow-up horizons within the same cohort reuse its randomized outcomes.
+The separate unrestricted-history experiment observes 20 attempts, then
+predicts the 21st outcome conditional on the number of earlier successes.
+Empty history groups are retained with missing estimates. The experiments
+use separate deterministic random streams keyed by the seed and design.
+
+Run from a clean checkout in the repository's locked environment:
+
+```bash
+poetry run pytest -q tests/test_persistence_identifiability.py tests/test_identifiability_experiments.py
+poetry run medium-research run --spec studies/mathematics/mathematics-of-persistence/parts/failure-identifiability/run.json --destination ../identifiability-run --timeout 120
+poetry run medium-research reproduce --spec studies/mathematics/mathematics-of-persistence/parts/failure-identifiability/run.json --destination ../identifiability-replay --expected ../identifiability-run/manifest.json --timeout 120
+```
+
+The runner declares six numerical output files: observations.csv,
+interventions.csv, histories.csv, sample-requirements.csv, power.csv and
+summary.json. The latter records the full configuration, assumptions,
+the exact likelihood-equivalence result and every reported row. Binomial
+intervals are pointwise Wilson intervals; reset-minus-control intervals
+use the Newcombe Wilson-score combination. Repeated horizons are dependent,
+and no simultaneous coverage or empirical treatment effect is claimed.
+The tests check deterministic output bytes, count conservation and the
+runner's replay contract using smaller synthetic designs.
 
 ## Limitations
 
