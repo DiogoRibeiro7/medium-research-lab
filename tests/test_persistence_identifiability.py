@@ -30,7 +30,7 @@ def test_exact_observational_equivalence(models: dict[str, Any], b: int) -> None
     """Compare the two independent mathematical derivations at every horizon."""
     model = models["EquivalentModels"](b)
     survival = Fraction(1)
-    masses = []
+    masses: list[Fraction] = []
     for n in range(101):
         integrated = _beta(1, b + n) / _beta(1, b)
         assert survival == integrated == model.survival(n)
