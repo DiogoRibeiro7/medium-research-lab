@@ -19,7 +19,10 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 01, awaiting owner review and validation of this PR.
+- Current gate: 02, with protocol PR #64 and acquisition data#436 merged.
+  Planned PR 3/10 supplies immutable raw pins and baseline preparation.
+  See [data readiness](data-readiness.md) for verified source coverage,
+  remaining execution evidence and the bounded FY2026 limitation.
   Subsequent changes must state the gate, planned PR count consumed,
   acceptance evidence, outstanding blockers, and next gate.
 - Owner reviews each PR before proceeding; failed CI is repaired within

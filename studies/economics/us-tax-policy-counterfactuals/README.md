@@ -1,6 +1,6 @@
 # Taxation, economic growth and public debt: dynamic US counterfactuals
 
-Status: planned; no empirical results or verified dataset pins yet.
+Status: historical source pins and preparation code recorded; no model results. See [data readiness](data-readiness.md).
 
 ## Question and scope
 
