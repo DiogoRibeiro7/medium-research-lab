@@ -143,7 +143,7 @@ def year_rows(cells: dict[str, str], years: range) -> dict[int, str]:
 
 
 def omb_history(path: Path) -> list[dict[str, object]]:
-    """Use one coherent OMB actuals vintage, FY1980–FY2025, in billions USD."""
+    """Use one coherent OMB actuals vintage, FY1980-FY2025, in billions USD."""
     with zipfile.ZipFile(path) as archive:
         if archive.testzip() is not None:
             raise ValueError("Corrupt OMB archive")
