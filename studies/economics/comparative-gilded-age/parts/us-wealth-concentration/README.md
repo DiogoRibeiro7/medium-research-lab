@@ -2,7 +2,9 @@
 
 Status: acquisition and private preservation complete; conditional modern
 benchmark arithmetic reproduced in the data registry; historical series
-comparability and research execution pending. No new empirical run,
+comparability and research execution pending. The published 2016 appendix
+benchmark comparison is recorded in [the historical review](historical-benchmark-review.md).
+No new workbook-based empirical run,
 consumer registration, publication approval or data release is claimed
 by this handoff.
 
