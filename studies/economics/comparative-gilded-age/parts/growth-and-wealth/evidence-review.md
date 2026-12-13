@@ -122,3 +122,16 @@ Check the released manifest, source commit, selected asset hashes and numerical
 hashes against this record; do not silently substitute changed assets.
 Record the final release link before editorial publication. Manuscripts remain
 in the separate editorial repository.
+
+## Formal evidence release recorded
+
+The [versioned evidence release](https://github.com/DiogoRibeiro7/medium-research-lab/releases/tag/comparative-gilded-age-growth-wealth-v1)
+was published on 11 December 2026 at 16:55 UTC, from source commit
+`f37386548decdd9fbdefeaf6b25871c4914e9039`. Its GitHub release metadata
+records the same three numerical SHA-256 digests as the reviewed
+preview above. The release's publication manifest has SHA-256
+`c22fa14470b3b2f10c7c3e68994726baf64ca4afab4de6606da9b932de9f1a`.
+The release is neither a draft nor a prerelease. This check compares
+published asset metadata; it is not a new download or visual review.
+The released assets remain unchanged. Editorial publication is not
+verified by this record.
