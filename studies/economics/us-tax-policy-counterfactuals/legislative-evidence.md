@@ -61,8 +61,14 @@ The JCT 2010 footnote [2] represents a small nonzero/rounded
 effect; only the explicitly numeric FY2011-13 values are recorded.
 Similarly the 2017 rate row ends at FY2026 where FY2027 is
 reported as a small loss. Omitted entries are unknown here,
-not zero. Sum published aggregate rows only across nonoverlapping
-fiscal-year windows, allowing for rounding.
+not zero. The displayed annual 2017 net scores sum to -1,453.9 billion USD
+versus the published ten-year total of -1,456.0 billion; the displayed
+2025 annual scores sum to -4,474,961 million USD versus the published
+-4,474,972 million. Preserve both reported totals and the annual
+values. The differences (2.1 billion and 11 million, respectively)
+are flagged for source reconciliation, not forced into one fiscal year
+or dismissed as rounding. Do not mix the printed window total with
+the annual series.
 
 ## Scenario admissibility
 
@@ -129,8 +135,8 @@ gate is conditional on access to these actual data.
 ## Validation and remaining work
 
 Synthetic tests check the source ledger keys, unit labels, score
-windows, duplicate prevention, the ERTA anchor, published 2017
-and 2025 total arithmetic and provision predecessor integrity.
+windows, duplicate prevention, the ERTA anchor, 2017 and 2025
+annual-sum discrepancies against the published totals and provision predecessor integrity.
 They do not certify legal completeness, independent transcription
 verification or causal identification. Original source documents
 are linked with document IDs and table locators rather than
