@@ -1,4 +1,4 @@
-law_id,enactment_year,law_name,post_enactment_fiscal_year_index,estimated_revenue_usd_bn,estimated_revenue_pct_forecast_calendar_gdp,scenario_role,source_row
+law_id,law_reference_year,law_name,post_enactment_fiscal_year_index,estimated_revenue_usd_bn,estimated_revenue_pct_forecast_calendar_gdp,scenario_role,source_row
 wpt-1980,1980,Crude Oil Windfall Profit Tax Act,1,13,0.44,pre-intervention,8
 wpt-1980,1980,Crude Oil Windfall Profit Tax Act,2,18.4,0.56,pre-intervention,8
 wpt-1980,1980,Crude Oil Windfall Profit Tax Act,3,18.8,0.51,pre-intervention,8
@@ -27,10 +27,10 @@ dra-1984,1984,Deficit Reduction Act,1,9.3,0.24,S1 offset candidate,14
 dra-1984,1984,Deficit Reduction Act,2,15.9,0.37,S1 offset candidate,14
 dra-1984,1984,Deficit Reduction Act,3,21.6,0.47,S1 offset candidate,14
 dra-1984,1984,Deficit Reduction Act,4,24.6,0.49,S1 offset candidate,14
-cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,1,0.9,0.02,background,15
-cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,2,2.7,0.06,background,15
-cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,3,3,0.06,background,15
-cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,4,3,0.06,background,15
+cobra-1985,1985,Consolidated Omnibus Budget Reconciliation Act of 1985,1,0.9,0.02,background,15
+cobra-1985,1985,Consolidated Omnibus Budget Reconciliation Act of 1985,2,2.7,0.06,background,15
+cobra-1985,1985,Consolidated Omnibus Budget Reconciliation Act of 1985,3,3,0.06,background,15
+cobra-1985,1985,Consolidated Omnibus Budget Reconciliation Act of 1985,4,3,0.06,background,15
 tra-1986,1986,Tax Reform Act,1,18.6,0.41,S1 interaction,16
 tra-1986,1986,Tax Reform Act,2,0.9,0.02,S1 interaction,16
 tra-1986,1986,Tax Reform Act,3,-11.7,-0.23,S1 interaction,16
