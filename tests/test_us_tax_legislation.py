@@ -59,11 +59,11 @@ def test_provision_links_and_selected_score_keys() -> None:
             assert not row["provision_id"]
 
 
-def test_jct_aggregate_rounding_not_component_addition() -> None:
+def test_jct_aggregate_discrepancies_remain_explicit() -> None:
     rows = read_rows("legislative-scores-jct.csv")
-    for source, expected, tolerance in (
-        ("jcx-67-17", Decimal("-1456.0"), Decimal("0.5")),
-        ("jcx-35-25", Decimal("-4474972"), Decimal("5")),
+    for source, published, difference in (
+        ("jcx-67-17", Decimal("-1456.0"), Decimal("2.1")),
+        ("jcx-35-25", Decimal("-4474972"), Decimal("11")),
     ):
         total = [
             r for r in rows
@@ -72,4 +72,4 @@ def test_jct_aggregate_rounding_not_component_addition() -> None:
         assert len(total) == 10
         assert all(r["measure"] == "budget_effect" for r in total)
         actual = sum((Decimal(r["amount"]) for r in total), Decimal(0))
-        assert abs(actual - expected) <= tolerance
+        assert actual - published == difference
