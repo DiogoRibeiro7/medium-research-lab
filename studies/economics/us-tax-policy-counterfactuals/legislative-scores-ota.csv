@@ -1,0 +1,85 @@
+law_id,enactment_year,law_name,post_enactment_fiscal_year_index,estimated_revenue_usd_bn,estimated_revenue_pct_forecast_calendar_gdp,scenario_role,source_row
+wpt-1980,1980,Crude Oil Windfall Profit Tax Act,1,13,0.44,pre-intervention,8
+wpt-1980,1980,Crude Oil Windfall Profit Tax Act,2,18.4,0.56,pre-intervention,8
+wpt-1980,1980,Crude Oil Windfall Profit Tax Act,3,18.8,0.51,pre-intervention,8
+wpt-1980,1980,Crude Oil Windfall Profit Tax Act,4,21,0.51,pre-intervention,8
+erta-1981,1981,Economic Recovery Tax Act,1,-38.3,-1.21,S1,9
+erta-1981,1981,Economic Recovery Tax Act,2,-91.6,-2.6,S1,9
+erta-1981,1981,Economic Recovery Tax Act,3,-139,-3.58,S1,9
+erta-1981,1981,Economic Recovery Tax Act,4,-176.7,-4.15,S1,9
+tefra-1982,1982,Tax Equity and Fiscal Responsibility Act,1,17.3,0.53,S1 offset,10
+tefra-1982,1982,Tax Equity and Fiscal Responsibility Act,2,38.3,1.07,S1 offset,10
+tefra-1982,1982,Tax Equity and Fiscal Responsibility Act,3,42.2,1.08,S1 offset,10
+tefra-1982,1982,Tax Equity and Fiscal Responsibility Act,4,52.1,1.23,S1 offset,10
+hra-1982,1982,Highway Revenue Act,1,1.7,0.05,background,11
+hra-1982,1982,Highway Revenue Act,2,3.8,0.11,background,11
+hra-1982,1982,Highway Revenue Act,3,3.9,0.1,background,11
+hra-1982,1982,Highway Revenue Act,4,3.9,0.09,background,11
+ssa-1983,1983,Social Security Amendments,1,6.2,0.17,background,12
+ssa-1983,1983,Social Security Amendments,2,8.8,0.22,background,12
+ssa-1983,1983,Social Security Amendments,3,9.3,0.22,background,12
+ssa-1983,1983,Social Security Amendments,4,11.4,0.24,background,12
+idtca-1983,1983,Interest and Dividend Tax Compliance Act,1,-2.6,-0.07,background,13
+idtca-1983,1983,Interest and Dividend Tax Compliance Act,2,-2.4,-0.06,background,13
+idtca-1983,1983,Interest and Dividend Tax Compliance Act,3,-2.1,-0.05,background,13
+idtca-1983,1983,Interest and Dividend Tax Compliance Act,4,-1.7,-0.04,background,13
+dra-1984,1984,Deficit Reduction Act,1,9.3,0.24,S1 offset candidate,14
+dra-1984,1984,Deficit Reduction Act,2,15.9,0.37,S1 offset candidate,14
+dra-1984,1984,Deficit Reduction Act,3,21.6,0.47,S1 offset candidate,14
+dra-1984,1984,Deficit Reduction Act,4,24.6,0.49,S1 offset candidate,14
+cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,1,0.9,0.02,background,15
+cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,2,2.7,0.06,background,15
+cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,3,3,0.06,background,15
+cobra-1985,1986,Consolidated Omnibus Budget Reconciliation Act of 1985,4,3,0.06,background,15
+tra-1986,1986,Tax Reform Act,1,18.6,0.41,S1 interaction,16
+tra-1986,1986,Tax Reform Act,2,0.9,0.02,S1 interaction,16
+tra-1986,1986,Tax Reform Act,3,-11.7,-0.23,S1 interaction,16
+tra-1986,1986,Tax Reform Act,4,-9,-0.16,S1 interaction,16
+obra-1987,1987,Omnibus Budget Reconciliation Act,1,9.1,0.19,S1 offset candidate,17
+obra-1987,1987,Omnibus Budget Reconciliation Act,2,14.3,0.28,S1 offset candidate,17
+obra-1987,1987,Omnibus Budget Reconciliation Act,3,16.2,0.3,S1 offset candidate,17
+obra-1987,1987,Omnibus Budget Reconciliation Act,4,15.6,0.27,S1 offset candidate,17
+obra-1989,1989,Omnibus Budget Reconciliation Act,1,5.7,0.1,background,18
+obra-1989,1989,Omnibus Budget Reconciliation Act,2,3.5,0.06,background,18
+obra-1989,1989,Omnibus Budget Reconciliation Act,3,3.6,0.06,background,18
+obra-1989,1989,Omnibus Budget Reconciliation Act,4,5.4,0.08,background,18
+obra-1990,1990,Omnibus Budget Reconciliation Act,1,23.2,0.41,background,19
+obra-1990,1990,Omnibus Budget Reconciliation Act,2,35,0.57,background,19
+obra-1990,1990,Omnibus Budget Reconciliation Act,3,31.9,0.49,background,19
+obra-1990,1990,Omnibus Budget Reconciliation Act,4,36.5,0.52,background,19
+obra-1993,1993,Omnibus Budget Reconciliation Act,1,24.3,0.36,background,20
+obra-1993,1993,Omnibus Budget Reconciliation Act,2,45.3,0.64,background,20
+obra-1993,1993,Omnibus Budget Reconciliation Act,3,52.5,0.7,background,20
+obra-1993,1993,Omnibus Budget Reconciliation Act,4,65.9,0.83,background,20
+sbjpa-1996,1996,Small Business Job Protection Act,1,-0.6,-0.01,background,21
+sbjpa-1996,1996,Small Business Job Protection Act,2,-0.6,-0.01,background,21
+sbjpa-1996,1996,Small Business Job Protection Act,3,0.1,0,background,21
+sbjpa-1996,1996,Small Business Job Protection Act,4,0.2,0,background,21
+tra-1997,1997,Taxpayer Relief Act,1,-9.4,-0.11,background,22
+tra-1997,1997,Taxpayer Relief Act,2,-3.8,-0.04,background,22
+tra-1997,1997,Taxpayer Relief Act,3,-18.6,-0.2,background,22
+tra-1997,1997,Taxpayer Relief Act,4,-20.9,-0.22,background,22
+egtrra-2001,2001,Economic Growth and Tax Relief Reconciliation Act,1,-34.4,-0.33,S2,23
+egtrra-2001,2001,Economic Growth and Tax Relief Reconciliation Act,2,-85.5,-0.77,S2,23
+egtrra-2001,2001,Economic Growth and Tax Relief Reconciliation Act,3,-104,-0.89,S2,23
+egtrra-2001,2001,Economic Growth and Tax Relief Reconciliation Act,4,-103.7,-0.84,S2,23
+jcwaa-2002,2002,Job Creation and Worker Assistance Act,1,-46,-0.42,background,24
+jcwaa-2002,2002,Job Creation and Worker Assistance Act,2,-27.3,-0.24,background,24
+jcwaa-2002,2002,Job Creation and Worker Assistance Act,3,3.8,0.03,background,24
+jcwaa-2002,2002,Job Creation and Worker Assistance Act,4,20.8,0.16,background,24
+jgtrra-2003,2003,Jobs and Growth Tax Relief Reconciliation Act,1,-136.6,-1.19,S2,25
+jgtrra-2003,2003,Jobs and Growth Tax Relief Reconciliation Act,2,-78,-0.65,S2,25
+jgtrra-2003,2003,Jobs and Growth Tax Relief Reconciliation Act,3,-8.9,-0.07,S2,25
+jgtrra-2003,2003,Jobs and Growth Tax Relief Reconciliation Act,4,-1.4,-0.01,S2,25
+wftra-2004,2004,Working Families Tax Relief Act,1,-27.2,-0.22,S2 extension candidate,26
+wftra-2004,2004,Working Families Tax Relief Act,2,-40.3,-0.32,S2 extension candidate,26
+wftra-2004,2004,Working Families Tax Relief Act,3,-20.4,-0.15,S2 extension candidate,26
+wftra-2004,2004,Working Families Tax Relief Act,4,-15.7,-0.11,S2 extension candidate,26
+ajca-2004,2004,American Jobs Creation Act,1,-3.3,-0.03,background,27
+ajca-2004,2004,American Jobs Creation Act,2,-4.5,-0.04,background,27
+ajca-2004,2004,American Jobs Creation Act,3,-5.9,-0.04,background,27
+ajca-2004,2004,American Jobs Creation Act,4,-23.5,-0.17,background,27
+tipra-2005,2006,Tax Increase Prevention and Reconciliation Act of 2005,1,-35.4,-0.27,S2 extension candidate,28
+tipra-2005,2006,Tax Increase Prevention and Reconciliation Act of 2005,2,-4.8,-0.03,S2 extension candidate,28
+tipra-2005,2006,Tax Increase Prevention and Reconciliation Act of 2005,3,-39.6,-0.27,S2 extension candidate,28
+tipra-2005,2006,Tax Increase Prevention and Reconciliation Act of 2005,4,-7.9,-0.05,S2 extension candidate,28
