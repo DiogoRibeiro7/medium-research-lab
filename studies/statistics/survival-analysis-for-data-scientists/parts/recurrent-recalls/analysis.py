@@ -702,7 +702,17 @@ def analyse(records: Sequence[Record], counts: Mapping[str, int]) -> dict[str, A
         for u in units
         if not u.first_airbag
     ]
+    oldest, newest = by_era["2000-2006"], by_era["2014-2019"]
+    comparisons = {
+        "mcf_5y_newest_over_oldest": newest["mcf"]["5"]["mcf"] / oldest["mcf"]["5"]["mcf"],
+        "naive_mean_newest_over_oldest": newest["mean_later_per_unit"]
+        / oldest["mean_later_per_unit"],
+        "naive_rate_newest_over_oldest": newest["rate_per_unit_year"]
+        / oldest["rate_per_unit_year"],
+        "share_units_with_no_later_recall": sum(1 for u in units if not u.later) / len(units),
+    }
     return {
+        "comparisons": comparisons,
         "data": {
             "records": counts["records"],
             "empty_lines": counts["empty_lines"],

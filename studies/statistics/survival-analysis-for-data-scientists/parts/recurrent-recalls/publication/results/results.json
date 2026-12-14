@@ -1,4 +1,10 @@
 {
+ "comparisons": {
+  "mcf_5y_newest_over_oldest": 1.7591288763789779,
+  "naive_mean_newest_over_oldest": 1.3316284797432811,
+  "naive_rate_newest_over_oldest": 3.1107774657745977,
+  "share_units_with_no_later_recall": 0.34294871794871795
+ },
  "data": {
   "campaigns": 5169,
   "campaigns_reaching_100_units": 4,
