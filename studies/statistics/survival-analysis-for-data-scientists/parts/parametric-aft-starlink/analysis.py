@@ -597,6 +597,7 @@ def family_summary(model: Fit, rng: random.Random, best_aic: float) -> dict[str,
         out["q"] = model.params[2]
     if model.family == "gompertz":
         out["gompertz_a_per_year"] = model.params[1]
+        out["gompertz_yearly_hazard_factor"] = math.exp(model.params[1])
     return out
 
 

@@ -4322,6 +4322,7 @@
       "aic": 1730.1726126974527,
       "delta_aic": 0.0,
       "gompertz_a_per_year": 1.1565084738560247,
+      "gompertz_yearly_hazard_factor": 3.1788149619224817,
       "loglik": -863.0863063487263,
       "params": [
        -4.042424474697146,
@@ -7077,6 +7078,7 @@
       "aic": 3120.848174766352,
       "delta_aic": 6.6737165258709865,
       "gompertz_a_per_year": 0.21088523719302435,
+      "gompertz_yearly_hazard_factor": 1.2347706411850552,
       "loglik": -1558.424087383176,
       "params": [
        -3.347290335768998,
@@ -9832,6 +9834,7 @@
       "aic": 4242.788109410761,
       "delta_aic": 1.7710814520451095,
       "gompertz_a_per_year": 0.15460815594040517,
+      "gompertz_yearly_hazard_factor": 1.1672005108998533,
       "loglik": -2119.3940547053803,
       "params": [
        -3.410867567055685,
@@ -12587,6 +12590,7 @@
       "aic": 7633.7969205850795,
       "delta_aic": 0.0,
       "gompertz_a_per_year": 0.4729628302892532,
+      "gompertz_yearly_hazard_factor": 1.6047417340816206,
       "loglik": -3814.8984602925398,
       "params": [
        -3.8879499377594824,
@@ -15342,6 +15346,7 @@
       "aic": 19105.709214322207,
       "delta_aic": 0.0,
       "gompertz_a_per_year": 0.6185663111289164,
+      "gompertz_yearly_hazard_factor": 1.8562648269675466,
       "loglik": -9550.854607161104,
       "params": [
        -4.082545715694048,
