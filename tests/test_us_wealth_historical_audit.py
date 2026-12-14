@@ -56,3 +56,96 @@ def test_private_output_guard(tmp_path: Path) -> None:
     assert AUDIT["private_path"](tmp_path.parent / "review.json", tmp_path) == (
         tmp_path.parent / "review.json"
     )
+
+
+def historical_rows(dataset: str) -> list[list[object]]:
+    """Construct an artificial annual table with the reviewed header geometry."""
+    name, header, column, _, _ = AUDIT["SERIES_LAYOUTS"][dataset]
+    rows: list[list[object]] = [[None] * column for _ in range(header)]
+    rows[header - 1][column - 1] = "Top 0.01%"
+    if name == "DataFig1-6-7b":
+        rows[0][1] = "Top wealth shares, estimates obtained by capitalizing income"
+    else:
+        rows[3][0] = "Shares of total household wealth"
+        rows[6][1] = "Population: equal-split individuals (20+)"
+        rows[7][1] = "(% of household wealth)"
+    for year in range(1913, 2013):
+        row: list[object] = [None] * column
+        row[0], row[column - 1] = year, 0.06
+        rows.append(row)
+    rows.append(["Notes"] + [None] * (column - 1))
+    return rows
+
+
+@pytest.mark.parametrize("dataset", AUDIT["DATASETS"])
+def test_reviewed_historical_mapping(dataset: str) -> None:
+    rows = historical_rows(dataset)
+    result = AUDIT["extract_grid"](dataset, rows)
+    assert len(result) == 100
+    assert result[1913] == pytest.approx(6.0)
+    assert result[2012] == pytest.approx(6.0)
+
+
+def test_wrong_population_or_ranking_is_rejected() -> None:
+    dataset = AUDIT["DATASETS"][1]
+    rows = historical_rows(dataset)
+    rows[3][0] = "Shares of total household wealth ranked by pre-tax income"
+    with pytest.raises(ValueError, match="title, population or wealth unit"):
+        AUDIT["extract_grid"](dataset, rows)
+    rows = historical_rows(dataset)
+    rows[6][1] = "Tax units"
+    with pytest.raises(ValueError, match="title, population or wealth unit"):
+        AUDIT["extract_grid"](dataset, rows)
+
+
+def test_historical_gap_and_missing_share() -> None:
+    dataset = AUDIT["DATASETS"][0]
+    rows = historical_rows(dataset)
+    rows[3][8] = None
+    assert AUDIT["extract_grid"](dataset, rows)[1914] is None
+    rows[3][0] = None
+    with pytest.raises(ValueError, match="Noncontiguous"):
+        AUDIT["extract_grid"](dataset, rows)
+
+
+def modern_rows() -> dict[str, list[dict[str, object]]]:
+    """Use synthetic aggregates with differing annual weighting conventions."""
+    return {"data": [
+        {
+            "year": year,
+            "month": month,
+            "unit": "adult_equal_split",
+            "group": group,
+            "wealth": value,
+        }
+        for year in range(1976, 2027)
+        for month in range(1, 13 if year < 2026 else 10)
+        for group, value in (("Total", 100.0 * month), ("Top 0.01%", 10.0))
+    ]}
+
+
+def test_complete_years_and_distinct_conventions() -> None:
+    payload = modern_rows()
+    result = AUDIT["modern_annual"](payload)
+    assert set(result["mean_monthly_shares"]) == set(range(1976, 2026))
+    assert result["mean_monthly_shares"][1976] == pytest.approx(
+        sum(10 / month for month in range(1, 13)) / 12
+    )
+    assert result["ratio_of_annual_sums"][1976] == pytest.approx(120 / 78)
+    assert result["december_share"][1976] == pytest.approx(10 / 12)
+    payload["data"].pop()
+    with pytest.raises(ValueError, match="grid differs"):
+        AUDIT["modern_annual"](payload)
+
+
+def test_overlap_is_conditional_not_a_splice() -> None:
+    historical = {1975: 2.0, 1976: 3.0, 1977: None, 1978: 4.0}
+    modern = {1976: 4.0, 1977: 9.0, 1978: 1.0, 1979: 1.0}
+    result = AUDIT["overlap_diagnostics"](historical, modern)
+    assert result["paired_years"] == 2
+    assert result["median_absolute_difference_pp"] == 2.0
+    assert result["root_mean_squared_difference_pp"] == pytest.approx(5 ** 0.5)
+    assert result["maximum_absolute_difference_pp"] == 3.0
+    assert result["annual_differences_pp"] == {1976: 1.0, 1978: -3.0}
+    assert result["same_definition_verified"] is False
+    assert result["chart_splice_verified"] is False

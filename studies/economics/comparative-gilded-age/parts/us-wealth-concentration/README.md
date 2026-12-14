@@ -1,12 +1,11 @@
 # US wealth concentration since 1913: source and comparability audit
 
-Status: acquisition and private preservation complete; conditional modern
-benchmark arithmetic reproduced in the data registry; historical series
-comparability and research execution pending. The published 2016 appendix
-benchmark comparison is recorded in [the historical review](historical-benchmark-review.md).
-No new workbook-based empirical run,
-consumer registration, publication approval or data release is claimed
-by this handoff.
+Status: both historical workbooks restored and inspected privately on
+14 December 2026; the 2022 DINA wealth-ranked equal-split adult table matches
+both historical chart annotations at displayed precision. The modern
+conditional benchmark arithmetic was reproduced in the data registry.
+Full annual extraction and conditional overlap execution remain pending;
+no harmonized series, consumer registration or publication approval is claimed.
 
 ## Research question and boundary
 
@@ -132,10 +131,10 @@ already aggregated wealth, or sum overlapping cumulative top groups.
 
 ## Exit criteria and publication boundary
 
-The next research task is the historical source mapping and benchmark
-audit, not more data acquisition. Produce a reviewed private report
-with verified source hashes, sheet/column mapping, benchmark comparisons,
-missing coverage and the population/wealth comparability decision.
+The next research task is to run the reviewed annual extraction and
+conditional overlap diagnostic against the same three private backups.
+The [historical review](historical-benchmark-review.md) records the completed
+benchmark mapping and the remaining comparability gate.
 Resolve or explicitly limit the unresolved population semantics before
 describing the modern estimates as independently validated percentiles.
 Do not declare an active downstream consumer until a verified execution
@@ -151,8 +150,7 @@ families. Any new publication figures or data outputs require a
 separate file-specific rights review and owner approval.
 
 This handoff intentionally adds no new runner, connector, dependency,
-workflow or manuscript. Once the source mapping is verified, implement
-only the necessary private analysis and tests against the confirmed
-schema. Stop if the data cannot support a comparable historical series;
-do not expand into causal modelling or a new article before this
-bounded audit is reviewed.
+workflow or manuscript. The reviewed comparison mode implements the bounded private analysis and
+synthetic tests. Keep each series separate; do not expand into causal
+modelling or a new article before the private diagnostic and rights review
+are complete.
