@@ -140,6 +140,48 @@
   }
  },
  "backtest": {
+  "by_calendar_year": {
+   "2019": {
+    "rate_per_1000": 0.0,
+    "reentries": 0,
+    "satellite_years": 8.213552361396303
+   },
+   "2020": {
+    "rate_per_1000": 28.883792653513108,
+    "reentries": 14,
+    "satellite_years": 484.7008898015058
+   },
+   "2021": {
+    "rate_per_1000": 51.371308016877634,
+    "reentries": 74,
+    "satellite_years": 1440.4928131416839
+   },
+   "2022": {
+    "rate_per_1000": 44.56786025103852,
+    "reentries": 68,
+    "satellite_years": 1525.7631759069131
+   },
+   "2023": {
+    "rate_per_1000": 37.14697544892574,
+    "reentries": 55,
+    "satellite_years": 1480.6050650239563
+   },
+   "2024": {
+    "rate_per_1000": 138.54542963079177,
+    "reentries": 191,
+    "satellite_years": 1378.609171800137
+   },
+   "2025": {
+    "rate_per_1000": 463.1630956936979,
+    "reentries": 444,
+    "satellite_years": 958.6255989048597
+   },
+   "2026": {
+    "rate_per_1000": 456.02701373387305,
+    "reentries": 297,
+    "satellite_years": 651.2772073921972
+   }
+  },
   "km_curve": [
    [
     7,

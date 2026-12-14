@@ -600,6 +600,29 @@ def family_summary(model: Fit, rng: random.Random, best_aic: float) -> dict[str,
     return out
 
 
+def by_calendar_year(satellites: Sequence[Satellite]) -> dict[str, dict[str, float]]:
+    """Reentries and satellite-years in orbit by calendar year, to the censoring date."""
+    exposure: dict[int, float] = defaultdict(float)
+    events: Counter[int] = Counter()
+    for sat in satellites:
+        end = sat.reentry if sat.reentry is not None else CENSOR
+        for year in range(sat.launch.year, end.year + 1):
+            start = max(sat.launch, dt.date(year, 1, 1))
+            stop = min(end, dt.date(year, 12, 31))
+            exposure[year] += (stop - start).days
+        if sat.reentry is not None:
+            events[sat.reentry.year] += 1
+    return {
+        str(year): {
+            "reentries": events[year],
+            "satellite_years": exposure[year] / YEAR,
+            "rate_per_1000": 1000 * events[year] / (exposure[year] / YEAR),
+        }
+        for year in sorted(exposure)
+        if exposure[year] > 0
+    }
+
+
 def backtest(v1: Sequence[Satellite], rng: random.Random) -> dict[str, Any]:
     full = tabulate(v1, CENSOR)
     curve = kaplan_meier(full)
@@ -658,6 +681,7 @@ def backtest(v1: Sequence[Satellite], rng: random.Random) -> dict[str, Any]:
         "observed_share_by_year": {str(y): 1 - km_at(curve, round(y * YEAR)) for y in SHARE_YEARS},
         "km_curve": [[t, round(s, 6), n] for t, s, n in curve],
         "life_table": life_table(full),
+        "by_calendar_year": by_calendar_year(v1),
         "runs": runs,
     }
 

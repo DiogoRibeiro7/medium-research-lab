@@ -51,8 +51,9 @@ files: `satcat.tsv` (catalog numbers below 70000) and `satcat100k.tsv`
 - **Target.** Every v1.0 satellite has now been followed for more than five
   years (at least 2,027 days), so the share reentered within five years is
   observed directly, without censoring.
-- **Hazard by age.** Reentries per 1,000 satellite-years of v1.0 by half-year
-  of age, against the hazards of the fits at the end of 2022.
+- **Hazard by age and by year.** Reentries per 1,000 satellite-years of v1.0 by
+  half-year of age, against the hazards of the fits at the end of 2022, and by
+  calendar year.
 - **AFT.** v1.0, v1.5 and V2M together on all follow-up, with version as a
   covariate on the location of log time, for the Weibull, log-logistic,
   log-normal and generalised gamma: time ratios against v1.0 with Wald
@@ -79,6 +80,9 @@ results.
 - Reentries per 1,000 satellite-years: 16.9 in the first half-year, 58.8 and
   57.0 in the second and third, falling to 22.8 at 2.5 to 3 years, then 98.0,
   251.0 and 333.0 from 3 to 4.5 years and 847.4 at 5.5 to 6.
+- v1.0 reentries per 1,000 satellite-years by calendar year: 51.4 (2021), 44.6
+  (2022), 37.1 (2023), 138.5 (2024), 463.2 (2025) and 456.0 (2026 to 13
+  December).
 - Backtest, share reentered within five years (observed 44.3%):
   - End 2021 (88 reentries, oldest 2.1 years): exponential 20.3%, Weibull
     42.3%, Gompertz 99.3% (lowest AIC), log-normal 23.5%, log-logistic 37.2%,
