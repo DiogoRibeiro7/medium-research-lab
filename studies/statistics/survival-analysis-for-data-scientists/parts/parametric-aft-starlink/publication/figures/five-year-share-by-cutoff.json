@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dots for six models at five dates against a line at 44%. At the end of 2022 and 2023 every model predicts about 20 to 27%, with intervals that stop well below the line. At the end of 2021 the models spread from about 20% to 99%. At the end of 2024 they are between 27% and 34%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of the 1,665 v1.0 Starlink satellites reentered within five years of launch, as predicted by six parametric models fitted to the reentries known at each date, with 95% intervals from the normal approximation to the estimates (not shown where that approximation fails). Horizontal line: the observed share. At the last date every satellite has been followed for more than five years. Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "five-year-share-by-cutoff",
+  "schema_version": 1,
+  "source": "Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "title": "Share of v1.0 satellites reentered by five years, as predicted at each date"
+}

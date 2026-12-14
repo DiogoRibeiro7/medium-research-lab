@@ -1,0 +1,29 @@
+{
+  "alt_text": "Six rising step curves. The first-generation v1.0 curve stays low for three years, reaching 11%, then climbs steeply to 44% at five years and 69% at six. The later versions are lower than v1.0 at almost every age they have reached so far.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Kaplan-Meier estimate of the share of Starlink satellites that had reentered, by satellite version and years since launch, without the 60 v0.9 satellites of the first launch. Satellites launched from November 2019 to June 2026, followed to 13 December 2026. Each curve stops where fewer than 50 satellites of its version remain in orbit and under follow-up. Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "reentered-by-version",
+  "schema_version": 1,
+  "source": "Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "title": "Starlink satellites reentered, by version and years since launch"
+}
