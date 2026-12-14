@@ -677,6 +677,15 @@ def analyse(rows: Iterable[Mapping[str, str]], data_end: date) -> dict[str, Any]
             "lr_chi2_against_ph": lr,
             "lr_df": len(names),
             "lr_p": chi2_sf(lr, len(names)),
+            "ratio_by_age": {
+                name: {
+                    str(age): math.exp(
+                        varying.beta[k] + varying.beta[k + len(names)] * math.log(age)
+                    )
+                    for age in (0.5, 1, 2, 3, 4, 5, 6)
+                }
+                for k, name in enumerate(names)
+            },
         },
         "zph": zph_test(residuals, ph, len(names)),
         "schoenfeld_by_band": binned_scaled(residuals, len(names)),
@@ -698,6 +707,7 @@ def worked_failure_age(table: Sequence[EventTime], fit: CoxFit) -> dict[str, Any
         "age_years": row.t / YEAR,
         "deaths": dict(zip(MODELS, row.deaths, strict=True)),
         "at_risk": dict(zip(MODELS, row.at_risk, strict=True)),
+        "total_at_risk": total_at_risk,
         "share_of_risk_set": {
             m: n / total_at_risk for m, n in zip(MODELS, row.at_risk, strict=True)
         },
