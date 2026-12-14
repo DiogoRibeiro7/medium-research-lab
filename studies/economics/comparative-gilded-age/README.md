@@ -13,7 +13,7 @@ It does not presume a universal Gilded Age cycle.
 | --- | --- | --- |
 | [Growth and wealth concentration](parts/growth-and-wealth/README.md) | Britain, France, United States; Sweden as contextual comparison | Versioned evidence released; editorial publication not verified |
 
-| [US wealth concentration since 1913](parts/us-wealth-concentration/README.md) | Historical and contemporary US wealth-share comparison | Source handoff; private snapshots verified, historical comparison pending |
+| [US wealth concentration since 1913](parts/us-wealth-concentration/README.md) | Historical and contemporary US wealth-share comparison | Historical benchmark mapping reviewed; private annual overlap diagnostic pending |
 
 Use the shared platform and existing research runner. Manuscripts, book
 drafts and editorial decisions remain separate from this public companion.

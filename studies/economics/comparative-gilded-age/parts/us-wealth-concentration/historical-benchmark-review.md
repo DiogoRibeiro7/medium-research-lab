@@ -57,7 +57,7 @@ a correction of a historical export's schema. Check the actual vintage
 and its metadata before use. No new bulk download or storage request
 is made here.
 
-## Private workbook mapping remains blocked on input access
+## Initial private workbook access limitation
 
 The exact two workbook files are already preserved in private R2.
 They were not accessible in the current review environment: no private
@@ -96,8 +96,55 @@ source cells; do not commit it or publish it in CI. The public tests
 use synthetic rows only and do not require openpyxl. No real-data
 execution or validated extraction is claimed.
 
-The next decision is whether the stored updated workbook provides
-a compatible equal-split historical series. If not, stop the exact
-chart-reproduction branch and retain the independent historical and
-modern estimates with their respective caveats, unless the owner
-separately approves a targeted acquisition of the exact WID vintage.
+The initial access limitation was resolved by the private run below.
+
+
+## Private inspection completed, 14 December 2026
+
+The [private data-platform run](https://github.com/DiogoRibeiro7/data-platform/actions/runs/49303808586)
+restored both original workbook objects, verified their byte identities and
+repeated the inspection byte-for-byte. The private report (artifact
+`16759919140`) was inspected; its JSON SHA-256 is
+`a96906791b28d42fa7b2860186ec313398ed91a52c94d6e6d90c299a5deeebab`.
+No private report, source-cell excerpt or derived annual series is committed
+here.
+
+The 2016 vintage agrees with the already recorded published appendix
+benchmarks. Its baseline population is family tax units. The February 2022
+DINA workbook has a wealth-ranked table for equal-split individuals aged 20
+and over; the income-ranked variant is not the selected series. The
+2022 values reproduce the two historical chart annotations at one decimal
+place (1916 and 1929). A second wealth-composition table gives the same
+two benchmark values. The modern registry review likewise reproduces the
+two modern annotations conditionally.
+
+These are matches at displayed precision, not proof of the chart's exact
+WID vintage, a common annual reference date, or identical wealth definitions.
+The original 2016 and updated DINA statistical units must not be conflated.
+The modern receipt still records failed group-population checks. No
+harmonized percentile series or calibrated splice has been approved.
+
+## Reviewed annual comparison
+
+The existing script now supports `--mode compare` in the same private
+environment. It reads the two reviewed historical columns and checks
+headers, population labels, annual year keys and source identities. It
+retains separate source series and missing shares. The modern source uses
+the already reviewed registry accounting receipt and all three exact
+modern file hashes; only complete calendar years enter the three annual
+conventions. The primary convention remains the mean of monthly shares.
+
+For the nominally corresponding DINA and modern labels, the output reports
+conditional overlap differences (modern minus historical, in percentage
+points) and the coverage and discrepancy statistics for each annual
+convention. This is a diagnostic of agreement between independently
+published estimates, not evidence that the underlying population or
+wealth definitions are harmonized. There is no adjustment, splice, source
+selection based on fit, or causal estimate. The population gate remains false.
+
+Use the same existing private workflow and restoration mechanism after
+updating its reviewed research commit and restore scope to the three
+already preserved sources. Do not send a real-data report to public CI.
+The private JSON may contain annual values and is not approved for
+redistribution. The new comparison mode has synthetic tests; it has not
+yet executed against the restored workbooks and modern snapshot.
