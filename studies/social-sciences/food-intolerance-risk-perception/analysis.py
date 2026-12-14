@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import cast
 
-CYCLES = ("2009–2010", "2011–2012", "2013–2014")
+CYCLES = ("2009-2010", "2011-2012", "2013-2014")
 OUTCOMES = ("coeliac", "avoidance")
 DOI = "10.1001/jamainternmed.2016.5254"
 
