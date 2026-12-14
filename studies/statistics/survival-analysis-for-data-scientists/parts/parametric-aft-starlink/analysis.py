@@ -639,6 +639,10 @@ def backtest(v1: Sequence[Satellite], rng: random.Random) -> dict[str, Any]:
                 "survival_curves": {
                     f: [round(m.survival(t), 6) for t in CURVE_DAYS] for f, m in models.items()
                 },
+                "hazard_per_1000_at_years": {
+                    f: {str(y): 1000 * m.hazard_per_year(round(y * YEAR)) for y in range(1, 8)}
+                    for f, m in models.items()
+                },
                 "hazard_per_1000": {
                     f: [round(1000 * m.hazard_per_year(t), 3) for t in HAZARD_DAYS]
                     for f, m in models.items()
@@ -752,6 +756,9 @@ def fleet(satellites: Sequence[Satellite], left_out: Mapping[str, int]) -> dict[
         "left_out": dict(left_out),
         "by_generation": by_generation,
         "reentries_by_year": dict(reentries_by_year),
+        "reentries_by_year_total": {
+            year: sum(codes.values()) for year, codes in reentries_by_year.items()
+        },
         "min_days_to_reentry": min((s.reentry - s.launch).days for s in gone if s.reentry),
     }
 
