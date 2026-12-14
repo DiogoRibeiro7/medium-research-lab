@@ -72,6 +72,13 @@ results.
   1.00, 2.06, 2.49, 0.71, 0.48 (no failures past 6).
 - Follow-up stopped at 3 years: NM0008 2.75, NM001G 1.43, ALE604 1.43; with
   all follow-up 0.98, 0.49, 0.93.
+- Worked failure age (1,003 days, 2.75 years): 77,713 drives at risk and 6
+  failures; under the fitted model a failure comes from the NM0007 with
+  probability 39.4%, against its 23.0% share of the risk set.
+- Survival implied by proportional hazards (reference curve to the power of
+  the hazard ratio) against Kaplan-Meier: NM0008 98.2% against 95.3% at 3
+  years, 96.9% against 92.6% at 4, 88.0% against 87.8% at 6. NM001G 99.1%
+  against 97.6% at 3, 98.4% against 96.4% at 4, 93.8% against 94.0% at 6.
 - Restricted mean failure-free years up to 5: ALN604 4.896, NM001G 4.898
   (difference 0.002, -0.020 to 0.024), NM0008 4.792, ALE604 4.832, NM0007
   4.677, ALE600 4.959.

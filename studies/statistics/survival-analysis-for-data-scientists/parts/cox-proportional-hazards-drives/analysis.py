@@ -47,6 +47,7 @@ MIN_BAND_EVENTS = 5
 POWER_ON_TOLERANCE_DAYS = 30
 GRID_STEP = 0.05
 MIN_AT_RISK_FOR_CURVE = 100
+WORKED_AGE_DAYS = 1003  # a failure age with failures in four models, for the article
 Z = 1.959964
 
 
@@ -680,8 +681,46 @@ def analyse(rows: Iterable[Mapping[str, str]], data_end: date) -> dict[str, Any]
         "zph": zph_test(residuals, ph, len(names)),
         "schoenfeld_by_band": binned_scaled(residuals, len(names)),
         "band_fits": band_fits(drives),
+        "worked_failure_age": worked_failure_age(table, ph),
+        "implied_survival": implied_survival(models, ph),
         "cut_fits": cut_fits(drives),
     }
+
+
+def worked_failure_age(table: Sequence[EventTime], fit: CoxFit) -> dict[str, Any]:
+    """The risk set at one failure age and the fitted chance that a failure came from each model."""
+    row = next(r for r in table if r.t == WORKED_AGE_DAYS)
+    weights = [n * math.exp(b) for n, b in zip(row.at_risk, [0.0, *fit.beta], strict=True)]
+    total_weight = sum(weights)
+    total_at_risk = sum(row.at_risk)
+    return {
+        "age_days": row.t,
+        "age_years": row.t / YEAR,
+        "deaths": dict(zip(MODELS, row.deaths, strict=True)),
+        "at_risk": dict(zip(MODELS, row.at_risk, strict=True)),
+        "share_of_risk_set": {
+            m: n / total_at_risk for m, n in zip(MODELS, row.at_risk, strict=True)
+        },
+        "fitted_probability": {m: w / total_weight for m, w in zip(MODELS, weights, strict=True)},
+    }
+
+
+def implied_survival(models: Mapping[str, Any], fit: CoxFit) -> dict[str, Any]:
+    """Each model's survival as the proportional hazards model implies it, S_ref ** HR, by year."""
+    reference = models[REFERENCE]["survival"]
+    out: dict[str, Any] = {}
+    for k, model in enumerate(MODELS[1:]):
+        ratio = math.exp(fit.beta[k])
+        out[model] = {
+            years: {
+                "implied": reference[years]["s"] ** ratio,
+                "kaplan_meier": value["s"],
+                "at_risk": value["at_risk"],
+            }
+            for years, value in models[model]["survival"].items()
+            if years in reference
+        }
+    return out
 
 
 def read_rows(paths: Iterable[Path]) -> Iterable[dict[str, str]]:
