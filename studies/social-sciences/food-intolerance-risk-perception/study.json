@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "food-intolerance-risk-perception",
+  "domain": "social-sciences",
+  "title": "Food intolerance, dietary avoidance and online risk perception",
+  "status": "planned",
+  "questions": [
+    "How have medically defined food-related conditions and dietary avoidance changed in comparable populations and periods?",
+    "How do online search interest and nutrition claims relate to dietary avoidance, and what cannot be inferred causally?",
+    "What evidence supports or contradicts common claims about lactose, gluten and food-related inflammation?"
+  ]
+}
