@@ -628,6 +628,136 @@
   "single_answer": 18440,
   "stopped": 28110
  },
+ "immortal_by_cohort": {
+  "2009": {
+   "accepted_after_stopping_share": 0.0,
+   "accepted_days": 4618,
+   "ever_accepted_share": 0.2857142857142857,
+   "immortal_days": 753,
+   "share": 0.16305760069294067,
+   "single_answer_share": 0.5714285714285714
+  },
+  "2010": {
+   "accepted_after_stopping_share": 0.16346153846153846,
+   "accepted_days": 370192,
+   "ever_accepted_share": 0.5012048192771085,
+   "immortal_days": 32673,
+   "share": 0.08825960582616588,
+   "single_answer_share": 0.27228915662650605
+  },
+  "2011": {
+   "accepted_after_stopping_share": 0.28160919540229884,
+   "accepted_days": 474955,
+   "ever_accepted_share": 0.45789473684210524,
+   "immortal_days": 70211,
+   "share": 0.14782663620764072,
+   "single_answer_share": 0.4394736842105263
+  },
+  "2012": {
+   "accepted_after_stopping_share": 0.33122362869198313,
+   "accepted_days": 555275,
+   "ever_accepted_share": 0.3714733542319749,
+   "immortal_days": 90924,
+   "share": 0.16374589167529602,
+   "single_answer_share": 0.5438871473354232
+  },
+  "2013": {
+   "accepted_after_stopping_share": 0.4053156146179402,
+   "accepted_days": 599298,
+   "ever_accepted_share": 0.3566350710900474,
+   "immortal_days": 108877,
+   "share": 0.18167422551051396,
+   "single_answer_share": 0.5722748815165877
+  },
+  "2014": {
+   "accepted_after_stopping_share": 0.3909985935302391,
+   "accepted_days": 614229,
+   "ever_accepted_share": 0.316140506891952,
+   "immortal_days": 123702,
+   "share": 0.20139394265005398,
+   "single_answer_share": 0.5642507781236105
+  },
+  "2015": {
+   "accepted_after_stopping_share": 0.40324594257178525,
+   "accepted_days": 626520,
+   "ever_accepted_share": 0.29459360058845163,
+   "immortal_days": 118312,
+   "share": 0.18883994126284875,
+   "single_answer_share": 0.60132401618242
+  },
+  "2016": {
+   "accepted_after_stopping_share": 0.4346895074946467,
+   "accepted_days": 568310,
+   "ever_accepted_share": 0.3045321160743397,
+   "immortal_days": 122508,
+   "share": 0.2155654484348331,
+   "single_answer_share": 0.6087381806325399
+  },
+  "2017": {
+   "accepted_after_stopping_share": 0.4431137724550898,
+   "accepted_days": 469068,
+   "ever_accepted_share": 0.26274386406545,
+   "immortal_days": 100239,
+   "share": 0.21369822712271994,
+   "single_answer_share": 0.6425424795468848
+  },
+  "2018": {
+   "accepted_after_stopping_share": 0.5035460992907801,
+   "accepted_days": 316098,
+   "ever_accepted_share": 0.24513212795549374,
+   "immortal_days": 83454,
+   "share": 0.26401305924112145,
+   "single_answer_share": 0.6790681502086231
+  },
+  "2019": {
+   "accepted_after_stopping_share": 0.47217537942664417,
+   "accepted_days": 213228,
+   "ever_accepted_share": 0.23438735177865613,
+   "immortal_days": 53201,
+   "share": 0.24950287954677622,
+   "single_answer_share": 0.6687747035573123
+  },
+  "2020": {
+   "accepted_after_stopping_share": 0.4931237721021611,
+   "accepted_days": 142863,
+   "ever_accepted_share": 0.21873657069187796,
+   "immortal_days": 30811,
+   "share": 0.21566815760553817,
+   "single_answer_share": 0.7129351095831543
+  },
+  "2021": {
+   "accepted_after_stopping_share": 0.6103896103896104,
+   "accepted_days": 64632,
+   "ever_accepted_share": 0.1714922048997773,
+   "immortal_days": 14248,
+   "share": 0.2204480752568387,
+   "single_answer_share": 0.7616926503340757
+  },
+  "2022": {
+   "accepted_after_stopping_share": 0.5676691729323309,
+   "accepted_days": 51329,
+   "ever_accepted_share": 0.16729559748427672,
+   "immortal_days": 13719,
+   "share": 0.2672758089968634,
+   "single_answer_share": 0.7566037735849057
+  },
+  "2023": {
+   "accepted_after_stopping_share": 0.5209580838323353,
+   "accepted_days": 24139,
+   "ever_accepted_share": 0.12945736434108526,
+   "immortal_days": 6418,
+   "share": 0.2658767968847094,
+   "single_answer_share": 0.772093023255814
+  },
+  "2024": {
+   "accepted_after_stopping_share": 0.5625,
+   "accepted_days": 5135,
+   "ever_accepted_share": 0.10416666666666667,
+   "immortal_days": 1427,
+   "share": 0.27789678675754625,
+   "single_answer_share": 0.83984375
+  }
+ },
  "inputs": {
   "dataset_id": "stackexchange-cross-validated-answerers-2026-12-14",
   "files": [
@@ -659,7 +789,8 @@
    "still_answering_one_year_later": [
     0.5816598600558069,
     0.5549506310769224
-   ]
+   ],
+   "stopped_before_landmark": 20219
   },
   {
    "at_landmark": [
@@ -679,7 +810,8 @@
    "still_answering_one_year_later": [
     0.6271500378913634,
     0.6397127870040213
-   ]
+   ],
+   "stopped_before_landmark": 21174
   },
   {
    "at_landmark": [
@@ -699,7 +831,8 @@
    "still_answering_one_year_later": [
     0.6622545470021782,
     0.691248529798926
-   ]
+   ],
+   "stopped_before_landmark": 22031
   },
   {
    "at_landmark": [
@@ -719,7 +852,8 @@
    "still_answering_one_year_later": [
     0.7005871103430552,
     0.7438337887758428
-   ]
+   ],
+   "stopped_before_landmark": 23740
   }
  ],
  "monthly": {

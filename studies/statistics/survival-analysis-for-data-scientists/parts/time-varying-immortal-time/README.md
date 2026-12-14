@@ -61,7 +61,11 @@ results.
 - Naive hazard ratio of stopping, ever against never accepted: 0.50 (0.49 to
   0.51), stratified 0.53. Still answering after a year: 40.4% against 8.5%.
 - Time-varying: 0.94 (0.90 to 0.98), stratified 1.00 (0.96 to 1.05).
-- Landmarks: 1.02 at 7 days, 0.90 at 30, 0.86 at 90, 0.79 at 365.
+- Landmarks: 1.02 at 7 days, 0.90 at 30, 0.86 at 90, 0.79 at 365, leaving out
+  20,219, 21,174, 22,031 and 23,740 answerers who stopped before them.
+- By cohort, immortal days are 8.8% of the naive accepted days in 2010 and 21%
+  to 28% from 2016, and the share of accepted answerers first accepted on or
+  after their last answer rises from 16% (2010) to about half from 2018.
 - By cohort, naive 0.28 to 0.68, time-varying 0.58 (2010) to 1.24 (2019).
 - Simulation with no effect: naive 0.338 on average (0.329 to 0.345),
   time-varying 0.997 (0.915 to 1.107).

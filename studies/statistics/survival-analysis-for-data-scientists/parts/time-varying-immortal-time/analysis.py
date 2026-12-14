@@ -332,6 +332,26 @@ def analyse(tables: Mapping[str, Any]) -> dict[str, Any]:
     ever = totals["ever_accepted"]
     naive_days_ever = sum(int(r["at_risk"]) for r in naive_rows if r["ever_accepted"] == "1")
 
+    accepted_days_by_cohort: dict[str, int] = defaultdict(int)
+    for r in naive_rows:
+        if r["ever_accepted"] == "1":
+            accepted_days_by_cohort[r["cohort"]] += int(r["at_risk"])
+    immortal_by_cohort = {
+        str(year): {
+            "immortal_days": row["immortal_days"],
+            "accepted_days": accepted_days_by_cohort[str(year)],
+            "share": row["immortal_days"] / accepted_days_by_cohort[str(year)]
+            if accepted_days_by_cohort[str(year)]
+            else None,
+            "ever_accepted_share": row["ever_accepted"] / row["answerers"],
+            "single_answer_share": row["single_answer"] / row["answerers"],
+            "accepted_after_stopping_share": row["accepted_after_stopping"] / row["ever_accepted"]
+            if row["ever_accepted"]
+            else None,
+        }
+        for year, row in sorted(cohorts.items())
+    }
+
     landmarks = []
     for landmark in LANDMARKS:
         rows = [r for r in landmark_rows if int(r["landmark"]) == landmark]
@@ -344,6 +364,7 @@ def analyse(tables: Mapping[str, Any]) -> dict[str, Any]:
             {
                 "landmark": landmark,
                 "at_landmark": [int(first[4]), int(first[5])],
+                "stopped_before_landmark": totals["answerers"] - int(first[4]) - int(first[5]),
                 "cox": ratio(fit),
                 "still_answering_one_year_later": None if one_year is None else one_year[:2],
             }
@@ -368,6 +389,7 @@ def analyse(tables: Mapping[str, Any]) -> dict[str, Any]:
             "profile": tables["answerers_profile"],
         },
         "cohorts": cohorts,
+        "immortal_by_cohort": immortal_by_cohort,
         "monthly": {
             "peak_month": peak["month"],
             "peak_answers": int(peak["answers"]),
