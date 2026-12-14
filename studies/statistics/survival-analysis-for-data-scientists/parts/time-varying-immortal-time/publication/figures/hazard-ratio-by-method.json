@@ -1,0 +1,29 @@
+{
+  "alt_text": "Eight estimates. The two naive ones are about 0.50 and 0.53. The time-varying ones are 0.94 and 1.00. The landmark estimates go from 1.02 at 7 days to 0.79 at 365.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Cox hazard ratios of stopping answering for answerers with an accepted answer against those without, with 95% intervals, logarithmic axis. Ever accepted: each answerer classified once. Time-varying: acceptance counted from the day after it happened. Within cohorts: stratified by year of first answer. Landmark: answerers still answering at the landmark, classified by acceptance up to it. Source: Stack Exchange data dump, 2025-12-31 release (community re-upload, CC BY-SA), Cross Validated, aggregated to daily risk sets. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-ratio-by-method",
+  "schema_version": 1,
+  "source": "Source: Stack Exchange data dump, 2025-12-31 release (community re-upload, CC BY-SA), Cross Validated, aggregated to daily risk sets. Own calculations.",
+  "title": "Hazard ratio of stopping, accepted against not accepted, by method"
+}

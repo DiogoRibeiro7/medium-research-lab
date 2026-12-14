@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two series across first-answer years. The classified-once ratios lie between 0.28 and 0.68 in every year. The time-varying ratios lie between 0.58 and 1.24, around 1.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.48,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5795275590551188,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Cox hazard ratios of stopping answering, accepted against not accepted, fitted separately for the answerers whose first answer came in each year from 2010 to 2023, with each answerer classified once (orange) and with acceptance as a time-varying covariate (blue, with 95% intervals). Logarithmic axis. Source: Stack Exchange data dump, 2025-12-31 release (community re-upload, CC BY-SA), Cross Validated, aggregated to daily risk sets. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-ratio-by-cohort",
+  "schema_version": 1,
+  "source": "Source: Stack Exchange data dump, 2025-12-31 release (community re-upload, CC BY-SA), Cross Validated, aggregated to daily risk sets. Own calculations.",
+  "title": "The same comparison in each year's new answerers"
+}

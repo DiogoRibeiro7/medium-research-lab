@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "45d0c738791e72d2ed408e4d11efff016281179b",
+  "registry_commit_note": "Commit on branch acquire/stackexchange-answerers, where the aggregate files were built from the pinned archive; repin to the main commit after merge.",
+  "dataset_id": "stackexchange-cross-validated-answerers-2026-12-14",
+  "files": {
+    "risk_sets_time_varying": {
+      "path": "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/risk_sets_time_varying.csv",
+      "sha256": "efdda38c697a5d8ca2a6f3a9704d78c62fc9463e2b51d5de5335e35c7931e43f"
+    },
+    "risk_sets_ever_accepted": {
+      "path": "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/risk_sets_ever_accepted.csv",
+      "sha256": "3c86de87a93b04cadbaae3f9e0fa00326a0c594ba0db7e44fab152fb28b72dee"
+    },
+    "risk_sets_landmark": {
+      "path": "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/risk_sets_landmark.csv",
+      "sha256": "80dee81f680cdc890a786e5cf9012455c98b3c2f870af92bb5da26a7d5deae39"
+    },
+    "cohorts": {
+      "path": "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/cohorts.csv",
+      "sha256": "c90a3f8d979f2783aff6be427479d25eb41ea226af42f8538733f30dd0982bee"
+    },
+    "monthly_activity": {
+      "path": "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/monthly_activity.csv",
+      "sha256": "1d80401101ab8d19f061ff2ec3ccf2ba053dcfdafa200e86feaf2da884f7c323"
+    },
+    "answerers_profile": {
+      "path": "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/answerers_profile.json",
+      "sha256": "4bfc1033753e1ae94baf7f17bbcdd630b2f08291075e97c5316028e82119832b"
+    }
+  },
+  "citation": "Cross Validated contributors, Stack Exchange data dump 2025-12-31 (community re-upload on the Internet Archive), CC BY-SA; aggregate risk sets in DiogoRibeiro7/data, dataset stackexchange-cross-validated-answerers-2026-12-14",
+  "licence": "CC BY-SA 4.0 for the derived counts; source content CC BY-SA 2.5, 3.0 or 4.0 by contribution date"
+}
