@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two panels. On the left, the ever-accepted curve sits far above the never-accepted curve from day 1, 69% against 19%. On the right, the not-yet-accepted curve starts lower because most one-time answerers are in it, and the accepted curve starts later and falls in step with it.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.64,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.671653543307087,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of Cross Validated answerers still answering by days since their first answer. Left: Kaplan-Meier curves with each answerer classified once by whether an answer was ever accepted. Right: Simon-Makuch curves, with answerers counted as accepted only from the day after their first acceptance, so the accepted curve starts on day 2. Logarithmic day axis. Source: Stack Exchange data dump, 2025-12-31 release (community re-upload, CC BY-SA), Cross Validated, aggregated to daily risk sets. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "two-ways-to-count",
+  "schema_version": 1,
+  "source": "Source: Stack Exchange data dump, 2025-12-31 release (community re-upload, CC BY-SA), Cross Validated, aggregated to daily risk sets. Own calculations.",
+  "title": "Share still answering: classified once, or as acceptance happens"
+}

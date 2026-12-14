@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two rows of dots. The classified-once ratios cluster tightly around 0.34. The time-varying ratios scatter around 0.99, between 0.92 and 1.11.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.36,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 1.9346456692913387,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Hazard ratios of stopping from 40 simulated sites of 20,000 answerers each, in which acceptance has no effect on stopping (true hazard ratio 1). Each dot is one simulated site. Synthetic data, with the parameters given in the study README.",
+  "data_kind": "synthetic",
+  "figure_id": "simulation-null-effect",
+  "schema_version": 1,
+  "source": "Simulated data; see the study README for the parameters.",
+  "title": "When acceptance does nothing: what the two analyses report"
+}
