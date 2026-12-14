@@ -68,7 +68,7 @@ files: `satcat.tsv` (catalog numbers below 70000) and `satcat100k.tsv`
 ## Results
 
 `publication/results/results.json` holds every number, from the dataset at
-registry commit `be8f580` (acquisition branch). Two runs give byte-identical
+registry commit `7198114` (main, merge of data pull request #450). Two runs give byte-identical
 results.
 
 - 12,338 Starlink satellites, 1,895 reentered by 13 December 2026: 1,609 after
