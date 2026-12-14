@@ -1,6 +1,6 @@
 # Survival analysis for data scientists
 
-Status: active. Parts 1 to 5 have runs on pinned registry inputs.
+Status: active. Parts 1 to 6 have runs on pinned registry inputs.
 
 ## Programme
 
@@ -22,7 +22,7 @@ the data answer it, without a thesis.
 | 3 | Cox model and proportional hazards | Backblaze drive statistics (per-drive reduction) | Merged |
 | 4 | Time-varying covariates and immortal time | Stack Exchange data dump, Cross Validated (aggregate risk sets) | Merged |
 | 5 | Parametric and AFT models, extrapolation | GCAT satellite catalogue, Starlink reentries | Merged |
-| 6 | Recurrent events | NHTSA recalls, EU Safety Gate | Planned |
+| 6 | Recurrent events | NHTSA recalls flat file | First run |
 | 7 | Multi-state models | CPS flows, Eurostat LFS flows | Planned |
 | 8 | Frailty | Eurostat business demography, US BDS | Planned |
 | 9 | Survival machine learning | Backblaze SMART statistics | Planned |
@@ -38,3 +38,4 @@ its figures twice from the same results, for Medium and for print.
 - [Part 3, the Cox model and proportional hazards on 12 TB drives](parts/cox-proportional-hazards-drives/README.md)
 - [Part 4, a time-varying covariate and immortal-time bias on Cross Validated](parts/time-varying-immortal-time/README.md)
 - [Part 5, parametric and AFT models and extrapolation on Starlink reentries](parts/parametric-aft-starlink/README.md)
+- [Part 6, recurrent events on repeated vehicle recalls](parts/recurrent-recalls/README.md)

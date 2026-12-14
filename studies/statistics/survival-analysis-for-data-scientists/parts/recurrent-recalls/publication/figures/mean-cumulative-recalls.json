@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three rising curves. Five years after a first recall, the mean number of further recalls is 1.11 for model years 2000 to 2006, 1.42 for 2007 to 2013 and 1.95 for 2014 to 2019. The newest group rises fastest from the start.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mean cumulative number of further recall reports per make, model and model year, by years since its first recall report (Nelson-Aalen estimator for recurrent events), for three groups of model years. Each curve stops where fewer than 100 units remain under follow-up. Source: NHTSA recalls flat file (US public domain), snapshot of 14 December 2026, light vehicles of model years 2000 to 2019. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "mean-cumulative-recalls",
+  "schema_version": 1,
+  "source": "Source: NHTSA recalls flat file (US public domain), snapshot of 14 December 2026, light vehicles of model years 2000 to 2019. Own calculations.",
+  "title": "Further recalls after a vehicle's first, by model-year group"
+}
