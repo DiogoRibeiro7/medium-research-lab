@@ -7,10 +7,8 @@ from pathlib import Path
 
 import pytest
 
-STUDY = (
-    Path(__file__).resolve().parents[1]
-    / "studies/social-sciences/food-intolerance-risk-perception"
-)
+ROOT = Path(__file__).resolve().parents[1]
+STUDY = ROOT / "studies/social-sciences/food-intolerance-risk-perception"
 
 
 def test_published_benchmark(tmp_path: Path) -> None:
