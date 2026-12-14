@@ -1,0 +1,29 @@
+{
+  "alt_text": "Bars stay between about 17 and 59 per 1,000 satellite-years for the first three years, then rise to 251 at 3.5 to 4 years and over 847 at 5.5 to 6. The three model lines fitted at the end of 2022 stay flat or fall slowly, far below the later bars.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Bars: reentries per 1,000 satellite-years of the 1,665 v1.0 Starlink satellites, by half-year of age, from all follow-up to 13 December 2026. Lines: hazards of three parametric models fitted to the reentries known on 31 December 2022, when the oldest satellite was 3.1 years old (dotted line). Logarithmic rate axis. Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-by-age",
+  "schema_version": 1,
+  "source": "Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "title": "Starlink v1.0: reentry rate by age, and what the 2022 fits expected"
+}

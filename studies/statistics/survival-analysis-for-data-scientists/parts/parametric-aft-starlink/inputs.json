@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "be8f5807cbc99dff71d0e8e183e3033bf0eb6a51",
+  "registry_commit_note": "Commit on branch acquire/gcat-satcat, where GitHub Actions stored the snapshot; repin to the main commit after merge.",
+  "dataset_id": "gcat-satcat-2026-12-14",
+  "citation": "Data from GCAT (J. McDowell, planet4589.org/space/gcat), release 1.8.9, data update of 2026-12-13; snapshot gcat-satcat-2026-12-14 in DiogoRibeiro7/data",
+  "licence": "CC BY 4.0",
+  "files": {
+    "satcat": {
+      "path": "datasets/gcat-satcat-2026-12-14/raw/satcat.tsv",
+      "sha256": "92a042d02897057a2ba4a1822127086606d7947570129c7167f00cf215da233c"
+    },
+    "satcat100k": {
+      "path": "datasets/gcat-satcat-2026-12-14/raw/satcat100k.tsv",
+      "sha256": "b39dc09e6026a4604070dd538bae224bd878c943aa19b91258d7f6c2efc86b08"
+    }
+  }
+}

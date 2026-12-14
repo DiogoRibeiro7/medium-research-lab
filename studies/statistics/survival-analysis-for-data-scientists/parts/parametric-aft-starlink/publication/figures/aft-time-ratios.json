@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two panels. For v1.5 against v1.0, the Weibull, log-logistic and generalised gamma models put the time ratio near 1.9 and the log-normal near 2.7, while the observed ratios fall from about 2.2 to 1.6 across the quantiles. For V2M against v1.0, the models give 1.6 to 2.4, and the observed ratios run from 0.9 at 2% to about 1.5 at higher quantiles.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "How many times longer a later Starlink version takes than v1.0 to reach the same share reentered. Upper rows of each panel: the time ratio of four accelerated failure time models fitted to v1.0, v1.5 and V2M satellites together, with 95% intervals where the estimates allow one. Lower rows: the ratio of the observed Kaplan-Meier times to 2%, 4%, 6% and 8% reentered. An AFT model assumes one ratio at every quantile. Logarithmic axis. Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "aft-time-ratios",
+  "schema_version": 1,
+  "source": "Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "title": "Time ratios between Starlink versions: AFT models and observed quantiles"
+}

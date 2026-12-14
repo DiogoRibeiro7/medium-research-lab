@@ -1,0 +1,29 @@
+{
+  "alt_text": "Six coloured curves that agree closely up to three years, then rise slowly and fan out, reaching between 20% and 27% at five years. The observed curve climbs past them after three years, to 44% at five years.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of the 1,665 v1.0 Starlink satellites reentered by years since launch. Coloured lines: six parametric models fitted to the reentries known on 31 December 2022, extrapolated to ten years. Black steps: Kaplan-Meier estimate from all follow-up to 13 December 2026, stopped where fewer than 50 satellites remain at risk. Grey area: ages beyond the oldest satellite at the end of 2022. Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "extrapolated-from-2022",
+  "schema_version": 1,
+  "source": "Source: GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), release 1.8.9, data update of 13 December 2026. Own calculations.",
+  "title": "Six models fitted to the end of 2022, extrapolated, against what happened"
+}
