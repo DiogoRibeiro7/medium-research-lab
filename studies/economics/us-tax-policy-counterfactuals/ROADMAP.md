@@ -19,10 +19,11 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 02, with protocol PR #64 and acquisition data#436 merged.
-  Planned PR 3/10 supplies immutable raw pins and baseline preparation.
-  See [data readiness](data-readiness.md) for verified source coverage,
-  remaining execution evidence and the bounded FY2026 limitation.
+- Current gate: 03, with protocol PR #64, acquisition data#436 and baseline PR #65 merged.
+  Planned PR 4/10 supplies selected legislative and provision evidence.
+  See [legislative evidence](legislative-evidence.md) for missing scores,
+  timing exceptions, narrative-data access and limits on scenario claims.
+  See [data readiness](data-readiness.md) for the remaining baseline execution evidence.
   Subsequent changes must state the gate, planned PR count consumed,
   acceptance evidence, outstanding blockers, and next gate.
 - Owner reviews each PR before proceeding; failed CI is repaired within
