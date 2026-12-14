@@ -1,0 +1,29 @@
+{
+  "alt_text": "Six falling curves from 100% at age zero. The Seagate ST12000NM0007 falls fastest, to 80% at five years. The HGST HUH721212ALN604 stays close to the best curves for four years and then falls steeply, to 88% at six.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Kaplan-Meier estimate, with delayed entry, of the share of drives without a failure by power-on age for six 12 TB drive models in Backblaze's data centres, 2017 to 2026. Drives retired or still running are censored. Each curve stops where fewer than 100 drives remain at risk. HGST models solid, Seagate models dashed. Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "survival-by-model",
+  "schema_version": 1,
+  "source": "Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "title": "Share of 12 TB drives without a failure, by power-on age"
+}

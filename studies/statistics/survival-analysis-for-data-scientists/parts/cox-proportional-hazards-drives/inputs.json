@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "36f121f70f3f131bf279cefb843b9e8657bee7b4",
+  "registry_commit_note": "Commit on branch acquire/backblaze-drive-stats, where the reduction was built and verified byte for byte; repin to the main commit after merge.",
+  "dataset_id": "backblaze-drive-stats-lifetimes-2026-12-14",
+  "data_end": "2026-06-30",
+  "lifetimes": [
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2013.csv",
+      "sha256": "512af82ef1002884561f1b412b2bd3a785934c1ad1ed1d03d58c493fb678c4d7"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2014.csv",
+      "sha256": "252e1b1fbaf0973c0819e12910603b0ece3fb71c018dcc50d87034ffc9f12be9"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2015.csv",
+      "sha256": "a92763ec6e6fa2b5d8dc0738c4eef28371da9282fa393eb2eedceb11987e5b2d"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2016.csv",
+      "sha256": "a7e1559eca229453ae50ca68e952bea5facc87c9ca5406449353597597982f1a"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2017.csv",
+      "sha256": "5ee577c503617b2e5fd820510b94c215a3707a3777f638f70fb7bdd1d57f7dc6"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2018.csv",
+      "sha256": "1f24a7817b81f6e40661ceedc548415a819b21fc0ccacff3e11c0063fe9019cd"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2019.csv",
+      "sha256": "3750eff77d6c7edec283055eae513d898509ad903d22d3c5881e3766d701a580"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2020.csv",
+      "sha256": "0cdcfac9babb2a9606f418de0f82f12f011b2ee0c07716026709e1b43c75afee"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2021.csv",
+      "sha256": "fa8ce34cc4b6d4531ece0aba96d5b392c8f501b88365a80daa9cf297c72a864f"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2022.csv",
+      "sha256": "e0110ba38176fab859b96cc336d5a70e167e34771d35e94961b64aca63599c51"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2023.csv",
+      "sha256": "ad7d213485d009233d05aa1e1c2982c828e7aebbd62faba83a5a5efb9cb7b7a1"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2024.csv",
+      "sha256": "97455e4309ac9c1e461c403a1cb6910aa6765580f6c1a4c37e3dad984656f825"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2025.csv",
+      "sha256": "19afd995eba9e824b6b9d46f5bd8d1dd2e3b3de653f7dd3d4e0c1d0956f16839"
+    },
+    {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2026.csv",
+      "sha256": "8644d4cde1bbab52919225bdca7e84d9624148b1bb281633fa3adb57440bd7ba"
+    }
+  ],
+  "citation": "Backblaze, Hard Drive Data and Stats (Drive Stats), https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data; per-drive reduction in DiogoRibeiro7/data, dataset backblaze-drive-stats-lifetimes-2026-12-14",
+  "licence": "Backblaze Drive Stats terms: free to use with attribution to Backblaze; the data itself may not be sold"
+}

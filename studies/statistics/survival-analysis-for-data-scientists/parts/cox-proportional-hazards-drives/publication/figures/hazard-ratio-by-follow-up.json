@@ -1,0 +1,29 @@
+{
+  "alt_text": "Five lines across the stopping age. Most rise to a peak at three to four years and fall after that. The Seagate ST12000NM001G is above 1 when follow-up stops at two to four years and ends at 0.49 with all follow-up.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Hazard ratios against the HGST HUH721212ALN604 from the proportional hazards Cox model when follow-up is stopped at a power-on age of 1 to 7 years, and with all follow-up (up to 8.8 years, right). Logarithmic axis. Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-ratio-by-follow-up",
+  "schema_version": 1,
+  "source": "Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "title": "The same Cox model, stopped at different ages: the hazard ratio follows the stop"
+}
