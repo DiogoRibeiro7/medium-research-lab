@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "45d0c738791e72d2ed408e4d11efff016281179b",
-  "registry_commit_note": "Commit on branch acquire/stackexchange-answerers, where the aggregate files were built from the pinned archive; repin to the main commit after merge.",
+  "registry_commit": "cec17d76e10eab962bd351f9267b5ee289aa302b",
+  "registry_commit_note": "Merge of data pull request #447 into main. The aggregate files were built and verified byte for byte on branch acquire/stackexchange-answerers (commits 45d0c73 and b014eeb), with the same bytes.",
   "dataset_id": "stackexchange-cross-validated-answerers-2026-12-14",
   "files": {
     "risk_sets_time_varying": {

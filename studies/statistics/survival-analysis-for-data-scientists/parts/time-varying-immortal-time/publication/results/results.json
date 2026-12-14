@@ -782,7 +782,7 @@
    "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/monthly_activity.csv",
    "datasets/stackexchange-cross-validated-answerers-2026-12-14/derived/answerers_profile.json"
   ],
-  "registry_commit": "45d0c738791e72d2ed408e4d11efff016281179b"
+  "registry_commit": "cec17d76e10eab962bd351f9267b5ee289aa302b"
  },
  "landmarks": [
   {

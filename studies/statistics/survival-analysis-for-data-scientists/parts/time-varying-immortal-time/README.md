@@ -50,7 +50,7 @@ checks them byte for byte on every change.
 ## Results
 
 `publication/results/results.json` holds every number, from the dataset at
-registry commit `45d0c73` (acquisition branch). Two runs give byte-identical
+registry commit `cec17d7` (main, merge of data pull request #447). Two runs give byte-identical
 results.
 
 - 28,536 answerers with a first answer from 2009 to 2024, 215,297 answers,
