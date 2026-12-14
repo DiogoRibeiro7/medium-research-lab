@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two panels of lines by age band. In 1984 to 1993 the rate peaks at ages 3 to 5 and in 2008 to 2014 at ages 6 to 10, both falling with age. In the quiet periods every rate is below four per 1,000.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Failures of US commercial banks per 1,000 bank-years by age band, with delayed entry, split by calendar period: the two crisis periods on the left, the quiet periods on the right (note the different vertical scales). Bands with no failure are drawn at zero. Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-by-period",
+  "schema_version": 1,
+  "source": "Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "title": "Failure rates by age within the two banking crises and the quiet years between"
+}

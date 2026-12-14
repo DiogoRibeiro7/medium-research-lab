@@ -1,0 +1,29 @@
+{
+  "alt_text": "A heat map with calendar year across and age up the side. Observation is dense from age 0 to about 130 in every year, and rises diagonally as cohorts age. Failure dots cluster in two vertical bands, 1984 to 1993 and 2008 to 2014, mostly below age 40.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Bank-years of observation of US commercial banks by calendar year (one-year columns) and age (five-year rows), 1977 to 2026, on a logarithmic colour scale, with every failure as a dot at the year and age it happened. Banks founded long before 1977 are observed only from 1977, at the age they had reached. Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "lexis-surface",
+  "schema_version": 1,
+  "source": "Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "title": "Where the banks were observed: calendar year against age"
+}

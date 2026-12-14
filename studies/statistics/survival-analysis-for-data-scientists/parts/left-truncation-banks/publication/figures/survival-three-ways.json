@@ -1,0 +1,29 @@
+{
+  "alt_text": "Upper panel: three falling curves. The delayed-entry curve reaches 72% at age 50, the naive one 92%, and the curve for banks founded from 1977 follows the delayed-entry curve to age 49. Lower panel: the naive risk set is about three times larger at young ages.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.4547244094488194,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Product-limit estimates of the share of US commercial banks that have not failed by each age, 1977 to 2026, with mergers and other exits treated as censoring: with delayed entry (each bank at risk only from the age it entered observation), counting every bank as at risk from its founding (naive), and for the banks founded from 1977 only, which enter at birth. Lower panel: the number of banks at risk at each age under the first two. Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "survival-three-ways",
+  "schema_version": 1,
+  "source": "Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations.",
+  "title": "Share of banks without a failure by age, counted three ways"
+}
