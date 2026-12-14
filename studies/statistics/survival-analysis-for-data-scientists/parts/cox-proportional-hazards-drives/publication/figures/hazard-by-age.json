@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two panels of rates by age band. HGST HUH721212ALN604 has about 5 to 6 failures per 1,000 drive-years for the first three years and 40 to 58 from year four. Seagate ST12000NM0007 is the highest in the first three years. ST12000NM001G stays between about 5 and 14 throughout.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Failures per 1,000 drive-years by power-on age band for six 12 TB drive models, with 95% intervals on a logarithmic axis, HGST on the left and Seagate on the right. Bands with no failures are not drawn. Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-by-age",
+  "schema_version": 1,
+  "source": "Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "title": "Failures per 1,000 drive-years by age: the curves cross"
+}

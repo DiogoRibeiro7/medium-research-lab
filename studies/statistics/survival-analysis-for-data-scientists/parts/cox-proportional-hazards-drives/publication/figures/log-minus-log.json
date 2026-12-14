@@ -1,0 +1,29 @@
+{
+  "alt_text": "Six rising curves. The HGST HUH721212ALN604 curve starts among the lowest and rises faster than the others after about three years, crossing the HGST ALE604 and the Seagate NM0008 and NM001G curves.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "The logarithm of minus the logarithm of the Kaplan-Meier estimate for each model against power-on age on a logarithmic axis, from three months until fewer than 100 drives remain at risk. Under proportional hazards the curves are parallel, a constant vertical distance apart. Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "log-minus-log",
+  "schema_version": 1,
+  "source": "Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "title": "Log-minus-log survival: parallel under proportional hazards, crossing here"
+}

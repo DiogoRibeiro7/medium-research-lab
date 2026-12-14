@@ -1,0 +1,29 @@
+{
+  "alt_text": "Five small panels. In each, the band ratios move with age instead of staying on the dashed line. For the Seagate ST12000NM001G they rise above 1 in years 1 to 3 and fall to about 0.3 after year 4, against a single ratio of 0.49.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.24,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.592913385826772,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Hazard ratios of five 12 TB models against the HGST HUH721212ALN604 from Cox models fitted within each power-on age band (dots, 95% intervals), the mean scaled Schoenfeld residual in the band (open circles), and the single hazard ratio of the proportional hazards model fitted to all ages (dashed line). Logarithmic axis. Bands where a model has fewer than five failures are left out. Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-ratio-by-age",
+  "schema_version": 1,
+  "source": "Source: Backblaze Drive Stats, April 2013 to June 2026 (cite Backblaze; the data may not be sold), reduced to one row per drive. Own calculations.",
+  "title": "Hazard ratio against the HGST ALN604 by age, and the one number Cox reports"
+}

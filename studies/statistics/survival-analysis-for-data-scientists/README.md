@@ -1,6 +1,6 @@
 # Survival analysis for data scientists
 
-Status: active. Parts 1 and 2 have runs on pinned registry inputs.
+Status: active. Parts 1, 2 and 3 have runs on pinned registry inputs.
 
 ## Programme
 
@@ -18,8 +18,8 @@ the data answer it, without a thesis.
 | Part | Method | Data | Status |
 | --- | --- | --- | --- |
 | 1 | Right censoring, Kaplan-Meier, churn labels | Online Retail II (UCI) | Merged |
-| 2 | Left truncation and delayed entry | FDIC BankFind institutions and failures | First run |
-| 3 | Cox model and proportional hazards | Backblaze drive statistics | Planned |
+| 2 | Left truncation and delayed entry | FDIC BankFind institutions and failures | Merged |
+| 3 | Cox model and proportional hazards | Backblaze drive statistics (per-drive reduction) | First run |
 | 4 | Time-varying covariates and immortal time | Stack Exchange data dump | Planned |
 | 5 | Parametric and AFT models, extrapolation | To be chosen | Planned |
 | 6 | Recurrent events | NHTSA recalls, EU Safety Gate | Planned |
@@ -35,3 +35,4 @@ its figures twice from the same results, for Medium and for print.
 
 - [Part 1, right censoring and churn labels](parts/censoring-churn/README.md)
 - [Part 2, left truncation and delayed entry on bank ages](parts/left-truncation-banks/README.md)
+- [Part 3, the Cox model and proportional hazards on 12 TB drives](parts/cox-proportional-hazards-drives/README.md)
