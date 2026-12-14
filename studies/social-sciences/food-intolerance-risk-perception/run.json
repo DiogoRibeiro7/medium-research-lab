@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "study_id": "food-intolerance-risk-perception",
+  "analysis_id": "published-nhanes-benchmark",
+  "data_mode": "none",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": null,
+  "outputs": [
+    "prevalence.csv",
+    "summary.json"
+  ]
+}
