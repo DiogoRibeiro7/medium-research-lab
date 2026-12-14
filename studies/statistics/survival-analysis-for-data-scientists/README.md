@@ -19,7 +19,7 @@ the data answer it, without a thesis.
 | --- | --- | --- | --- |
 | 1 | Right censoring, Kaplan-Meier, churn labels | Online Retail II (UCI) | Merged |
 | 2 | Left truncation and delayed entry | FDIC BankFind institutions and failures | Merged |
-| 3 | Cox model and proportional hazards | Backblaze drive statistics (per-drive reduction) | First run |
+| 3 | Cox model and proportional hazards | Backblaze drive statistics (per-drive reduction) | Merged |
 | 4 | Time-varying covariates and immortal time | Stack Exchange data dump | Planned |
 | 5 | Parametric and AFT models, extrapolation | To be chosen | Planned |
 | 6 | Recurrent events | NHTSA recalls, EU Safety Gate | Planned |

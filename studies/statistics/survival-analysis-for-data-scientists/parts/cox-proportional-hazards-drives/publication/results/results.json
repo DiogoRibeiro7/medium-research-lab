@@ -5598,7 +5598,7 @@
    "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2025.csv",
    "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2026.csv"
   ],
-  "registry_commit": "36f121f70f3f131bf279cefb843b9e8657bee7b4"
+  "registry_commit": "1fa6c8462b1e9bceae86b77549a5821256e623cd"
  },
  "models": [
   "HGST HUH721212ALN604",
