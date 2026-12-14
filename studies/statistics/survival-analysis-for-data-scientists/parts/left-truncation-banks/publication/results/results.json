@@ -675,7 +675,7 @@
    "datasets/fdic-bankfind-institutions-failures-2026-12-11/raw/institutions-4.json",
    "datasets/fdic-bankfind-institutions-failures-2026-12-11/raw/failures.json"
   ],
-  "registry_commit": "5cbe5c6e680acca772155ae15fdb6962c04b2208"
+  "registry_commit": "14251e2c068fcf8cb3230dca5703deed47cdb927"
  },
  "lexis_rates": [
   {

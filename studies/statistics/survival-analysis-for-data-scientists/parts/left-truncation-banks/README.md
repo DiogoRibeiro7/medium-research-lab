@@ -51,7 +51,7 @@ instead (11 December 2026).
 ## Results
 
 `publication/results/results.json` holds every number, from the snapshot at
-registry commit `5cbe5c6` (acquisition branch, to be repinned to main once merged).
+registry commit `14251e2` (main, merge of data pull request #439).
 `publication/figures` holds
 six figures, each drawn for Medium (PNG) and for print (PDF, 117 mm). Two
 runs give byte-identical results.

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "5cbe5c6e680acca772155ae15fdb6962c04b2208",
-  "registry_commit_note": "Commit on branch acquire/fdic-bankfind, where GitHub Actions stored the snapshot; repin to the main commit after merge.",
+  "registry_commit": "14251e2c068fcf8cb3230dca5703deed47cdb927",
+  "registry_commit_note": "Merge of data pull request #439 into main. The snapshot was stored by GitHub Actions on branch acquire/fdic-bankfind (commit 5cbe5c6), with the same bytes.",
   "snapshot_date": "2026-12-11",
   "fdic_institutions": [
     {
