@@ -312,8 +312,14 @@ def by_cohort(
         nv = event_table(
             cells([r for r in naive if r["cohort"] == cohort], "day", "ever_accepted", None)
         )
+        naive_fit, varying_fit = ratio(fit_cox(nv)), ratio(fit_cox(tv))
         out.append(
-            {"cohort": int(cohort), "naive": ratio(fit_cox(nv)), "time_varying": ratio(fit_cox(tv))}
+            {
+                "cohort": int(cohort),
+                "naive": naive_fit,
+                "time_varying": varying_fit,
+                "naive_over_time_varying": naive_fit["hr"] / varying_fit["hr"],
+            }
         )
     return out
 
