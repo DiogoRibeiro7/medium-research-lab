@@ -148,3 +148,30 @@ already preserved sources. Do not send a real-data report to public CI.
 The private JSON may contain annual values and is not approved for
 redistribution. The new comparison mode has synthetic tests; it has not
 yet executed against the restored workbooks and modern snapshot.
+
+
+## Annual execution correction
+
+The [private comparison run 49328927018](https://github.com/DiogoRibeiro7/data-platform/actions/runs/49328927018)
+restored and verified all five files, but failed during historical extraction
+before reaching the modern comparison. The error was a noncontiguous or
+unexpected historical year; the original error did not identify the dataset
+or row. No annual comparison result was produced.
+
+The prior byte-verified inspection established the common 1913--2012 table
+geometry: both sources have matching year anchors at 1916, 1929, 1975, 1976,
+1978 and 2012. The original workbook's worksheet extends beyond its reviewed
+2012 data endpoint. The extractor now bounds the reviewed core by its
+physical rows, refuses incorrect keys and retains unkeyed empty rows as
+absent rather than manufacturing observations. The later DINA extension
+is read only within the reviewed layout and allowed release-year bound;
+non-data footer material cannot create additional observations. Exact
+integral numeric year cells are accepted, without rounding fractional years.
+A missing anchor or ambiguous row remains an error with dataset and row
+context. The private output also reports actual year coverage and missing keys
+and shares. These changes do not alter any source pin, population definition,
+annual convention or overlap estimand.
+
+Synthetic regression tests cover footer dates, missing keys, later DINA
+years, integral numeric years and rejected ambiguous rows. The real annual
+comparison must be rerun using the corrected merged research revision.
