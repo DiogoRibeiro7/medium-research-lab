@@ -2,8 +2,11 @@
 
 Status: design recorded and nine curated input identities pinned on
 10 December 2026. See [data readiness](data-readiness.md) and
-[article-data.json](article-data.json). Analysis code and run specification are implemented. Offline resolution
-of the full contract and the first empirical run remain pending.
+[article-data.json](article-data.json). The subsequent authorised run and
+offline replay were reported as successful in the editorial evidence review,
+and all six figures were reviewed for publication. The author has not yet
+published the article. The execution archive is not publicly available;
+independent public replay from that archive is not claimed.
 
 ## Questions
 
@@ -143,4 +146,6 @@ figures have separate Medium PNG, print PDF and metadata assets. The
 current-PPP and current-PPS levels are not used to calculate real growth.
 The ratio of PPP-valued household consumption to PPP-valued output is a
 volume comparison, not a nominal national-accounts expenditure share.
-No empirical estimates have been produced or reviewed yet.
+The original implementation preceded the subsequent empirical run and
+editorial review. The instructions above describe the runner; they do not
+by themselves establish public access to the exact archived inputs.

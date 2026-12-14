@@ -185,3 +185,11 @@ specification. Synthetic tests exercise complete-member weighting, missingness,
 unit and dimension checks, duplicate refusal, common endpoints, and the
 independent-productivity reconciliation. Actual nine-table offline resolution,
 execution and replay are still required; no results are claimed.
+
+## Subsequent editorial status
+
+The earlier pending-run statements above record the state at design and
+implementation time. The later authorised run and matching offline replay
+were reported as successful in the editorial evidence review. This public
+record does not contain the private execution archive or establish an
+independent public replay path. See the [Part 1 status](README.md).
