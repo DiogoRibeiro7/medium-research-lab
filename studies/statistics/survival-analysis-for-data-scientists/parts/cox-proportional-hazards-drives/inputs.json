@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "36f121f70f3f131bf279cefb843b9e8657bee7b4",
-  "registry_commit_note": "Commit on branch acquire/backblaze-drive-stats, where the reduction was built and verified byte for byte; repin to the main commit after merge.",
+  "registry_commit": "1fa6c8462b1e9bceae86b77549a5821256e623cd",
+  "registry_commit_note": "Merge of data pull request #445 into main. The per-drive files were built and verified byte for byte on branch acquire/backblaze-drive-stats (commit 36f121f), with the same bytes.",
   "dataset_id": "backblaze-drive-stats-lifetimes-2026-12-14",
   "data_end": "2026-06-30",
   "lifetimes": [

@@ -51,7 +51,7 @@ Seagate ST12000NM0007, ST12000NM0008 and ST12000NM001G.
 ## Results
 
 `publication/results/results.json` holds every number, from the dataset at
-registry commit `36f121f` (acquisition branch). Two runs give byte-identical
+registry commit `1fa6c84` (main, merge of data pull request #445). Two runs give byte-identical
 results.
 
 - 102,175 drives, 8,765 failures, 459,854 drive-years, 2,455 failure days.
