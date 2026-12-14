@@ -1,6 +1,6 @@
 # Food intolerance, dietary avoidance and online risk perception
 
-**Status:** planned research protocol; no original empirical results yet.
+**Status:** published aggregate benchmark implemented; participant-level reproduction pending. No new empirical survey estimates yet.
 
 ## Objective
 
@@ -38,7 +38,7 @@ Components A and B are the core. C is conditional on reproducible data access. D
 
 Consider increasing diagnosis and awareness, changes in testing, access to care, medical dietary guidance, symptom burden, demographics, dietary composition, product availability, pricing, marketing, secular trends and platform composition as alternative explanations. A lack of statistically significant change is not proof of equivalence or stable prevalence.
 
-## Candidate sources (not registered or acquired)
+## Candidate sources and registered inputs
 
 - Kim et al. (2016), *JAMA Internal Medicine*, DOI [10.1001/jamainternmed.2016.5254](https://doi.org/10.1001/jamainternmed.2016.5254): published NHANES benchmark, exact case definitions, prevalence and uncertainty. Use original [CDC NHANES documentation](https://wwwn.cdc.gov/nchs/nhanes/) to confirm data files, eligibility, weights and survey design.
 - Gupta et al. (2019), *JAMA Network Open*, DOI [10.1001/jamanetworkopen.2018.5630](https://doi.org/10.1001/jamanetworkopen.2018.5630): cross-sectional contrast between self-reported food allergy and survey-based convincing symptoms. Neither is equivalent to laboratory-confirmed allergy.
@@ -50,6 +50,36 @@ Consider increasing diagnosis and awareness, changes in testing, access to care,
 - [AAAAI food IgG testing guidance](https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/igg-food-test): clinical claim evaluation.
 
 Literature citations are candidate evidence, not dataset identifiers or verified input vintages. Review corrections, retractions, study design, eligibility, outcome definitions, uncertainty and applicability before extraction.
+
+## Published NHANES benchmark
+
+The [2016 research letter](https://doi.org/10.1001/jamainternmed.2016.5254) reports
+overall estimates for three two-year cycles. The six estimates, original 95%
+intervals, cycle sample counts and reported comparison P values are transcribed
+into `config.json`. This small citation-backed configuration is not a mirrored
+microdata dataset. The run specification uses `data_mode: none` because all inputs
+are committed configuration values, not an external platform data contract.
+
+Run the shared evidence pipeline:
+
+```bash
+poetry run medium-research run --spec studies/social-sciences/food-intolerance-risk-perception/run.json --destination ../food-intolerance-benchmark
+```
+
+The analysis computes first-to-last percentage-point and relative changes.
+It preserves the original study's hypothesis-test results rather than
+constructing new tests from marginal confidence intervals. The original paper
+used survey weights and direct standardization. The published results alone
+do not fully specify the standard population or all implementation details.
+
+The nine raw files are registered at
+[registry commit 50609c5](https://github.com/DiogoRibeiro7/data/tree/50609c5a9124e0906dabe060ded8e9096fbda7fa/external/nhanes-celiac-diet-2009-2014).
+The private capture implementation was merged in
+[data-platform-pipelines PR #23](https://github.com/DiogoRibeiro7/data-platform-pipelines/pull/23).
+The attempted CDC binary retrieval from the analysis environment on 2026-12-14
+failed; no source receipt or microdata result is available yet. An actual
+capture and independent survey-design reproduction remain separate tasks.
+Do not present the aggregate calculation as replication of the primary analysis.
 
 ## Analysis and limitations
 
