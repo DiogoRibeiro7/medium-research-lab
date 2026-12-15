@@ -1,6 +1,6 @@
 # Food intolerance, dietary avoidance and online risk perception
 
-**Status:** published aggregate benchmark implemented; participant-level reproduction pending. No new empirical survey estimates yet.
+**Status:** published aggregate benchmark and targeted clinical evidence audit implemented; participant-level reproduction pending. No new empirical survey estimates yet.
 
 ## Objective
 
@@ -80,6 +80,14 @@ The attempted CDC binary retrieval from the analysis environment on 2026-12-14
 failed; no source receipt or microdata result is available yet. An actual
 capture and independent survey-design reproduction remain separate tasks.
 Do not present the aggregate calculation as replication of the primary analysis.
+
+## Scientific claim audit
+
+The [claim audit](claim-audit.md) records clinical definitions, explicit claim
+verdicts, quantitative source results, counterevidence, publication status and
+limitations. It includes a published social-media content audit, not a new
+sample of online posts. The review is targeted and narrative, not systematic;
+it is sufficient for a bounded essay but not an exhaustive clinical review.
 
 ## Analysis and limitations
 
