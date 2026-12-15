@@ -126,7 +126,9 @@ def test_dina_extension_and_footer_preserve_source_coverage() -> None:
     """Retain supported later years without treating the whole sheet as data."""
     dataset = AUDIT["DATASETS"][1]
     rows = historical_rows(dataset)[:-1]
-    rows.append([2013.0] + [0.07] * 9)
+    excel_row: list[object] = [0.07] * 10
+    excel_row[0] = 2013.0
+    rows.append(excel_row)
     rows.append([None] * 10)
     rows.append([2015] + [0.08] * 9)
     rows.append(["Notes"] + [None] * 9)
