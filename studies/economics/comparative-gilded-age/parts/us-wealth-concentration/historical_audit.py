@@ -209,6 +209,9 @@ MODERN_RECEIPT = (
 )
 CHART_BENCHMARKS = {1916: 11.8, 1929: 10.4, 1978: 2.5, 2025: 12.1}
 Annual = dict[int, float | None]
+FIRST_HISTORICAL_YEAR = 1913
+LAST_REVIEWED_YEAR = 2012
+REVIEWED_YEAR_ANCHORS = (1916, 1929, 1975, 1976, 1978, 2012)
 
 
 def cell(rows: Sequence[Sequence[object]], row: int, column: int) -> object:
@@ -230,8 +233,10 @@ def finite_number(value: object) -> float:
 
 def annual_year(value: object) -> int | None:
     """Recognize calendar years without truncating numeric cells."""
-    if type(value) is int:
-        return value if 1900 <= value <= 2022 else None
+    if type(value) in (int, float):
+        if math.isfinite(value) and 1900 <= value <= 2022 and int(value) == value:
+            return int(value)
+        return None
     if isinstance(value, str) and re.fullmatch(r"[0-9]{4}", value.strip()):
         year = int(value.strip())
         return year if 1900 <= year <= 2022 else None
@@ -260,31 +265,47 @@ def extract_grid(
     ):
         raise ValueError("Unexpected DINA title, population or wealth unit")
 
-    # The published historical tables store ratios, not values in percent.
-    # Start at the reviewed first data row; never choose a nearby column.
+    # The private inspection fixes the physical rows through 2012. Do not
+    # continue reading worksheet footnotes as if they were annual observations.
+    core_last_row = header + LAST_REVIEWED_YEAR - FIRST_HISTORICAL_YEAR + 1
+    if len(rows) < core_last_row:
+        raise ValueError(f"{dataset}: reviewed annual table is truncated")
+    last_candidate_row = min(len(rows), header + max_year - FIRST_HISTORICAL_YEAR + 1)
     result: Annual = {}
-    ended = False
-    for row in rows[header:]:
-        year = annual_year(row[0]) if row else None
-        if year is None:
-            ended = True
+    tail_started = False
+
+    for row_number in range(header + 1, last_candidate_row + 1):
+        expected_year = FIRST_HISTORICAL_YEAR + row_number - header - 1
+        raw_year = cell(rows, row_number, 1)
+        value = cell(rows, row_number, column)
+        year = annual_year(raw_year)
+        in_core = row_number <= core_last_row
+
+        # A completely empty year/value pair is an absent source key, not a
+        # zero or an inferred observation. An unlabelled value inside the
+        # reviewed block is ambiguous and must fail closed.
+        if raw_year in (None, "") and value in (None, ""):
             continue
-        if ended or year != 1913 + len(result) or year > max_year:
-            raise ValueError("Noncontiguous or unexpected historical years")
-        if len(row) < column:
-            raise ValueError("Missing reviewed wealth column")
-        value = row[column - 1]
-        if value is None:
+        if not in_core and (year is None or year <= LAST_REVIEWED_YEAR):
+            # The later DINA rows may end before the worksheet dimension.
+            # Ignore footer material, but reject subsequent annual data.
+            tail_started = True
+            continue
+        if year != expected_year or tail_started:
+            raise ValueError(
+                f"{dataset}: unexpected annual key at row {row_number}; "
+                f"expected year {expected_year}"
+            )
+        if value is None or value == "":
             result[year] = None
         else:
             share = finite_number(value)
             if share < 0:
-                raise ValueError("Negative top-group wealth share")
+                raise ValueError(f"{dataset}: negative top-group share at row {row_number}")
             result[year] = 100.0 * share
-    if not result or max(result) < 2012:
-        raise ValueError("Reviewed historical coverage is incomplete")
-    if dataset == DATASETS[0] and max(result) != 2012:
-        raise ValueError("Unexpected last year in the 2016 vintage")
+
+    if not all(year in result for year in REVIEWED_YEAR_ANCHORS):
+        raise ValueError(f"{dataset}: reviewed annual anchor missing")
     return result
 
 
@@ -309,6 +330,21 @@ def extract_workbook(dataset: str, raw: bytes) -> dict[str, Any]:
             "population": population,
             "stored_unit": "fraction-of-household-wealth",
             "annual_share_percent": annual,
+            "coverage": {
+                "first_year_key": min(annual),
+                "last_year_key": max(annual),
+                "year_keys": len(annual),
+                "missing_year_keys": [
+                    year for year in range(FIRST_HISTORICAL_YEAR, max(annual) + 1)
+                    if year not in annual
+                ],
+                "missing_share_years": [year for year, value in annual.items() if value is None],
+                "worksheet_rows": sheet.max_row,
+                "reviewed_core_last_row": SERIES_LAYOUTS[dataset][1] + 100,
+                "last_accepted_year_row": (
+                    SERIES_LAYOUTS[dataset][1] + max(annual) - FIRST_HISTORICAL_YEAR + 1
+                ),
+            },
         }
     finally:
         workbook.close()

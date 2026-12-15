@@ -104,8 +104,61 @@ def test_historical_gap_and_missing_share() -> None:
     rows[3][8] = None
     assert AUDIT["extract_grid"](dataset, rows)[1914] is None
     rows[3][0] = None
-    with pytest.raises(ValueError, match="Noncontiguous"):
+    result = AUDIT["extract_grid"](dataset, rows)
+    assert 1914 not in result
+    assert result[1915] == pytest.approx(6.0)
+    rows[3][8] = 0.06
+    with pytest.raises(ValueError, match="unexpected annual key at row 4"):
         AUDIT["extract_grid"](dataset, rows)
+
+
+def test_original_worksheet_footer_is_not_an_observation() -> None:
+    """The 2016 table ends at row 102 although its sheet has 109 rows."""
+    dataset = AUDIT["DATASETS"][0]
+    rows = historical_rows(dataset)
+    rows.extend([[2013] + [0.42] * 8, [2012] + [0.99] * 8])
+    result = AUDIT["extract_grid"](dataset, rows)
+    assert set(result) == set(range(1913, 2013))
+    assert result[2012] == pytest.approx(6.0)
+
+
+def test_dina_extension_and_footer_preserve_source_coverage() -> None:
+    """Retain supported later years without treating the whole sheet as data."""
+    dataset = AUDIT["DATASETS"][1]
+    rows = historical_rows(dataset)[:-1]
+    excel_row: list[object] = [0.07] * 10
+    excel_row[0] = 2013.0
+    rows.append(excel_row)
+    rows.append([None] * 10)
+    rows.append([2015] + [0.08] * 9)
+    rows.append(["Notes"] + [None] * 9)
+    rows.append([2012] + [0.99] * 9)
+    result = AUDIT["extract_grid"](dataset, rows)
+    assert result[2013] == pytest.approx(7.0)
+    assert 2014 not in result
+    assert result[2015] == pytest.approx(8.0)
+    assert result[2012] == pytest.approx(6.0)
+    rows.append([2018] + [0.08] * 9)
+    with pytest.raises(ValueError, match="unexpected annual key"):
+        AUDIT["extract_grid"](dataset, rows)
+
+
+def test_wrong_or_missing_reviewed_anchor_fails() -> None:
+    dataset = AUDIT["DATASETS"][0]
+    rows = historical_rows(dataset)
+    rows[5][0] = 1917
+    with pytest.raises(ValueError, match="unexpected annual key at row 6"):
+        AUDIT["extract_grid"](dataset, rows)
+    rows[5] = [None] * 9
+    with pytest.raises(ValueError, match="reviewed annual anchor missing"):
+        AUDIT["extract_grid"](dataset, rows)
+
+
+def test_integral_excel_year_is_not_truncated() -> None:
+    assert AUDIT["annual_year"](1916.0) == 1916
+    assert AUDIT["annual_year"](1916.5) is None
+    assert AUDIT["annual_year"](True) is None
+    assert AUDIT["annual_year"](float("nan")) is None
 
 
 def modern_rows() -> dict[str, list[dict[str, object]]]:
