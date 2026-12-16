@@ -1,0 +1,29 @@
+{
+  "alt_text": "At five regularisation settings, indoor and outdoor error changes relative to classical remain between minus 2.1 and plus 0.4 percent.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.28,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.0401574803149614,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Percentage difference in holdout RMSE relative to the classical model (negative is better); zero is parity. The shaded setting is the fixed primary model. Settings are spaced categorically; lines guide the eye. The same previously inspected holdout is used throughout; this diagnostic is not model selection or independent validation.",
+  "data_kind": "empirical",
+  "figure_id": "regularisation-sensitivity",
+  "schema_version": 1,
+  "source": "UCL TCWall (Marincioni and Altamirano, 2016); study aggregate results.",
+  "title": "Weaker regularisation yields only modest changes"
+}
