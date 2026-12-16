@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "2a486a24f5c19fc8ed3ef7499c3624c0fd8a42fd",
+  "registry_commit_note": "Head of the acquisition branch acquire/un-wpp-revisions-backtest. Repin to the main merge commit after the branch is merged; the digests do not change.",
+  "files": {
+    "revisions": {
+      "path": "datasets/un-wpp-europe-tidy-2026-12-16/derived/population_by_revision.csv",
+      "sha256": "4426f6314428412c67ed0c98cd0e049ee0b021d67efa9443c3cfb0dd5ead0d26"
+    },
+    "annual": {
+      "path": "datasets/un-wpp-europe-tidy-2026-12-16/derived/wpp2024_annual.csv",
+      "sha256": "272dd4303478dfe0a5e991444a2d738c40e69ca86aef1486123eae450d1553e6"
+    },
+    "components": {
+      "path": "datasets/un-wpp-europe-tidy-2026-12-16/derived/wpp2024_components.csv",
+      "sha256": "2cd642b1d593e3187f1193893643ae15f41ab1ebe62eeac74b6b1e79b51137dd"
+    },
+    "maddison": {
+      "path": "datasets/maddison-project-database-2023/raw/mpd2023_web.xlsx",
+      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+    },
+    "eurostat_portugal": {
+      "path": "datasets/eurostat-portugal-population-revision-2026-12-05/raw/demo_gind_pt.json",
+      "sha256": "a4742ba511fcbc141d1d907bcda1ee0b276496eb5745f32b57e7ed87ed6ecbde"
+    }
+  }
+}

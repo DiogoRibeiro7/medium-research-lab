@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two fan charts. On the left the paths rise together to between 12 and 14 million in 2100. On the right they spread from 2 to 50 million. The UN limits, 6.8 and 11.0 million, lie below the first fan and well inside the second.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.64,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.671653543307087,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Million people, logarithmic scale. Left: geometric Brownian motion on annual growth, 80 per cent band and twelve of 100,000 simulated paths. Right: Brownian motion in the growth rate, the model whose intervals held in the backtest, five-year steps, 80 per cent band and twelve simulated paths. Blue lines: the UN's 80 per cent limits. Source: UN World Population Prospects 2024. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "portugal-2100",
+  "schema_version": 1,
+  "source": "Source: UN World Population Prospects 2024. Own calculations.",
+  "title": "Portugal to 2100: shocks to the population, or shocks to its growth rate"
+}

@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two stacked charts from 1960 to 2025. Migration is strongly negative until 1973, jumps to plus 344 thousand in 1975, hovers near zero, is negative from 2011 to 2016 and rises after 2017. Relative income climbs from 38 to 56 per cent by 1973 and has stayed between 51 and 65 since.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.4547244094488194,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Top: net migration implied by the official population, the change over each year minus births plus deaths, thousand people. From 2021 the count rests on administrative registers, so the bars in grey mix arrivals with people who were already there. Bottom: GDP per head as a percentage of the mean of twelve Western European countries. Sources: Eurostat, 1 January population; UN World Population Prospects 2024, births and deaths; Maddison Project Database 2023. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "portugal-migration-income",
+  "schema_version": 1,
+  "source": "Sources: Eurostat, 1 January population; UN World Population Prospects 2024, births and deaths; Maddison Project Database 2023. Own calculations.",
+  "title": "Portugal: net migration and income relative to Western Europe"
+}

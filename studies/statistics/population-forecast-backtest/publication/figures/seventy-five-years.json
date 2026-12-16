@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot and range chart of sixteen countries. Only Norway and Sweden fall inside the forecast interval. Ireland, France, Switzerland and Spain ended above it, the other ten countries below it.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.4547244094488194,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Population in 2013 with 1938 = 100. Orange: 80 per cent interval of a geometric Brownian motion fitted on annual growth from 1870 to 1938. Black: the population observed. Germany compares the 1938 territory with today's. Source: Maddison Project Database 2023. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "seventy-five-years",
+  "schema_version": 1,
+  "source": "Source: Maddison Project Database 2023. Own calculations.",
+  "title": "A Brownian forecast made in 1938 for 2013, and the population of 2013"
+}
