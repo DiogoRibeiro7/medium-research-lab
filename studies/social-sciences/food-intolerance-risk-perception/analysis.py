@@ -295,7 +295,7 @@ def write_figures(config: Path, output_dir: Path) -> None:
         )
         ax = figure.add_subplot(111)
         labels = ("Self-reported", "Symptom-based\n(not confirmed)")
-        for y, (label, interval) in enumerate(zip(labels, context.allergy_intervals, strict=True)):
+        for y, (_label, interval) in enumerate(zip(labels, context.allergy_intervals, strict=True)):
             point, lower, upper = interval
             ax.errorbar(
                 point, y, xerr=[[point - lower], [upper - point]], fmt="o",
