@@ -9196,6 +9196,12 @@
   "median_absolute_gap_points": 15.5249,
   "eurostat_higher": 23
  },
+ "added_after_design_eu_migration": {
+  "countries": 26,
+  "net_migration_million": 37.4617,
+  "natural_change_million": -138.74,
+  "population_2100_million": 347.125
+ },
  "migration_panel": {
   "western_1955_2019": {
    "relative_income": 9.4519,

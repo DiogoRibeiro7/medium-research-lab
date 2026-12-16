@@ -48,6 +48,10 @@ LONG_RUN = (
     "AUT", "BEL", "CHE", "DEU", "DNK", "ESP", "FIN", "FRA", "GBR", "GRC", "IRL", "ITA", "NLD",
     "NOR", "PRT", "SWE",
 )  # fmt: skip
+EU_WITHOUT_CYPRUS = (
+    "AUT", "BEL", "BGR", "CZE", "DEU", "DNK", "ESP", "EST", "FIN", "FRA", "GRC", "HRV", "HUN",
+    "IRL", "ITA", "LTU", "LUX", "LVA", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "SWE",
+)  # fmt: skip
 # Growth years in which the Maddison series itself moves to another territory.
 BORDER_YEARS = {"AUT": {1919}, "DEU": {1919}, "GBR": {1921}, "IRL": {1921}}
 
@@ -648,6 +652,30 @@ def two_offices(annual: Mapping[str, Panel], eurostat: Mapping[str, float]) -> d
     }
 
 
+def eu_migration(
+    components: Mapping[str, Mapping[int, Mapping[str, float]]],
+) -> dict[str, float]:
+    """Added after the first run: net migration to the EU in the UN medium variant, 2025 to 2099."""
+    years = range(2025, 2100)
+    return {
+        "countries": len(EU_WITHOUT_CYPRUS),
+        "net_migration_million": math.fsum(
+            components[c][y]["net_migration_thousand"] for c in EU_WITHOUT_CYPRUS for y in years
+        )
+        / 1000,
+        "natural_change_million": math.fsum(
+            components[c][y]["births_thousand"] - components[c][y]["deaths_thousand"]
+            for c in EU_WITHOUT_CYPRUS
+            for y in years
+        )
+        / 1000,
+        "population_2100_million": math.fsum(
+            components[c][2100]["population_1jan_thousand"] for c in EU_WITHOUT_CYPRUS
+        )
+        / 1000,
+    }
+
+
 def autocorrelation(values: Sequence[float]) -> float:
     """Lag-one autocorrelation."""
     centre = models.mean(values)
@@ -967,6 +995,7 @@ def run(registry: Path, output: Path) -> None:
         "moving_target_2100": moving_target(table, 2100),
         "map": map_signs(annual),
         "added_after_design_two_offices": two_offices(annual, eurostat),
+        "added_after_design_eu_migration": eu_migration(components),
         "migration_panel": {
             "western_1955_2019": migration_panel(components, income, LONG_RUN, 1955, 2015),
             "all_1990_2019": migration_panel(components, income, countries, 1990, 2015),

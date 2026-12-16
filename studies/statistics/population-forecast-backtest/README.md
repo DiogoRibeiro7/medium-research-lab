@@ -126,6 +126,9 @@ results were seen, and are named `added_after_design_*` in `results.json`:
   changed sign and the net migration it implies.
 - The UN's 2025 to 2100 changes against Eurostat's April 2026 projection,
   transcribed from Euronews in `eurostat-2026-projections.json`.
+- Net migration to the EU in the UN medium variant, 26 member states without Cyprus,
+  2025 to 2099: 37.5 million. Eurostat's Statistics Explained page gives 103.7 million
+  for the 27 members from 2025 to 2100 in its baseline.
 
 A precision on the first paragraph of this file: the R package tables of the 2010
 to 2019 Revisions were already on disk when the design was written. Only their
