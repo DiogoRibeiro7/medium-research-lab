@@ -60,9 +60,10 @@ into `config.json`. This small citation-backed configuration is not a mirrored
 microdata dataset. The run specification uses `data_mode: none` because all inputs
 are committed configuration values, not an external platform data contract.
 
-Run the shared evidence pipeline:
+Install the existing figures extra and run the shared evidence pipeline from a clean checkout:
 
 ```bash
+poetry install --extras figures
 poetry run medium-research run --spec studies/social-sciences/food-intolerance-risk-perception/run.json --destination ../food-intolerance-benchmark
 ```
 
@@ -89,6 +90,28 @@ limitations. It includes a published social-media content audit, not a new
 sample of online posts. The review is targeted and narrative, not systematic;
 it is sufficient for a bounded essay but not an exhaustive clinical review.
 
+## Publication figures
+
+The same run exports three paired figures under the study's output path:
+
+| Figure ID | Evidence | Interpretation boundary |
+| --- | --- | --- |
+| `nhanes-prevalence` | Kim et al. (2016), national survey estimates and 95% CIs | No new microdata analysis or inference about the effect of social media. |
+| `food-allergy-survey` | Gupta et al. (2019), self-report versus symptom-based allergy classification | Allergy is not intolerance; classifications are not clinical confirmation. |
+| `influencer-content-audit` | Shine et al. (2026), 785 of 1,000 selected posts classified as misinformation | Study rubric and purposively selected accounts; no platform-wide inference. |
+
+Each figure includes `medium.png`, `print.pdf` and `figure.json` with caption,
+alt text and citation. The context aggregates are recorded in `config.json` and
+correspond to S16 and S18 in the claim audit. They use distinct denominators and
+are not combined or treated as equivalent outcomes. No global lactose prevalence
+chart is included: the audit documents a retraction and the difference between
+lactose malabsorption and symptomatic intolerance.
+
+The run declares all eleven outputs and the shared evidence manifest fingerprints
+them. The integration test executes and replays the full specification.
+Keep captions and limitations with the figures when transferring them to the
+private manuscript.
+
 ## Analysis and limitations
 
 For A, confirm the complex survey design, cycle-specific variables, appropriate weights, inclusion criteria and handling of missing observations against source documentation. Reproduce published figures using design-based estimation and confidence intervals. Compare absolute percentage-point changes and relative changes with explicit denominators. Do not combine incompatible populations, and do not treat survey weights as ordinary frequency weights.
@@ -112,3 +135,4 @@ For E, match package sizes and relevant product characteristics, account for pro
 ## Completion criteria
 
 A reproducible survey benchmark (or an explicit documented data-access/measurement limitation), an evidence table distinguishing clinical conditions from dietary behaviours, and a reviewed set of claims suitable for a single essay. Report contradictory evidence and unsuccessful analyses. No claim that social media caused the rise in food intolerance or dietary avoidance is permitted without a credible identification design.
+
