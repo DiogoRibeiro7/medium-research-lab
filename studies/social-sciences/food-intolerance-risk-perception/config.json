@@ -60,5 +60,27 @@
       "middle_vs_first": 0.06,
       "last_vs_first": 0.001
     }
+  },
+  "context_evidence": {
+    "food_allergy_survey": {
+      "doi": "10.1001/jamanetworkopen.2018.5630",
+      "sample_n": 40443,
+      "self_report": {
+        "estimate_pct": 19.0,
+        "lower_pct": 18.5,
+        "upper_pct": 19.5
+      },
+      "symptom_based": {
+        "estimate_pct": 10.8,
+        "lower_pct": 10.4,
+        "upper_pct": 11.1
+      }
+    },
+    "influencer_audit": {
+      "doi": "10.2196/95982",
+      "posts_n": 1000,
+      "classified_misinformation_n": 785,
+      "influencers_n": 100
+    }
   }
 }
