@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "neural-stencil-heat-transfer",
+  "domain": "energy",
+  "title": "Conservative neural heat-flux stencils for wall thermal dynamics",
+  "status": "active",
+  "questions": [
+    "Can a shared, conservative neural flux closure improve conditional heat-flux prediction over a classical two-mass thermal network on the held-out day of the UCL TCWall experiment?",
+    "Do both physically structured models improve over the previous-day observed heat-flux baseline?"
+  ]
+}
