@@ -52,7 +52,7 @@ model and model year and recalled component.
 ## Results
 
 `publication/results/results.json` holds every number, from the dataset at
-registry commit `28440c5` (acquisition branch). Two runs give byte-identical
+registry commit `851aee7` (main, merge of data pull request #454). Two runs give byte-identical
 results.
 
 - 331,034 records, 65,520 kept. 8,424 units from 44 makes, 17,884 further

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "28440c55a7bc35397b344de0834c6882fdf14a44",
-  "registry_commit_note": "Commit on branch acquire/nhtsa-recalls, where GitHub Actions stored the snapshot; repin to the main commit after merge.",
+  "registry_commit": "851aee775776f3d678622a3eb97dfc13580d70d9",
+  "registry_commit_note": "Merge of data pull request #454 into main. GitHub Actions stored the snapshot on branch acquire/nhtsa-recalls (commit 28440c5), with the same bytes.",
   "dataset_id": "nhtsa-recalls-flat-file-2026-12-14",
   "citation": "National Highway Traffic Safety Administration, Office of Defects Investigation, recalls flat file, as served on 2026-12-14; snapshot nhtsa-recalls-flat-file-2026-12-14 in DiogoRibeiro7/data",
   "licence": "US public domain (work of the US federal government)",
