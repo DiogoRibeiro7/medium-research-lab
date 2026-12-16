@@ -53,6 +53,7 @@ jobs:
           REQUEST_INTEGRATION: ${{ inputs.integration || false }}
         run: |
           integration=false
+          science=false
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # Compare the actual checked-out PR merge against its first parent.
             # The event's base SHA can be stale if main advances while CI is queued.
@@ -61,22 +62,37 @@ jobs:
                ! changed=$(git diff --name-only HEAD^1 HEAD); then
               echo "::warning::Cannot determine PR scope; running full integration validation."
               integration=true
-            elif grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|studies/economics/comparative-gilded-age/|tests/test_comparative_gilded_age\.py$|studies/economics/european-paradox/|tests/test_european_paradox\.py$|studies/mathematics/mathematics-of-persistence/|tests/test_persistence_(simulation|evidence)\.py$|studies/social-sciences/food-intolerance-risk-perception/|tests/test_food_intolerance_benchmark\.py$|src/medium_research/schemas/)' <<< "$changed"; then
+              science=true
+            elif grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|studies/economics/comparative-gilded-age/|tests/test_comparative_gilded_age\.py$|studies/economics/european-paradox/|tests/test_european_paradox\.py$|studies/mathematics/mathematics-of-persistence/|tests/test_persistence_(simulation|evidence)\.py$|studies/social-sciences/food-intolerance-risk-perception/|tests/test_food_intolerance_benchmark\.py$|studies/energy/neural-stencil-heat-transfer/|tests/test_neural_stencil_heat_transfer\.py$|src/medium_research/schemas/)' <<< "$changed"; then
               integration=true
+            fi
+            if grep -Eq '^((pyproject\.toml|poetry\.lock|tests/test_neural_stencil_heat_transfer\.py)$|studies/energy/neural-stencil-heat-transfer/)' <<< "${changed:-}"; then
+              science=true
             fi
           elif [ "$REQUEST_INTEGRATION" = true ]; then
             integration=true
+            science=true
           fi
           echo "integration=$integration" >> "$GITHUB_OUTPUT"
+          echo "science=$science" >> "$GITHUB_OUTPUT"
       - name: Install locked dependencies
         env:
           INTEGRATION: ${{ steps.scope.outputs.integration }}
+          SCIENCE: ${{ steps.scope.outputs.science }}
         run: |
+          options=(--no-root --no-interaction)
           if [ "$INTEGRATION" = true ]; then
-            poetry sync --no-root --no-interaction --extras platform --extras figures
+            options+=(--extras platform --extras figures)
+          fi
+          if [ "$SCIENCE" = true ]; then
+            options+=(--extras science)
+          fi
+          poetry sync "${options[@]}"
+          if [ "$INTEGRATION" = true ]; then
             poetry run python -c "import data_platform_access.client; import pyarrow.parquet; import matplotlib.figure"
-          else
-            poetry sync --no-root --no-interaction
+          fi
+          if [ "$SCIENCE" = true ]; then
+            poetry run python -c "import numpy; import scipy.optimize; import data_platform_access.cache"
           fi
       - name: Validate source
         run: |
