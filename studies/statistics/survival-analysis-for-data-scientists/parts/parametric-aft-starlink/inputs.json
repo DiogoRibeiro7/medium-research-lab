@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "be8f5807cbc99dff71d0e8e183e3033bf0eb6a51",
-  "registry_commit_note": "Commit on branch acquire/gcat-satcat, where GitHub Actions stored the snapshot; repin to the main commit after merge.",
+  "registry_commit": "7198114cc251e576f84040fd13fc3fb556f818cd",
+  "registry_commit_note": "Merge of data pull request #450 into main. GitHub Actions stored the snapshot on branch acquire/gcat-satcat (commit be8f580), with the same bytes.",
   "dataset_id": "gcat-satcat-2026-12-14",
   "citation": "Data from GCAT (J. McDowell, planet4589.org/space/gcat), release 1.8.9, data update of 2026-12-13; snapshot gcat-satcat-2026-12-14 in DiogoRibeiro7/data",
   "licence": "CC BY 4.0",

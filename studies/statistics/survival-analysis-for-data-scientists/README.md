@@ -21,7 +21,7 @@ the data answer it, without a thesis.
 | 2 | Left truncation and delayed entry | FDIC BankFind institutions and failures | Merged |
 | 3 | Cox model and proportional hazards | Backblaze drive statistics (per-drive reduction) | Merged |
 | 4 | Time-varying covariates and immortal time | Stack Exchange data dump, Cross Validated (aggregate risk sets) | Merged |
-| 5 | Parametric and AFT models, extrapolation | GCAT satellite catalogue, Starlink reentries | First run |
+| 5 | Parametric and AFT models, extrapolation | GCAT satellite catalogue, Starlink reentries | Merged |
 | 6 | Recurrent events | NHTSA recalls, EU Safety Gate | Planned |
 | 7 | Multi-state models | CPS flows, Eurostat LFS flows | Planned |
 | 8 | Frailty | Eurostat business demography, US BDS | Planned |
