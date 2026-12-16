@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "population-forecast-backtest",
+  "domain": "statistics",
+  "title": "Geometric Brownian motion and UN cohort-component projections of European population, backtested on the same origins",
+  "status": "active",
+  "questions": [
+    "From the origin of each UN World Population Prospects revision between 1992 and 2019, and using only the population history printed in that revision, do simple time series models forecast European populations better or worse than the UN medium variant, and how does the error grow with the horizon?",
+    "Do the 80 per cent intervals of a geometric Brownian motion, of a random walk in growth and of the UN contain the later population as often as they claim?",
+    "Over 75 years, the horizon of a 2025 to 2100 map, would a geometric Brownian motion fitted on data up to 1938 or 1947 have covered the population observed 75 years later?",
+    "For Portugal, how wide is the set of paths to 2100, and how closely has net migration moved with the country's relative economic position?"
+  ]
+}
