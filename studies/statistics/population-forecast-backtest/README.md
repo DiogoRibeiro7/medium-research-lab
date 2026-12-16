@@ -111,3 +111,75 @@ migration and income affect each other and both respond to policy.
 - WPP 2024 estimates for 1990 to 2020 are themselves estimates.
 - Seventy-five years can be tested only twice, on overlapping periods, with
   countries whose borders are adjusted to today's by the Maddison authors.
+
+## Added after the first run
+
+The first run answered the design as written. These checks were added after its
+results were seen, and are named `added_after_design_*` in `results.json`:
+
+- The 75-year test with five-year steps and with a random walk in growth, and
+  every origin from 1870 to 1947 fitted from 1820.
+- UN interval coverage on levels and at 95 per cent, with interval widths.
+- The main scores without Moldova and Bosnia and Herzegovina.
+- Portugal from 2020 to 2100 with the two models as backtested (five-year steps).
+- Portugal's official series (Eurostat, 1 January): the years in which growth
+  changed sign and the net migration it implies.
+- The UN's 2025 to 2100 changes against Eurostat's April 2026 projection,
+  transcribed from Euronews in `eurostat-2026-projections.json`.
+
+## Results
+
+`publication/results/results.json` and `publication/figures`, from the registry
+files pinned in `inputs.json`. Errors are 100 times log points, on the change
+since the origin.
+
+- 1,309 cases, 37 countries. Mean absolute error: UN 5.98, damped growth 6.79,
+  last growth 6.97, no change 7.88, GBM 10.05. Median: UN 3.44, last growth 3.05.
+  The last growth rate beats the UN in 50 per cent of cases, GBM in 32.
+- Ratio of the last-growth error to the UN error: 1.16 over all cases, 95 per cent
+  bootstrap interval 0.97 to 1.39. Separable from 1 at 5, 10 and 30 years, not at
+  15, 20 and 25.
+- Coverage of 80 per cent intervals: last growth 75, no change 66, damped 65,
+  GBM 47, UN 24 (148 cases, 5 and 10 years).
+- 75 years: GBM on annual growth covers 2 of 16 countries from 1938 and 2 of 16
+  from 1947. A random walk in growth covers 15 and 16, with a median ratio of
+  upper to lower limit of 16 and 71.
+- Portugal in 2100, 80 per cent interval: GBM 12.1 to 14.2 million, random walk in
+  growth (five-year steps) 2.1 to 50.1 million, UN 6.8 to 11.0 million.
+- The UN's 80 per cent interval for the change from 2025 to 2100 contains both
+  signs for 24 of 40 countries.
+- Net migration on relative income, five-year panel with country and period
+  effects: within R-squared 0.19 (16 Western countries, 1955 to 2019) and 0.06 (37
+  countries, 1990 to 2019).
+
+## Notes on the data
+
+- WPP 2024 spreads Portugal's 1974 to 1976 return migration over the whole 1970s, so its
+  annual migration series is not used for the account of Portugal. The migration
+  implied by the official population is used instead.
+- Statistics Portugal moved to an administrative count in June 2026 and revised 2021
+  to 2024 with it. The step from 1 January 2021 to 1 January 2022 is not like for like.
+- Moldova has the largest error for the UN. Its 2020 population is 4.03 million in the
+  2019 Revision and 3.07 million in the 2024 Revision, so most of that error is a
+  later revision of the past, not a wrong view of the future.
+- Maddison population before 1938 is interpolated between censuses in several
+  countries, which makes annual growth smoother than it was and the annual GBM
+  interval narrower.
+- Germany's 1938 population refers to the territory of that date.
+
+## Files
+
+- `models.py`: the four time series models and the Student t distribution.
+- `analysis.py`: the backtest, the 75-year test, Portugal and the panel.
+- `figures.py`: the publication figures, from `results.json` only.
+- `inputs.json`: registry commit, paths and digests.
+- `eurostat-2026-projections.json`: the transcription, with its source.
+
+## Running
+
+```bash
+poetry install --extras figures
+poetry run python studies/statistics/population-forecast-backtest/analysis.py --registry /path/to/data --output /path/to/new-results
+poetry run python studies/statistics/population-forecast-backtest/figures.py --results /path/to/new-results/results.json --output /path/to/new-figures
+poetry run pytest -q tests/test_population_forecast_backtest.py
+```

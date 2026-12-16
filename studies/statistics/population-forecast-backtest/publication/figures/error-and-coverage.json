@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two line charts by horizon from 5 to 30 years. Errors rise for every method: the UN has the lowest and Brownian motion the highest. Coverage: Brownian motion falls from 64 to about 31 per cent, the last growth rate stays near 75, the UN sits near 24.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.48,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5795275590551188,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Left: mean absolute error of the population change since the origin, 37 European countries, eleven UN revisions from 1992 to 2019, targets up to 2020. Right: share of cases inside the 80 per cent interval, the dashed line is the 80 per cent promised. UN intervals exist only from the 2012 Revision, so only 5 and 10 years can be checked. Sources: UN World Population Prospects, Revisions 1992 to 2024. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "error-and-coverage",
+  "schema_version": 1,
+  "source": "Sources: UN World Population Prospects, Revisions 1992 to 2024. Own calculations.",
+  "title": "Forecast error grows with the horizon, and most intervals are too narrow"
+}

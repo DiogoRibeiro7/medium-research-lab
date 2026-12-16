@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "what": "Projected change of population from 2025 to 2100, per cent, Eurostat EUROPOP2025 baseline (released 16 April 2026), as printed by Euronews",
+  "source": "https://www.euronews.com/health/2026/04/20/eu-population-to-fall-by-12-by-2100-which-countries-will-decline-the-most",
+  "source_updated": "2026-05-15",
+  "transcribed": "2026-12-16",
+  "note": "Countries the article lists. Euronews reports Eurostat figures; the Eurostat tables were not downloaded. Luxembourg, Malta, Greece, Poland, Lithuania and Latvia match the percentages printed on Eurostat's Statistics Explained page, which also has Spain growing from 49.1 to 49.8 million, Germany falling from 83.6 to 74.7 and France from 68.9 to 67.2. Portugal's figure is also reported by Executive Digest.",
+  "percent_change_2025_2100": {
+    "LUX": 36.4, "ESP": 1.3, "FRA": -2.5, "SWE": 10.0, "IRL": 14.6, "DEU": -10.6, "ITA": -24.0,
+    "PRT": -19.3, "POL": -31.6, "LVA": -33.9, "LTU": -33.4, "GRC": -30.1, "BGR": -28.0,
+    "HRV": -27.0, "SVK": -26.7, "ROU": -24.3, "HUN": -22.5, "EST": -19.1, "CZE": -11.5,
+    "FIN": -10.7, "SVN": -10.6, "MLT": 26.0, "ISL": 27.1, "CHE": 16.9, "NOR": 11.8
+  }
+}

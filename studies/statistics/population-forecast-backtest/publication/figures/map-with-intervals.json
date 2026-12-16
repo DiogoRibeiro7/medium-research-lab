@@ -1,0 +1,29 @@
+{
+  "alt_text": "Forty horizontal intervals. Twenty-four of them cross zero. Eurostat's diamonds lie to the right of the UN's dots for 23 of 25 countries, with opposite signs for Spain, France, Ireland, Iceland, Malta and Norway.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 9.2,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 5.29724409448819,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Per cent change in population from 2025 to 2100. Blue dot: UN medium variant, the number on the map. Bar: the UN's 80 per cent interval, grey when it contains both growth and decline. Orange diamond: Eurostat's April 2026 projection, for the 25 countries Euronews lists. Sources: UN World Population Prospects 2024; Eurostat EUROPOP2025 as printed by Euronews. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "map-with-intervals",
+  "schema_version": 1,
+  "source": "Sources: UN World Population Prospects 2024; Eurostat EUROPOP2025 as printed by Euronews. Own calculations.",
+  "title": "The same map with its 80 per cent intervals: change in population, 2025 to 2100"
+}

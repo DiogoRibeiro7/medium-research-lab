@@ -1,0 +1,29 @@
+{
+  "alt_text": "Line chart. The official population zigzags from 8.8 million in 1960 to 11.4 million in 2026. Twelve blue projections start from it and nearly all slope down, ending between 6.6 and 8.8 million in 2100.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Population of Portugal in millions. Black: Eurostat, 1 January 1960 to 2026, with Statistics Portugal's administrative count from 2022. Blue: the UN medium variant of each revision, the darkest line is the 2024 Revision. Sources: UN World Population Prospects, Revisions 1992 to 2024; Eurostat, 1 January population. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "portugal-revisions",
+  "schema_version": 1,
+  "source": "Sources: UN World Population Prospects, Revisions 1992 to 2024; Eurostat, 1 January population. Own calculations.",
+  "title": "Twelve UN projections of Portugal, 1992 to 2024, and the population counted"
+}
