@@ -19,11 +19,12 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 03, with protocol PR #64, acquisition data#436 and baseline PR #65 merged.
-  Planned PR 4/10 supplies selected legislative and provision evidence.
+- Current gate: 04, planned PR 5/10. Prior merges include #64, data#436, #65 and #69.
+  [M0 accounting](m0.md) records the verified baseline run and two restricted experiments.
+  Gate 05 starts with the narrative replication feasibility check.
   See [legislative evidence](legislative-evidence.md) for missing scores,
   timing exceptions, narrative-data access and limits on scenario claims.
-  See [data readiness](data-readiness.md) for the remaining baseline execution evidence.
+  See [data readiness](data-readiness.md) for baseline materialisation instructions.
   Subsequent changes must state the gate, planned PR count consumed,
   acceptance evidence, outstanding blockers, and next gate.
 - Owner reviews each PR before proceeding; failed CI is repaired within
