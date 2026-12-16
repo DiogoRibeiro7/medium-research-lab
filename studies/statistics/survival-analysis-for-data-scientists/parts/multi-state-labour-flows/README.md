@@ -88,8 +88,8 @@ results.
   and unemployed last month: 23.3% unemployed next month, against 1.1% for
   those already out. First-order against second-order chain: G2 = 31,759 on
   12 degrees of freedom.
-- Models (log-likelihood, BIC): Markov chain -476,490 and 953,081;
-  mover-stayer -460,855 and 921,849 (82.4% stayers); two chains -460,583 and
+- Models (log-likelihood, BIC): Markov chain -476,489 and 953,081;
+  mover-stayer -460,854 and 921,849 (82.4% stayers); two chains -460,583 and
   921,382; three chains -458,913 and 918,158. Predicted share still
   unemployed after three months: 14.7%, 28.0%, 23.4% and 31.3%. No model
   reproduces the 81 cells (G2 from 37,361 to 2,208).
