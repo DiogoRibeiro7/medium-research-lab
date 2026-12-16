@@ -1,13 +1,22 @@
 {
   "schema_version": 1,
   "study_id": "food-intolerance-risk-perception",
-  "analysis_id": "published-nhanes-benchmark",
+  "analysis_id": "food-intolerance-risk-perception",
   "data_mode": "none",
   "seed": null,
   "configuration": "config.json",
   "article_data": null,
   "outputs": [
     "prevalence.csv",
-    "summary.json"
+    "summary.json",
+    "figures/nhanes-prevalence/medium.png",
+    "figures/nhanes-prevalence/print.pdf",
+    "figures/nhanes-prevalence/figure.json",
+    "figures/food-allergy-survey/medium.png",
+    "figures/food-allergy-survey/print.pdf",
+    "figures/food-allergy-survey/figure.json",
+    "figures/influencer-content-audit/medium.png",
+    "figures/influencer-content-audit/print.pdf",
+    "figures/influencer-content-audit/figure.json"
   ]
 }
