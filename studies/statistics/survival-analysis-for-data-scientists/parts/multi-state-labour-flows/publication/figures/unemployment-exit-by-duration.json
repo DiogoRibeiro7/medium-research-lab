@@ -1,0 +1,29 @@
+{
+  "alt_text": "The chance of being employed a month later falls from 35.7% for those unemployed under five weeks to 10.4% for those unemployed a year or more. The chance of leaving the labour force moves less, from 24.4% to 29.3%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of unemployed adults who are employed, or out of the labour force, a month later, by how long they had been unemployed (weeks, as reported in the first month). Weighted with the composite weight. Bars are 95% intervals from the unweighted counts. Source: US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "unemployment-exit-by-duration",
+  "schema_version": 1,
+  "source": "US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months",
+  "title": "The longer someone has been unemployed, the less likely a job next month"
+}

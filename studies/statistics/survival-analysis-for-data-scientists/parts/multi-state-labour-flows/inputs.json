@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "bf38d976e4a434d2a627aa6a5dd50b71bbd7d268",
+  "registry_commit_note": "Commit on branch acquire/cps-labour-flows, where GitHub Actions built the CPS aggregates (commit 877dd48) and stored the Eurostat snapshot (commit cee8053); repin to the main commit after merge.",
+  "datasets": {
+    "cps-linked-labour-flows-2026-12-16": "US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (US public domain); linked flow counts in DiogoRibeiro7/data dataset cps-linked-labour-flows-2026-12-16",
+    "eurostat-lfsi-long-q-2026-12-16": "Eurostat, labour market transitions - quarterly data (lfsi_long_q), dataset updated 2026-12-10 (Eurostat free re-use policy); snapshot eurostat-lfsi-long-q-2026-12-16 in DiogoRibeiro7/data"
+  },
+  "files": {
+    "monthly_flows": {
+      "path": "datasets/cps-linked-labour-flows-2026-12-16/derived/monthly_flows.csv",
+      "sha256": "18c486a2f89d60eaedea56aa60d14486418413bc2bb09c76608968723cbc023a"
+    },
+    "quarterly_flows": {
+      "path": "datasets/cps-linked-labour-flows-2026-12-16/derived/quarterly_flows.csv",
+      "sha256": "f003e6201f7dd52bb436f710b6ea9355ee133464a900d89412309bb3c34a190e"
+    },
+    "four_month_paths": {
+      "path": "datasets/cps-linked-labour-flows-2026-12-16/derived/four_month_paths.csv",
+      "sha256": "867b45728927df30763247a21486810a02055a2d8e4ca8636e2d0dca7be56202"
+    },
+    "stocks": {
+      "path": "datasets/cps-linked-labour-flows-2026-12-16/derived/stocks.csv",
+      "sha256": "66de5b051701c0b8b555dbc68788bfbccd72b34be937968746f52d53e7c99fbd"
+    },
+    "linkage": {
+      "path": "datasets/cps-linked-labour-flows-2026-12-16/derived/linkage.csv",
+      "sha256": "c7bfd6c77d70b137000d7b25d762cbf3b5c756f9d4a4c8f513eeaec7d37c029a"
+    },
+    "profile": {
+      "path": "datasets/cps-linked-labour-flows-2026-12-16/derived/cps_flows_profile.json",
+      "sha256": "5e93199da16579b680c40207ca1e966d1f8fe28b010c3e0532605bb5939aa370"
+    },
+    "eurostat": {
+      "path": "datasets/eurostat-lfsi-long-q-2026-12-16/raw/lfsi_long_q.json",
+      "sha256": "6c3064229abb5c7e96d3a6c9758f857877d1f5e135fc00819a51ce5cd308d513"
+    }
+  }
+}

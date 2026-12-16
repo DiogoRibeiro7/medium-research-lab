@@ -1,0 +1,29 @@
+{
+  "alt_text": "Of those unemployed this month, 46.8% of those who were employed last month have a job next month, against 19.6% of those already unemployed last month and 19.0% of those who were out of the labour force. Of those out of the labour force this month, 23.3% of those who were unemployed last month are unemployed again next month, against 1.1% of those who were already out.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.4547244094488194,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "From the four-month paths: among adults unemployed this month, the share employed next month, and among those out of the labour force this month, the share unemployed next month, by their state last month. The dashed line is what a first-order Markov chain assumes for everyone. Likelihood ratio test of a first-order against a second-order chain: G2 = 31,759 on 12 degrees of freedom. Unweighted. Source: US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "next-month-by-previous-state",
+  "schema_version": 1,
+  "source": "US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months",
+  "title": "Next month depends on last month: the first-order Markov property fails"
+}
