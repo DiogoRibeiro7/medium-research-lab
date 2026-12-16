@@ -12,6 +12,7 @@ dependencies = ["jsonschema>=4.23,<5"]
 [project.optional-dependencies]
 platform = ["data-platform-access @ git+https://github.com/DiogoRibeiro7/data-platform-access.git@v0.4.0"]
 figures = ["matplotlib>=3.9,<4"]
+science = ["numpy>=1.26,<3", "scipy>=1.15,<2"]
 
 [project.scripts]
 medium-research = "medium_research.cli:main"

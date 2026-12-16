@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source_id": "ucl-tcwall-heat-transfer",
+  "registry": "DiogoRibeiro7/data",
+  "registry_commit": "6f4143c138907f7dfaa6bcd68c574b8978cd2841",
+  "registry_path": "external/ucl-tcwall-heat-transfer/metadata.yaml",
+  "platform_import_commit": "e180aefe6304068c46e566b46503e9822b49642b",
+  "sha256": "a67d15d293d6b3f9bea229fe83e8d379ae6c9503516a8411149d9cdfb6e0538c",
+  "size_bytes": 37139,
+  "observations": 864,
+  "interval_seconds": 300,
+  "first_timestamp": "2012-04-20 16:45:00",
+  "last_timestamp": "2012-04-23 16:40:00",
+  "redistribution": "unresolved"
+}

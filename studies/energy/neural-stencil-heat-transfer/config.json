@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "training_rows": 576,
+  "period_rows": 288,
+  "substeps": 5,
+  "regularisation": 0.02,
+  "max_nfev": 100,
+  "optimiser_tolerance": 1e-6
+}
