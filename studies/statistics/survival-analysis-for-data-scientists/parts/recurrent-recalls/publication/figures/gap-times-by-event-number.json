@@ -1,0 +1,29 @@
+{
+  "alt_text": "Four falling curves, each lower than the one before. The median time to the next recall is 1024 days for the second recall, 799 for the third, 756 for the fourth and 510 for the fifth and later.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Kaplan-Meier share of units still without their next recall report, by days since the previous one, for the second, third, fourth and later recalls. Each curve uses only the units that had the previous recall, so the later curves describe a smaller, more recall-prone group. Source: NHTSA recalls flat file (US public domain), snapshot of 14 December 2026, light vehicles of model years 2000 to 2019. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "gap-times-by-event-number",
+  "schema_version": 1,
+  "source": "Source: NHTSA recalls flat file (US public domain), snapshot of 14 December 2026, light vehicles of model years 2000 to 2019. Own calculations.",
+  "title": "Time to the next recall, by how many recalls came before"
+}

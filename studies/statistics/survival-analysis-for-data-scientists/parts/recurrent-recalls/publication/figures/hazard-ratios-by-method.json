@@ -1,0 +1,29 @@
+{
+  "alt_text": "Six groups of four estimates. All methods agree on the direction: later model years have more further recalls and vehicles first recalled when older have fewer. The Andersen-Gill robust intervals are 1.65 times as wide as the naive ones for the newest model years. The gap-time model gives smaller age effects than the other methods.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.224409448818898,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Hazard ratios of a further recall report, with 95% intervals, for model-year group (against 2000-2006), age of the vehicle at its first recall (against under one year) and whether the first recall concerned air bags. Andersen-Gill model with naive and with robust (clustered by unit) intervals, Prentice-Williams-Peterson gap-time model stratified by recall number, and a Cox model of the time to the second recall only. Logarithmic axis. Source: NHTSA recalls flat file (US public domain), snapshot of 14 December 2026, light vehicles of model years 2000 to 2019. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-ratios-by-method",
+  "schema_version": 1,
+  "source": "Source: NHTSA recalls flat file (US public domain), snapshot of 14 December 2026, light vehicles of model years 2000 to 2019. Own calculations.",
+  "title": "Hazard ratios of a further recall, by recurrent-event method"
+}

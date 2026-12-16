@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "28440c55a7bc35397b344de0834c6882fdf14a44",
+  "registry_commit_note": "Commit on branch acquire/nhtsa-recalls, where GitHub Actions stored the snapshot; repin to the main commit after merge.",
+  "dataset_id": "nhtsa-recalls-flat-file-2026-12-14",
+  "citation": "National Highway Traffic Safety Administration, Office of Defects Investigation, recalls flat file, as served on 2026-12-14; snapshot nhtsa-recalls-flat-file-2026-12-14 in DiogoRibeiro7/data",
+  "licence": "US public domain (work of the US federal government)",
+  "files": {
+    "pre_2010": {
+      "path": "datasets/nhtsa-recalls-flat-file-2026-12-14/raw/FLAT_RCL_PRE_2010.zip",
+      "sha256": "bb024f7c8ad872decf55dfd8bcd48f3e71996cce887d2f28d6689fe18a6409bb"
+    },
+    "post_2010": {
+      "path": "datasets/nhtsa-recalls-flat-file-2026-12-14/raw/FLAT_RCL_POST_2010.zip",
+      "sha256": "c77b67ed1eb3dfb4cea94e572bf8bdf31af7ffa1c7de73e9e41e8599eb48f4c9"
+    },
+    "dictionary": {
+      "path": "datasets/nhtsa-recalls-flat-file-2026-12-14/raw/RCL.txt",
+      "sha256": "3438cc7e4131efa401dfe6437dbe035607e092c129155dfb411d459d58802203"
+    }
+  }
+}
