@@ -127,6 +127,12 @@ results were seen, and are named `added_after_design_*` in `results.json`:
 - The UN's 2025 to 2100 changes against Eurostat's April 2026 projection,
   transcribed from Euronews in `eurostat-2026-projections.json`.
 
+A precision on the first paragraph of this file: the R package tables of the 2010
+to 2019 Revisions were already on disk when the design was written. Only their
+layout (file names, headers, first rows) had been looked at. The archive files of
+the 1992 to 2002 Revisions were requested before and opened after the design was
+committed. No score of any kind existed at that point.
+
 ## Results
 
 `publication/results/results.json` and `publication/figures`, from the registry
