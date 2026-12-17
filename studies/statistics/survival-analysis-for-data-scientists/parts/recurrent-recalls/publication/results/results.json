@@ -22689,7 +22689,7 @@
    "datasets/nhtsa-recalls-flat-file-2026-12-14/raw/FLAT_RCL_POST_2010.zip",
    "datasets/nhtsa-recalls-flat-file-2026-12-14/raw/RCL.txt"
   ],
-  "registry_commit": "28440c55a7bc35397b344de0834c6882fdf14a44"
+  "registry_commit": "851aee775776f3d678622a3eb97dfc13580d70d9"
  },
  "mcf_all": {
   "1": {
