@@ -194,6 +194,7 @@ def us_hazards(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
         "deaths": deaths,
         "at_risk": risk,
         "hazard": [d / r for d, r in zip(deaths, risk, strict=True)],
+        "survival_5": math.prod(1 - d / r for d, r in zip(deaths[:5], risk[:5], strict=True)),
     }
 
 
