@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "267c55582678a4b0bf7f1a2d4dfe914c04b1e88e",
-  "registry_commit_note": "Commit on branch acquire/business-demography, where GitHub Actions stored the three snapshots (commits 10839a2 and 6272942); repin to the main commit after merge.",
+  "registry_commit": "fa4cf9ad4ffcef7e46110edcf91e147ee10aa9be",
+  "registry_commit_note": "Main commit, merge of data pull request #462 (branch acquire/business-demography, where GitHub Actions stored the three snapshots in commits 10839a2 and 6272942).",
   "datasets": {
     "eurostat-bd-9bd-sz-cl-r2-2026-12-17": "Eurostat, business demography by size class and NACE Rev. 2 activity (2004-2020), bd_9bd_sz_cl_r2, updated 2024-01-10 (Eurostat free re-use policy); filtered snapshot in DiogoRibeiro7/data",
     "eurostat-bd-9fh-sz-cl-r2-2026-12-17": "Eurostat, employer business demography by size class and NACE Rev. 2 activity (2004-2020), bd_9fh_sz_cl_r2, updated 2024-01-10 (Eurostat free re-use policy); filtered snapshot in DiogoRibeiro7/data",

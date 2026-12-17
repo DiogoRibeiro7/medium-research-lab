@@ -58,7 +58,7 @@ Three registry datasets, pinned in [inputs.json](inputs.json):
 ## Results
 
 `publication/results/results.json` holds every number, from the datasets at
-registry commit `267c555` (acquisition branch). Two runs give byte-identical
+registry commit `fa4cf9a` (main, merge of data pull request #462). Two runs give byte-identical
 results.
 
 - EU all enterprises: 2,932 cohorts in 387 country-section clusters, 33
