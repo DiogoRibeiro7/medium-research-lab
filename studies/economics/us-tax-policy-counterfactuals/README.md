@@ -74,6 +74,7 @@ Use verified legislative revenue paths and report assumptions outside
 the scoring window. Carry interest savings without double-counting
 scored debt service; test exact reconciliation and zero-shock identity.
 Do not claim the debt would actually have followed this path.
+See [M0 accounting](m0.md) for reproduction instructions and conditional results.
 
 M1 — dynamic econometric evidence. Replicate a feasible published
 narrative-tax-shock specification (Romer and Romer as first candidate)
