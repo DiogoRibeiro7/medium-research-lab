@@ -1,0 +1,29 @@
+{
+  "alt_text": "With no frailty the individual exit rate falls from 0.20 to 0.12 a year between the second and fifth year. With frailty variance 1 it is flat at about 0.29. With variance 2 it rises from 0.37 to 0.60. All four curves produce the same survival.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.44,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.13228346456693,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Individual exit rates that reproduce exactly the same pooled survival of EU enterprises (born 2004 to 2015, all countries and sections) under gamma frailty with mean 1 and the variance shown. With no frailty the individual rate is the population rate. Each curve gives identical survival at every age. Source: Eurostat, business demography (bd_9bd_sz_cl_r2 and bd_9fh_sz_cl_r2), cohorts born 2004 to 2015 by country and NACE section. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "same-survival-different-firm-hazards",
+  "schema_version": 1,
+  "source": "Eurostat, business demography (bd_9bd_sz_cl_r2 and bd_9fh_sz_cl_r2), cohorts born 2004 to 2015 by country and NACE section",
+  "title": "One survival curve, four stories about individual firms"
+}

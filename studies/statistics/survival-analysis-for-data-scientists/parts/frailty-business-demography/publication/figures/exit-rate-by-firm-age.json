@@ -1,0 +1,29 @@
+{
+  "alt_text": "The US exit rate falls from 0.21 a year in the first year to 0.10 at age five and 0.05 at 26 and over, levelling off after about 20 years. EU enterprises leave at 0.20 a year in their second year and 0.12 in their fifth, employer enterprises at 0.22 and 0.16.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Annual exit rate (continuous-time rate, per year) by firm age. US: employer firms, deaths over firms at risk by age class, pooled over 2004 to 2023, plotted at the middle of each age class, with 26 and over at 30. EU: enterprise cohorts born 2004 to 2015 followed for five years, pooled over countries and sections. The first EU interval covers about half a year, from birth to the end of the year. Sources: US Census Bureau, Business Dynamics Statistics, 2023 release, firm age tables, 2004 to 2023, and Eurostat, business demography (bd_9bd_sz_cl_r2 and bd_9fh_sz_cl_r2), cohorts born 2004 to 2015 by country and NACE section. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "exit-rate-by-firm-age",
+  "schema_version": 1,
+  "source": "US Census Bureau, Business Dynamics Statistics, 2023 release, firm age tables, 2004 to 2023; Eurostat, business demography (bd_9bd_sz_cl_r2 and bd_9fh_sz_cl_r2), cohorts born 2004 to 2015 by country and NACE section",
+  "title": "Exit rates of young firms fall with age, in the EU and in the US"
+}
