@@ -382,7 +382,7 @@
    "datasets/census-bds-2023-firm-age-2026-12-17/raw/bds2023_sec_fa.csv",
    "datasets/census-bds-2023-firm-age-2026-12-17/raw/bds2023_st_fa.csv"
   ],
-  "registry_commit": "267c55582678a4b0bf7f1a2d4dfe914c04b1e88e"
+  "registry_commit": "fa4cf9ad4ffcef7e46110edcf91e147ee10aa9be"
  },
  "proportionality": {
   "eu_all_country_section": {
