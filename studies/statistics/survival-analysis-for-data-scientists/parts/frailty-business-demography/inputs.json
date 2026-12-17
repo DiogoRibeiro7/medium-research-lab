@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "267c55582678a4b0bf7f1a2d4dfe914c04b1e88e",
+  "registry_commit_note": "Commit on branch acquire/business-demography, where GitHub Actions stored the three snapshots (commits 10839a2 and 6272942); repin to the main commit after merge.",
+  "datasets": {
+    "eurostat-bd-9bd-sz-cl-r2-2026-12-17": "Eurostat, business demography by size class and NACE Rev. 2 activity (2004-2020), bd_9bd_sz_cl_r2, updated 2024-01-10 (Eurostat free re-use policy); filtered snapshot in DiogoRibeiro7/data",
+    "eurostat-bd-9fh-sz-cl-r2-2026-12-17": "Eurostat, employer business demography by size class and NACE Rev. 2 activity (2004-2020), bd_9fh_sz_cl_r2, updated 2024-01-10 (Eurostat free re-use policy); filtered snapshot in DiogoRibeiro7/data",
+    "census-bds-2023-firm-age-2026-12-17": "US Census Bureau, Business Dynamics Statistics, 2023 release, firm age tables (US public domain); snapshot in DiogoRibeiro7/data"
+  },
+  "files": {
+    "eurostat_all": {
+      "path": "datasets/eurostat-bd-9bd-sz-cl-r2-2026-12-17/raw/bd_9bd_sz_cl_r2_cohorts.json",
+      "sha256": "a1cd4758dc894117c384a273ddfccb4d4bd19d1c3d5fda8165828737a2baf3e6"
+    },
+    "eurostat_employer": {
+      "path": "datasets/eurostat-bd-9fh-sz-cl-r2-2026-12-17/raw/bd_9fh_sz_cl_r2_cohorts.json",
+      "sha256": "5039f90c907fc8cb333a42f8934da6c374d7573a0dee279d9d07fd7a9ecbbe54"
+    },
+    "bds_national": {
+      "path": "datasets/census-bds-2023-firm-age-2026-12-17/raw/bds2023_fa.csv",
+      "sha256": "52a36e61791aacfaedc0466a4d9b8c1c94a8b0dfbe05e967840119bf6d5695a1"
+    },
+    "bds_sectors": {
+      "path": "datasets/census-bds-2023-firm-age-2026-12-17/raw/bds2023_sec_fa.csv",
+      "sha256": "07f3b6c3e34add284c1e5b900605eb6d45b4c22420cc4670ee0a9e0d94661755"
+    },
+    "bds_states": {
+      "path": "datasets/census-bds-2023-firm-age-2026-12-17/raw/bds2023_st_fa.csv",
+      "sha256": "adb23fccea76d1cbcc27291b43054f366151f146174979c11b9eeadedd9c679b"
+    }
+  }
+}

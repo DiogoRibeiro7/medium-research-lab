@@ -1,0 +1,29 @@
+{
+  "alt_text": "All four models fit the decline from 18.8% at age one to 5.2% at 21 to 25 closely. For firms 26 and over, observed 5.1%, they predict 4.2% (gamma frailty, weibull), 5.0% (weibull, no frailty), 5.9% (two types, constant), 3.1% (gamma frailty, constant).",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "US employer firms: annual exit probability by age (black dots, age classes at their middle), with four models fitted by maximum likelihood to ages 1 to 25 and drawn to age 45. The grey band marks ages not used in fitting. At 26 and over, the observed probability (black square) is set against each model's prediction for the ages present in that class each year (coloured markers). Source: US Census Bureau, Business Dynamics Statistics, 2023 release, firm age tables, 2004 to 2023. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "us-frailty-models-beyond-age-25",
+  "schema_version": 1,
+  "source": "US Census Bureau, Business Dynamics Statistics, 2023 release, firm age tables, 2004 to 2023",
+  "title": "Fitted to ages 1 to 25, the frailty models disagree beyond them"
+}
