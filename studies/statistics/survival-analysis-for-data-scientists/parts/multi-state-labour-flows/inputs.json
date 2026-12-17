@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "bf38d976e4a434d2a627aa6a5dd50b71bbd7d268",
-  "registry_commit_note": "Commit on branch acquire/cps-labour-flows, where GitHub Actions built the CPS aggregates (commit 877dd48) and stored the Eurostat snapshot (commit cee8053); repin to the main commit after merge.",
+  "registry_commit": "e7e9247645d903483c956abe781244437186ca01",
+  "registry_commit_note": "Merge of data pull request #460 into main. GitHub Actions built the CPS aggregates (commit 877dd48) and stored the Eurostat snapshot (commit cee8053) on branch acquire/cps-labour-flows, with the same bytes.",
   "datasets": {
     "cps-linked-labour-flows-2026-12-16": "US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (US public domain); linked flow counts in DiogoRibeiro7/data dataset cps-linked-labour-flows-2026-12-16",
     "eurostat-lfsi-long-q-2026-12-16": "Eurostat, labour market transitions - quarterly data (lfsi_long_q), dataset updated 2026-12-10 (Eurostat free re-use policy); snapshot eurostat-lfsi-long-q-2026-12-16 in DiogoRibeiro7/data"
