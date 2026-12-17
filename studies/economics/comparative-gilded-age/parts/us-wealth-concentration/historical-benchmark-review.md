@@ -1,8 +1,57 @@
 # Historical benchmark review — US wealth concentration
 
-Review date: 13 December 2026.
+The initial review took place on 13 December 2026. The private annual
+comparison and independent checks finished on 17 December 2026.
 
-## Published evidence: the original 2016 vintage is not the chart's exact series
+## Annual comparison results
+
+The 2022 DINA wealth series and Realtime Inequality have **44 common
+years with observed shares (1976–2019)**. All three modern annual
+conventions use those same years. The 2016 series uses family tax units,
+so the overlap calculation excludes it.
+
+| Source | Available annual shares | Treatment |
+| --- | --- | --- |
+| Saez–Zucman 2016 | 100 years, 1913–2012 | Keep the family tax unit estimates as a separate historical comparison. |
+| DINA, February 2022 | 107 years, 1913–2019 | Use the wealth-ranked series for equal-split adults aged 20 and over. |
+| Realtime Inequality | 50 years, 1976–2025 | Use complete calendar years for equal-split adults. The snapshot ends in September 2026. |
+
+DINA lists 108 years from 1913 through 2020. The selected column has no
+stored share for 2020. The extraction preserves that missing observation,
+so 2019 is the last year available for a paired comparison.
+
+Each difference is the modern share minus the DINA share for the same
+year, in percentage points. The boundary check covers 1976, 1977 and
+1978. Comparing 1975 in one source with 1976 in another would combine a
+change over time with a change of source.
+
+The DINA estimates match the 1916 and 1929 chart labels. The mean of
+monthly shares matches the 1978 and 2025 labels. The ratio of annual
+sums also matches both modern labels at one decimal place, so those
+labels alone cannot distinguish the two conventions. The population
+checks still fail. Retain the mean of monthly shares as the primary
+modern measure and report the sources separately.
+
+### Verification record
+
+[Private run 50076592145](https://github.com/DiogoRibeiro7/data-platform/actions/runs/50076592145)
+restored five files from the three existing backups. It produced identical
+reports on two executions and removed the temporary inputs. The run used
+the [corrected extractor](https://github.com/DiogoRibeiro7/medium-research-lab/commit/6b8d34cd3da1241a723e661a59414ddd8881c687),
+the [private workflow](https://github.com/DiogoRibeiro7/data-platform/commit/b286647aaef009c9cb531326297dd8fcc90e40c6)
+and [registry revision 0c031cc](https://github.com/DiogoRibeiro7/data/tree/0c031cc2187ab8fabf7a99f80481d8bef3949d63).
+The JSON report in private artifact `17126447979` has SHA-256
+`fa7a7a51006b5ca6c3ac0f379280083e2cc0552b339ddf014658f5704c6429e7`.
+
+An independent check of the report matched all five file identities to
+the registry contracts and six observations per workbook to the earlier
+inspection. It reproduced every paired difference, the signed
+boundary checks, the median and maximum absolute differences and the
+root mean squared difference for each convention. The annual values and
+discrepancies remain private. Reproducing the calculations leaves the
+statistical comparability and redistribution questions open.
+
+## Published evidence for the 2016 vintage
 
 Saez and Zucman's 2016 QJE paper, Table I (printed page 552),
 defines its baseline ranking unit as the family/tax unit. The
@@ -43,9 +92,8 @@ documented in the registry. Do not splice them.
 ## More appropriate historical candidate
 
 The [DINA release page](https://gabriel-zucman.eu/usdina/) identifies the
-February 2022 Tables II workbook already stored privately. The updated
-wealth section (Tables II-E) is the next comparison candidate, not an
-established matching series.
+February 2022 Tables II workbook already stored privately. The annual
+comparison uses the updated wealth section (Tables II-E).
 
 The [WID codes dictionary](https://wid.world/codes-dictionary/) gives the
 current identifier order (series type, concept, age, population unit).
@@ -59,16 +107,11 @@ is made here.
 
 ## Initial private workbook access limitation
 
-The exact two workbook files are already preserved in private R2.
-They were not accessible in the current review environment: no private
-R2 credentials or restored XLSX files were available, and direct access
-to the pinned author workbook did not succeed. The published appendix
-review is therefore separate from the pending byte-verified workbook
-mapping. No worksheet, column, cell range or observation has been
-claimed as verified from the stored workbook itself.
+The initial review used the published appendix because the two private
+workbooks were unavailable in that environment. The private inspection
+on 14 December resolved the access limitation.
 
-The accompanying [historical_audit.py](historical_audit.py) is a bounded
-offline review aid for the existing restore procedure. It uses the two
+In inspection mode, [historical_audit.py](historical_audit.py) uses the two
 original contracts at the pinned registry commit, verifies exact length
 and SHA-256 and inspects candidate data/wealth sheets. It records
 one-based candidate header/year coordinates and unscaled possible
@@ -90,14 +133,9 @@ repository root, choosing an output outside both Git checkouts:
 python studies/economics/comparative-gilded-age/parts/us-wealth-concentration/historical_audit.py --registry-checkout ../data --restore-root ../private-research-data --output ../private-research-data/historical-wealth-review.json
 ```
 
-This command uses local Git objects only; it performs no network access,
-ingestion, or public artifact upload. The report can contain restricted
-source cells; do not commit it or publish it in CI. The public tests
-use synthetic rows only and do not require openpyxl. No real-data
-execution or validated extraction is claimed.
-
-The initial access limitation was resolved by the private run below.
-
+The inspection uses local Git objects. Keep the report private because
+it can contain restricted source cells. Public tests use synthetic rows
+and do not require openpyxl.
 
 ## Private inspection completed, 14 December 2026
 
@@ -142,13 +180,8 @@ published estimates, not evidence that the underlying population or
 wealth definitions are harmonized. There is no adjustment, splice, source
 selection based on fit, or causal estimate. The population gate remains false.
 
-Use the same existing private workflow and restoration mechanism after
-updating its reviewed research commit and restore scope to the three
-already preserved sources. Do not send a real-data report to public CI.
-The private JSON may contain annual values and is not approved for
-redistribution. The new comparison mode has synthetic tests; it has not
-yet executed against the restored workbooks and modern snapshot.
-
+For repeat execution, use the [private workflow](https://github.com/DiogoRibeiro7/data-platform/actions/workflows/us-wealth-historical-audit.yml)
+with the revisions above. Keep real inputs and reports out of public CI.
 
 ## Annual execution correction
 
@@ -173,5 +206,6 @@ and shares. These changes do not alter any source pin, population definition,
 annual convention or overlap estimand.
 
 Synthetic regression tests cover footer dates, missing keys, later DINA
-years, integral numeric years and rejected ambiguous rows. The real annual
-comparison must be rerun using the corrected merged research revision.
+years, integral numeric years and rejected ambiguous rows. The corrected
+run succeeded. The original error still does not identify which row
+triggered the failure.
