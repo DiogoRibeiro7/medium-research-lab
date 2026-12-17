@@ -66,7 +66,7 @@ jobs:
             elif grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|studies/economics/comparative-gilded-age/|tests/test_comparative_gilded_age\.py$|studies/economics/european-paradox/|tests/test_european_paradox\.py$|studies/mathematics/mathematics-of-persistence/|tests/test_persistence_(simulation|evidence)\.py$|studies/social-sciences/food-intolerance-risk-perception/|tests/test_food_intolerance_benchmark\.py$|studies/energy/neural-stencil-heat-transfer/|tests/test_neural_stencil_heat_transfer\.py$|src/medium_research/schemas/)' <<< "$changed"; then
               integration=true
             fi
-            if grep -Eq '^((pyproject\.toml|poetry\.lock|tests/test_neural_stencil_heat_transfer\.py)$|studies/energy/neural-stencil-heat-transfer/)' <<< "${changed:-}"; then
+            if grep -Eq '^((pyproject\.toml|poetry\.lock|tests/test_neural_stencil_heat_transfer\.py|tests/test_survival_ml_smart\.py)$|studies/energy/neural-stencil-heat-transfer/|studies/statistics/survival-analysis-for-data-scientists/parts/survival-ml-smart-landmarks/)' <<< "${changed:-}"; then
               science=true
             fi
           elif [ "$REQUEST_INTEGRATION" = true ]; then

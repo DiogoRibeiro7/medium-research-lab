@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "6df9957a18457d571ea99b6042e4ef5d7404331f",
+  "registry_commit_note": "Commit on branch acquire/backblaze-smart-landmarks, where GitHub Actions stored the landmark files (commit 55f59c4); the lifetimes files are those of data main. Repin to the main commit after merge.",
+  "datasets": {
+    "backblaze-smart-landmarks-2026-12-17": "Backblaze, Hard Drive Data and Stats (Drive Stats), every drive on 1 January 2024 and 1 January 2025 with 27 raw SMART attributes, extracted from data_Q1_2024.zip and data_Q1_2025.zip (cite Backblaze, the data may not be sold); in DiogoRibeiro7/data",
+    "backblaze-drive-stats-lifetimes-2026-12-14": "Backblaze, Hard Drive Data and Stats (Drive Stats), one row per drive, first failure day and last day seen, April 2013 to June 2026 (cite Backblaze, the data may not be sold); in DiogoRibeiro7/data"
+  },
+  "files": {
+    "landmark_2024": {
+      "path": "datasets/backblaze-smart-landmarks-2026-12-17/derived/smart_landmark_2024-01-01.csv.gz",
+      "sha256": "cf8f77ba3eb35baa5acfb614c91c31545cf0cb62274a91e63de01cfccd983bfe"
+    },
+    "landmark_2025": {
+      "path": "datasets/backblaze-smart-landmarks-2026-12-17/derived/smart_landmark_2025-01-01.csv.gz",
+      "sha256": "bcb8526d3e95135253bb51f23463c63b17b783d0787aed9611606665644c3fa8"
+    },
+    "lifetimes_2013": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2013.csv",
+      "sha256": "512af82ef1002884561f1b412b2bd3a785934c1ad1ed1d03d58c493fb678c4d7"
+    },
+    "lifetimes_2014": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2014.csv",
+      "sha256": "252e1b1fbaf0973c0819e12910603b0ece3fb71c018dcc50d87034ffc9f12be9"
+    },
+    "lifetimes_2015": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2015.csv",
+      "sha256": "a92763ec6e6fa2b5d8dc0738c4eef28371da9282fa393eb2eedceb11987e5b2d"
+    },
+    "lifetimes_2016": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2016.csv",
+      "sha256": "a7e1559eca229453ae50ca68e952bea5facc87c9ca5406449353597597982f1a"
+    },
+    "lifetimes_2017": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2017.csv",
+      "sha256": "5ee577c503617b2e5fd820510b94c215a3707a3777f638f70fb7bdd1d57f7dc6"
+    },
+    "lifetimes_2018": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2018.csv",
+      "sha256": "1f24a7817b81f6e40661ceedc548415a819b21fc0ccacff3e11c0063fe9019cd"
+    },
+    "lifetimes_2019": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2019.csv",
+      "sha256": "3750eff77d6c7edec283055eae513d898509ad903d22d3c5881e3766d701a580"
+    },
+    "lifetimes_2020": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2020.csv",
+      "sha256": "0cdcfac9babb2a9606f418de0f82f12f011b2ee0c07716026709e1b43c75afee"
+    },
+    "lifetimes_2021": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2021.csv",
+      "sha256": "fa8ce34cc4b6d4531ece0aba96d5b392c8f501b88365a80daa9cf297c72a864f"
+    },
+    "lifetimes_2022": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2022.csv",
+      "sha256": "e0110ba38176fab859b96cc336d5a70e167e34771d35e94961b64aca63599c51"
+    },
+    "lifetimes_2023": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2023.csv",
+      "sha256": "ad7d213485d009233d05aa1e1c2982c828e7aebbd62faba83a5a5efb9cb7b7a1"
+    },
+    "lifetimes_2024": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2024.csv",
+      "sha256": "97455e4309ac9c1e461c403a1cb6910aa6765580f6c1a4c37e3dad984656f825"
+    },
+    "lifetimes_2025": {
+      "path": "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2025.csv",
+      "sha256": "19afd995eba9e824b6b9d46f5bd8d1dd2e3b3de653f7dd3d4e0c1d0956f16839"
+    }
+  }
+}
