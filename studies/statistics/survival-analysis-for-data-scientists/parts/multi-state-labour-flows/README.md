@@ -63,7 +63,7 @@ to 74 for the CPS, so that the comparison with the EU's 15 to 74 is close.
 ## Results
 
 `publication/results/results.json` holds every number, from the datasets at
-registry commit `bf38d97` (acquisition branch). Two runs give byte-identical
+registry commit `e7e9247` (main, merge of data pull request #460). Two runs give byte-identical
 results.
 
 - 32 files, 3,970,781 records. Ages 16 to 74: 65.1% employed, 2.9%

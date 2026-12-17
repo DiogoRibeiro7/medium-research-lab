@@ -383,7 +383,7 @@
    "datasets/cps-linked-labour-flows-2026-12-16/derived/cps_flows_profile.json",
    "datasets/eurostat-lfsi-long-q-2026-12-16/raw/lfsi_long_q.json"
   ],
-  "registry_commit": "bf38d976e4a434d2a627aa6a5dd50b71bbd7d268"
+  "registry_commit": "e7e9247645d903483c956abe781244437186ca01"
  },
  "linkage": {
   "lag_1": {
