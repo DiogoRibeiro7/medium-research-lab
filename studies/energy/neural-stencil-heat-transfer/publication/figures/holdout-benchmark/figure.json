@@ -1,0 +1,29 @@
+{
+  "alt_text": "Grouped bars show indoor RMSE 0.170, 0.335, 0.335 and outdoor RMSE 1.061, 1.326, 1.326 W/m\u00b2 for previous-day, classical and neural models.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.28,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.0401574803149614,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "RMSE by wall face over the same exploratory held-out day (288 five-minute observations). Both physical models use observed boundary temperatures; the neural model has the primary L2 penalty of 0.02.",
+  "data_kind": "empirical",
+  "figure_id": "holdout-benchmark",
+  "schema_version": 1,
+  "source": "UCL TCWall (Marincioni and Altamirano, 2016); study aggregate results.",
+  "title": "The previous-day baseline has the lowest error"
+}

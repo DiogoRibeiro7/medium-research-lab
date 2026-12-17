@@ -70,9 +70,53 @@ input/configuration/code fingerprints and numerical-library versions are in
 `results.json`. The shared runner's `article-data-v1` contract currently covers
 curated tables, not this external raw source; this study uses an explicit raw
 pin and standalone CLI rather than mislabelling the source as canonical or
-synthetic. Re-run in the same locked environment and compare aggregate outputs
-before preparing publication figures. No publication evidence or claims are
-committed by this implementation PR.
+synthetic. The committed aggregate evidence is in [publication/](publication/). The
+primary run was replayed twice with byte-identical JSON under Python 3.12.16,
+NumPy 2.4.6 and SciPy 1.17.1. The sensitivity grid uses the same split and
+training-only estimation; it was evaluated twice with identical numerical
+rows. Use the same numerical environment and a verified private cache to
+reproduce the results:
+
+```bash
+poetry sync --extras platform --extras science --extras figures
+poetry run python studies/energy/neural-stencil-heat-transfer/sensitivity.py --primary ../tcwall-run/results.json --output ../tcwall-run/sensitivity.json
+mkdir ../tcwall-run/figures
+poetry run python studies/energy/neural-stencil-heat-transfer/figures.py --primary ../tcwall-run/results.json --sensitivity ../tcwall-run/sensitivity.json --output-dir ../tcwall-run/figures
+```
+
+Figures require Matplotlib 3.11.2 (the locked version); use the figure metadata
+for the Medium caption and both PNG/PDF versions. The committed files contain
+aggregate model performance and fitted parameters only.
+
+## Results
+
+Held-out RMSE (W/m²); lower is better:
+
+| Model | Indoor | Outdoor |
+| --- | ---: | ---: |
+| Previous day | 0.170341 | 1.060816 |
+| Classical | 0.334750 | 1.325582 |
+| Neural (primary λ = 0.02) | 0.334750 | 1.325589 |
+
+The primary neural closure is almost exactly classical: because each tanh
+unit is bounded by one, the learned exponential multiplier is bounded
+globally by 0.999777 and 1.000223. This is a bound relative to the neural
+model's own learned conductance, not an observed range of heat fluxes.
+Both thermal models lose to the previous-day baseline on both faces.
+
+The exploratory fixed grid of λ = 0, 0.0001, 0.001, 0.02 and 0.1
+produced converged fits within the same 100-evaluation budget. Without
+regularisation, the indoor RMSE is 0.327782 (2.08% below classical)
+and the outdoor RMSE is 1.323663 (0.14% below classical). Neither gain
+surpasses the previous-day baseline. The unregularised model's multiplier
+bound is much wider; this bound alone does not establish a physically
+meaningful nonlinear response. The inspected holdout cannot support
+selection of a different penalty or establish generalisation.
+
+- [Primary aggregate results](publication/results.json)
+- [Regularisation diagnostic](publication/sensitivity.json)
+- [Holdout comparison](publication/figures/holdout-benchmark/medium.png)
+- [Sensitivity comparison](publication/figures/regularisation-sensitivity/medium.png)
 
 ## Limitations
 
