@@ -1,0 +1,29 @@
+{
+  "alt_text": "Of those unemployed at the start, 32.9% are still unemployed three months later. The Markov chain predicts 14.7%, the mover-stayer model 28.0% and the mixture of two chains 23.4%. The Markov chain also predicts that 12.7% of those out of the labour force are employed three months later, against 6.5% observed.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 7.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 4.375984251968505,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "For 336,916 adults followed through all four months of a CPS rotation block, the share in each state three months after the first interview (black, with 95% Wilson intervals), against the prediction of a Markov chain fitted to the same people's monthly moves (the monthly matrix cubed), a mover-stayer model and a mixture of two Markov chains, both fitted by the EM algorithm to the four-month paths. Unweighted. Source: US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "three-month-observed-vs-models",
+  "schema_version": 1,
+  "source": "US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months",
+  "title": "Where people are three months later: observed against three models"
+}

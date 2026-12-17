@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three boxes joined by arrows. From one month to the next, 96.1% of the employed stay employed and 92.7% of those out of the labour force stay out, but only 50.4% of the unemployed are still unemployed: 25.3% find work and 24.3% leave the labour force.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Monthly transition probabilities between employment, unemployment and being out of the labour force, weighted with the composite weight of the origin month and pooled over 1,399,088 one-month links. Each box shows the share of adults in that state and the chance of still being in it a month later. Source: US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "monthly-transition-diagram",
+  "schema_version": 1,
+  "source": "US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months",
+  "title": "One month in the US labour market: the three-state transition matrix"
+}

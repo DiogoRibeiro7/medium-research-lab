@@ -1,0 +1,29 @@
+{
+  "alt_text": "In the United States 38.6% of the unemployed are employed three months later, against 23.3% in the EU-27, from 9.8% in Italy to 37.2% in the Netherlands. Cubing the US monthly matrix would give 45.3%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.44,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.13228346456693,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of the unemployed who are employed three months later (left) and of the employed who are unemployed three months later (right). United States: CPS adults aged 16 to 74 linked three months apart, origin months January 2024 to June 2026, weighted, with the monthly matrix cubed as a hollow marker. EU: quarter-on-quarter flows, persons aged 15 to 74, summed over the pairs ending 2024-Q2 to 2026-Q3. Sources: US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months; Eurostat, lfsi_long_q, seasonally adjusted, ages 15 to 74, dataset updated 10 December 2026. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "quarterly-flows-us-eu",
+  "schema_version": 1,
+  "source": "US Census Bureau, Current Population Survey basic monthly public-use files, January 2024 to September 2026 (October 2025 not collected), adults aged 16 to 74 linked across months; Eurostat, lfsi_long_q, seasonally adjusted, ages 15 to 74, dataset updated 10 December 2026",
+  "title": "Leaving unemployment within a quarter: the United States against the EU"
+}
