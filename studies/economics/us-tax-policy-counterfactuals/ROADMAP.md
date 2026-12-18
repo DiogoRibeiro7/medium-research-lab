@@ -19,9 +19,9 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 04, planned PR 5/10. Prior merges include #64, data#436, #65 and #69.
-  [M0 accounting](m0.md) records the verified baseline run and two restricted experiments.
-  Gate 05 starts with the narrative replication feasibility check.
+- Current gate: 05, planned PR 6/10, following #86.
+  [M1 benchmark](m1-benchmark.md) records the archive access failure and tested estimator.
+  PR 7/10 covers conditional response estimation and identification diagnostics.
   See [legislative evidence](legislative-evidence.md) for missing scores,
   timing exceptions, narrative-data access and limits on scenario claims.
   See [data readiness](data-readiness.md) for baseline materialisation instructions.
