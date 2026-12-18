@@ -1,0 +1,37 @@
+{
+  "b": 99,
+  "trajectories": 100000,
+  "horizons": [
+    10,
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "landmarks": [
+    10,
+    50,
+    100,
+    200
+  ],
+  "followups": [
+    10,
+    50,
+    100,
+    200
+  ],
+  "primary_landmark": 100,
+  "primary_followup": 100,
+  "history_attempts": 20,
+  "power_sizes": [
+    50,
+    100,
+    150,
+    200,
+    300,
+    500
+  ],
+  "power_replications": 2000,
+  "confidence": 0.95
+}
