@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "study_id": "food-intolerance-risk-perception",
+  "analysis_id": "challenge-evidence",
+  "data_mode": "none",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": null,
+  "outputs": [
+    "results.json",
+    "figures/coeliac-positives/medium.png",
+    "figures/coeliac-positives/print.pdf",
+    "figures/coeliac-positives/figure.json",
+    "figures/nhanes-three-measures/medium.png",
+    "figures/nhanes-three-measures/print.pdf",
+    "figures/nhanes-three-measures/figure.json",
+    "figures/worst-week-counts/medium.png",
+    "figures/worst-week-counts/print.pdf",
+    "figures/worst-week-counts/figure.json",
+    "figures/expectancy-factorial/medium.png",
+    "figures/expectancy-factorial/print.pdf",
+    "figures/expectancy-factorial/figure.json",
+    "figures/regression-to-the-mean/medium.png",
+    "figures/regression-to-the-mean/print.pdf",
+    "figures/regression-to-the-mean/figure.json"
+  ]
+}

@@ -132,6 +132,32 @@ No respondent records, restricted full texts or scraped posts are redistributed.
 | S19 | [Correction to de Graaf et al., 2024, PMID 38340757](https://pubmed.ncbi.nlm.nih.gov/38340757/) | Indexed correction; full correction text not verified, so corrected numeric detail is not extracted. |
 | S20 | [Singh et al., 2018, Clin Gastroenterol Hepatol, PMID 29551598](https://pubmed.ncbi.nlm.nih.gov/29551598/) | Earlier prevalence meta-analysis, not an independent time point. |
 
+### Additions and corrections, 18 December 2026
+
+Sources read for the `challenge-evidence` part, and points the first audit left out.
+
+| ID | Source and identifier | Evidence role / status |
+| --- | --- | --- |
+| S21 | [Choung et al., 2017, Am J Gastroenterol, PMC5459670](https://pmc.ncbi.nlm.nih.gov/articles/PMC5459670) | Same NHANES cycles as S17, second team. Counts of avoiders by cycle (49, 69, 95) and undiagnosed coeliac disease falling from 0.6% to 0.3% (P for trend .01). The authors note small counts, no biopsy and no question on reasons for avoidance. |
+| S22 | [Lionetti et al., 2017, Front Physiol, PMC5591881](https://pmc.ncbi.nlm.nih.gov/articles/PMC5591881) | Meta-analysis of 11 re-challenge studies. Relapse was similar after gluten and placebo overall, and 40% against 24% in the three studies that followed the Salerno criteria. The overall ratio is printed as 0.4 with a 95% CI of -0.15 to 0.9, which a risk ratio cannot have: do not quote it. |
+| S23 | [Sheppard et al., 2022, Aliment Pharmacol Ther, PMID 35043426](https://pubmed.ncbi.nlm.nih.gov/35043426/) | IgA tTG in adults: sensitivity 90.7%, specificity 87.4%, all in secondary care. |
+
+- S01 still displays the 68% global estimate and cites the retracted S04 for it (page
+  last reviewed February 2018, checked in a copy of 27 October 2026). Its definitions remain usable.
+- S04 received an expression of concern in September 2024 and was retracted in December 2024
+  (January 2025 issue) because estimates for many countries rested on samples that were
+  not representative or did not meet the review's own eligibility criteria.
+- S08: 13 participants had their highest score on gluten, 24 on fructans and 22 on placebo.
+  Four of the 13 exceeded placebo by more than 30%.
+- S09: the authors classified three of 59 participants as gluten sensitive with their own threshold.
+- S10: 40% of the 231 presumptive patients had a nocebo response.
+- S07: 36.6% of positives had no biopsy, 30.8% of those biopsied met criteria for potential
+  coeliac disease, 41.4% of biopsy-confirmed patients had no symptoms.
+- S18: the remaining 215 posts were 168 high quality and 47 neutral. Two researchers rated every
+  post. Accounts promoted supplements (76%), sold food products (71%), books (63%) and
+  paid advice (46%). Rates by qualification are not reported.
+- S16: 47.5% of adults with symptom-consistent allergy reported a physician's diagnosis.
+
 ## E. Editorial guardrails and remaining gaps
 
 The defensible argument is that a medically valid condition can be
