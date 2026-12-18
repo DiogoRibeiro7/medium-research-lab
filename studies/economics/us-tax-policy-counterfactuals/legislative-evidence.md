@@ -150,3 +150,8 @@ score windows and disclose unresolved scenarios. If complete
 upstream acquisition requires extra PRs, obtain owner approval
 before increasing the budget. No new infrastructure or provider
 downloads are implemented here.
+
+Update, 18 December 2026. See [M1 conditional responses](m1-responses.md)
+for the independently cross-checked narrative Table 1 transcription and
+current-vintage estimates. The original replication archive remains
+unverified.
