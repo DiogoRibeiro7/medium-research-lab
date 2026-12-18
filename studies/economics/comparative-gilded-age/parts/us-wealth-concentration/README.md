@@ -136,8 +136,8 @@ already aggregated wealth, or sum overlapping cumulative top groups.
 
 The private run used all five pinned files. The [historical review](historical-benchmark-review.md#annual-comparison-results)
 records coverage, missing observations and the independent checks on the
-overlap calculations. The next analysis can describe changes within each
-source. For Realtime Inequality, describe only the ratio of the publisher's
+overlap calculations. The [within-vintage descriptive review](#within-vintage-descriptive-review)
+now describes changes within each source privately. For Realtime Inequality, describe only the ratio of the publisher's
 labelled group wealth to national wealth. The population diagnostics leave
 membership of the top 0.01% unverified. Do not join the series or use
 agreement at selected dates to calibrate one source to another.
@@ -153,3 +153,91 @@ separate file-specific rights review and owner approval.
 
 Review the terms for each proposed use before preparing an article or
 releasing figures. The comparison supports descriptive analysis only.
+
+## Within-vintage descriptive review
+
+The next research step is a deliberately bounded description of changes
+within the three retained vintages. [descriptive_review.py](descriptive_review.py)
+consumes the exact previously verified comparison JSON from private run
+[50076592145](https://github.com/DiogoRibeiro7/data-platform/actions/runs/50076592145).
+It requires the reviewed SHA-256, preserves the missing 2020 DINA share,
+checks the 100, 107 and 50 observed annual shares respectively, and refuses
+a mismatched source or publication/comparability status. It does not restore
+or refresh the original data.
+
+The review fixes its descriptive windows before examining the full annual
+paths:
+
+| Vintage | Endpoint comparisons |
+| --- | --- |
+| Saez–Zucman 2016, family tax units | 1916–1929, 1929–1978, 1978–2012 |
+| DINA 2022, equal-split adults | Same historical windows, plus 2012–2019 |
+| Realtime Inequality, labelled adult equal-split group wealth / total wealth | 1978–2012, 2012–2019, 2019–2025, 1978–2025 |
+
+The years are chart anchors and shared observation endpoints, not estimated
+breakpoints or causal treatment dates. For two observed shares S(a) and S(b),
+in percent, the change in percentage points is S(b) minus S(a), and the
+share ratio is S(b) divided by S(a) when S(a) is positive. Both endpoints
+must exist; a missing value is not replaced. Each source also reports
+the observed minimum and maximum, including tied years. These are sample
+extrema, not confidence bounds or change-point estimates.
+
+For the modern source the mean of monthly shares remains primary. Repeat
+each endpoint calculation with the ratio of annual sums and December share;
+report their range, spread and whether their direction agrees. The spread
+is convention sensitivity, not a statistical confidence interval. There
+is no annual observation for incomplete 2026 and no cross-source change,
+calibration or splice. In particular, the failed modern population checks
+remain binding, irrespective of how similar the labelled shares appear.
+
+### Reproducibility
+
+Extract the comparison JSON from the existing private artifact (or
+reproduce it using the documented private workflow and exact pins). Keep
+the input and output outside all Git checkouts. Run:
+
+```sh
+python studies/economics/comparative-gilded-age/parts/us-wealth-concentration/descriptive_review.py \
+  --comparison-report ../private-research-data/annual-wealth-comparison.json \
+  --output ../private-research-data/descriptive-review.json
+```
+
+The consumer uses the Python standard library, refuses to overwrite a
+report and creates the output with user-only permissions on POSIX. It
+prints no values to stdout. On 18 December 2026 the input report and its
+artifact archive were hash-verified against the prior record. Two local
+executions produced byte-identical private JSON
+(SHA-256 `09d6d3410d51368d4dedc0c314dfae5a5e66e4f819b1ae4dea426285f59ed1d6`).
+An independent direct calculation reproduced 19 pairs of endpoint
+differences and ratios and all four modern convention ranges. The
+11 synthetic tests, Ruff (repository lint rules) and strict mypy passed
+locally. The output records the analysis script and comparison report
+hashes. Only methodology and verification metadata are committed; the
+private report itself is not a public research artifact.
+
+### Interpretation and publication gate
+
+Published methodology provides a separate reason not to treat agreements
+as independent corroboration: in [Real-Time Inequality, appendix B,
+p. 51 of the working-paper version](https://eml.berkeley.edu/~saez/BSZ2022-rev1.pdf#page=52),
+the authors describe using the February 2022 DINA microfiles as a
+starting point for quarterly wealth estimates, revaluing asset and debt
+components, and adjusting the extreme upper tail. This documents shared
+methodological lineage, not proof of the exact implementation in the
+November 2026 JSON release. An overlap check remains valuable as a
+diagnostic across vintages, not an independent replication of the
+underlying wealth distribution.
+
+The [2016 data page](https://gabriel-zucman.eu/uswealth/),
+[2022 DINA release page](https://gabriel-zucman.eu/usdina/) and
+[Realtime Inequality methodology](https://www.realtimeinequality.org/methodology/)
+were revisited for publication planning. They identify openly accessible
+research data and methods, but the reviewed pages did not establish
+file-specific permissions for redistributing the exact archived inputs
+or releasing new derived series and figures. This review does not
+determine that publication is prohibited; it leaves the existing
+rights gate unresolved. The original source reports and newly computed
+private descriptive statistics must stay private pending the separate
+file-specific rights and owner review. No figures have been released,
+no article has been declared Medium-ready, and no new data is required
+for the descriptive analysis.
