@@ -1,0 +1,80 @@
+{
+  "analysis_id": "challenge-evidence",
+  "artifacts": [
+    {
+      "path": "asset--figures--coeliac-positives--figure.json",
+      "sha256": "54d71d51a15f204f7789836a5d7d43852b1c872103b7c676ec997172f7997742",
+      "size_bytes": 1117,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/coeliac-positives/figure.json"
+    },
+    {
+      "path": "asset--figures--coeliac-positives--medium.png",
+      "sha256": "234b9a5e21c5f2ea253b0021380c8646f3b810fba7023c631e7ce18ade643237",
+      "size_bytes": 61791,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/coeliac-positives/medium.png"
+    },
+    {
+      "path": "asset--figures--expectancy-factorial--figure.json",
+      "sha256": "c33b7157e4de9dad2cc292d8049edce12ddad0884e8db8e5ded9bae8b2f65a7e",
+      "size_bytes": 1070,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/expectancy-factorial/figure.json"
+    },
+    {
+      "path": "asset--figures--expectancy-factorial--medium.png",
+      "sha256": "4a92d3436fab6defe6e68d6e97eb6a2664bc5385dc5ab6bac349e450fe0ec5a5",
+      "size_bytes": 53283,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/expectancy-factorial/medium.png"
+    },
+    {
+      "path": "asset--figures--nhanes-three-measures--figure.json",
+      "sha256": "52c4c5eba4451256a93adad81a7e0269cd17aa7c0ed899f44da4b1b4874ba9ce",
+      "size_bytes": 1110,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/nhanes-three-measures/figure.json"
+    },
+    {
+      "path": "asset--figures--nhanes-three-measures--medium.png",
+      "sha256": "c5c14cb702dd66fedd9dccc0fb692f09c1ea8d70a835bd61890e2bab02bcd0d9",
+      "size_bytes": 80104,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/nhanes-three-measures/medium.png"
+    },
+    {
+      "path": "asset--figures--regression-to-the-mean--figure.json",
+      "sha256": "4cd3477acd2e5b27671823488277cd8151c93516181624fdb02b1cc9207f6e5b",
+      "size_bytes": 1083,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/regression-to-the-mean/figure.json"
+    },
+    {
+      "path": "asset--figures--regression-to-the-mean--medium.png",
+      "sha256": "6c74d7f6d815068600ea108136cdc0dcc9eafe99e385ba13397d477629e578ce",
+      "size_bytes": 98665,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/regression-to-the-mean/medium.png"
+    },
+    {
+      "path": "asset--figures--worst-week-counts--figure.json",
+      "sha256": "f7e2ef130199465ebe9d16dee43ab8ff7481bce6cf4c3616dd5ec074c3e356f6",
+      "size_bytes": 1101,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/worst-week-counts/figure.json"
+    },
+    {
+      "path": "asset--figures--worst-week-counts--medium.png",
+      "sha256": "3638fe35a06e7dfc4e41260f9fe732ba8f772d15197c2034b03a7f31d150e74a",
+      "size_bytes": 29971,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/figures/worst-week-counts/medium.png"
+    },
+    {
+      "path": "asset--results.json",
+      "sha256": "4433287d908297a9e685ff0f39baf7fe4ce8d9c299de5598c43d9781179be54b",
+      "size_bytes": 3739,
+      "source_path": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/results.json"
+    }
+  ],
+  "run_manifest": {
+    "path": "run-manifest.json",
+    "sha256": "2ea03d992618990a52e1edb993a69cacb308665b7a229332e5b008fb21d79710",
+    "size_bytes": 5802
+  },
+  "run_specification": "studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/run.json",
+  "schema_version": 1,
+  "source_commit": "ce929661debf2c1fdce32a6234fbf832bad4a1be",
+  "study_id": "food-intolerance-risk-perception"
+}

@@ -1,0 +1,135 @@
+{
+  "data_kind": "published_aggregate",
+  "limitations": [
+    "Pooled proportions of the coeliac review come from different sets of studies.",
+    "The noise benchmarks assume exchangeable weeks or normal differences.",
+    "The factorial effects are approximations from rounded arm means and intervals.",
+    "Audit bounds follow from published margins; no post was recoded.",
+    "The illustrations use assumed values and estimate nothing."
+  ],
+  "participant_data_used": false,
+  "results": {
+    "allergy": {
+      "consistent_among_self_reported": 0.568421,
+      "physician_diagnosed_adults_pct": 5.13
+    },
+    "challenge_review": {
+      "gluten_specific_share": 0.164502,
+      "wilson_95": [
+        0.122258,
+        0.217722
+      ]
+    },
+    "coeliac": {
+      "biopsied_not_confirmed_share": 0.195272,
+      "clinic_accuracy_ppv": 0.054867,
+      "clinic_accuracy_predicted_positive_pct": 13.2248,
+      "confirmed_share": 0.438728,
+      "implied_population_ppv": 0.483733,
+      "implied_population_specificity_pct": 99.219355,
+      "never_biopsied_share": 0.366,
+      "prevalence_if_all_unbiopsied_cases_pct": 1.207092,
+      "prevalence_if_no_unbiopsied_case_pct": 0.658092,
+      "prevalence_if_unbiopsied_like_biopsied_pct": 1.038,
+      "share_of_gap_never_biopsied": 0.65209
+    },
+    "content_audit": {
+      "half_width_pp_by_icc": {
+        "0.0": 2.546256,
+        "0.3": 4.897822,
+        "1.0": 8.05197
+      },
+      "other_misinformation_min_n": 545,
+      "other_misinformation_min_share": 0.717105,
+      "qualified_misinformation_min_n": 25,
+      "qualified_misinformation_min_share": 0.104167,
+      "qualified_posts_n": 240
+    },
+    "crossovers": {
+      "classification_threshold": 113.0,
+      "equal_split_p_value": 0.164161,
+      "expected_above_threshold_if_normal": 1.342258,
+      "expected_highest_each": 19.666667,
+      "gluten_minus_placebo_mean": -1.2,
+      "mean_difference_in_sds": 0.242063,
+      "p_at_least_observed_if_normal": 0.150922,
+      "share_worse_on_gluten_if_normal": 0.595635
+    },
+    "expectancy": {
+      "expectation_mm": [
+        7.0,
+        3.611508,
+        10.388492
+      ],
+      "gluten_mm": [
+        2.2,
+        -1.188492,
+        5.588492
+      ],
+      "interaction_mm": [
+        5.4,
+        -1.376983,
+        12.176983
+      ]
+    },
+    "illustrations": {
+      "all_pairs_right_by_effect_in_sds": {
+        "0.5": 0.158068,
+        "1.0": 0.42157,
+        "2.0": 0.891309
+      },
+      "all_pairs_right_by_guessing": 0.03125,
+      "better_next_week": {
+        "0.3": {
+          "10": 0.891917,
+          "2": 0.701507,
+          "20": 0.928653,
+          "5": 0.834636
+        },
+        "0.5": {
+          "10": 0.837992,
+          "2": 0.666667,
+          "20": 0.878105,
+          "5": 0.782124
+        },
+        "0.7": {
+          "10": 0.766105,
+          "2": 0.626592,
+          "20": 0.804007,
+          "5": 0.717746
+        }
+      },
+      "ineffective_diet_improved_n": 837.992216,
+      "ineffective_diet_positive_share_of_posts": 0.981034,
+      "ineffective_diet_posts": {
+        "better": 83.799222,
+        "not_better": 1.620078
+      },
+      "panel_any_false_positive": {
+        "100": 0.994079,
+        "20": 0.641514
+      },
+      "panel_expected_false_positives": {
+        "100": 5.0,
+        "20": 1.0
+      }
+    },
+    "nhanes": {
+      "avoidance_rise_pp": 1.17,
+      "avoiders_unweighted_pct": [
+        0.628366,
+        0.999565,
+        1.25396
+      ],
+      "largest_share_of_rise_from_undiagnosed": [
+        0.17094,
+        0.25641,
+        0.34188
+      ],
+      "undiagnosed_fall_pp": 0.3,
+      "unweighted_ratio": 1.995588,
+      "weighted_ratio": 3.25
+    }
+  },
+  "schema_version": 1
+}

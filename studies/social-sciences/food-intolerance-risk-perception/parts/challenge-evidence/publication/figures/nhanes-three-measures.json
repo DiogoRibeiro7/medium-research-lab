@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three survey cycles. Gluten avoidance without coeliac disease rises from 0.5% to 1.0% to 1.7%. All coeliac disease is 0.7%, 0.8% and 0.7%. Undiagnosed coeliac disease is 0.6%, 0.6% and 0.3%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Weighted US prevalence and 95% confidence intervals, NHANES 2009 to 2014, as published by Choung et al. (2017). Coeliac disease is defined by blood tests or a reported diagnosis, without biopsy. The surveys did not ask why people avoided gluten.",
+  "data_kind": "empirical",
+  "figure_id": "nhanes-three-measures",
+  "schema_version": 1,
+  "source": "Choung et al. (2017), PMC5459670",
+  "title": "Gluten avoidance rose while undiagnosed coeliac disease fell"
+}

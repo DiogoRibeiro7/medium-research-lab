@@ -1,0 +1,29 @@
+{
+  "alt_text": "One hundred squares: 44 blue, biopsy confirmed coeliac disease; 19 orange, biopsied without confirming damage; 37 grey, never biopsied.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.68,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.118897637795276,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Split of 100 positive screening tests implied by the pooled proportions of Karimzadhagh et al. (2026): 36.6% of positives were never biopsied and 30.8% of those biopsied had no confirming damage. The proportions come from different sets of studies, so the split is approximate.",
+  "data_kind": "empirical",
+  "figure_id": "coeliac-positives",
+  "schema_version": 1,
+  "source": "Karimzadhagh et al. (2026), doi:10.1053/j.gastro.2026.07.028",
+  "title": "One hundred positive coeliac blood tests from population screening"
+}

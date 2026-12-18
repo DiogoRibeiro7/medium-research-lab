@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three rising curves. After a week among the worst one in ten, the chance that the next is better is 89%, 84% or 77% as the correlation between weeks goes from 0.3 to 0.5 to 0.7.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.64,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.671653543307087,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Calculated, not observed. Probability that symptoms are lower in the week after a bad one when nothing has changed, for weekly scores that follow a normal distribution with three assumed week-to-week correlations.",
+  "data_kind": "theoretical",
+  "figure_id": "regression-to-the-mean",
+  "schema_version": 1,
+  "source": "Calculation in this study part; no empirical data",
+  "title": "A diet that does nothing still looks good after a bad week"
+}
