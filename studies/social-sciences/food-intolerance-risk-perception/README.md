@@ -136,7 +136,8 @@ poetry run medium-research run --spec studies/social-sciences/food-intolerance-r
 Limits: no participant data. The coeliac proportions are pooled over different
 sets of studies, so their product (0.66%) does not equal the pooled 0.8%. The
 factorial effects come from rounded means and intervals, and the trial has an
-indexed correction whose text was not read. The audit bounds use published
+indexed correction whose text was not read. The wider audit intervals apply only
+when generalising to similar accounts, not to the 100 accounts sampled. The audit bounds use published
 margins only. Results and figures from the run are in
 `parts/challenge-evidence/publication`.
 

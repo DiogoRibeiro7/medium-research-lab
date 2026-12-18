@@ -138,7 +138,7 @@ Sources read for the `challenge-evidence` part, and points the first audit left 
 
 | ID | Source and identifier | Evidence role / status |
 | --- | --- | --- |
-| S21 | [Choung et al., 2017, Am J Gastroenterol, PMC5459670](https://pmc.ncbi.nlm.nih.gov/articles/PMC5459670) | Same NHANES cycles as S17, second team. Counts of avoiders by cycle (49, 69, 95) and undiagnosed coeliac disease falling from 0.6% to 0.3% (P for trend .01). The authors note small counts, no biopsy and no question on reasons for avoidance. |
+| S21 | [Choung et al., 2017, Am J Gastroenterol, PMC5459670](https://pmc.ncbi.nlm.nih.gov/articles/PMC5459670) | Same NHANES cycles as S17, second team. Counts of avoiders by cycle (49, 69, 95) and undiagnosed coeliac disease falling from 0.6% to 0.3% (29, 27 and 23 cases, P for trend .01). The authors note small counts, no biopsy and no question on reasons for avoidance. |
 | S22 | [Lionetti et al., 2017, Front Physiol, PMC5591881](https://pmc.ncbi.nlm.nih.gov/articles/PMC5591881) | Meta-analysis of 11 re-challenge studies. Relapse was similar after gluten and placebo overall, and 40% against 24% in the three studies that followed the Salerno criteria. The overall ratio is printed as 0.4 with a 95% CI of -0.15 to 0.9, which a risk ratio cannot have: do not quote it. |
 | S23 | [Sheppard et al., 2022, Aliment Pharmacol Ther, PMID 35043426](https://pubmed.ncbi.nlm.nih.gov/35043426/) | IgA tTG in adults: sensitivity 90.7%, specificity 87.4%, all in secondary care. |
 
@@ -149,7 +149,8 @@ Sources read for the `challenge-evidence` part, and points the first audit left 
   not representative or did not meet the review's own eligibility criteria.
 - S08: 13 participants had their highest score on gluten, 24 on fructans and 22 on placebo.
   Four of the 13 exceeded placebo by more than 30%.
-- S09: the authors classified three of 59 participants as gluten sensitive with their own threshold.
+- S09: the authors classified three of 59 participants as gluten sensitive with their own threshold. The text
+  of the accepted manuscript gives median scores of 48 and 34, its Table 2 gives 50 and 33.
 - S10: 40% of the 231 presumptive patients had a nocebo response.
 - S07: 36.6% of positives had no biopsy, 30.8% of those biopsied met criteria for potential
   coeliac disease, 41.4% of biopsy-confirmed patients had no symptoms.
