@@ -19,11 +19,12 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 03, with protocol PR #64, acquisition data#436 and baseline PR #65 merged.
-  Planned PR 4/10 supplies selected legislative and provision evidence.
+- Current gate: 05, planned PR 6/10, following #86.
+  [M1 benchmark](m1-benchmark.md) records the archive access failure and tested estimator.
+  PR 7/10 covers conditional response estimation and identification diagnostics.
   See [legislative evidence](legislative-evidence.md) for missing scores,
   timing exceptions, narrative-data access and limits on scenario claims.
-  See [data readiness](data-readiness.md) for the remaining baseline execution evidence.
+  See [data readiness](data-readiness.md) for baseline materialisation instructions.
   Subsequent changes must state the gate, planned PR count consumed,
   acceptance evidence, outstanding blockers, and next gate.
 - Owner reviews each PR before proceeding; failed CI is repaired within

@@ -1,11 +1,14 @@
 # US wealth concentration since 1913: source and comparability audit
 
-Status: both historical workbooks restored and inspected privately on
-14 December 2026; the 2022 DINA wealth-ranked equal-split adult table matches
-both historical chart annotations at displayed precision. The modern
-conditional benchmark arithmetic was reproduced in the data registry.
-Full annual extraction and conditional overlap execution remain pending;
-no harmonized series, consumer registration or publication approval is claimed.
+The [private comparison](historical-benchmark-review.md#annual-comparison-results)
+completed on 17 December 2026. The 2022 DINA workbook and Realtime Inequality
+have 44 common years with observed shares, from 1976 through 2019. DINA
+lists 2020 but the selected column has no stored share for that year.
+
+DINA reproduces the two historical chart annotations at the displayed
+precision. Realtime Inequality reproduces the two modern annotations.
+The chart's exact historical vintage remains unknown, and the modern
+population checks failed. Keep the estimates separate.
 
 ## Research question and boundary
 
@@ -36,7 +39,7 @@ inventories and hashes; do not copy them into a second data catalogue.
 | Source | Immutable acquisition contract | Disposition |
 | --- | --- | --- |
 | Saez–Zucman 2016, main aggregate workbook | [Contract](https://github.com/DiogoRibeiro7/data/blob/0c031cc2187ab8fabf7a99f80481d8bef3949d63/acquisitions/contracts/saez-zucman-us-wealth-2016.json) | Private R2; original publication vintage, historical series 1913–2012 |
-| Piketty–Saez–Zucman DINA, February 2022 distributional workbook | [Contract](https://github.com/DiogoRibeiro7/data/blob/0c031cc2187ab8fabf7a99f80481d8bef3949d63/acquisitions/contracts/piketty-saez-zucman-us-dina-2022.json) | Private R2; separate comparison vintage, verify relevant wealth table coverage |
+| Piketty–Saez–Zucman DINA, February 2022 distributional workbook | [Contract](https://github.com/DiogoRibeiro7/data/blob/0c031cc2187ab8fabf7a99f80481d8bef3949d63/acquisitions/contracts/piketty-saez-zucman-us-dina-2022.json) | Private R2. The wealth-ranked series for equal-split adults has observations for 1913–2019. |
 | Realtime Inequality, 25 November 2026 historical release | [Contract](https://github.com/DiogoRibeiro7/data/blob/0c031cc2187ab8fabf7a99f80481d8bef3949d63/acquisitions/contracts/realtime-inequality-us-wealth.json) | Private R2; 609 months, January 1976–September 2026; 16 groups and three unit definitions |
 | WID historical wealth shares | [External source record](https://github.com/DiogoRibeiro7/data/blob/0c031cc2187ab8fabf7a99f80481d8bef3949d63/external/world-inequality-database-wealth-shares/README.md) | Distinct external reference; exact vintage for chart not established, no canonical bulk mirror |
 
@@ -45,8 +48,8 @@ backup workflows [48950223571](https://github.com/DiogoRibeiro7/data/actions/run
 and [48969873326](https://github.com/DiogoRibeiro7/data/actions/runs/48969873326).
 The modern snapshot includes the main aggregate distributional database,
 population/deflator and release metadata. It excludes the separate labour
-and live projection feeds. The historical workbooks are byte-pinned, not
-yet verified at the relevant observation/column level.
+and live projection feeds. The annual extraction reproduced all six
+previously inspected observations in each historical workbook.
 
 Restore the private files with the existing
 [registry restoration instructions](https://github.com/DiogoRibeiro7/data/blob/0c031cc2187ab8fabf7a99f80481d8bef3949d63/private-backups/README.md#us-wealth-research-snapshots)
@@ -131,14 +134,13 @@ already aggregated wealth, or sum overlapping cumulative top groups.
 
 ## Exit criteria and publication boundary
 
-The next research task is to run the reviewed annual extraction and
-conditional overlap diagnostic against the same three private backups.
-The [historical review](historical-benchmark-review.md) records the completed
-benchmark mapping and the remaining comparability gate.
-Resolve or explicitly limit the unresolved population semantics before
-describing the modern estimates as independently validated percentiles.
-Do not declare an active downstream consumer until a verified execution
-actually uses the pinned inputs.
+The private run used all five pinned files. The [historical review](historical-benchmark-review.md#annual-comparison-results)
+records coverage, missing observations and the independent checks on the
+overlap calculations. The next analysis can describe changes within each
+source. For Realtime Inequality, describe only the ratio of the publisher's
+labelled group wealth to national wealth. The population diagnostics leave
+membership of the top 0.01% unverified. Do not join the series or use
+agreement at selected dates to calibrate one source to another.
 
 No raw restored files, derived private series, workbook cell excerpts
 or private execution artifacts may be committed, uploaded to public
@@ -149,8 +151,5 @@ redistribution permission is unresolved for all three stored source
 families. Any new publication figures or data outputs require a
 separate file-specific rights review and owner approval.
 
-This handoff intentionally adds no new runner, connector, dependency,
-workflow or manuscript. The reviewed comparison mode implements the bounded private analysis and
-synthetic tests. Keep each series separate; do not expand into causal
-modelling or a new article before the private diagnostic and rights review
-are complete.
+Review the terms for each proposed use before preparing an article or
+releasing figures. The comparison supports descriptive analysis only.

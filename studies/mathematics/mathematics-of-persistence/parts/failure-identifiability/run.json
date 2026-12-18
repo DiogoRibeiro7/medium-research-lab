@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "mathematics-of-persistence",
+  "analysis_id": "failure-identifiability",
+  "data_mode": "synthetic",
+  "seed": 20261212,
+  "configuration": "config.json",
+  "article_data": null,
+  "outputs": [
+    "observations.csv",
+    "interventions.csv",
+    "histories.csv",
+    "sample-requirements.csv",
+    "power.csv",
+    "summary.json"
+  ]
+}
