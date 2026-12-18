@@ -7409,7 +7409,7 @@
    "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2024.csv",
    "datasets/backblaze-drive-stats-lifetimes-2026-12-14/derived/drive_lifetimes_2025.csv"
   ],
-  "registry_commit": "6df9957a18457d571ea99b6042e4ef5d7404331f"
+  "registry_commit": "f5b24ad67329d501fb75b66e63943122313d14e1"
  },
  "models": {
   "Backblaze rule (any of five)": {

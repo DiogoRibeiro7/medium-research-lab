@@ -25,7 +25,7 @@ the data answer it, without a thesis.
 | 6 | Recurrent events | NHTSA recalls flat file | Merged |
 | 7 | Multi-state models | CPS basic monthly files (linked flow counts), Eurostat lfsi_long_q | Merged |
 | 8 | Frailty | Eurostat business demography (all and employer enterprises), US BDS firm age tables | Merged |
-| 9 | Survival machine learning | Backblaze SMART landmarks (1 January 2024 and 2025) with drive lifetimes | First run |
+| 9 | Survival machine learning | Backblaze SMART landmarks (1 January 2024 and 2025) with drive lifetimes | Merged |
 | 10 | Evaluating survival predictions | To be chosen | Planned |
 | 11 | Hazard ratios and causal effects | NHANES linked mortality | Planned |
 

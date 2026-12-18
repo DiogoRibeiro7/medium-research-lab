@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry": "https://github.com/DiogoRibeiro7/data",
-  "registry_commit": "6df9957a18457d571ea99b6042e4ef5d7404331f",
-  "registry_commit_note": "Commit on branch acquire/backblaze-smart-landmarks, where GitHub Actions stored the landmark files (commit 55f59c4); the lifetimes files are those of data main. Repin to the main commit after merge.",
+  "registry_commit": "f5b24ad67329d501fb75b66e63943122313d14e1",
+  "registry_commit_note": "Main commit, merge of data pull request #465 (branch acquire/backblaze-smart-landmarks, where GitHub Actions stored the landmark files in commit 55f59c4); the lifetimes files are unchanged since Part 3.",
   "datasets": {
     "backblaze-smart-landmarks-2026-12-17": "Backblaze, Hard Drive Data and Stats (Drive Stats), every drive on 1 January 2024 and 1 January 2025 with 27 raw SMART attributes, extracted from data_Q1_2024.zip and data_Q1_2025.zip (cite Backblaze, the data may not be sold); in DiogoRibeiro7/data",
     "backblaze-drive-stats-lifetimes-2026-12-14": "Backblaze, Hard Drive Data and Stats (Drive Stats), one row per drive, first failure day and last day seen, April 2013 to June 2026 (cite Backblaze, the data may not be sold); in DiogoRibeiro7/data"
