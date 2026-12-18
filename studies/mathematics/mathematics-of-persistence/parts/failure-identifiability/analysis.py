@@ -22,16 +22,20 @@ def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
         writer.writerows(rows)
 
 
-def run(config: Config, seed: int, output: Path) -> None:
-    """Produce the complete seeded numerical evidence, without external inputs."""
+def run(config: Config, seed: int, output: Path, *, numerical_only: bool = False) -> None:
+    """Produce seeded numerical evidence and publication figures without external inputs."""
     if type(seed) is not int:
         raise ValueError("seed must be an integer")
+    observation_rows = observations(config, seed)
+    intervention_rows = interventions(config, seed)
+    history_rows = histories(config, seed)
+    power_rows = power_curve(config, seed)
     tables: dict[str, list[dict[str, object]]] = {
-        "observations": [asdict(row) for row in observations(config, seed)],
-        "interventions": [asdict(row) for row in interventions(config, seed)],
-        "histories": [asdict(row) for row in histories(config, seed)],
+        "observations": [asdict(row) for row in observation_rows],
+        "interventions": [asdict(row) for row in intervention_rows],
+        "histories": [asdict(row) for row in history_rows],
         "sample-requirements": [asdict(row) for row in sample_requirements(config)],
-        "power": [asdict(row) for row in power_curve(config, seed)],
+        "power": [asdict(row) for row in power_rows],
     }
     for name, rows in tables.items():
         write_csv(output / f"{name}.csv", rows)
@@ -63,6 +67,11 @@ def run(config: Config, seed: int, output: Path) -> None:
         newline="\n",
     )
 
+    if not numerical_only:
+        from figures import write_figures
+
+        write_figures(output, config, observation_rows, intervention_rows, history_rows, power_rows)
+
 
 def main() -> None:
     """Execute the declared part using the lab runner's standard arguments."""
@@ -70,8 +79,10 @@ def main() -> None:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--numerical-only", action="store_true",
+                        help="Render tables only (direct diagnostics, not runner evidence).")
     args = parser.parse_args()
-    run(load_config(args.config), args.seed, args.output_dir)
+    run(load_config(args.config), args.seed, args.output_dir, numerical_only=args.numerical_only)
 
 
 if __name__ == "__main__":
