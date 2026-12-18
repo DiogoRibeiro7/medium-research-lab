@@ -1,0 +1,29 @@
+{
+  "alt_text": "On held-out 2024 drives the neural Cox model, the boosted trees and the random survival forest all reach about 0.80. On the 2025 drives the neural model keeps 0.794, while the boosted trees and the forest lose 0.050 and 0.042, against 0.015 for the Cox model on all features. Boosted trees on age, model and the five warning attributes fall the most.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.24,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.592913385826772,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Harrell's concordance of each model's risk score with failure within 365 days. Circles: a random fifth of the drives in service on 1 January 2024, held out from fitting. Diamonds: the drives in service on 1 January 2025, a year later. All models were fitted on the other four fifths of the 2024 drives. Source: Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, SMART readings that day and failures in the following 365 days. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "concordance-2024-holdout-against-2025",
+  "schema_version": 1,
+  "source": "Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, SMART readings that day and failures in the following 365 days",
+  "title": "On held-out 2024 drives the flexible models tie, a year later the trees fall back"
+}

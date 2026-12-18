@@ -1,0 +1,29 @@
+{
+  "alt_text": "The rule flags 7.1% of drives and holds 50% of the failures. At 1% of drives the neural Cox model holds 24% of failures and the Cox model on age and model 3%. At 10% of drives the models hold between 26% and 53%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.28,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.0401574803149614,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share of the 2025 cohort's failures within 365 days that fall among the drives a model ranks riskiest, against the share of drives taken from the top of the ranking (logarithmic axis). The square is Backblaze's rule of thumb: any of SMART 5, 187, 188, 197 or 198 above zero. Models fitted on 2024 drives. Source: Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, SMART readings that day and failures in the following 365 days. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "failures-caught-by-share-of-drives",
+  "schema_version": 1,
+  "source": "Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, SMART readings that day and failures in the following 365 days",
+  "title": "Ranking drives by risk: how many of next year's failures the top of the list holds"
+}

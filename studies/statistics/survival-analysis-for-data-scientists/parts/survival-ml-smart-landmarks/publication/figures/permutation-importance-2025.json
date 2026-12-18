@@ -1,0 +1,29 @@
+{
+  "alt_text": "Neural model, largest falls: 5: reallocated sectors 0.033, age 0.029, drive model 0.028, 197: pending sectors 0.022. Boosted trees: 5: reallocated sectors 0.061, drive model 0.025, 4: start/stop count 0.021, age 0.020.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.224409448818898,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Fall in Harrell's concordance on the 2025 drives when one feature, or one group of features (all the drive model indicators, all the data centre indicators), is shuffled across drives. The eight largest falls for the neural Cox model and for the gradient-boosted Cox trees. Source: Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, SMART readings that day and failures in the following 365 days. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "permutation-importance-2025",
+  "schema_version": 1,
+  "source": "Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, SMART readings that day and failures in the following 365 days",
+  "title": "What the models lean on: age, the drive model and a few SMART counters"
+}
