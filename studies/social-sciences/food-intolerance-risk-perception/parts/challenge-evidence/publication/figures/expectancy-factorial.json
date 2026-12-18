@@ -1,0 +1,29 @@
+{
+  "alt_text": "Four groups. Expected and ate gluten: 16.6 mm. Expected gluten, ate none: 11.7. Expected none, ate gluten: 6.9. Expected none, ate none: 7.4.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.68,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.118897637795276,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mean symptom score and 95% confidence interval in the four groups of de Graaf et al. (2024), 83 people with self-reported gluten sensitivity. Orange marks the groups that ate gluten, blue those that did not. Industry and public funding.",
+  "data_kind": "empirical",
+  "figure_id": "expectancy-factorial",
+  "schema_version": 1,
+  "source": "de Graaf et al. (2024), doi:10.1016/S2468-1253(23)00317-5",
+  "title": "Gut symptoms by what people expected and what they ate"
+}

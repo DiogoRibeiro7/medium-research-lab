@@ -112,6 +112,35 @@ them. The integration test executes and replays the full specification.
 Keep captions and limitations with the figures when transferring them to the
 private manuscript.
 
+## Part: challenge evidence (`parts/challenge-evidence`)
+
+Added on 18 December 2026 for the revised manuscript. It recomputes what the
+published aggregates of the challenge trials, serology reviews, NHANES papers
+and the content audit support, with its own configuration, run specification and
+tests. The original benchmark above is unchanged.
+
+| Question | Inputs | Calculation |
+| --- | --- | --- |
+| What separates 1.5% from 0.8% for coeliac disease? | Karimzadhagh et al. (2026) | Split of positives into confirmed, biopsied without confirming damage and never biopsied; prevalence under three assumptions on the unbiopsied |
+| Can clinic accuracy be used for screening? | Sheppard et al. (2022) | Predicted share of positives against the observed 1.5%, implied specificity and predictive value |
+| What did the avoidance trend include? | Choung et al. (2017), Kim et al. (2016) | Raw counts against weighted estimates; the largest share of the rise that undiagnosed coeliac disease could explain |
+| Do blinded challenges separate gluten from noise? | Skodje et al. (2018), Di Sabatino et al. (2015) | Exact test of highest-score counts against an equal split; expected count above a two-SD threshold under normal noise |
+| Expectation or gluten? | de Graaf et al. (2024) | Main effects and interaction from the four arm means and intervals |
+| What do the audit margins force? | Shine et al. (2026) | Bounds on misinformation by qualification; interval width under clustering |
+| What does an ineffective diet look like? | None, assumed values | Regression to the mean, posting selection, blinded pairs, multiple markers |
+
+```bash
+poetry run medium-research run --spec studies/social-sciences/food-intolerance-risk-perception/parts/challenge-evidence/run.json --destination ../challenge-evidence-run
+```
+
+Limits: no participant data. The coeliac proportions are pooled over different
+sets of studies, so their product (0.66%) does not equal the pooled 0.8%. The
+factorial effects come from rounded means and intervals, and the trial has an
+indexed correction whose text was not read. The wider audit intervals apply only
+when generalising to similar accounts, not to the 100 accounts sampled. The audit bounds use published
+margins only. Results and figures from the run are in
+`parts/challenge-evidence/publication`.
+
 ## Analysis and limitations
 
 For A, confirm the complex survey design, cycle-specific variables, appropriate weights, inclusion criteria and handling of missing observations against source documentation. Reproduce published figures using design-based estimation and confidence intervals. Compare absolute percentage-point changes and relative changes with explicit denominators. Do not combine incompatible populations, and do not treat survey weights as ordinary frequency weights.

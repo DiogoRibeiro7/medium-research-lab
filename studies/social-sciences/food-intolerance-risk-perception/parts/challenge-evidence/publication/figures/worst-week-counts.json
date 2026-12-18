@@ -1,0 +1,29 @@
+{
+  "alt_text": "Bars: fructans were the worst week for 24 people, placebo for 22, gluten for 13. A dashed line marks about 20, the count expected by chance.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 3.2,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 1.8425196850393704,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Number of participants with their highest overall symptom score in each of three blinded weeks, Skodje et al. (2018). If the contents of the bar made no difference, each would be the worst week for about 20 people. Exact test against an equal split: P = 0.16.",
+  "data_kind": "empirical",
+  "figure_id": "worst-week-counts",
+  "schema_version": 1,
+  "source": "Skodje et al. (2018), doi:10.1053/j.gastro.2017.10.040",
+  "title": "Which week was the worst? 59 people who believed gluten made them ill"
+}

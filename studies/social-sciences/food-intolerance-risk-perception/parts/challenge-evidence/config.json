@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "extraction": "Published aggregates transcribed by hand from the sources named in each block; no participant-level data",
+  "coeliac_positives": {
+    "source": "Karimzadhagh et al. (2026), doi:10.1053/j.gastro.2026.07.028, abstract",
+    "seroprevalence_pct": 1.5,
+    "biopsy_confirmed_prevalence_pct": 0.8,
+    "positives_never_biopsied_pct": 36.6,
+    "biopsied_potential_coeliac_pct": 30.8,
+    "biopsy_confirmed_asymptomatic_pct": 41.4
+  },
+  "serology_accuracy": {
+    "source": "Sheppard et al. (2022), doi:10.1111/apt.16729, IgA tTG in adults, secondary care",
+    "sensitivity_pct": 90.7,
+    "specificity_pct": 87.4
+  },
+  "nhanes_cycles": {
+    "source": "Choung et al. (2017), PMC5459670, Results text and Figure 1",
+    "cycles": ["2009-2010", "2011-2012", "2013-2014"],
+    "tested_n": [7798, 6903, 7576],
+    "avoiders_n": [49, 69, 95],
+    "measures": {
+      "avoidance": [[0.5, 0.2, 0.9], [1.0, 0.6, 1.4], [1.7, 1.1, 2.4]],
+      "all_coeliac": [[0.7, 0.6, 0.8], [0.8, 0.4, 1.2], [0.7, 0.3, 1.0]],
+      "undiagnosed_coeliac": [[0.6, 0.5, 0.8], [0.6, 0.3, 1.0], [0.3, 0.1, 0.4]]
+    },
+    "reported_p_trend": {"avoidance": 0.005, "undiagnosed_coeliac": 0.01},
+    "kim_2016_avoidance_pct": [0.52, 0.99, 1.69]
+  },
+  "fructan_crossover": {
+    "source": "Skodje et al. (2018), doi:10.1053/j.gastro.2017.10.040",
+    "highest_score_n": {"gluten": 13, "fructans": 24, "placebo": 22},
+    "lowest_score_gluten_n": 27,
+    "gluten_exceeds_placebo_by_30pct_n": 4,
+    "mean_score": {"gluten": 33.1, "fructans": 38.6, "placebo": 34.3}
+  },
+  "gluten_crossover": {
+    "source": "Di Sabatino et al. (2015), doi:10.1016/j.cgh.2015.01.029, accepted manuscript",
+    "completers_n": 59,
+    "mean_difference": 12.2,
+    "sd_difference": 50.4,
+    "classified_sensitive_n": 3,
+    "threshold_sds": 2
+  },
+  "challenge_review": {
+    "source": "Molina-Infante and Carroccio (2017), doi:10.1016/j.cgh.2016.08.007, abstract",
+    "gluten_specific_n": 38,
+    "presumptive_n": 231,
+    "nocebo_pct": 40
+  },
+  "expectancy_factorial": {
+    "source": "de Graaf et al. (2024), doi:10.1016/S2468-1253(23)00317-5, abstract; a correction is indexed (PMID 38340757) whose text was not read",
+    "mean_vas_mm": {
+      "expected_gluten_got_gluten": [16.6, 13.1, 20.0],
+      "expected_gluten_got_none": [11.7, 8.3, 15.1],
+      "expected_none_got_gluten": [6.9, 3.5, 10.4],
+      "expected_none_got_none": [7.4, 4.2, 10.7]
+    }
+  },
+  "allergy_survey": {
+    "source": "Gupta et al. (2019), doi:10.1001/jamanetworkopen.2018.5630",
+    "self_report_pct": 19.0,
+    "symptom_consistent_pct": 10.8,
+    "physician_diagnosed_among_consistent_pct": 47.5
+  },
+  "content_audit": {
+    "source": "Shine et al. (2026), doi:10.2196/95982",
+    "posts_n": 1000,
+    "posts_per_account": 10,
+    "accounts_n": 100,
+    "qualified_accounts_n": 24,
+    "misinformation_n": 785,
+    "neutral_n": 47,
+    "high_quality_n": 168,
+    "illustrative_icc": [0.0, 0.3, 1.0]
+  },
+  "illustrations": {
+    "note": "Assumed values, not estimates of any test, person or platform",
+    "panel_sizes": [20, 100],
+    "panel_false_positive_rate": 0.05,
+    "week_to_week_correlations": [0.3, 0.5, 0.7],
+    "trigger_one_week_in": [2, 5, 10, 20],
+    "example_correlation": 0.5,
+    "example_trigger": 10,
+    "followers_trying": 1000,
+    "posting_rate_if_better": 0.1,
+    "posting_rate_if_not": 0.01,
+    "blinded_pairs": 5,
+    "single_person_effect_sds": [0.5, 1.0, 2.0]
+  }
+}
