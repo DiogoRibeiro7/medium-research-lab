@@ -14,6 +14,22 @@ ROOT = Path(__file__).resolve().parents[1]
 RELATIVE = Path("studies/mathematics/mathematics-of-persistence/parts/failure-identifiability")
 STUDY = ROOT / RELATIVE
 FILES = ("observations", "interventions", "histories", "sample-requirements", "power")
+FIGURE_IDS = (
+    "observational-equivalence", "reset-intervention", "outcome-histories", "trial-power",
+)
+
+
+def test_publication_output_contract() -> None:
+    """Require the numeric files and every publication bundle in the runner manifest."""
+    spec = json.loads((STUDY / "run.json").read_text(encoding="utf-8"))
+    expected = {f"{name}.csv" for name in FILES} | {"summary.json"}
+    expected.update(
+        f"figures/{figure}/{name}"
+        for figure in FIGURE_IDS
+        for name in ("medium.png", "print.pdf", "figure.json")
+    )
+    assert set(spec["outputs"]) == expected
+    assert len(spec["outputs"]) == len(expected)
 
 
 def _small_config() -> dict[str, object]:
@@ -40,6 +56,7 @@ def _execute(config: Path, output: Path, *, check: bool = True) -> subprocess.Co
         [
             sys.executable, str(STUDY / "analysis.py"),
             "--config", str(config), "--output-dir", str(output), "--seed", "20261212",
+            "--numerical-only",
         ],
         cwd=output, check=check, timeout=30, capture_output=True, text=True,
     )
@@ -179,6 +196,7 @@ def test_invalid_config(tmp_path: Path, override: dict[str, object]) -> None:
 
 def test_runner_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Exercise the actual shared runner contract in a clean minimal Git checkout."""
+    pytest.importorskip("matplotlib")
     from medium_research.runner import run_experiment
 
     checkout = tmp_path / "checkout"
@@ -208,3 +226,11 @@ def test_runner_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     declared = json.loads((checkout / spec).read_text(encoding="utf-8"))["outputs"]
     for name in declared:
         assert (first / RELATIVE / name).read_bytes() == (replay / RELATIVE / name).read_bytes()
+    for figure in FIGURE_IDS:
+        directory = first / RELATIVE / "figures" / figure
+        metadata = json.loads((directory / "figure.json").read_text(encoding="utf-8"))
+        assert metadata["figure_id"] == figure
+        assert metadata["data_kind"] == "synthetic"
+        assert all(metadata[key] for key in ("caption", "alt_text", "source"))
+        assert (directory / "medium.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+        assert (directory / "print.pdf").read_bytes().startswith(b"%PDF-")
