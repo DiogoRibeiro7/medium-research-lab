@@ -67,3 +67,7 @@ report the identification gap and restrict diagnostics to what the data
 support. No published multiplier enters the debt simulation as an estimate
 from this study. The benchmark cannot identify individual laws or post-2007
 policy responses.
+
+Update, 18 December 2026. A separate [current-vintage reconstruction](m1-responses.md)
+uses numerical evidence from the authors' public narrative appendix.
+The exact original-vintage replication remains pending.
