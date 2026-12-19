@@ -19,10 +19,10 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 05, planned PR 7/10, following #97.
-  [M1 responses](m1-responses.md) records the current-vintage benchmark and conditional LP diagnostics.
-  Exact archive replication and provision-specific and post-2007 responses remain unresolved.
-  Gate 06 (PR 8/10) implements bounded dynamic simulation and closure tests.
+- Current gate: 06, planned PR 8/10, following #98.
+  [M2 dynamic simulation](m2.md) records 20 bounded accounting and feedback runs.
+  Full legislative paths and post-2007 causal responses remain unresolved.
+  Gate 07 (PR 9/10) covers parameter, specification and score-path sensitivity.
   See [legislative evidence](legislative-evidence.md) for missing scores,
   timing exceptions, narrative-data access and limits on scenario claims.
   See [data readiness](data-readiness.md) for baseline materialisation instructions.
