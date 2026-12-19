@@ -1,6 +1,6 @@
 # Taxation, economic growth and public debt: dynamic US counterfactuals
 
-Status: M0 accounting completed and M1 current-vintage estimates recorded; full causal policy paths remain unresolved. See [M0 accounting](m0.md) and [M1 responses](m1-responses.md).
+Status: M0 accounting, M1 current-vintage responses and M2 restricted dynamic simulations recorded. Full causal policy paths remain unresolved. See [M2 dynamic simulation](m2.md).
 
 ## Question and scope
 
@@ -108,6 +108,7 @@ calibration constraints, not proof of structural invariance. Revenue-neutral
 S6 is conditional on feasible data and model identification.
 If identification is weak, publish conditional simulations or bounds
 rather than invent a point-identified counterfactual.
+See [M2 dynamic simulation](m2.md) for conditional paths and closure assumptions.
 
 M3 — uncertainty and robustness. Propagate correlated parameter
 uncertainty, uncertainty in legislative scores and persistence, initial
