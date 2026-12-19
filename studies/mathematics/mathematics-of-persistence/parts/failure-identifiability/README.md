@@ -110,8 +110,7 @@ This additional observation scheme is not part of the original censored data.
   first-success observation scheme.
 
 The numerical run produces analytical probabilities, intervention tables,
-counts and summaries; overlapping observational survival curves and divergent
-intervention curves are planned for the next evidence step. Use the existing
+counts, summaries, and four publication figure pairs. Use the existing
 locked environment, shared runner and publication handoff. No new dependencies,
 workflows or external datasets are required.
 
@@ -141,15 +140,18 @@ predicts the 21st outcome conditional on the number of earlier successes.
 Empty history groups are retained with missing estimates. The experiments
 use separate deterministic random streams keyed by the seed and design.
 
-Run from a clean checkout in the repository's locked environment:
+Run from a clean checkout in the repository's locked environment with the existing
+figures extra installed:
 
 ```bash
+poetry install --extras figures
 poetry run pytest -q tests/test_persistence_identifiability.py tests/test_identifiability_experiments.py
 poetry run medium-research run --spec studies/mathematics/mathematics-of-persistence/parts/failure-identifiability/run.json --destination ../identifiability-run --timeout 120
 poetry run medium-research reproduce --spec studies/mathematics/mathematics-of-persistence/parts/failure-identifiability/run.json --destination ../identifiability-replay --expected ../identifiability-run/manifest.json --timeout 120
 ```
 
-The runner declares six numerical output files: observations.csv,
+The runner declares six numerical output files and twelve figure artifacts.
+The numerical files are observations.csv,
 interventions.csv, histories.csv, sample-requirements.csv, power.csv and
 summary.json. The latter records the full configuration, assumptions,
 the exact likelihood-equivalence result and every reported row. Binomial
@@ -158,6 +160,32 @@ use the Newcombe Wilson-score combination. Repeated horizons are dependent,
 and no simultaneous coverage or empirical treatment effect is claimed.
 The tests check deterministic output bytes, count conservation and the
 runner's replay contract using smaller synthetic designs.
+
+## Publication figures
+
+Each figure is generated from the same simulated rows or corresponding exact
+model probabilities used in the numerical tables. The shared exporter emits
+a Medium PNG, a 117 mm print PDF, and a figure.json containing caption,
+alternative text, and provenance in each of the following directories:
+
+- figures/observational-equivalence: exact common cumulative first-success law
+  and independent simulated cohorts.
+- figures/reset-intervention: exact and estimated reset-minus-control risk
+  differences over follow-up at the primary landmark.
+- figures/outcome-histories: next-success probabilities for unrestricted
+  histories, with simulated points shown only for groups of at least 100
+  trajectories. All groups remain in the numerical table. The displayed
+  theoretical range extends at least to three past successes (when available),
+  or to the largest group meeting that display threshold.
+- figures/trial-power: approximate and simulated rejection probabilities
+  versus eligible per-arm size; the null curve estimates type-I error.
+
+The markers represent simulation estimates and the lines represent theory or
+the stated planning approximation. Figure captions are part of the output
+contract. The runner must replay all eighteen files byte for byte in the same
+locked environment. For numerical diagnostics only, analysis.py accepts
+--numerical-only when run directly with an existing empty output directory;
+this omits figures and is not a valid shared-runner evidence bundle.
 
 ## Limitations
 
