@@ -1,6 +1,6 @@
 # Taxation, economic growth and public debt: dynamic US counterfactuals
 
-Status: historical source pins and preparation code recorded; no model results. See [data readiness](data-readiness.md).
+Status: M0 accounting completed and M1 current-vintage estimates recorded; full causal policy paths remain unresolved. See [M0 accounting](m0.md) and [M1 responses](m1-responses.md).
 
 ## Question and scope
 
@@ -89,6 +89,7 @@ observations. Use appropriate time-series inference, including block
 bootstrap or other defensible dependence-robust intervals. Report weak
 identification or failed replication, not a preferred causal coefficient.
 See the [M1 replication record](m1-benchmark.md) for the exact sample and data gap.
+See [M1 conditional responses](m1-responses.md) for reconstructed narrative shocks and robustness diagnostics.
 Avoid double-counting GDP-mediated revenue and separately estimated
 revenue responses.
 

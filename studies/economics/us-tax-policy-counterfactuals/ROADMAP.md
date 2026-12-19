@@ -19,9 +19,10 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 05, planned PR 6/10, following #86.
-  [M1 benchmark](m1-benchmark.md) records the archive access failure and tested estimator.
-  PR 7/10 covers conditional response estimation and identification diagnostics.
+- Current gate: 05, planned PR 7/10, following #97.
+  [M1 responses](m1-responses.md) records the current-vintage benchmark and conditional LP diagnostics.
+  Exact archive replication and provision-specific and post-2007 responses remain unresolved.
+  Gate 06 (PR 8/10) implements bounded dynamic simulation and closure tests.
   See [legislative evidence](legislative-evidence.md) for missing scores,
   timing exceptions, narrative-data access and limits on scenario claims.
   See [data readiness](data-readiness.md) for baseline materialisation instructions.
