@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "cooperative-deepnet-load-forecasting",
+  "domain": "machine-learning",
+  "title": "Do cooperative neural networks improve electricity load forecasts?",
+  "status": "planned",
+  "questions": [
+    "Does alternating feature exchange improve out-of-sample day-ahead electricity load forecasts relative to independent CNN ensembles?",
+    "Do any gains survive matched training budgets and feature-fusion ablations, and how stable are they across countries, seasons and seeds?"
+  ]
+}
