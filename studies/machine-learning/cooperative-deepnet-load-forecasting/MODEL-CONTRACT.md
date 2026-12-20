@@ -123,8 +123,6 @@ sanity check, not a real-data performance result.
 
 ## Next gate
 
-Complete the outstanding data-platform SDK materialisation-to-baseline replay,
-then add the real-data training and validation runner. Fit and tune on
-2016–2021/2022–2023 only, record equal-budget comparisons and run manifests.
-Keep 2024–2025 test scores unopened until all choices are frozen. No
-cooperative forecasting accuracy claim is made by this model-contract phase.
+The subsequent SDK replay and real-data validation runner have completed. See
+[validation and confirmation freeze](VALIDATION.md). 2024–2025 test scores
+remain unopened; confirmation uses the frozen configuration.
