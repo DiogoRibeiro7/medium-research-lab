@@ -1,7 +1,9 @@
 # Real-data validation and confirmation freeze
 
 The platform replay and the CPU neural validation sweep have completed.
-The final 2024–2025 holdout has not been scored.
+At the time of this validation freeze, the final 2024–2025 holdout had not
+been scored. The subsequent frozen evaluation is documented in
+[CONFIRMATION.md](CONFIRMATION.md).
 
 ## Data-platform replay
 
@@ -136,5 +138,5 @@ evaluate 2024–2025 with the fixed models and matched common origins, and
 publish paired differences and moving calendar-block bootstrap uncertainty
 with 28 days (7 and 56 day sensitivities). The two tuning seeds are not
 used for confirmation. Retain the train-only scaling, same information set
-and forbidden test-dependent tuning. The next PR will implement the
-confirmation runner and perform the held-out evaluation.
+and forbidden test-dependent tuning. The later [confirmation report](CONFIRMATION.md) records the evaluation
+under this unchanged plan.
