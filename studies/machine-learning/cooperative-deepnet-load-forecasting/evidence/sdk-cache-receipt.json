@@ -1,0 +1,296 @@
+{
+  "contracts": [
+    {
+      "dataset": "energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07",
+      "repository": "DiogoRibeiro7/data",
+      "commit": "bc1ef7e02e1e6c678c0c55aa26c6d9b84abaeb4b",
+      "contract_sha256": "7facb4b6e16825170993aeb4bd764fc5fcf254486e8c3c1cd08f3aae5728c179",
+      "files": [
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2016.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2016.json",
+          "sha256": "3bcc85ec8bc897c5bf23d135e7645a0534a0bb146e72d06cd5354cf09b52dc9a",
+          "size_bytes": 1055770,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2016.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2016.json",
+          "sha256": "5722e217037f6dcc6a82cfa9c65233832b478581be93bb5eaedae7e9f4acc932",
+          "size_bytes": 1150620,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2016.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2016.json",
+          "sha256": "cc5ff6f8bb9303f435db1d5af9804ea348b2611ba4406c70436692c7d465dbae",
+          "size_bytes": 1144077,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2016.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2016.json",
+          "sha256": "f104acb6e9f3f2d3141ebaf393e6928ba661ea03811d1008a196e34a00c9d52e",
+          "size_bytes": 5504867,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2017.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2017.json",
+          "sha256": "cd1fb03b2a06f397f85b301beebb6b9662f2c2994c6698c5836bc554586cc023",
+          "size_bytes": 1057805,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2017.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2017.json",
+          "sha256": "5a9f6cb198c170c8da137af627791f5d610bce59576d8d8a01bc13c28461b4cd",
+          "size_bytes": 1151036,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2017.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2017.json",
+          "sha256": "c77af351451fd074b5e9f95763d20fde0fec107e41daa119c80a549f0621e0cb",
+          "size_bytes": 1137098,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2017.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2017.json",
+          "sha256": "cf960f44f37519016ad9a1188f166229aa8cec0bdd380e4b4a5c2fb52c27b00b",
+          "size_bytes": 5486006,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2018.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2018.json",
+          "sha256": "fee71a36da37a9924179e2f6eea89af8eb1ef6f9f4a9f42dc7f8677196e61ba8",
+          "size_bytes": 1059812,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2018.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2018.json",
+          "sha256": "8c4dada6eff4e4a1f7458b1c2e3bbfe553e16f95369dddc6596085f5d22c13a1",
+          "size_bytes": 1152196,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2018.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2018.json",
+          "sha256": "e0f25caf9a8e97ce1453c11344e3d406bd32ea93f05c9cc42c99c6d8f68cb947",
+          "size_bytes": 1140772,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2018.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2018.json",
+          "sha256": "76afe0c3372072d1f3cc59ca6de4b3b20283ad348a6a3d55bf8b02c771e3f06b",
+          "size_bytes": 5467543,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2019.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2019.json",
+          "sha256": "a8add4addfa44424bf72418a579ff7265594a527747eb5a4358df8546947ba45",
+          "size_bytes": 1051534,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2019.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2019.json",
+          "sha256": "eaf7b935c55061a7c1b806d74a82aa6f124711ecfc748b03bf2b1b0191a0ac72",
+          "size_bytes": 1142598,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2019.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2019.json",
+          "sha256": "97abd68a134180b6b8950d5805a12f50862401f63417dd7cb5f7fbb463f9e64f",
+          "size_bytes": 1143853,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2019.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2019.json",
+          "sha256": "8ded22989e75c25c2640adce2353cbbf8711a17af0a7d7a8ebf60c5e206d3efd",
+          "size_bytes": 5449874,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2020.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2020.json",
+          "sha256": "6a143336cf2a79b35765c95059c3f47d3dce57d2fad1709500b06b958c8151c8",
+          "size_bytes": 1054536,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2020.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2020.json",
+          "sha256": "15317f4f8896d6664773e92b1dfa0d8dcf71f65561f18871ed4cf303b8774473",
+          "size_bytes": 1106322,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2020.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2020.json",
+          "sha256": "b17fd4add30c53827869b1e851f37bbaab029a8aa237d7c0fd6be91c1a52801b",
+          "size_bytes": 1147653,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2020.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2020.json",
+          "sha256": "4a0bb3e7283b3c8bf4489e6ce8ab66039bdb808dfa576b59a25a635c62552f86",
+          "size_bytes": 5289169,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2021.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2021.json",
+          "sha256": "6c68866bc2095774869952fd25833ae3ab82c3b14200b7294b86c606dbf4d316",
+          "size_bytes": 1055276,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2021.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2021.json",
+          "sha256": "fa47ace135ea35887f86361893cee941567b03fbbe140b4b9ce2d05623fd1cfe",
+          "size_bytes": 1102528,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2021.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2021.json",
+          "sha256": "991af6e84d77b1ffb234de6a3d19a2f3400fcb3e8c2db6537d64e2f9d631fdca",
+          "size_bytes": 1147262,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2021.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2021.json",
+          "sha256": "678e23c710dd52958cd70f4e8e8f40b3d6dfd5efa4d6b0816cea0a55ee1d91eb",
+          "size_bytes": 5250156,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2022.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2022.json",
+          "sha256": "939d8fe79ddb4de535fef8089603ddb0d0a888ed49984434b2b5533ae9be55c8",
+          "size_bytes": 1047468,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2022.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2022.json",
+          "sha256": "818bf682d79418a66b49e500eca78b34db75dff383c82d4e206e8fb48d8dec95",
+          "size_bytes": 1148433,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2022.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2022.json",
+          "sha256": "52ed20f178f585dffc87a0edddb47d3aa54e86237fd88cf16488a4f04c404b7d",
+          "size_bytes": 1182658,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2022.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2022.json",
+          "sha256": "320be916f9fd21d8bc517be625a33bbd35886f581e864cf6c5d172f6dd0e6f1a",
+          "size_bytes": 5257249,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2023.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2023.json",
+          "sha256": "36fda62ffc907959747fb2bcb1dccc0c8088b281b73394dff0799b1cd809e1c4",
+          "size_bytes": 1094039,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2023.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2023.json",
+          "sha256": "5828dc8c6d6d66ebf6f23c82d65909ccca974c313ff7db8a78204cc87c313495",
+          "size_bytes": 4553841,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2023.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2023.json",
+          "sha256": "386b230bda518b0c0c30ba1eec9c4030e1a992d8e914482010f0f28b275485c3",
+          "size_bytes": 1181029,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2023.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2023.json",
+          "sha256": "d137d55084d079be3a7bf14e29661af0a79e02feb328387b82271ce70ce28cb4",
+          "size_bytes": 5386481,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2024.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2024.json",
+          "sha256": "114a0380c08489350bbfd8d7cc7c9fa968edd7d4409ad288daba8d1a2c12a165",
+          "size_bytes": 1109152,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2024.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2024.json",
+          "sha256": "2c49a77ed2990efff74d2d0e922a3dd91cb15a55c59e8f608805b763b5f18f83",
+          "size_bytes": 4580656,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2024.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2024.json",
+          "sha256": "21dfd5dbc903295c3ad9c51b9b751db2e2a0a62eac295b9e937ef2114bb5ff6f",
+          "size_bytes": 1181293,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2024.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2024.json",
+          "sha256": "54d5e2e74bf980c4b4334aef3aeeb4dd2d39c7747795444b18bdd58c7e2385cd",
+          "size_bytes": 5191401,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2025.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_fr_2025.json",
+          "sha256": "fbc5f87b48532914d67c716a9598f503b1908657f1b774e84d161039569f2f68",
+          "size_bytes": 1205908,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2025.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_es_2025.json",
+          "sha256": "23e175b5f2eef2ce03938e175edc89bcfa9dd9cedcca22a5d652d625eceef5aa",
+          "size_bytes": 4704715,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2025.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_it_2025.json",
+          "sha256": "b49fd0e07414b3b93ed65cc9c2d872fe7bfcfcb391525f50510aa8f1997b0a55",
+          "size_bytes": 1284227,
+          "transport": "cache"
+        },
+        {
+          "source_path": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2025.json",
+          "path": "studies/machine-learning/cooperative-deepnet-load-forecasting/.cache/raw/ec/ec_power_de_2025.json",
+          "sha256": "6a6b8365901d2842ef3e2bf36db1061eb9c4b59950f7ceb15af4fe7c152f2bcb",
+          "size_bytes": 5159770,
+          "transport": "cache"
+        }
+      ]
+    }
+  ],
+  "unique_destinations": 40,
+  "workspace_reused": 0,
+  "r2_downloads": 0,
+  "cache_hits": 40
+}
