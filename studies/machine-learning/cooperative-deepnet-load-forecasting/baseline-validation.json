@@ -1,0 +1,123 @@
+{
+  "source_registry_commit": "bc1ef7e02e1e6c678c0c55aa26c6d9b84abaeb4b",
+  "input_verification": "40 registry SHA-256 and length checks; audited hourly panel transferred to the Python baseline evaluator. Full SDK materialisation replay remains outstanding.",
+  "numpy_version": "2.3.5",
+  "schema_version": 1,
+  "training": {
+    "complete_days": 1947,
+    "rejected_days": 245
+  },
+  "validation": {
+    "complete_days": 648,
+    "rejected_days": 82
+  },
+  "test": {
+    "scored": false,
+    "reason": "holdout reserved until model settings are frozen"
+  },
+  "training_scales_mw": {
+    "FR": 53275.0087527821,
+    "ES": 28372.7587313816,
+    "IT": 32954.9997645951,
+    "DE": 57158.652212271
+  },
+  "validation_results": {
+    "daily_naive": {
+      "normalized_mae": 0.0667631447,
+      "country_mae_mw": {
+        "FR": 2603.76151,
+        "ES": 1741.787294,
+        "IT": 2892.153807,
+        "DE": 3945.57492
+      },
+      "country_rmse_mw": {
+        "FR": 3743.921746,
+        "ES": 2594.273815,
+        "IT": 4574.04467,
+        "DE": 5954.836596
+      }
+    },
+    "weekly_naive": {
+      "normalized_mae": 0.0549641383,
+      "country_mae_mw": {
+        "FR": 3520.055556,
+        "ES": 1412.077315,
+        "IT": 2032.291538,
+        "DE": 2420.428749
+      },
+      "country_rmse_mw": {
+        "FR": 5236.476162,
+        "ES": 2037.180578,
+        "IT": 3219.076322,
+        "DE": 3937.640561
+      }
+    },
+    "ridge_candidates": [
+      {
+        "alpha": 0.1,
+        "normalized_mae": 0.0277446234,
+        "country_mae_mw": {
+          "FR": 1214.207273,
+          "ES": 780.950221,
+          "IT": 1102.729987,
+          "DE": 1554.763598
+        },
+        "country_rmse_mw": {
+          "FR": 1681.796856,
+          "ES": 1094.492244,
+          "IT": 1633.424505,
+          "DE": 2219.162452
+        }
+      },
+      {
+        "alpha": 1.0,
+        "normalized_mae": 0.0270584378,
+        "country_mae_mw": {
+          "FR": 1252.205476,
+          "ES": 758.17303,
+          "IT": 1050.762069,
+          "DE": 1493.131166
+        },
+        "country_rmse_mw": {
+          "FR": 1730.574432,
+          "ES": 1092.795756,
+          "IT": 1573.054202,
+          "DE": 2141.847725
+        }
+      },
+      {
+        "alpha": 10.0,
+        "normalized_mae": 0.0297779852,
+        "country_mae_mw": {
+          "FR": 1473.04233,
+          "ES": 819.915625,
+          "IT": 1134.074678,
+          "DE": 1609.093003
+        },
+        "country_rmse_mw": {
+          "FR": 2032.716627,
+          "ES": 1207.705265,
+          "IT": 1742.961121,
+          "DE": 2368.006452
+        }
+      },
+      {
+        "alpha": 100.0,
+        "normalized_mae": 0.0379392155,
+        "country_mae_mw": {
+          "FR": 1888.507753,
+          "ES": 1041.382164,
+          "IT": 1439.457069,
+          "DE": 2053.453696
+        },
+        "country_rmse_mw": {
+          "FR": 2594.626439,
+          "ES": 1489.236517,
+          "IT": 2156.946457,
+          "DE": 2969.643433
+        }
+      }
+    ],
+    "ridge_selected_alpha": 1.0
+  }
+}
