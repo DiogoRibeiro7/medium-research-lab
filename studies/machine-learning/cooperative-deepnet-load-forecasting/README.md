@@ -1,8 +1,8 @@
 # Do cooperative neural networks improve electricity load forecasts?
 
-Status: **data audit, validation baselines and CPU model contract available**;
-real-data neural model experiment planned. This is a new empirical research programme, not an established result
-or a faithful replication of an epigenetic clock. See [data and baselines](DATA-BASELINES.md).
+Status: **SDK replay and real-data neural validation completed**;
+confirmation configuration frozen, 2024–2025 holdout unscored. This is a new empirical research programme, not an established result
+or a faithful replication of an epigenetic clock. See [data and baselines](DATA-BASELINES.md) and [validation results](VALIDATION.md).
 
 ## Motivation and scope
 
@@ -33,9 +33,9 @@ The authoritative file metadata blob observed at protocol definition was
 `13cf887d9c72c2fc31aacb8799746f8e4c8f6b1b` (Git object identity, not a
 dataset checksum). The [canonical raw contract](raw-contract.json) pins the registry commit and
 all 40 file identities. The [data gate](DATA-BASELINES.md) records independent
-byte verification and real-data validation benchmarks; production SDK replay
-remains outstanding. No live API acquisition belongs in this lab. Do not equate
-catalogue presence with verified cache availability.
+byte verification and real-data validation benchmarks; the canonical and offline
+SDK replays have reproduced the evidence exactly. No live API acquisition
+belongs in this lab. Do not equate catalogue presence with verified cache availability.
 
 Audit the load series name and units (expected MW), timestamp interval
 semantics, changing source cadence, missing/duplicate timestamps, per-response
@@ -139,13 +139,14 @@ positive findings.
 
 1. Design and leakage-safe window tests.
 2. **Data verification and validation baselines:** registry bytes verified,
-   coverage and naive/ridge results recorded. Full SDK replay remains open.
+   coverage and naive/ridge results recorded; full canonical and offline SDK replays verified.
 3. **CPU model contract:** PyTorch implementations, freeze behaviour, gradient
    isolation, shape checks, deterministic seeds and matched active-epoch tests.
-   See [model contract](MODEL-CONTRACT.md); real-data budget receipts belong
-   to the training runner.
-4. Execute the validated experiment, ablations and paired uncertainty;
-   produce immutable run manifests, predictions, metrics and replay checks.
+   See [model contract](MODEL-CONTRACT.md); real-data budget receipts are in the
+   [validation evidence](validation-results.json).
+4. **Validation and confirmation:** 28 real-data validation runs completed,
+   [configuration frozen](confirmation-plan.json). Next: held-out evaluation
+   and paired uncertainty with the ten confirmation seeds.
 5. Produce publication figures (training architecture, benchmark intervals,
    country/horizon errors, accuracy versus computation and example forecast),
    then link reviewed evidence from a standalone Medium manuscript in the
