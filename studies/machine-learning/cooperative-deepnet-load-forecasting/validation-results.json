@@ -1,0 +1,1381 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "a9524d1132800ad5bcb4d8811dfcfd42792faed42c9ed99a6f6b042d1721dc70",
+  "raw_contract_sha256": "7facb4b6e16825170993aeb4bd764fc5fcf254486e8c3c1cd08f3aae5728c179",
+  "implementation_sha256": {
+    "source_data.py": "dccf09794642406adb893cfbea211b40724312c0fb6bfd3ebcf175a1d27b2dbb",
+    "windows.py": "46a2a5d0deed9b1263e13051e462e09eec93804554610d9550b15c8aea38b493",
+    "baselines.py": "f4749c44a07b01785dca8c25e109f0841cb9437af26468177a3e1038508c0f45",
+    "models.py": "ad9e42b3f0ce6edaa1fd317f35a0558d2ea3979ff32023def719d5122e72ce6b",
+    "training.py": "02c6805792f8cdcbf545ee86f1833dba830552f7594d1ec55fac686f9f2db64a"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.4.6",
+    "torch_threads": 1,
+    "deterministic": true,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "process_peak_rss_kib": 372944
+  },
+  "training": {
+    "complete_days": 1947,
+    "rejected_days": 245
+  },
+  "validation": {
+    "complete_days": 648,
+    "rejected_days": 82
+  },
+  "training_scales_mw": {
+    "FR": 53275.00875278206,
+    "ES": 28372.75873138161,
+    "IT": 32954.9997645951,
+    "DE": 57158.65221227096
+  },
+  "holdout_scored": false,
+  "selected": {
+    "width": 24,
+    "embedding": 32,
+    "head_width": 64,
+    "block_epochs": 1,
+    "epochs_per_member": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "wide_single_width": 47,
+    "compute_matched_independent_epochs": 14,
+    "selection_candidates": [
+      {
+        "width": 16,
+        "block_epochs": 1,
+        "selection_mae": 0.06165698857639555
+      },
+      {
+        "width": 16,
+        "block_epochs": 4,
+        "selection_mae": 0.06172016585973288
+      },
+      {
+        "width": 24,
+        "block_epochs": 1,
+        "selection_mae": 0.05990296035535431
+      },
+      {
+        "width": 24,
+        "block_epochs": 4,
+        "selection_mae": 0.06203907907384741
+      }
+    ],
+    "confirmation_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "runs": [
+    {
+      "label": "tuning",
+      "mode": "single",
+      "width": 16,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 24368,
+      "member_updates": [
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470
+      ],
+      "encoder_forward_examples": 19470,
+      "head_forward_examples": 19470,
+      "approx_training_macs": 29502190080,
+      "approx_inference_macs": 327297024,
+      "training_seconds": 2.4435399350000466,
+      "inference_seconds": 0.028247520999968856,
+      "final_member_epoch_mse": [
+        0.007578783185935412
+      ],
+      "validation_mae": 0.06469805837459136,
+      "validation_metrics": {
+        "normalized_mae": 0.0646980584,
+        "country_mae_mw": {
+          "FR": 3394.975569,
+          "ES": 1637.442213,
+          "IT": 2585.226164,
+          "DE": 3367.09151
+        },
+        "country_rmse_mw": {
+          "FR": 4403.606074,
+          "ES": 2139.24746,
+          "IT": 3415.728332,
+          "DE": 4354.04395
+        }
+      },
+      "prediction_sha256": "3cbd07fdb70df53ef8810a2e92c526c8b27189c505ecca5ee828a1b42d5111ae"
+    },
+    {
+      "label": "tuning",
+      "mode": "independent",
+      "width": 16,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 59004380160,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 4.802532131000021,
+      "inference_seconds": 0.04045737899997448,
+      "final_member_epoch_mse": [
+        0.007578783185935412,
+        0.007076431136113378
+      ],
+      "validation_mae": 0.06344714759654738,
+      "validation_metrics": {
+        "normalized_mae": 0.0634471476,
+        "country_mae_mw": {
+          "FR": 3434.37916,
+          "ES": 1647.606923,
+          "IT": 2411.629751,
+          "DE": 3319.430072
+        },
+        "country_rmse_mw": {
+          "FR": 4424.426113,
+          "ES": 2148.50066,
+          "IT": 3224.393657,
+          "DE": 4322.833958
+        }
+      },
+      "prediction_sha256": "0e6587cd13c78386369938f7bf7b20aace73f958b671e14889f68df094579f92"
+    },
+    {
+      "label": "tuning",
+      "mode": "alternating-zero",
+      "width": 16,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 59004380160,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 3.9113038749999873,
+      "inference_seconds": 0.033704826000018784,
+      "final_member_epoch_mse": [
+        0.007578783185935412,
+        0.007076431136113378
+      ],
+      "validation_mae": 0.06344714759654738,
+      "validation_metrics": {
+        "normalized_mae": 0.0634471476,
+        "country_mae_mw": {
+          "FR": 3434.37916,
+          "ES": 1647.606923,
+          "IT": 2411.629751,
+          "DE": 3319.430072
+        },
+        "country_rmse_mw": {
+          "FR": 4424.426113,
+          "ES": 2148.50066,
+          "IT": 3224.393657,
+          "DE": 4322.833958
+        }
+      },
+      "prediction_sha256": "0e6587cd13c78386369938f7bf7b20aace73f958b671e14889f68df094579f92"
+    },
+    {
+      "label": "tuning",
+      "mode": "joint-fusion",
+      "width": 16,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 59004380160,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 4.562257734000013,
+      "inference_seconds": 0.04355699700005289,
+      "final_member_epoch_mse": [
+        0.007060733234914499,
+        0.007060733234914499
+      ],
+      "validation_mae": 0.06151255192800535,
+      "validation_metrics": {
+        "normalized_mae": 0.0615125519,
+        "country_mae_mw": {
+          "FR": 3262.539838,
+          "ES": 1578.446413,
+          "IT": 2393.464401,
+          "DE": 3232.315494
+        },
+        "country_rmse_mw": {
+          "FR": 4243.975111,
+          "ES": 2078.949254,
+          "IT": 3191.93481,
+          "DE": 4223.967343
+        }
+      },
+      "prediction_sha256": "05bf8d119ab18c851c6413d0c1bc50e2adf627a5f48ed7b3c309c0858fc4982e"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 16,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 78263792640,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 6.2103804530000275,
+      "inference_seconds": 0.03886186700003691,
+      "final_member_epoch_mse": [
+        0.007412019056092486,
+        0.00685911308773126
+      ],
+      "validation_mae": 0.061973602473867385,
+      "validation_metrics": {
+        "normalized_mae": 0.0619736025,
+        "country_mae_mw": {
+          "FR": 3309.945153,
+          "ES": 1626.323956,
+          "IT": 2363.499468,
+          "DE": 3242.386851
+        },
+        "country_rmse_mw": {
+          "FR": 4293.384971,
+          "ES": 2128.092137,
+          "IT": 3170.100157,
+          "DE": 4235.006572
+        }
+      },
+      "prediction_sha256": "06b0250c36df2ccddcc6f65ebce9c89014f06fdcf05058d93a48263159297dbd"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 16,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 78263792640,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 5.826611750999973,
+      "inference_seconds": 0.044092755999997735,
+      "final_member_epoch_mse": [
+        0.007458740136426843,
+        0.006856532842035653
+      ],
+      "validation_mae": 0.06150810544271398,
+      "validation_metrics": {
+        "normalized_mae": 0.0615081054,
+        "country_mae_mw": {
+          "FR": 3275.073101,
+          "ES": 1571.490605,
+          "IT": 2440.271169,
+          "DE": 3150.68107
+        },
+        "country_rmse_mw": {
+          "FR": 4251.889402,
+          "ES": 2070.513972,
+          "IT": 3245.983805,
+          "DE": 4121.000901
+        }
+      },
+      "prediction_sha256": "76186f86645bf65d0260cae6a82a10aae4c45d78b3cfeb30f82f4300d83437e9"
+    },
+    {
+      "label": "tuning",
+      "mode": "single",
+      "width": 16,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 24368,
+      "member_updates": [
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470
+      ],
+      "encoder_forward_examples": 19470,
+      "head_forward_examples": 19470,
+      "approx_training_macs": 29502190080,
+      "approx_inference_macs": 327297024,
+      "training_seconds": 2.354494133000003,
+      "inference_seconds": 0.02092839200003027,
+      "final_member_epoch_mse": [
+        0.007544258515660005
+      ],
+      "validation_mae": 0.06462720463343731,
+      "validation_metrics": {
+        "normalized_mae": 0.0646272046,
+        "country_mae_mw": {
+          "FR": 3536.56449,
+          "ES": 1657.939667,
+          "IT": 2469.5205,
+          "DE": 3358.373218
+        },
+        "country_rmse_mw": {
+          "FR": 4549.338353,
+          "ES": 2165.364055,
+          "IT": 3282.70788,
+          "DE": 4373.45319
+        }
+      },
+      "prediction_sha256": "006a9ed5376fdc5223c3cefc66544f3d3218d89ff5725a4154d27ef281f72e48"
+    },
+    {
+      "label": "tuning",
+      "mode": "independent",
+      "width": 16,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 59004380160,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 4.572600197999975,
+      "inference_seconds": 0.03805602799997132,
+      "final_member_epoch_mse": [
+        0.007544258515660005,
+        0.006404197206562858
+      ],
+      "validation_mae": 0.06138528830960317,
+      "validation_metrics": {
+        "normalized_mae": 0.0613852883,
+        "country_mae_mw": {
+          "FR": 3412.696369,
+          "ES": 1575.644093,
+          "IT": 2260.80897,
+          "DE": 3277.845043
+        },
+        "country_rmse_mw": {
+          "FR": 4408.128628,
+          "ES": 2078.891573,
+          "IT": 3056.958544,
+          "DE": 4278.158254
+        }
+      },
+      "prediction_sha256": "b4210710bc792175a9fe601cc8c881cc4bd647f4d6b4d1009c3b7672d0ba0cc6"
+    },
+    {
+      "label": "tuning",
+      "mode": "alternating-zero",
+      "width": 16,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 59004380160,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 4.663882473000001,
+      "inference_seconds": 0.06186682400004884,
+      "final_member_epoch_mse": [
+        0.007544258515660005,
+        0.006404197206562858
+      ],
+      "validation_mae": 0.06138528830960317,
+      "validation_metrics": {
+        "normalized_mae": 0.0613852883,
+        "country_mae_mw": {
+          "FR": 3412.696369,
+          "ES": 1575.644093,
+          "IT": 2260.80897,
+          "DE": 3277.845043
+        },
+        "country_rmse_mw": {
+          "FR": 4408.128628,
+          "ES": 2078.891573,
+          "IT": 3056.958544,
+          "DE": 4278.158254
+        }
+      },
+      "prediction_sha256": "b4210710bc792175a9fe601cc8c881cc4bd647f4d6b4d1009c3b7672d0ba0cc6"
+    },
+    {
+      "label": "tuning",
+      "mode": "joint-fusion",
+      "width": 16,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 59004380160,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 5.927037382000037,
+      "inference_seconds": 0.04477213100000199,
+      "final_member_epoch_mse": [
+        0.006847797341464909,
+        0.006847797341464909
+      ],
+      "validation_mae": 0.0628033482408055,
+      "validation_metrics": {
+        "normalized_mae": 0.0628033482,
+        "country_mae_mw": {
+          "FR": 3626.343689,
+          "ES": 1606.121037,
+          "IT": 2205.519627,
+          "DE": 3407.339525
+        },
+        "country_rmse_mw": {
+          "FR": 4630.952905,
+          "ES": 2112.013166,
+          "IT": 3003.697602,
+          "DE": 4429.848544
+        }
+      },
+      "prediction_sha256": "87159618f8e029579dbbf255db085d786b082fbe9a16699f747947343449f329"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 16,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 78263792640,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 7.390458921000004,
+      "inference_seconds": 0.05304126000004317,
+      "final_member_epoch_mse": [
+        0.006617280825375592,
+        0.006613406740630291
+      ],
+      "validation_mae": 0.05982191592556429,
+      "validation_metrics": {
+        "normalized_mae": 0.0598219159,
+        "country_mae_mw": {
+          "FR": 3303.890085,
+          "ES": 1491.332906,
+          "IT": 2318.857141,
+          "DE": 3106.310694
+        },
+        "country_rmse_mw": {
+          "FR": 4308.814313,
+          "ES": 1987.976305,
+          "IT": 3102.757553,
+          "DE": 4083.917815
+        }
+      },
+      "prediction_sha256": "a4eaac57eaf40652dee73ae9fb33079ee7bf10ddcfae1e4a73f09ce9277f6296"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 16,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 48736,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 78263792640,
+      "approx_inference_macs": 654594048,
+      "training_seconds": 5.986368458000015,
+      "inference_seconds": 0.0443332620000092,
+      "final_member_epoch_mse": [
+        0.0067736629456947505,
+        0.006545861189468402
+      ],
+      "validation_mae": 0.06054012209006699,
+      "validation_metrics": {
+        "normalized_mae": 0.0605401221,
+        "country_mae_mw": {
+          "FR": 3218.89086,
+          "ES": 1490.093367,
+          "IT": 2471.771184,
+          "DE": 3098.989028
+        },
+        "country_rmse_mw": {
+          "FR": 4223.343433,
+          "ES": 1990.153928,
+          "IT": 3260.757473,
+          "DE": 4074.018391
+        }
+      },
+      "prediction_sha256": "653968747fd411ed731a9b3ea632f3629328903796ac3733f6b436c11370d58d"
+    },
+    {
+      "label": "tuning",
+      "mode": "single",
+      "width": 24,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 33128,
+      "member_updates": [
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470
+      ],
+      "encoder_forward_examples": 19470,
+      "head_forward_examples": 19470,
+      "approx_training_macs": 62787479040,
+      "approx_inference_macs": 696563712,
+      "training_seconds": 4.479112704999977,
+      "inference_seconds": 0.0807573390000016,
+      "final_member_epoch_mse": [
+        0.006799457474689669
+      ],
+      "validation_mae": 0.06297758802537504,
+      "validation_metrics": {
+        "normalized_mae": 0.062977588,
+        "country_mae_mw": {
+          "FR": 3197.109988,
+          "ES": 1556.784705,
+          "IT": 2621.225148,
+          "DE": 3286.073226
+        },
+        "country_rmse_mw": {
+          "FR": 4165.237942,
+          "ES": 2061.703079,
+          "IT": 3396.68726,
+          "DE": 4227.723663
+        }
+      },
+      "prediction_sha256": "7d8cda16e8c8c2a3a6999062887db6ce2f26c6cbdd71e1a58415db551a9e442b"
+    },
+    {
+      "label": "tuning",
+      "mode": "independent",
+      "width": 24,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 125574958080,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 8.879426134000028,
+      "inference_seconds": 0.07423668699999553,
+      "final_member_epoch_mse": [
+        0.006799457474689669,
+        0.006718250527752169
+      ],
+      "validation_mae": 0.06085856541158852,
+      "validation_metrics": {
+        "normalized_mae": 0.0608585654,
+        "country_mae_mw": {
+          "FR": 3138.788384,
+          "ES": 1485.783608,
+          "IT": 2502.171887,
+          "DE": 3213.691891
+        },
+        "country_rmse_mw": {
+          "FR": 4108.656897,
+          "ES": 1982.729273,
+          "IT": 3288.340957,
+          "DE": 4161.736364
+        }
+      },
+      "prediction_sha256": "d8367f96f782de93545e498f50d59587c57588876a1000a421cff4f479752c82"
+    },
+    {
+      "label": "tuning",
+      "mode": "alternating-zero",
+      "width": 24,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 125574958080,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 8.437457139999992,
+      "inference_seconds": 0.08942580000001499,
+      "final_member_epoch_mse": [
+        0.006799457474689669,
+        0.006718250527752169
+      ],
+      "validation_mae": 0.06085856541158852,
+      "validation_metrics": {
+        "normalized_mae": 0.0608585654,
+        "country_mae_mw": {
+          "FR": 3138.788384,
+          "ES": 1485.783608,
+          "IT": 2502.171887,
+          "DE": 3213.691891
+        },
+        "country_rmse_mw": {
+          "FR": 4108.656897,
+          "ES": 1982.729273,
+          "IT": 3288.340957,
+          "DE": 4161.736364
+        }
+      },
+      "prediction_sha256": "d8367f96f782de93545e498f50d59587c57588876a1000a421cff4f479752c82"
+    },
+    {
+      "label": "tuning",
+      "mode": "joint-fusion",
+      "width": 24,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 125574958080,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 8.752611738000041,
+      "inference_seconds": 0.07786951599996428,
+      "final_member_epoch_mse": [
+        0.006180525320650494,
+        0.006180525320650494
+      ],
+      "validation_mae": 0.05904692083238113,
+      "validation_metrics": {
+        "normalized_mae": 0.0590469208,
+        "country_mae_mw": {
+          "FR": 2977.745097,
+          "ES": 1423.496375,
+          "IT": 2496.812274,
+          "DE": 3107.047652
+        },
+        "country_rmse_mw": {
+          "FR": 3943.727173,
+          "ES": 1913.12317,
+          "IT": 3246.755536,
+          "DE": 4031.147453
+        }
+      },
+      "prediction_sha256": "de5e4bdadcea7f44a94ad7d33aedb117f420c9c40e2206de172603debbaa1c26"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 24,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 167024563200,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 11.141455304999965,
+      "inference_seconds": 0.0865709600000173,
+      "final_member_epoch_mse": [
+        0.006650622529190553,
+        0.006813236630393042
+      ],
+      "validation_mae": 0.05985560002142209,
+      "validation_metrics": {
+        "normalized_mae": 0.0598556,
+        "country_mae_mw": {
+          "FR": 3067.36984,
+          "ES": 1498.285192,
+          "IT": 2402.566874,
+          "DE": 3208.578372
+        },
+        "country_rmse_mw": {
+          "FR": 4041.858591,
+          "ES": 1989.196058,
+          "IT": 3201.405442,
+          "DE": 4154.463792
+        }
+      },
+      "prediction_sha256": "f9efc7df9f1c3faae023fce3f615a9c7a29fb472d729456498ec51b4dae7ed7a"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 24,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 167024563200,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 10.550188127000013,
+      "inference_seconds": 0.08220621399999573,
+      "final_member_epoch_mse": [
+        0.007274328534403824,
+        0.007422816475186522
+      ],
+      "validation_mae": 0.0704792000155924,
+      "validation_metrics": {
+        "normalized_mae": 0.0704792,
+        "country_mae_mw": {
+          "FR": 3950.852975,
+          "ES": 1946.079783,
+          "IT": 2343.551266,
+          "DE": 3889.863537
+        },
+        "country_rmse_mw": {
+          "FR": 4980.894845,
+          "ES": 2472.650542,
+          "IT": 3169.262243,
+          "DE": 4978.361763
+        }
+      },
+      "prediction_sha256": "cd4418082cea69dd83caca48b9773d346c22263eb40e21aee91d8342bf69218e"
+    },
+    {
+      "label": "tuning",
+      "mode": "single",
+      "width": 24,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 33128,
+      "member_updates": [
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470
+      ],
+      "encoder_forward_examples": 19470,
+      "head_forward_examples": 19470,
+      "approx_training_macs": 62787479040,
+      "approx_inference_macs": 696563712,
+      "training_seconds": 3.933887866999953,
+      "inference_seconds": 0.03839520599996149,
+      "final_member_epoch_mse": [
+        0.0061989924657571355
+      ],
+      "validation_mae": 0.0592483825060253,
+      "validation_metrics": {
+        "normalized_mae": 0.0592483825,
+        "country_mae_mw": {
+          "FR": 3153.862892,
+          "ES": 1429.341218,
+          "IT": 2444.039776,
+          "DE": 3043.908557
+        },
+        "country_rmse_mw": {
+          "FR": 4132.286864,
+          "ES": 1918.821488,
+          "IT": 3206.955738,
+          "DE": 3976.891074
+        }
+      },
+      "prediction_sha256": "a50f91167d880ca63fc07c9de32194aa64c8a54eae66016c70758f268c91da65"
+    },
+    {
+      "label": "tuning",
+      "mode": "independent",
+      "width": 24,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 125574958080,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 8.090010699999993,
+      "inference_seconds": 0.1479479070000025,
+      "final_member_epoch_mse": [
+        0.0061989924657571355,
+        0.006946855584378572
+      ],
+      "validation_mae": 0.059069673496294786,
+      "validation_metrics": {
+        "normalized_mae": 0.0590696735,
+        "country_mae_mw": {
+          "FR": 3030.17938,
+          "ES": 1433.510353,
+          "IT": 2482.191094,
+          "DE": 3061.178931
+        },
+        "country_rmse_mw": {
+          "FR": 3997.677802,
+          "ES": 1917.423604,
+          "IT": 3268.74012,
+          "DE": 4000.99746
+        }
+      },
+      "prediction_sha256": "02b15f72d497291ebead8b398b221a84ba75e04d4a06a0d097be6e760f5e134d"
+    },
+    {
+      "label": "tuning",
+      "mode": "alternating-zero",
+      "width": 24,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 125574958080,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 12.427519755999981,
+      "inference_seconds": 0.07925890600000685,
+      "final_member_epoch_mse": [
+        0.0061989924657571355,
+        0.006946855584378572
+      ],
+      "validation_mae": 0.059069673496294786,
+      "validation_metrics": {
+        "normalized_mae": 0.0590696735,
+        "country_mae_mw": {
+          "FR": 3030.17938,
+          "ES": 1433.510353,
+          "IT": 2482.191094,
+          "DE": 3061.178931
+        },
+        "country_rmse_mw": {
+          "FR": 3997.677802,
+          "ES": 1917.423604,
+          "IT": 3268.74012,
+          "DE": 4000.99746
+        }
+      },
+      "prediction_sha256": "02b15f72d497291ebead8b398b221a84ba75e04d4a06a0d097be6e760f5e134d"
+    },
+    {
+      "label": "tuning",
+      "mode": "joint-fusion",
+      "width": 24,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 38940,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 125574958080,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 7.80951337700003,
+      "inference_seconds": 0.07940617999997812,
+      "final_member_epoch_mse": [
+        0.0068586358229395785,
+        0.0068586358229395785
+      ],
+      "validation_mae": 0.05986345149922027,
+      "validation_metrics": {
+        "normalized_mae": 0.0598634515,
+        "country_mae_mw": {
+          "FR": 3196.588715,
+          "ES": 1514.201465,
+          "IT": 2274.366101,
+          "DE": 3262.027771
+        },
+        "country_rmse_mw": {
+          "FR": 4183.112462,
+          "ES": 2005.682974,
+          "IT": 3067.37988,
+          "DE": 4256.88728
+        }
+      },
+      "prediction_sha256": "1c36faccfbde5354a7bff0b1cbdf39a4e9a892bc2cb0609294bfba7f2da08efc"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 24,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 167024563200,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 13.613720670999953,
+      "inference_seconds": 0.1090119439999171,
+      "final_member_epoch_mse": [
+        0.00655011114729908,
+        0.006355507486812201
+      ],
+      "validation_mae": 0.05982800249211183,
+      "validation_metrics": {
+        "normalized_mae": 0.0598280025,
+        "country_mae_mw": {
+          "FR": 3265.28028,
+          "ES": 1500.509476,
+          "IT": 2274.009517,
+          "DE": 3208.425678
+        },
+        "country_rmse_mw": {
+          "FR": 4254.688392,
+          "ES": 1994.302411,
+          "IT": 3063.868367,
+          "DE": 4204.50359
+        }
+      },
+      "prediction_sha256": "825a8f41b982c57bf6238f7c74bae079935f9d1a627e1eb78b9fe82573a02566"
+    },
+    {
+      "label": "tuning",
+      "mode": "cooperative",
+      "width": 24,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 4,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        310,
+        310
+      ],
+      "optimizer_calls": 620,
+      "training_examples_per_member": [
+        19470,
+        19470
+      ],
+      "encoder_forward_examples": 77880,
+      "head_forward_examples": 38940,
+      "approx_training_macs": 167024563200,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 11.127668467000035,
+      "inference_seconds": 0.07141971299995475,
+      "final_member_epoch_mse": [
+        0.006125378095734774,
+        0.006109628908175441
+      ],
+      "validation_mae": 0.05774887737191396,
+      "validation_metrics": {
+        "normalized_mae": 0.0577488774,
+        "country_mae_mw": {
+          "FR": 3057.534186,
+          "ES": 1422.049301,
+          "IT": 2320.165076,
+          "DE": 3033.9646
+        },
+        "country_rmse_mw": {
+          "FR": 4029.446139,
+          "ES": 1906.302648,
+          "IT": 3082.914396,
+          "DE": 3978.00994
+        }
+      },
+      "prediction_sha256": "f9542a71851322745de90f138eaac591bc21bd28260d236bb6c7fd3da96d2948"
+    },
+    {
+      "label": "wide-single",
+      "mode": "single",
+      "width": 47,
+      "seed": 100,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 65443,
+      "member_updates": [
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470
+      ],
+      "encoder_forward_examples": 19470,
+      "head_forward_examples": 19470,
+      "approx_training_macs": 228448519200,
+      "approx_inference_macs": 2534405760,
+      "training_seconds": 6.864722964999942,
+      "inference_seconds": 0.08029948099999729,
+      "final_member_epoch_mse": [
+        0.006681868623756542
+      ],
+      "validation_mae": 0.06151040545434063,
+      "validation_metrics": {
+        "normalized_mae": 0.0615104055,
+        "country_mae_mw": {
+          "FR": 3135.419402,
+          "ES": 1496.688397,
+          "IT": 2557.187387,
+          "DE": 3248.949908
+        },
+        "country_rmse_mw": {
+          "FR": 4113.569008,
+          "ES": 1972.574142,
+          "IT": 3370.973613,
+          "DE": 4205.997657
+        }
+      },
+      "prediction_sha256": "ce3922a97e528d98327b48446d928d50c2662c88beadc7ca2f8445f8b7cfac15"
+    },
+    {
+      "label": "compute-matched-independent",
+      "mode": "independent",
+      "width": 24,
+      "seed": 100,
+      "epochs": 14,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        434,
+        434
+      ],
+      "optimizer_calls": 868,
+      "training_examples_per_member": [
+        27258,
+        27258
+      ],
+      "encoder_forward_examples": 54516,
+      "head_forward_examples": 54516,
+      "approx_training_macs": 175804941312,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 10.86571620799998,
+      "inference_seconds": 0.07872881399998732,
+      "final_member_epoch_mse": [
+        0.005711478615274369,
+        0.005675063856088608
+      ],
+      "validation_mae": 0.05761272065014575,
+      "validation_metrics": {
+        "normalized_mae": 0.0576127207,
+        "country_mae_mw": {
+          "FR": 3224.701119,
+          "ES": 1455.598393,
+          "IT": 2109.708701,
+          "DE": 3120.919815
+        },
+        "country_rmse_mw": {
+          "FR": 4182.179043,
+          "ES": 1937.409537,
+          "IT": 2868.705011,
+          "DE": 4067.766393
+        }
+      },
+      "prediction_sha256": "6a2b42c0e01e27eaf9ee60a1ce760603b208038aa32917730295cff23e420771"
+    },
+    {
+      "label": "wide-single",
+      "mode": "single",
+      "width": 47,
+      "seed": 101,
+      "epochs": 10,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 65443,
+      "member_updates": [
+        310
+      ],
+      "optimizer_calls": 310,
+      "training_examples_per_member": [
+        19470
+      ],
+      "encoder_forward_examples": 19470,
+      "head_forward_examples": 19470,
+      "approx_training_macs": 228448519200,
+      "approx_inference_macs": 2534405760,
+      "training_seconds": 7.118770374000064,
+      "inference_seconds": 0.07259927299992341,
+      "final_member_epoch_mse": [
+        0.005964276066808576
+      ],
+      "validation_mae": 0.060875186608600654,
+      "validation_metrics": {
+        "normalized_mae": 0.0608751866,
+        "country_mae_mw": {
+          "FR": 2946.891327,
+          "ES": 1497.786752,
+          "IT": 2626.767327,
+          "DE": 3183.092976
+        },
+        "country_rmse_mw": {
+          "FR": 3917.275297,
+          "ES": 1994.902105,
+          "IT": 3380.816554,
+          "DE": 4117.017167
+        }
+      },
+      "prediction_sha256": "c5f1cbb203e7e387aa4124cf2f7a24e5e34f8e1763f918ed56a9ae175eb8834c"
+    },
+    {
+      "label": "compute-matched-independent",
+      "mode": "independent",
+      "width": 24,
+      "seed": 101,
+      "epochs": 14,
+      "block_epochs": 1,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "parameters": 66256,
+      "member_updates": [
+        434,
+        434
+      ],
+      "optimizer_calls": 868,
+      "training_examples_per_member": [
+        27258,
+        27258
+      ],
+      "encoder_forward_examples": 54516,
+      "head_forward_examples": 54516,
+      "approx_training_macs": 175804941312,
+      "approx_inference_macs": 1393127424,
+      "training_seconds": 10.955854810000005,
+      "inference_seconds": 0.07630730799996854,
+      "final_member_epoch_mse": [
+        0.005476544408101835,
+        0.005621349618401384
+      ],
+      "validation_mae": 0.05673389930262769,
+      "validation_metrics": {
+        "normalized_mae": 0.0567338993,
+        "country_mae_mw": {
+          "FR": 3119.146783,
+          "ES": 1441.708698,
+          "IT": 2044.820799,
+          "DE": 3173.766048
+        },
+        "country_rmse_mw": {
+          "FR": 4077.502239,
+          "ES": 1925.831409,
+          "IT": 2828.754753,
+          "DE": 4163.784859
+        }
+      },
+      "prediction_sha256": "b507a1b022a2223418c009abbb5180f895a93923c95cf6d7942d8acc136b534e"
+    }
+  ]
+}
