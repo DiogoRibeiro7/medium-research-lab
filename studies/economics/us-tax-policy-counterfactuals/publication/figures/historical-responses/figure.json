@@ -1,0 +1,29 @@
+{
+  "alt_text": "Four panels show initially small and later negative estimated output, investment, consumption and employment responses. Shaded regions show conditional sampling variation.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.6850393700787407,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "M1 baseline LP estimates and pointwise 2.5-97.5% circular-block bootstrap percentiles (400 draws, 16-quarter blocks). Revised-data reconstruction; common origins 1950Q1-2004Q4, outcomes through 2007Q4.",
+  "data_kind": "empirical",
+  "figure_id": "historical-responses",
+  "schema_version": 1,
+  "source": "OMB FY2027 historical tables; FRED/BEA/BLS 2026-12-12 snapshot; Romer and Romer narrative Table 1; Treasury OTA WP81; JCT JCX-1-13.",
+  "title": "Historical responses to a 1%-of-GDP tax increase"
+}

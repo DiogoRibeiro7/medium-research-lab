@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two stacked line charts show observed debt and four restricted counterfactual paths. All begin together in 1980. Counterfactual debt is lower by 2025.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 7.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 4.375984251968505,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Federal debt held by the public and debt/GDP, FY1980-2025. Shaded bands mark the two score windows. The curves are conditional paths, not full-policy estimates.",
+  "data_kind": "empirical",
+  "figure_id": "debt-trajectories",
+  "schema_version": 1,
+  "source": "OMB FY2027 historical tables; FRED/BEA/BLS 2026-12-12 snapshot; Romer and Romer narrative Table 1; Treasury OTA WP81; JCT JCX-1-13.",
+  "title": "Federal debt under two restricted tax-score reversals"
+}

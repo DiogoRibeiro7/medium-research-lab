@@ -1,0 +1,29 @@
+{
+  "alt_text": "GDP and investment fall in the mid-1980s and rebound after the imposed score-window exit, with smaller subsequent differences. None of the paths is a causal prediction.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 7.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 4.375984251968505,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Real GDP and investment differences in the three dynamic closures. Large early swings and the rebound after the imposed ERTA score exit illustrate model risk.",
+  "data_kind": "empirical",
+  "figure_id": "macro-feedback",
+  "schema_version": 1,
+  "source": "OMB FY2027 historical tables; FRED/BEA/BLS 2026-12-12 snapshot; Romer and Romer narrative Table 1; Treasury OTA WP81; JCT JCX-1-13.",
+  "title": "Economic feedback in the restricted joint experiment"
+}

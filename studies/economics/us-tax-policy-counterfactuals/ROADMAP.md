@@ -19,15 +19,14 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 07, planned PR 9/10, following #102.
-  [M3 uncertainty](m3.md) records deterministic sensitivity and conditional block-bootstrap evidence.
-  Full legislative paths and post-2007 causal responses remain unresolved.
-  Gate 08 (PR 10/10) prepares the verified publication evidence and handoff.
-  See [legislative evidence](legislative-evidence.md) for missing scores,
-  timing exceptions, narrative-data access and limits on scenario claims.
-  See [data readiness](data-readiness.md) for baseline materialisation instructions.
-  Subsequent changes must state the gate, planned PR count consumed,
-  acceptance evidence, outstanding blockers, and next gate.
+- Current gate: 08, final planned PR 10/10, following #104.
+  [Publication evidence](publication/README.md) records the verified closeout,
+  selected tables, five publication figure pairs and complete execution
+  fingerprints. Two independent full runs agreed byte-for-byte; the
+  findings are restricted to the two scored windows. No full Reagan,
+  Bush, Trump or combined legislative counterfactual is identified.
+  Owner review is required before publication. Stop implementation after
+  this PR; there is no next research gate in the approved scope.
 - Owner reviews each PR before proceeding; failed CI is repaired within
   the same PR where practical. Do not bypass tests or silently mark a
   failed gate complete. If a necessary upstream dependency needs more
