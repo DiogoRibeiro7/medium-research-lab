@@ -1,0 +1,29 @@
+{
+  "alt_text": "Interval chart of 28 comparisons grouped by benchmark. On BrowseComp-Plus four of five intervals lie above zero, between about plus 3 and plus 7 points. On AutomationBench two lie below zero at minus 5.2, on BBEH two lie slightly below zero, on SWE-bench Lite one lies below zero at minus 3, and on WideSearch two lie near minus 11. The other 17 intervals include zero.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 7.84,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 4.514173228346458,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Score of a multi-agent system minus the score of the same program run as turns in one context, with 95% intervals.",
+  "data_kind": "empirical",
+  "figure_id": "separate-contexts",
+  "schema_version": 1,
+  "source": "Ruiz Luyten et al. (2026), arXiv:2612.28759v1, Table 3, redrawn.",
+  "title": "The same program with separate contexts and with one"
+}

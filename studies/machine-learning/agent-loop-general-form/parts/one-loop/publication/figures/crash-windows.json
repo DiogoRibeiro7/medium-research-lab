@@ -1,0 +1,29 @@
+{
+  "alt_text": "Three timelines. Acting and then writing the result leaves one crash point after which the effect is sent twice. Writing the result and then acting leaves one crash point after which it is never sent. Writing an intent, acting with a key and then writing the result gives one effect at every crash point.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.48,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5795275590551188,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "One turn with one outside effect, crashed at every possible point and restarted from the store.",
+  "data_kind": "theoretical",
+  "figure_id": "crash-windows",
+  "schema_version": 1,
+  "source": "Author's diagram.",
+  "title": "What a crash does to one outside effect"
+}
