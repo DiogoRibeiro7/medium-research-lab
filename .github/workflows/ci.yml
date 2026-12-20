@@ -9,6 +9,10 @@ on:
         description: Run the locked SDK and figure integration tests
         type: boolean
         default: false
+      cnn:
+        description: Run the locked CPU CNN architecture tests
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,9 +55,11 @@ jobs:
         id: scope
         env:
           REQUEST_INTEGRATION: ${{ inputs.integration || false }}
+          REQUEST_CNN: ${{ inputs.cnn || false }}
         run: |
           integration=false
           science=false
+          cnn=false
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # Compare the actual checked-out PR merge against its first parent.
             # The event's base SHA can be stale if main advances while CI is queued.
@@ -63,22 +69,33 @@ jobs:
               echo "::warning::Cannot determine PR scope; running full integration validation."
               integration=true
               science=true
+              cnn=true
             elif grep -Eq '^((src/medium_research/(inputs|runner|execution|visualisation)\.py|tests/test_(inputs|runner|execution|platform_integration|visualisation|synthetic_reference)\.py|pyproject\.toml|poetry\.lock)$|studies/statistics/synthetic-reference/|studies/economics/comparative-gilded-age/|tests/test_comparative_gilded_age\.py$|studies/economics/european-paradox/|tests/test_european_paradox\.py$|studies/mathematics/mathematics-of-persistence/|tests/test_persistence_(simulation|evidence)\.py$|studies/social-sciences/food-intolerance-risk-perception/|tests/test_food_intolerance_benchmark\.py$|studies/energy/neural-stencil-heat-transfer/|tests/test_neural_stencil_heat_transfer\.py$|studies/statistics/survival-analysis-for-data-scientists/parts/survival-ml-smart-landmarks/|tests/test_survival_ml_smart\.py$|src/medium_research/schemas/)' <<< "$changed"; then
               integration=true
             fi
             if grep -Eq '^((pyproject\.toml|poetry\.lock|tests/test_neural_stencil_heat_transfer\.py|tests/test_survival_ml_smart\.py)$|studies/energy/neural-stencil-heat-transfer/|studies/statistics/survival-analysis-for-data-scientists/parts/survival-ml-smart-landmarks/)' <<< "${changed:-}"; then
               science=true
             fi
-          elif [ "$REQUEST_INTEGRATION" = true ]; then
-            integration=true
-            science=true
+            if grep -Eq '^((pyproject\.toml|poetry\.lock)$|studies/machine-learning/cooperative-deepnet-load-forecasting/.*\.py$)' <<< "${changed:-}"; then
+              cnn=true
+            fi
+          else
+            if [ "$REQUEST_INTEGRATION" = true ]; then
+              integration=true
+              science=true
+            fi
+            if [ "$REQUEST_CNN" = true ]; then
+              cnn=true
+            fi
           fi
           echo "integration=$integration" >> "$GITHUB_OUTPUT"
           echo "science=$science" >> "$GITHUB_OUTPUT"
+          echo "cnn=$cnn" >> "$GITHUB_OUTPUT"
       - name: Install locked dependencies
         env:
           INTEGRATION: ${{ steps.scope.outputs.integration }}
           SCIENCE: ${{ steps.scope.outputs.science }}
+          CNN: ${{ steps.scope.outputs.cnn }}
         run: |
           options=(--no-root --no-interaction)
           if [ "$INTEGRATION" = true ]; then
@@ -87,6 +104,9 @@ jobs:
           if [ "$SCIENCE" = true ]; then
             options+=(--extras science)
           fi
+          if [ "$CNN" = true ]; then
+            options+=(--extras cnn)
+          fi
           poetry sync "${options[@]}"
           if [ "$INTEGRATION" = true ]; then
             poetry run python -c "import data_platform_access.client; import pyarrow.parquet; import matplotlib.figure"
@@ -94,11 +114,23 @@ jobs:
           if [ "$SCIENCE" = true ]; then
             poetry run python -c "import numpy; import scipy.optimize; import data_platform_access.cache"
           fi
+          if [ "$CNN" = true ]; then
+            poetry run python -c "import numpy; import torch; assert torch.__version__ == '2.8.0+cpu'; assert torch.version.cuda is None"
+          fi
       - name: Validate source
         run: |
           poetry run ruff check .
           poetry run mypy src tests
           poetry run pytest -q
+      - name: Verify CPU CNN model contracts
+        if: steps.scope.outputs.cnn == 'true'
+        env:
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          study=studies/machine-learning/cooperative-deepnet-load-forecasting
+          poetry run mypy "$study/models.py" "$study/test_models.py"
+          poetry run python -m unittest discover -s "$study" -p test_models.py -v
       - name: Verify installed wheel
         run: |
           poetry build --format wheel
