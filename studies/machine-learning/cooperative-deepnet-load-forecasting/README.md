@@ -1,7 +1,8 @@
 # Do cooperative neural networks improve electricity load forecasts?
 
-Status: **planned**. This is a new empirical research programme, not an
-established result or a faithful replication of an epigenetic clock.
+Status: **data audit and validation baselines available**; neural model experiment
+planned. This is a new empirical research programme, not an established result
+or a faithful replication of an epigenetic clock. See [data and baselines](DATA-BASELINES.md).
 
 ## Motivation and scope
 
@@ -30,11 +31,11 @@ consumer contract is
 
 The authoritative file metadata blob observed at protocol definition was
 `13cf887d9c72c2fc31aacb8799746f8e4c8f6b1b` (Git object identity, not a
-dataset checksum). Before any actual experiment, resolve the exact registry
-commit and approved platform artifact(s), create a verified data contract,
-and document their checksums, licence and lineage. No live API acquisition
-belongs in this lab. Do not equate catalogue presence with verified cache
-availability. No actual observations have been inspected in this PR.
+dataset checksum). The [canonical raw contract](raw-contract.json) pins the registry commit and
+all 40 file identities. The [data gate](DATA-BASELINES.md) records independent
+byte verification and real-data validation benchmarks; production SDK replay
+remains outstanding. No live API acquisition belongs in this lab. Do not equate
+catalogue presence with verified cache availability.
 
 Audit the load series name and units (expected MW), timestamp interval
 semantics, changing source cadence, missing/duplicate timestamps, per-response
@@ -136,10 +137,9 @@ positive findings.
 
 ## Delivery sequence
 
-1. **Design and leakage-safe window tests** (this proposed change).
-2. Resolve and verify the data contract; audit and materialise hourly load
-   through the existing platform, then report coverage and naive/ridge
-   results using real data.
+1. Design and leakage-safe window tests.
+2. **Data verification and validation baselines:** registry bytes verified,
+   coverage and naive/ridge results recorded. Full SDK replay remains open.
 3. Implement and unit-test the PyTorch models, freeze behaviour, gradient
    isolation, shape checks, deterministic seeds and budget accounting.
 4. Execute the validated experiment, ablations and paired uncertainty;
@@ -161,3 +161,4 @@ From the repository root, run:
 
 The tests use only synthetic, explicitly constructed hourly panels. They
 test the window contract and loss, not the accuracy of neural networks.
+
