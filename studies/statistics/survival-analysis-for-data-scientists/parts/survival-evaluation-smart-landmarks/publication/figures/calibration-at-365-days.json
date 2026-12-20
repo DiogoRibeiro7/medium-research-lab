@@ -1,0 +1,29 @@
+{
+  "alt_text": "Observed over expected failures at 365 days, held-out 2024 then 2025: Cox, all features 0.97 and 0.57, Boosted Cox trees 0.96 and 0.70, Random survival forest 0.96 and 0.67, Neural Cox model 0.95 and 0.58.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.48,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5795275590551188,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Mean predicted risk of failure within 365 days against the observed (Kaplan-Meier) risk, in tenths of the drives ordered by predicted risk, both axes logarithmic. The dashed line is perfect calibration. Source: Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "calibration-at-365-days",
+  "schema_version": 1,
+  "source": "Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540",
+  "title": "Calibration at 365 days: right in 2024, too pessimistic a year later"
+}

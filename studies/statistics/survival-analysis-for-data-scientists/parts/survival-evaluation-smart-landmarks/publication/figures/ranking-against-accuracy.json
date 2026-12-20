@@ -1,0 +1,29 @@
+{
+  "alt_text": "On held-out 2024 drives the neural Cox model is best on both axes. On the 2025 drives the best ranking is the Neural Cox model (0.795), while the highest accuracy is the Kaplan-Meier by warning count (0.075). Every model loses accuracy between the two years.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.76,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.3165354330708667,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Uno's concordance to day 540 (ranking) against the index of prediction accuracy (1 minus the integrated Brier score over that of a Kaplan-Meier curve with no features, to day 540). Hollow markers: held-out 2024 drives. Filled markers: the 2025 drives. Models fitted on 2024 drives. Source: Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "ranking-against-accuracy",
+  "schema_version": 1,
+  "source": "Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540",
+  "title": "In 2025 the best-ranking model is not the most accurate"
+}
