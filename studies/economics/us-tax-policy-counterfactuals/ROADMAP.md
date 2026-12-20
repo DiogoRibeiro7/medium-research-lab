@@ -19,10 +19,10 @@ data and infrastructure should be reused wherever possible.
 
 ## Governance
 
-- Current gate: 06, planned PR 8/10, following #98.
-  [M2 dynamic simulation](m2.md) records 20 bounded accounting and feedback runs.
+- Current gate: 07, planned PR 9/10, following #102.
+  [M3 uncertainty](m3.md) records deterministic sensitivity and conditional block-bootstrap evidence.
   Full legislative paths and post-2007 causal responses remain unresolved.
-  Gate 07 (PR 9/10) covers parameter, specification and score-path sensitivity.
+  Gate 08 (PR 10/10) prepares the verified publication evidence and handoff.
   See [legislative evidence](legislative-evidence.md) for missing scores,
   timing exceptions, narrative-data access and limits on scenario claims.
   See [data readiness](data-readiness.md) for baseline materialisation instructions.

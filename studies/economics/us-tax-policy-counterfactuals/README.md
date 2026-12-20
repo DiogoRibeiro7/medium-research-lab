@@ -1,6 +1,6 @@
 # Taxation, economic growth and public debt: dynamic US counterfactuals
 
-Status: M0 accounting, M1 current-vintage responses and M2 restricted dynamic simulations recorded. Full causal policy paths remain unresolved. See [M2 dynamic simulation](m2.md).
+Status: M0–M3 accounting, macro responses, restricted simulations and uncertainty recorded. Full causal policy paths remain unresolved. See [M3 uncertainty](m3.md).
 
 ## Question and scope
 
@@ -119,7 +119,7 @@ conditional intervals with their interpretation, failed draws and model
 disagreement. Use deterministic seeds, predeclared convergence checks
 and feasible compute budgets. Never label scenario ranges as statistical
 confidence intervals or present calibrated distributions as empirically
-identified probabilities.
+identified probabilities. See [M3 uncertainty](m3.md) for conditional bootstrap intervals and scenario sensitivity.
 
 ## Inputs and provenance
 
