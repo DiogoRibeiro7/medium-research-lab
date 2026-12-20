@@ -1,7 +1,7 @@
 # Do cooperative neural networks improve electricity load forecasts?
 
-Status: **data audit and validation baselines available**; neural model experiment
-planned. This is a new empirical research programme, not an established result
+Status: **data audit, validation baselines and CPU model contract available**;
+real-data neural model experiment planned. This is a new empirical research programme, not an established result
 or a faithful replication of an epigenetic clock. See [data and baselines](DATA-BASELINES.md).
 
 ## Motivation and scope
@@ -75,8 +75,8 @@ and revise the protocol before any test evaluation.
 
 ## Model design and controls
 
-Use PyTorch in an explicitly locked dependency environment after approval of
-the training dependency change. Use identical input features for every
+Use the opt-in locked CPU PyTorch environment specified in the
+[model contract](MODEL-CONTRACT.md). Use identical input features for every
 learned model. The network backbone is a 1D temporal CNN (time as the
 convolution axis, countries as channels), followed by pooled embeddings and a
 direct 24 x 4 regression head. The comparison includes:
@@ -140,8 +140,10 @@ positive findings.
 1. Design and leakage-safe window tests.
 2. **Data verification and validation baselines:** registry bytes verified,
    coverage and naive/ridge results recorded. Full SDK replay remains open.
-3. Implement and unit-test the PyTorch models, freeze behaviour, gradient
-   isolation, shape checks, deterministic seeds and budget accounting.
+3. **CPU model contract:** PyTorch implementations, freeze behaviour, gradient
+   isolation, shape checks, deterministic seeds and matched active-epoch tests.
+   See [model contract](MODEL-CONTRACT.md); real-data budget receipts belong
+   to the training runner.
 4. Execute the validated experiment, ablations and paired uncertainty;
    produce immutable run manifests, predictions, metrics and replay checks.
 5. Produce publication figures (training architecture, benchmark intervals,
