@@ -36,12 +36,15 @@ unreviewed response licence rather than guessing.
 
 The audit tool formed complete hourly means from the hash-verified input
 files and transferred the resulting hourly panel to the Python evaluator.
-This is real registry data, not a simulation. The production SDK
-materialisation-to-Python-normalisation replay has not yet been executed;
+This is real registry data, not a simulation. The initial connector-derived
+run preceded the production SDK replay;
 the committed Python normaliser was exercised on synthetic fixtures and
 on the actual hash-verified France and Germany 2016 files. Both independent
 normalisations agreed on every one of their 8,784 hourly bins (within 1e-8 MW).
-The report is [baseline-validation.json](baseline-validation.json).
+The original report is [baseline-validation.json](baseline-validation.json).
+The full canonical and offline SDK materialisation-to-normalisation replays
+subsequently matched every reported value exactly. See
+[verification evidence](data-replay.json) and [validation report](VALIDATION.md).
 
 | Split | Complete four-country forecast days | Rejected days |
 | --- | ---: | ---: |
@@ -132,8 +135,6 @@ data-platform downloader has been added.
 
 ## Next gate
 
-Complete the source-to-baseline SDK replay and implement the single CNN,
-independent pair, alternating no-transfer control, cooperative pair and
-joint-fusion pair. Test gradient isolation before training. Freeze the
-validation-chosen architecture and compute budgets before opening the held-out
-test losses.
+The source-to-baseline SDK replay, model implementation and validation runs
+are complete. See [validation and confirmation freeze](VALIDATION.md).
+The held-out test losses remain unopened.
