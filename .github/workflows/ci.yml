@@ -129,8 +129,8 @@ jobs:
           MKL_NUM_THREADS: "1"
         run: |
           study=studies/machine-learning/cooperative-deepnet-load-forecasting
-          poetry run mypy "$study/models.py" "$study/test_models.py"
-          poetry run python -m unittest discover -s "$study" -p test_models.py -v
+          poetry run mypy "$study"
+          poetry run python -m unittest discover -s "$study" -p 'test_*.py' -v
       - name: Verify installed wheel
         run: |
           poetry build --format wheel
