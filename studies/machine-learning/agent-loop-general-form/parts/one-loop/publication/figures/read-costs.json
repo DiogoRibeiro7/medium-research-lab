@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two line charts over 200 turns. Left, tokens in the context: appending everything rises in a straight line to about 306 thousand, compaction is a sawtooth under 100 thousand, keeping the last 20 turns is flat at 38 thousand, four workers give four short ramps to about 82 thousand. Right, cumulative cost: keeping the last 20 turns ends highest at 5.6 million, appending everything ends at 3.4 million, compaction at 1.4 million and the split at 1.2 million.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.16,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.3952755905511816,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Context length and cumulative cost of four read functions over 200 turns, computed from assumed sizes.",
+  "data_kind": "theoretical",
+  "figure_id": "read-costs",
+  "schema_version": 1,
+  "source": "Author's calculation from assumed token sizes.",
+  "title": "Four ways to read the same 200 turns"
+}

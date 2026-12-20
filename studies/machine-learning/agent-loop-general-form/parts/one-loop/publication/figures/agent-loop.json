@@ -1,0 +1,29 @@
+{
+  "alt_text": "Diagram with six boxes in a row, read, propose, gate, act, write and halt, joined by arrows, with a return arrow from halt to read labelled not over, take another turn. Below them a long strip called store holds entries such as task, move, result, note and decision. Arrows go up from the store to read, gate and halt, and down from write to the store. The propose box is shaded because it holds the model.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.64,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.671653543307087,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "The general form of an agent. A turn passes through six functions around one store of entries. Blue arrows read the store, the orange arrow adds to it.",
+  "data_kind": "theoretical",
+  "figure_id": "agent-loop",
+  "schema_version": 1,
+  "source": "Author's diagram.",
+  "title": "One loop, one store, six functions"
+}

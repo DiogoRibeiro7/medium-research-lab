@@ -1,0 +1,29 @@
+{
+  "alt_text": "Eight grids of five by five squares, readers in rows and writers in columns. One agent with five roles and a group chat are completely dark, everyone sees the full work. Handoff with history is dark below the diagonal. Pipeline has light blue squares just below the diagonal. Lead and workers has light blue in the first row and first column. Debate is light blue everywhere off the diagonal. Vote has light blue only in the last row. Subscriptions has a few scattered light blue squares.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Visibility matrices for teams of five. Rows read, columns write. A team design is a pattern of what is hidden.",
+  "data_kind": "theoretical",
+  "figure_id": "visibility",
+  "schema_version": 1,
+  "source": "Author's diagram.",
+  "title": "Who reads whose work in eight team designs"
+}

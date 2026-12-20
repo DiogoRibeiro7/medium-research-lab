@@ -1,0 +1,29 @@
+{
+  "alt_text": "Grid of 23 named agent designs in five groups against the six functions read, propose, gate, act, write and halt. A large blue dot marks a function the design changes relative to ReAct. Read is changed by 14 designs, gate and write by 8 each, halt by 7, propose by 6 and act by 5. Only Voyager changes four.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 8.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 5.1590551181102375,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Twenty-two named designs written as edits to the plain loop of ReAct.",
+  "data_kind": "theoretical",
+  "figure_id": "catalogue",
+  "schema_version": 1,
+  "source": "Author's classification of the cited papers and documentation.",
+  "title": "Which functions each named design changes"
+}

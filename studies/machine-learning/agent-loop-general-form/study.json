@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "agent-loop-general-form",
+  "domain": "machine-learning",
+  "title": "A general form for AI agents: single agents, memory, teams of agents and production runtimes as fillings of one loop",
+  "status": "active",
+  "questions": [
+    "Can the named architectures of language-model agents (ReAct, plan-first designs, reflection, retrieval and paging memory, orchestrators, debate, approval gates, durable execution) be written as changes to six functions around one store, and what follows for context cost, teams of agents and crash recovery?"
+  ]
+}
