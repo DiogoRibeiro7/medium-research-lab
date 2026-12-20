@@ -73,7 +73,7 @@ Two registry datasets, pinned in [inputs.json](inputs.json):
 ## Results
 
 `publication/results/results.json` holds every number, from the datasets at
-registry commit `6df9957` (acquisition branch). Two runs give byte-identical
+registry commit `f5b24ad` (main, merge of data pull request #465). Two runs give byte-identical
 results.
 
 - Cohorts: 270,178 drives and 4,203 failures within a year (2024), 300,782
