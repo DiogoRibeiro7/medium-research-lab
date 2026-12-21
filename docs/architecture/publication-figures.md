@@ -27,7 +27,7 @@ studies were drawn with, so their figures reproduce unchanged.
 The house style is the one the survival-analysis series was first drawn
 in: DejaVu Sans at the profile's size, the six-colour categorical palette
 `HOUSE_PALETTE` in fixed order, recessive left and bottom axes in grey,
-one light grid, no minor ticks, single-column legends and a bold
+one light grid, no minor ticks, frameless legends and a bold
 left-aligned title on the Medium version only. UltraPlot's tight layout
 keeps each figure at exactly the profile's width and height.
 
@@ -41,10 +41,8 @@ Matplotlib's behaviour:
   of limits and one tick locator and formatter per shared axis, tick
   labels only on the outer panels. With `spanx` or `spany`, the label set
   on the first panel of a row or column is centred across it.
-- Colour maps are continuous and y limits come from all the data, not
-  only the data inside fixed x limits.
-- Legends have one column unless `ncols` says otherwise. For more columns,
-  pass `order="F"` to fill them column by column as Matplotlib does.
+- Colour maps are continuous, date tick labels are not rotated, and y
+  limits come from all the data, not only the data inside fixed x limits.
 
 Points to know when writing a drawing function:
 
@@ -58,6 +56,14 @@ Points to know when writing a drawing function:
   Draw survival curves with `plot(x, y, drawstyle="steps-post")`.
 - On shared log axes, set every panel's scale before setting ticks:
   setting the scale resets the shared ticks.
+- UltraPlot legends have three columns unless `ncols` says otherwise. Pass
+  `ncols=1` for a single column, and `order="F"` with several columns to
+  fill them column by column as Matplotlib does.
+- A legend outside the axes (`loc="b"` or `"t"`, on a panel or the figure)
+  goes into a panel that the layout sizes in floating point, so two renders
+  of the same PDF can differ in the sixth decimal of a few coordinates. The
+  pages look the same. Legends inside the axes are byte-for-byte
+  repeatable.
 
 For an article whose Medium figure already exists and stays as published,
 `export_print(path, draw, height_ratio=...)` renders only the 117 mm print

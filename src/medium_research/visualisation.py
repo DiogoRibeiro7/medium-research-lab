@@ -145,6 +145,7 @@ def _house_settings(profile: FigureProfile) -> dict[str, object]:
         "cycle": list(HOUSE_PALETTE),
         "cmap.discrete": False,
         "axes.inbounds": False,
+        "formatter.timerotation": 0,
         "edgefix": False,
         "legend.frameon": False,
         "legend.fontsize": points,
