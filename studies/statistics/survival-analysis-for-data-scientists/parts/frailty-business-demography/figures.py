@@ -12,11 +12,19 @@ import argparse
 import json
 import math
 from collections.abc import Sequence
-from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -33,25 +41,13 @@ US_MIDPOINTS = (0.5, 1.5, 2.5, 3.5, 4.5, 7.5, 12.5, 17.5, 22.5, 30.0)
 EU_MIDPOINTS = (0.25, 1.0, 2.0, 3.0, 4.0)
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 def pct(value: float, digits: int = 1) -> str:
@@ -95,8 +91,7 @@ def figure_hazards(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         series = (
             ("US employer firms", US_MIDPOINTS, us, PALETTE[0], "o", "-"),
             ("EU employer enterprises", EU_MIDPOINTS, eu_emp, PALETTE[1], "s", "--"),
@@ -126,11 +121,11 @@ def figure_hazards(results: dict[str, Any], output: Path) -> None:
         axes.set_ylabel("Exit rate per year")
         axes.set_ylim(0, None)
         axes.set_xlim(0, 32)
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def figure_identification(results: dict[str, Any], output: Path) -> None:
@@ -169,8 +164,7 @@ def figure_identification(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         styles = ("-", "--", "-.", ":")
         for i, v in enumerate(variances):
             ys = implied[v]
@@ -202,14 +196,14 @@ def figure_identification(results: dict[str, Any], output: Path) -> None:
             handles,
             names,
             frameon=False,
-            loc="outside lower center",
+            loc="b",
             fontsize=profile.font_points - 1,
-            ncol=2,
+            ncol=2, order="F",
         )
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.68)
+    export_pair(output, meta, draw, height_ratio=0.68, backend="ultraplot")
 
 
 def figure_models(results: dict[str, Any], output: Path) -> None:
@@ -250,8 +244,7 @@ def figure_models(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         axes.axvspan(25, 46, color=GRID, alpha=0.6, linewidth=0)
         ages = list(range(1, 47))
         for i, (name, short, style) in enumerate(order):
@@ -295,11 +288,11 @@ def figure_models(results: dict[str, Any], output: Path) -> None:
         axes.set_ylabel("Annual exit probability")
         axes.set_ylim(0, None)
         axes.set_xlim(0, 46)
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_proportionality(results: dict[str, Any], output: Path) -> None:
@@ -343,8 +336,7 @@ def figure_proportionality(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes_list = figure.subplots(1, 2)
+        figure, axes_list = house_figure(profile, 1, 2)
         for axes, (key, name, early, late) in zip(axes_list, panels, strict=True):
             points = prop[key]["points"]
             xs = [p["early"] for p in points]
@@ -375,9 +367,9 @@ def figure_proportionality(results: dict[str, Any], output: Path) -> None:
             axes.set_ylabel(f"Log observed / expected, {late}")
             axes.set_aspect("equal", adjustable="datalim")
             chrome(axes, "both")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

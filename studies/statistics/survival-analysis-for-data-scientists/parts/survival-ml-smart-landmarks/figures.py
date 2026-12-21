@@ -11,11 +11,19 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Sequence
-from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -49,25 +57,13 @@ SHORT = {
 }
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 def pct(value: float, digits: int = 0) -> str:
@@ -110,8 +106,7 @@ def figure_concordance(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         ys = list(range(len(names)))
         for y, a, b in zip(ys, val, test, strict=True):
             axes.plot([a, b], [y, y], color=GRID, linewidth=2.2, zorder=1)
@@ -143,11 +138,11 @@ def figure_concordance(results: dict[str, Any], output: Path) -> None:
         axes.set_xlabel("Harrell's concordance (0.5 is a coin toss)")
         low = min(min(val), min(test))
         axes.set_xlim(max(0.5, low - 0.04), 0.82)
-        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "x")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.78)
+    export_pair(output, meta, draw, height_ratio=0.78, backend="ultraplot")
 
 
 def figure_capture(results: dict[str, Any], output: Path) -> None:
@@ -195,8 +190,7 @@ def figure_capture(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for name, colour, style in lines:
             xs = [p[0] for p in curves[name] if p[0] >= 0.001]
             ys = [p[1] for p in curves[name] if p[0] >= 0.001]
@@ -217,11 +211,11 @@ def figure_capture(results: dict[str, Any], output: Path) -> None:
         axes.set_yticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
         axes.set_xlabel("Share of drives, riskiest first")
         axes.set_ylabel("Share of next year's failures")
-        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1.5)
+        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1.5, ncols=1)
         chrome(axes, "both")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.66)
+    export_pair(output, meta, draw, height_ratio=0.66, backend="ultraplot")
 
 
 def figure_importance(results: dict[str, Any], output: Path) -> None:
@@ -259,8 +253,7 @@ def figure_importance(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes_pair = figure.subplots(1, 2, sharex=True)
+        figure, axes_pair = house_figure(profile, 1, 2, sharex=True)
         limit = max(v for r in ranked for _, v in r) * 1.25
         for axes, (name, _), items, colour in zip(
             axes_pair, panels, ranked, (PALETTE[1], PALETTE[2]), strict=True
@@ -268,7 +261,7 @@ def figure_importance(results: dict[str, Any], output: Path) -> None:
             labels = [label(k) for k, _ in items][::-1]
             values = [v for _, v in items][::-1]
             ys = list(range(len(values)))
-            axes.barh(ys, values, color=colour, height=0.62)
+            axes.barh(ys, values, color=colour, width=0.62, absolute_width=True)
             for y, v in zip(ys, values, strict=True):
                 axes.annotate(
                     f"{v:.3f}",
@@ -284,9 +277,9 @@ def figure_importance(results: dict[str, Any], output: Path) -> None:
             axes.set_title(name, fontsize=profile.font_points, color=TEXT, loc="left")
             axes.set_xlabel("Fall in concordance", fontsize=profile.font_points - 1)
             chrome(axes, "x")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.7)
+    export_pair(output, meta, draw, height_ratio=0.7, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

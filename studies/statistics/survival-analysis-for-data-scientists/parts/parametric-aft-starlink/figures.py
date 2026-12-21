@@ -13,9 +13,18 @@ import json
 from collections.abc import Sequence
 from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -40,25 +49,13 @@ SOURCE = (
 )
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 MIN_AT_RISK = 50
@@ -101,15 +98,14 @@ def figure_generations(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for name, colour in zip(GENERATIONS, PALETTE[: len(GENERATIONS)], strict=True):
             data = fleet[name]
             xs, ys = steps(data["km_curve"])
-            axes.step(
+            axes.plot(
                 xs,
                 ys,
-                where="post",
+                drawstyle="steps-post",
                 color=colour,
                 linewidth=1.6,
                 label=f"{GENERATION_LABELS[name]} ({data['satellites']:,})",
@@ -124,11 +120,12 @@ def figure_generations(results: dict[str, Any], output: Path) -> None:
             fontsize=profile.font_points - 1,
             title="Version (satellites)",
             title_fontsize=profile.font_points - 1,
+            ncols=1,
         )
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_hazard(results: dict[str, Any], output: Path) -> None:
@@ -161,12 +158,12 @@ def figure_hazard(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         axes.bar(
             [r["from_years"] for r in table],
             [r["rate_per_1000"] for r in table],
             width=0.5,
+            absolute_width=True,
             align="edge",
             color="#d9d9d9",
             edgecolor="white",
@@ -197,11 +194,11 @@ def figure_hazard(results: dict[str, Any], output: Path) -> None:
         axes.set_xlim(0, 7)
         axes.set_xlabel("Age (years since launch)")
         axes.set_ylabel("Reentries per 1,000 satellite-years")
-        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_extrapolation(results: dict[str, Any], output: Path) -> None:
@@ -236,8 +233,7 @@ def figure_extrapolation(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         axes.axvspan(seen, 10, color="#f2f2f2", linewidth=0)
         for family in FAMILIES:
             axes.plot(
@@ -248,7 +244,14 @@ def figure_extrapolation(results: dict[str, Any], output: Path) -> None:
                 label=FAMILY_LABELS[family],
             )
         xs, ys = steps(backtest["km_curve"])
-        axes.step(xs, ys, where="post", color=TEXT, linewidth=1.8, label="Observed to Dec 2026")
+        axes.plot(
+            xs,
+            ys,
+            drawstyle="steps-post",
+            color=TEXT,
+            linewidth=1.8,
+            label="Observed to Dec 2026",
+        )
         axes.annotate(
             "beyond the 2022 data",
             (9.9, 96),
@@ -261,11 +264,11 @@ def figure_extrapolation(results: dict[str, Any], output: Path) -> None:
         axes.set_ylim(0, 100)
         axes.set_xlabel("Years since launch")
         axes.set_ylabel("Reentered (%)")
-        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_predictions(results: dict[str, Any], output: Path) -> None:
@@ -295,8 +298,7 @@ def figure_predictions(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         offsets = [(-2.5 + i) * 0.11 for i in range(len(FAMILIES))]
         for i, run in enumerate(runs):
             for family, offset in zip(FAMILIES, offsets, strict=True):
@@ -334,11 +336,17 @@ def figure_predictions(results: dict[str, Any], output: Path) -> None:
         axes.set_ylim(0, 102)
         axes.set_xlabel("Date of the data used for the fit")
         axes.set_ylabel("Reentered within five years (%)")
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=2)
+        axes.legend(
+            frameon=False,
+            loc="upper right",
+            fontsize=profile.font_points - 1,
+            ncols=2,
+            order="F",
+        )
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_time_ratios(results: dict[str, Any], output: Path) -> None:
@@ -370,8 +378,7 @@ def figure_time_ratios(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        panels = figure.subplots(1, 2, sharey=True)
+        figure, panels = house_figure(profile, 1, 2, sharey=True)
         rows = [FAMILY_LABELS[f] for f in families] + [
             f"Observed, {int(100 * float(q))}% reentered" for q in quantiles
         ]
@@ -400,9 +407,9 @@ def figure_time_ratios(results: dict[str, Any], output: Path) -> None:
             chrome(axes, "x")
         panels[0].set_yticks(ys, rows)
         panels[0].set_ylim(-0.7, len(rows) - 0.3)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

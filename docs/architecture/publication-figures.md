@@ -15,25 +15,76 @@ The callback must adapt layout, legends and labels to the profile rather
 than merely resize the Medium image. Book PDF artists remain vector where
 Matplotlib supports them.
 
+## Plotting library
+
+New figures are drawn with [UltraPlot](https://github.com/Ultraplot/UltraPlot),
+a wrapper around Matplotlib, in the lab's house style:
+`export_pair(..., backend="ultraplot")` with `house_figure`, `house_axes`
+and `house_title` from `medium_research.visualisation`. The default
+`backend="matplotlib"` keeps the plain Matplotlib settings that earlier
+studies were drawn with, so their figures reproduce unchanged.
+
+The house style is the one the survival-analysis series was first drawn
+in: DejaVu Sans at the profile's size, the six-colour categorical palette
+`HOUSE_PALETTE` in fixed order, recessive left and bottom axes in grey,
+one light grid, no minor ticks, single-column legends and a bold
+left-aligned title on the Medium version only. UltraPlot's tight layout
+keeps each figure at exactly the profile's width and height.
+
+Where UltraPlot's defaults would change a figure, the house style keeps
+Matplotlib's behaviour:
+
+- Lines, bands and `vlines`/`hlines` keep Matplotlib's autoscale margins.
+  UltraPlot makes them stick to the axes edges, which cuts end markers in
+  half. Bars keep their zero baseline.
+- Shared axes behave as in `plt.subplots(sharex=..., sharey=...)`: one set
+  of limits and one tick locator and formatter per shared axis, tick
+  labels only on the outer panels. With `spanx` or `spany`, the label set
+  on the first panel of a row or column is centred across it.
+- Colour maps are continuous and y limits come from all the data, not
+  only the data inside fixed x limits.
+- Legends have one column unless `ncols` says otherwise. For more columns,
+  pass `order="F"` to fill them column by column as Matplotlib does.
+
+Points to know when writing a drawing function:
+
+- Do not call `format` on the figure, or on a panel that shares an axis,
+  after `house_figure`: it resets the shared ticks and grid. Use
+  `house_axes` for the grid and Matplotlib's setters for labels and ticks.
+- `bar` and `barh` take the bar thickness as `width` in both directions,
+  relative to the spacing of the bars unless `absolute_width=True`. Pass
+  `absolute_width=True` for Matplotlib's meaning.
+- UltraPlot 2.8 ignores `where=` in `step` and always draws `steps-pre`.
+  Draw survival curves with `plot(x, y, drawstyle="steps-post")`.
+- On shared log axes, set every panel's scale before setting ticks:
+  setting the scale resets the shared ticks.
+
 ## Optional dependency
 
 Install the plotting extra only for studies that render figures:
 
     poetry install --extras figures
 
-Default validation does not install Matplotlib. The small contract tests
-run without it. The optional rendering test checks real PNG/PDF output
-and byte-for-byte repeatability in the same environment. Run it explicitly
-with the extra installed before releasing figure-producing research.
+The extra locks Matplotlib and UltraPlot. Default validation does not
+install them. The small contract tests run without them. The optional
+rendering tests check real PNG/PDF output and byte-for-byte repeatability
+in the same environment for both backends. Run them explicitly with the
+extra installed before releasing figure-producing research.
 
 ## Example
 
 ```python
 from pathlib import Path
+from typing import Any
 
-from matplotlib.figure import Figure
-
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
 
 metadata = FigureMetadata(
     figure_id="known-answer",
@@ -44,21 +95,17 @@ metadata = FigureMetadata(
     data_kind="synthetic",
 )
 
-def draw(profile: FigureProfile) -> Figure:
-    figure = Figure(
-        figsize=(profile.width_inches, profile.height_inches),
-        layout="constrained",
-    )
-    axes = figure.add_subplot(111)
+def draw(profile: FigureProfile) -> Any:
+    figure, axes = house_figure(profile)
     axes.plot([1, 2, 3], [2, 4, 6], marker="o")
-    axes.set(xlabel="Input (units)", ylabel="Output (units)")
-    if profile.show_title:
-        axes.set_title(metadata.title)
-    return figure
+    axes.set_xlabel("Input (units)")
+    axes.set_ylabel("Output (units)")
+    house_axes(axes, "y")
+    return house_title(figure, profile, metadata.title)
 
 output = Path("figures")
 output.mkdir(exist_ok=True)
-export_pair(output, metadata, draw)
+export_pair(output, metadata, draw, backend="ultraplot")
 ```
 
 The example is illustrative, not evidence from an actual study. It writes
@@ -74,7 +121,7 @@ Exports use a temporary directory, reject an existing destination, and
 publish both figures and metadata together only after successful rendering.
 A failed render does not replace previous evidence. The PDF export removes
 creation and modification timestamps; determinism also requires a stable
-Python, Matplotlib, font and operating-system environment, and deterministic
+Python, Matplotlib, UltraPlot, font and operating-system environment, and deterministic
 study code. The utility does not verify the scientific equivalence of the
 two layouts or enforce concurrent-writer safety.
 

@@ -11,7 +11,7 @@ dependencies = ["jsonschema>=4.23,<5"]
 
 [project.optional-dependencies]
 platform = ["data-platform-access @ git+https://github.com/DiogoRibeiro7/data-platform-access.git@v0.4.0"]
-figures = ["matplotlib>=3.9,<4"]
+figures = ["matplotlib>=3.9,<4", "ultraplot>=2.8,<3"]
 science = ["numpy>=1.26,<3", "scipy>=1.15,<2"]
 cnn = ["numpy>=1.26,<3", "torch==2.8.0+cpu; python_version < '3.14' and sys_platform == 'linux' and platform_machine == 'x86_64'"]
 

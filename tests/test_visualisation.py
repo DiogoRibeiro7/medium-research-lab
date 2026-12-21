@@ -1,9 +1,11 @@
 """Fast export-contract tests plus optional real rendering checks."""
 
 import json
+import re
 import struct
 from contextlib import nullcontext
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -44,7 +46,7 @@ class FakeFigure:
 
 @pytest.fixture
 def fake_style(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(viz, "_style", lambda profile: nullcontext())
+    monkeypatch.setattr(viz, "_style", lambda profile, backend="matplotlib": nullcontext())
 
 
 def test_profiles() -> None:
@@ -134,3 +136,70 @@ def test_real_exports(tmp_path: Path) -> None:
     assert (a / "print.pdf").read_bytes().startswith(b"%PDF-")
     for name in ("medium.png", "print.pdf", "figure.json"):
         assert (a / name).read_bytes() == (b / name).read_bytes()
+
+
+def test_invalid_backend(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="backend"):
+        viz.export_pair(tmp_path, META, lambda profile: FakeFigure(), backend="plotly")  # type: ignore[arg-type]
+    assert not list(tmp_path.iterdir())
+
+
+def _house_draw(profile: viz.FigureProfile) -> viz.ExportableFigure:
+    figure, (left, right) = viz.house_figure(profile, 1, 2, sharey=True, spanx=True)
+    for axes, offset in ((left, 0.0), (right, 0.1)):
+        axes.plot([1, 2, 3], [0.9 - offset, 0.6 - offset, 0.4 - offset], marker="o", label="a")
+        axes.bar([1, 2, 3], [0.2, 0.3, 0.1], width=0.5, absolute_width=True, alpha=0.4)
+        viz.house_axes(axes, "y")
+    left.set_yticks([0.0, 0.5, 1.0], ["0%", "50%", "100%"])
+    left.legend(loc="upper right", ncols=1, frameon=False)
+    left.set_xlabel("Input (units)")
+    return cast(viz.ExportableFigure, viz.house_title(figure, profile, META.title))
+
+
+def test_ultraplot_exports_are_reproducible_and_isolated(tmp_path: Path) -> None:
+    # The normal CI environment excludes the optional figures extra.
+    pytest.importorskip("ultraplot")
+    mpl = pytest.importorskip("matplotlib")
+    before = dict(mpl.rcParams)
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    a = viz.export_pair(first, META, _house_draw, backend="ultraplot")
+    b = viz.export_pair(second, META, _house_draw, backend="ultraplot")
+    png = (a / "medium.png").read_bytes()
+    assert png.startswith(b"\x89PNG\r\n\x1a\n")
+    assert struct.unpack(">II", png[16:24]) == (1440, 864)
+    pdf = (a / "print.pdf").read_bytes()
+    assert pdf.startswith(b"%PDF-")
+    box = re.search(rb"/MediaBox \[ *0 0 ([0-9.]+) ([0-9.]+) *\]", pdf)
+    assert box is not None
+    assert float(box.group(1)) / 72 * 25.4 == pytest.approx(117, abs=0.01)
+    for name in ("medium.png", "print.pdf", "figure.json"):
+        assert (a / name).read_bytes() == (b / name).read_bytes()
+    after = dict(mpl.rcParams)
+    assert {k for k in before if before[k] != after[k]} == set()
+
+
+def test_house_figure_shares_and_keeps_margins() -> None:
+    pytest.importorskip("ultraplot")
+    _, book = viz.publication_profiles()
+    with viz._style(book, "ultraplot"):
+        figure, (left, right) = viz.house_figure(book, 1, 2, sharey=True)
+        assert figure.get_size_inches() == pytest.approx((book.width_inches, book.height_inches))
+        left.plot([1.0, 2.0, 3.0], [0.0, 1.0, 2.0], marker="o")
+        right.plot([1.0, 2.0], [0.0, 2.0], marker="o")
+        viz.house_axes(right, "x")
+        right.set_xlim(0, None)
+        left.set_yticks([0, 1, 2], ["x", "y", "z"])
+        bars, single = viz.house_figure(book)
+        single.bar([1, 2, 3], [1.0, 2.0, 3.0])
+        figure.canvas.draw()
+        bars.canvas.draw()
+        assert left.get_shared_y_axes().joined(left, right)
+        assert right.yaxis.get_tick_params()["labelleft"] is False
+        assert [t.get_text() for t in right.get_yticklabels() if t.get_visible()] == []
+        assert right.get_xlim()[1] > 2.0  # the last marker is not cut at the axes edge
+        assert single.get_ylim()[0] == 0.0  # bars keep their zero baseline
+        assert any(line.get_visible() for line in right.get_xgridlines())
+        assert not any(line.get_visible() for line in right.get_ygridlines())
