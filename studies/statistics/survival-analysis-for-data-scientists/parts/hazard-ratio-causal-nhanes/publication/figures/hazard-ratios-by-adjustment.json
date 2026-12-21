@@ -1,0 +1,29 @@
+{
+  "alt_text": "Current against never smokers: crude 1.38, age and sex 2.69, all confounders 2.29, confounders and prior disease 2.20, weighted marginal 1.79. Former smokers: crude 2.13, age and sex 1.30, all confounders 1.29, confounders and prior disease 1.22, weighted marginal 1.22.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Hazard ratios against never smokers from grouped-time proportional hazards models with a baseline hazard for each year of follow-up, survey-weighted, with 95% intervals from 200 bootstrap samples of persons. The last row is the marginal structural model, weighted by the inverse probability of smoking status given the confounders. Confounders: age, sex, race and Hispanic origin, education and income. Prior disease: heart disease, stroke, emphysema or cancer at the interview. Source: National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-ratios-by-adjustment",
+  "schema_version": 1,
+  "source": "National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019",
+  "title": "The hazard ratio for smoking depends on what the model holds fixed"
+}

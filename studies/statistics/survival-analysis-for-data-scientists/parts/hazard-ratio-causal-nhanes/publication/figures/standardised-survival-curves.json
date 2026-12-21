@@ -1,0 +1,29 @@
+{
+  "alt_text": "Standardised risk of death within 15 years: never 14.6%, former 16.9%, current 23.8%. Inverse probability weighting gives 14.0%, 16.4% and 23.2%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Survival of the whole adult population if everyone had the given smoking status, standardised over age, sex, race and Hispanic origin, education and income. Solid lines: the parametric g-formula from a model with a hazard ratio for each period of follow-up. Dotted lines: inverse probability weighted life tables. Source: National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "standardised-survival-curves",
+  "schema_version": 1,
+  "source": "National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019",
+  "title": "Standardised survival: what smoking does to the share alive after 15 years"
+}
