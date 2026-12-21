@@ -31,7 +31,11 @@ the data answer it, without a thesis.
 
 Each part records its design in its own README before results are reported,
 reads pinned registry files whose SHA-256 it checks before reading, and draws
-its figures twice from the same results, for Medium and for print.
+its figures twice from the same results, for Medium and for print. The figures
+are drawn with UltraPlot in the lab's house style (see
+[publication figures](../../../docs/architecture/publication-figures.md)). The
+figures of Parts 1 to 11 were redrawn that way from their committed results on
+21 December 2026, with the same values, sizes and colours as before.
 
 - [Part 1, right censoring and churn labels](parts/censoring-churn/README.md)
 - [Part 2, left truncation and delayed entry on bank ages](parts/left-truncation-banks/README.md)

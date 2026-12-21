@@ -14,9 +14,18 @@ from collections.abc import Sequence
 from datetime import date, timedelta
 from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 BLUE = "#257de0"
 ORANGE = "#f47230"
@@ -30,28 +39,13 @@ NEW_FROM = date(2010, 12, 1)
 MONTHS = "JFMAMJJASOND"
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    """A headless Matplotlib figure."""
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    """Title on the Medium version only."""
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
     """Recessive axes: light grid on one axis, no top or right spine."""
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+    house_axes(axes, grid_axis)
 
 
 def percent_axis(axes: Any, top: float = 1.0) -> None:
@@ -100,8 +94,7 @@ def figure_follow_up(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         size = 9 if profile.show_title else 3
         events = [p for p in points if p[2]]
         censored = [p for p in points if not p[2]]
@@ -139,11 +132,11 @@ def figure_follow_up(results: dict[str, Any], output: Path) -> None:
         axes.set_xlim(-5, last + 5)
         axes.set_ylim(0, 380)
         axes.set_ylabel("Days from first to second purchase")
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_cohorts(results: dict[str, Any], output: Path) -> None:
@@ -172,8 +165,7 @@ def figure_cohorts(results: dict[str, Any], output: Path) -> None:
     labels = [MONTHS[int(c["month"][5:]) - 1] for c in cohorts]
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        panels = figure.subplots(1, 2, sharey=True)
+        figure, panels = house_figure(profile, 1, 2, sharey=True, spanx=True)
         x = list(range(len(cohorts)))
         for axes, horizon in zip(panels, ("30", "90"), strict=True):
             rows = [c[horizon] for c in cohorts]
@@ -224,15 +216,11 @@ def figure_cohorts(results: dict[str, Any], output: Path) -> None:
             percent_axis(axes, 0.75)
             chrome(axes, "y")
         panels[0].set_ylabel("Share with a second purchase")
-        figure.supxlabel(
-            "Month of first purchase, December 2010 to November 2011",
-            color=TEXT_SECONDARY,
-            fontsize=profile.font_points,
-        )
-        panels[1].legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
-        return finish(figure, profile, title)
+        panels[0].set_xlabel("Month of first purchase, December 2010 to November 2011")
+        panels[1].legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.5)
+    export_pair(output, meta, draw, height_ratio=0.5, backend="ultraplot")
 
 
 def figure_curve(results: dict[str, Any], output: Path) -> None:
@@ -263,8 +251,7 @@ def figure_curve(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         days = [p[0] for p in curve]
         axes.plot(
             days,
@@ -310,11 +297,11 @@ def figure_curve(results: dict[str, Any], output: Path) -> None:
         axes.set_xlabel("Days since the first purchase")
         axes.set_ylabel("Share with a second purchase")
         percent_axis(axes, 0.85)
-        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def figure_labels(results: dict[str, Any], output: Path) -> None:
@@ -343,8 +330,7 @@ def figure_labels(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         w = [row["window"] for row in windows]
         axes.plot(
             w,
@@ -385,11 +371,11 @@ def figure_labels(results: dict[str, Any], output: Path) -> None:
         axes.set_xlabel("Days without a purchase before the label says churned (w)")
         axes.set_ylabel("Share of labels that were wrong")
         percent_axis(axes, 0.6)
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def figure_frequency(results: dict[str, Any], output: Path) -> None:
@@ -423,8 +409,7 @@ def figure_frequency(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         for band, name, colour in zip(bands, names, SEQUENTIAL, strict=True):
             curve = band["curve"]
             axes.plot(
@@ -453,11 +438,12 @@ def figure_frequency(results: dict[str, Any], output: Path) -> None:
             fontsize=profile.font_points - 1,
             title="Past purchase days",
             title_fontsize=profile.font_points - 1,
+            ncols=1,
         )
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

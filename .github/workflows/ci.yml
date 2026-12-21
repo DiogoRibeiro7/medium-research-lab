@@ -109,7 +109,7 @@ jobs:
           fi
           poetry sync "${options[@]}"
           if [ "$INTEGRATION" = true ]; then
-            poetry run python -c "import data_platform_access.client; import pyarrow.parquet; import matplotlib.figure"
+            poetry run python -c "import data_platform_access.client; import pyarrow.parquet; import matplotlib.figure; import ultraplot"
           fi
           if [ "$SCIENCE" = true ]; then
             poetry run python -c "import numpy; import scipy.optimize; import data_platform_access.cache"

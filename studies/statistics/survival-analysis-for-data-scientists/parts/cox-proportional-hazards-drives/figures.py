@@ -15,9 +15,18 @@ import math
 from collections.abc import Sequence
 from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -48,25 +57,13 @@ def style(model: str) -> str:
     return "-" if model.startswith("HGST") else "--"
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 def band_label(band: Sequence[float]) -> str:
@@ -105,8 +102,7 @@ def figure_survival(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         for model in results["models"]:
             grid = models[model]["grid"]
             axes.plot(
@@ -121,11 +117,17 @@ def figure_survival(results: dict[str, Any], output: Path) -> None:
         axes.set_ylim(70, 100.5)
         axes.set_xlabel("Power-on age (years)")
         axes.set_ylabel("Without a failure (%)")
-        axes.legend(frameon=False, loc="lower left", ncols=2, fontsize=profile.font_points - 1)
+        axes.legend(
+            frameon=False,
+            loc="lower left",
+            ncols=2,
+            order="F",
+            fontsize=profile.font_points - 1,
+        )
         chrome(axes, "both")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def figure_hazard(results: dict[str, Any], output: Path) -> None:
@@ -152,8 +154,10 @@ def figure_hazard(results: dict[str, Any], output: Path) -> None:
     labels = [band_label(b) for b in bands]
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        panels = figure.subplots(1, 2, sharey=True)
+        figure, panels = house_figure(profile, 1, 2, sharey=True)
+        # Scales first: UltraPlot resets a shared axis's ticks whenever its scale is set.
+        for axes in panels:
+            axes.set_yscale("log")
         for axes, vendor, offset_models in (
             (panels[0], "HGST", [m for m in results["models"] if m.startswith("HGST")]),
             (panels[1], "Seagate", [m for m in results["models"] if m.startswith("ST")]),
@@ -177,17 +181,16 @@ def figure_hazard(results: dict[str, Any], output: Path) -> None:
                     markersize=3.5,
                     label=SHORT[model],
                 )
-            axes.set_yscale("log")
             log_ticks(axes, (2, 5, 10, 20, 50, 100))
             axes.set_xticks(range(len(labels)), labels)
             axes.set_xlabel("Power-on age (years)")
             axes.set_title(vendor, color=TEXT, fontsize=profile.font_points + 1, loc="left")
-            axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
+            axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
             chrome(axes, "y")
         panels[0].set_ylabel("Failures per 1,000 drive-years")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_log_log(results: dict[str, Any], output: Path) -> None:
@@ -212,8 +215,7 @@ def figure_log_log(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         for model in results["models"]:
             points = [
                 (age, math.log(-math.log(s)))
@@ -235,11 +237,17 @@ def figure_log_log(results: dict[str, Any], output: Path) -> None:
         axes.xaxis.set_minor_locator(ticker.NullLocator())
         axes.set_xlabel("Power-on age (years, log scale)")
         axes.set_ylabel("log(-log S)")
-        axes.legend(frameon=False, loc="upper left", ncols=2, fontsize=profile.font_points - 1)
+        axes.legend(
+            frameon=False,
+            loc="upper left",
+            ncols=2,
+            order="F",
+            fontsize=profile.font_points - 1,
+        )
         chrome(axes, "both")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def figure_ratio_by_age(results: dict[str, Any], output: Path) -> None:
@@ -271,9 +279,11 @@ def figure_ratio_by_age(results: dict[str, Any], output: Path) -> None:
     centres = [(lo + min(hi, 7)) / 2 for lo, hi in results["bands"]]
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        grid = figure.subplots(2, 3, sharex=True, sharey=True)
-        cells = [grid[0][0], grid[0][1], grid[0][2], grid[1][0], grid[1][1]]
+        figure, grid = house_figure(profile, 2, 3, sharex=True, sharey=True)
+        cells = [grid[0, 0], grid[0, 1], grid[0, 2], grid[1, 0], grid[1, 1]]
+        # Scales first: UltraPlot resets a shared axis's ticks whenever its scale is set.
+        for axes in cells:
+            axes.set_yscale("log")
         for axes, model in zip(cells, contrasts, strict=True):
             index = contrasts.index(model)
             points = []
@@ -310,17 +320,16 @@ def figure_ratio_by_age(results: dict[str, Any], output: Path) -> None:
                 markersize=3.5,
                 markeredgewidth=0.7,
             )
-            axes.set_yscale("log")
             log_ticks(axes, (0.1, 0.3, 1, 3))
             axes.set_ylim(0.08, 9)
             axes.set_title(SHORT[model], color=TEXT, fontsize=profile.font_points, loc="left")
             chrome(axes, "y")
-        key = grid[1][2]
+        key = grid[1, 2]
         key.axis("off")
         key.text(
             0.02,
             0.95,
-            "dot: Cox fitted within the band\n"
+            "dot: Cox fitted\n  within the band\n"
             "open circle: mean scaled\n  Schoenfeld residual\n"
             "dashed: one hazard ratio\n  for all ages\n"
             f"reference: {SHORT[reference]}",
@@ -329,14 +338,17 @@ def figure_ratio_by_age(results: dict[str, Any], output: Path) -> None:
             fontsize=profile.font_points - 1,
             color=TEXT_SECONDARY,
         )
-        for axes in (grid[1][0], grid[1][1], grid[0][2]):
+        cells[0].set_xticks([2, 4, 6])
+        for axes in (grid[0, 0], grid[0, 1]):
+            axes.xaxis.set_tick_params(labelbottom=False)
+        for axes in (grid[1, 0], grid[1, 1], grid[0, 2]):
             axes.set_xlabel("Power-on age (years)")
             axes.xaxis.set_tick_params(labelbottom=True)
-        for axes in (grid[0][0], grid[1][0]):
+        for axes in (grid[0, 0], grid[1, 0]):
             axes.set_ylabel("Hazard ratio")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.78)
+    export_pair(output, meta, draw, height_ratio=0.78, backend="ultraplot")
 
 
 def figure_follow_up(results: dict[str, Any], output: Path) -> None:
@@ -363,8 +375,7 @@ def figure_follow_up(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         xs = [c["cut_years"] for c in cuts]
         for model in contrasts:
             values = [next(t["hr"] for t in c["terms"] if t["term"] == model) for c in cuts]
@@ -384,11 +395,17 @@ def figure_follow_up(results: dict[str, Any], output: Path) -> None:
         axes.set_xticks(xs, [str(x) if x < 9 else "all" for x in xs])
         axes.set_xlabel("Follow-up stopped at power-on age (years)")
         axes.set_ylabel(f"Hazard ratio against {SHORT[reference]}")
-        axes.legend(frameon=False, loc="lower left", ncols=2, fontsize=profile.font_points - 1)
+        axes.legend(
+            frameon=False,
+            loc="lower left",
+            ncols=2,
+            order="F",
+            fontsize=profile.font_points - 1,
+        )
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

@@ -13,9 +13,18 @@ import json
 from collections.abc import Sequence
 from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -30,25 +39,13 @@ SOURCE = (
 )
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 def log_ticks(axis: Any, values: Sequence[float]) -> None:
@@ -83,8 +80,7 @@ def figure_mcf(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for era, colour in zip(ERAS, PALETTE, strict=False):
             xs, ys = [], []
             for year, value, at_risk in zip(
@@ -94,10 +90,10 @@ def figure_mcf(results: dict[str, Any], output: Path) -> None:
                     break
                 xs.append(year)
                 ys.append(value)
-            axes.step(
+            axes.plot(
                 xs,
                 ys,
-                where="post",
+                drawstyle="steps-post",
                 color=colour,
                 linewidth=1.8,
                 label=f"Model years {era} ({eras[era]['units']:,} units)",
@@ -106,11 +102,11 @@ def figure_mcf(results: dict[str, Any], output: Path) -> None:
         axes.set_ylim(0, None)
         axes.set_xlabel("Years since the first recall report")
         axes.set_ylabel("Mean further recalls per unit")
-        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_gaps(results: dict[str, Any], output: Path) -> None:
@@ -137,8 +133,7 @@ def figure_gaps(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for (k, label), colour in zip(labels.items(), PALETTE, strict=False):
             xs, ys = [0.0], [100.0]
             for t, s, at_risk in gaps[k]["curve"]:
@@ -146,10 +141,10 @@ def figure_gaps(results: dict[str, Any], output: Path) -> None:
                     break
                 xs.append(t / YEAR)
                 ys.append(100 * s)
-            axes.step(
+            axes.plot(
                 xs,
                 ys,
-                where="post",
+                drawstyle="steps-post",
                 color=colour,
                 linewidth=1.8,
                 label=f"{label} ({gaps[k]['gaps']:,} gaps)",
@@ -159,11 +154,11 @@ def figure_gaps(results: dict[str, Any], output: Path) -> None:
         axes.set_ylim(0, 102)
         axes.set_xlabel("Years since the previous recall report")
         axes.set_ylabel("Still without the next recall (%)")
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_methods(results: dict[str, Any], output: Path) -> None:
@@ -207,8 +202,7 @@ def figure_methods(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         offsets = (-0.27, -0.09, 0.09, 0.27)
         for (key, kind, label, colour), offset in zip(methods, offsets, strict=True):
             for row, (name, _) in enumerate(covariates):
@@ -232,11 +226,11 @@ def figure_methods(results: dict[str, Any], output: Path) -> None:
         axes.set_yticks(range(len(covariates) - 1, -1, -1), [label for _, label in covariates])
         axes.set_ylim(-0.6, len(covariates) - 0.4)
         axes.set_xlabel("Hazard ratio of a further recall (log scale)")
-        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "x")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.7)
+    export_pair(output, meta, draw, height_ratio=0.7, backend="ultraplot")
 
 
 def figure_prior_count(results: dict[str, Any], output: Path) -> None:
@@ -271,8 +265,7 @@ def figure_prior_count(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for i, (sim_key, obs_key, _label) in enumerate(rows):
             y = len(rows) - 1 - i
             est = observed[obs_key]
@@ -308,11 +301,11 @@ def figure_prior_count(results: dict[str, Any], output: Path) -> None:
         axes.set_yticks(range(len(rows) - 1, -1, -1), [label for _, _, label in rows])
         axes.set_ylim(-0.6, len(rows) - 0.2)
         axes.set_xlabel("Hazard ratio of a further recall, against no earlier one (log scale)")
-        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "x")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.5)
+    export_pair(output, meta, draw, height_ratio=0.5, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

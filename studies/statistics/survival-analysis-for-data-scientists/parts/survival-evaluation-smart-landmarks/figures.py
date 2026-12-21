@@ -11,11 +11,19 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Sequence
-from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -39,25 +47,13 @@ SCATTER = (
 )
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "both") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID_COLOUR, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "both") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 def pct(value: float, digits: int = 1) -> str:
@@ -91,8 +87,7 @@ def figure_ranking_accuracy(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for name, label, colour, _, marker in SCATTER:
             a = (val[name]["uno_c_540"], val[name]["ipa_integrated"])
             b = (test[name]["uno_c_540"], test[name]["ipa_integrated"])
@@ -122,11 +117,12 @@ def figure_ranking_accuracy(results: dict[str, Any], output: Path) -> None:
             fontsize=profile.font_points - 2,
             title="2025 (filled), 2024 held out (hollow)",
             title_fontsize=profile.font_points - 2,
+            ncols=1,
         )
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.72)
+    export_pair(output, meta, draw, height_ratio=0.72, backend="ultraplot")
 
 
 def figure_auc(results: dict[str, Any], output: Path) -> None:
@@ -155,8 +151,7 @@ def figure_auc(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for name, label, colour, style, _ in MODELS:
             xs = [p[0] for p in curves[name]]
             ys = [p[1] for p in curves[name]]
@@ -165,11 +160,17 @@ def figure_auc(results: dict[str, Any], output: Path) -> None:
         axes.set_xticks([0, 90, 180, 270, 365, 450, 540])
         axes.set_xlabel("Days after 1 January 2025")
         axes.set_ylabel("Time-dependent AUC")
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 2, ncol=2)
+        axes.legend(
+            frameon=False,
+            loc="upper right",
+            fontsize=profile.font_points - 2,
+            ncol=2,
+            order="F",
+        )
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_calibration(results: dict[str, Any], output: Path) -> None:
@@ -200,8 +201,7 @@ def figure_calibration(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes_pair = figure.subplots(1, 2, sharex=True, sharey=True)
+        figure, axes_pair = house_figure(profile, 1, 2, sharex=True, sharey=True)
         for axes, (key, heading) in zip(axes_pair, panels, strict=True):
             scores = results["scores"][key]
             for name, label, colour, _, marker in shown:
@@ -216,17 +216,24 @@ def figure_calibration(results: dict[str, Any], output: Path) -> None:
             axes.set_yscale("log")
             axes.set_xlim(1.5e-3, 0.2)
             axes.set_ylim(1.5e-3, 0.2)
-            axes.set_xticks([0.002, 0.01, 0.05, 0.2], ["0.2%", "1%", "5%", "20%"])
-            axes.set_yticks([0.002, 0.01, 0.05, 0.2], ["0.2%", "1%", "5%", "20%"])
-            axes.minorticks_off()
             axes.set_title(heading, fontsize=profile.font_points, color=TEXT, loc="left")
             axes.set_xlabel("Predicted risk", fontsize=profile.font_points - 1)
             chrome(axes)
+        # Ticks after both scales are set: UltraPlot resets a shared axis's ticks with its scale.
+        for axes in axes_pair:
+            axes.set_xticks([0.002, 0.01, 0.05, 0.2], ["0.2%", "1%", "5%", "20%"])
+            axes.set_yticks([0.002, 0.01, 0.05, 0.2], ["0.2%", "1%", "5%", "20%"])
+            axes.minorticks_off()
         axes_pair[0].set_ylabel("Observed risk")
-        axes_pair[0].legend(frameon=False, loc="upper left", fontsize=profile.font_points - 2.5)
-        return finish(figure, profile, title)
+        axes_pair[0].legend(
+            frameon=False,
+            loc="upper left",
+            fontsize=profile.font_points - 2.5,
+            ncols=1,
+        )
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.56)
+    export_pair(output, meta, draw, height_ratio=0.56, backend="ultraplot")
 
 
 def figure_oracle(results: dict[str, Any], output: Path) -> None:
@@ -259,8 +266,7 @@ def figure_oracle(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         ys = list(range(len(names)))
         before = [test[n[0]]["ipa_integrated"] for n in names]
         after = [oracle[n[0]]["ipa_integrated_against_original_null"] for n in names]
@@ -290,11 +296,11 @@ def figure_oracle(results: dict[str, Any], output: Path) -> None:
         axes.axvline(0, color=TEXT_SECONDARY, linewidth=0.6)
         axes.set_xlabel("Index of prediction accuracy to day 540")
         axes.set_xlim(min(-0.01, min(before) - 0.01), max(after) + 0.03)
-        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1.5)
+        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1.5, ncols=1)
         chrome(axes, "x")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_net_benefit(results: dict[str, Any], output: Path) -> None:
@@ -332,8 +338,7 @@ def figure_net_benefit(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         for name, label, colour, style, _ in lines:
             xs = [row["threshold"] for row in benefit[name]]
             ys = [1000 * row["net_benefit"] for row in benefit[name]]
@@ -348,11 +353,11 @@ def figure_net_benefit(results: dict[str, Any], output: Path) -> None:
         axes.minorticks_off()
         axes.set_xlabel("Risk threshold for replacing a drive")
         axes.set_ylabel("Net benefit per 1,000 drives")
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 2)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 2, ncols=1)
         chrome(axes)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

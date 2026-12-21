@@ -14,9 +14,18 @@ import math
 from collections.abc import Sequence
 from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -46,25 +55,13 @@ COUNTRIES = {
 }
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "x") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "x") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 def pct(value: float, digits: int = 1) -> str:
@@ -100,8 +97,7 @@ def figure_diagram(results: dict[str, Any], output: Path) -> None:
 
     def draw(profile: FigureProfile) -> Any:
         patches = import_module("matplotlib.patches")
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         axes.set_xlim(0, 1)
         axes.set_ylim(0, 1)
         axes.set_axis_off()
@@ -178,9 +174,9 @@ def figure_diagram(results: dict[str, Any], output: Path) -> None:
                 fontsize=profile.font_points - 1,
                 bbox={"boxstyle": "round,pad=0.15", "facecolor": SURFACE, "edgecolor": "none"},
             )
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_three_month(results: dict[str, Any], output: Path) -> None:
@@ -233,8 +229,7 @@ def figure_three_month(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes_list = figure.subplots(2, 1, gridspec_kw={"height_ratios": (3, 4)})
+        figure, axes_list = house_figure(profile, 2, 1, hratios=(3, 4))
         for axes, (panel, cells) in zip(axes_list, panels, strict=True):
             n = len(cells)
             for row, (a, b) in enumerate(cells):
@@ -272,14 +267,14 @@ def figure_three_month(results: dict[str, Any], output: Path) -> None:
         figure.legend(
             handles,
             names,
-            loc="outside lower center",
-            ncol=2,
+            loc="b",
+            ncol=2, order="F",
             frameon=False,
             fontsize=profile.font_points - 1,
         )
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.95)
+    export_pair(output, meta, draw, height_ratio=0.95, backend="ultraplot")
 
 
 def figure_duration(results: dict[str, Any], output: Path) -> None:
@@ -306,8 +301,7 @@ def figure_duration(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots()
+        figure, axes = house_figure(profile)
         xs = list(range(len(DURATIONS)))
         for state, colour, label, shift in (
             ("E", PALETTE[0], "Employed next month", -0.04),
@@ -334,11 +328,11 @@ def figure_duration(results: dict[str, Any], output: Path) -> None:
         axes.set_xlabel("Weeks unemployed in the first month")
         axes.set_ylabel("Share a month later (%)")
         axes.set_ylim(0, None)
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def figure_second_order(results: dict[str, Any], output: Path) -> None:
@@ -378,8 +372,7 @@ def figure_second_order(results: dict[str, Any], output: Path) -> None:
     last_labels = {"E": "Employed last month", "U": "Unemployed last month", "N": "Out last month"}
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes_list = figure.subplots(2, 1)
+        figure, axes_list = house_figure(profile, 2, 1)
         for axes, (panel, now, nxt) in zip(axes_list, panels, strict=True):
             ys = []
             for row, before in enumerate(("E", "U", "N")):
@@ -387,7 +380,7 @@ def figure_second_order(results: dict[str, Any], output: Path) -> None:
                 n = counts[f"{before}{now}"]
                 y = 2 - row
                 ys.append(y)
-                axes.barh(y, 100 * share, height=0.62, color=PALETTE[0])
+                axes.barh(y, 100 * share, width=0.62, absolute_width=True, color=PALETTE[0])
                 half = 100 * 1.96 * math.sqrt(share * (1 - share) / n)
                 axes.plot([100 * share - half, 100 * share + half], [y, y], color=TEXT, linewidth=1)
                 axes.annotate(
@@ -409,9 +402,9 @@ def figure_second_order(results: dict[str, Any], output: Path) -> None:
             axes.set_xlim(0, 70)
             chrome(axes)
         axes_list[1].set_xlabel("Share next month (%); dashed line: first-order Markov chain")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.75)
+    export_pair(output, meta, draw, height_ratio=0.75, backend="ultraplot")
 
 
 def figure_us_eu(results: dict[str, Any], output: Path) -> None:
@@ -446,8 +439,7 @@ def figure_us_eu(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes_list = figure.subplots(1, 2, sharey=True, gridspec_kw={"width_ratios": (1.25, 1)})
+        figure, axes_list = house_figure(profile, 1, 2, sharey=True, wratios=(1.25, 1))
         for axes, (a, b, label) in zip(
             axes_list,
             (("U", "E", "Unemployed to employed (%)"), ("E", "U", "Employed to unemployed (%)")),
@@ -508,13 +500,13 @@ def figure_us_eu(results: dict[str, Any], output: Path) -> None:
         figure.legend(
             handles=handles,
             frameon=False,
-            loc="outside lower center",
-            ncol=2,
+            loc="b",
+            ncol=2, order="F",
             fontsize=profile.font_points - 1,
         )
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.68)
+    export_pair(output, meta, draw, height_ratio=0.68, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

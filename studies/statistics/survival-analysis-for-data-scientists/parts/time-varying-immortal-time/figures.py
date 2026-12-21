@@ -13,9 +13,18 @@ import json
 from collections.abc import Sequence
 from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -31,25 +40,13 @@ SOURCE = (
 )
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
+    """Recessive axes: light grid on one axis, no top or right spine."""
+    house_axes(axes, grid_axis)
 
 
 def fixed_ticks(axis: Any, values: Sequence[float], labels: Sequence[str]) -> None:
@@ -85,26 +82,25 @@ def figure_curves(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        panels = figure.subplots(1, 2, sharey=True)
+        figure, panels = house_figure(profile, 1, 2, sharey=True)
         for axes, data, labels, heading in (
             (panels[0], naive, ("Never accepted", "Ever accepted"), "Classified once"),
             (panels[1], varying, ("Not accepted yet", "Accepted"), "Time-varying"),
         ):
             series = data["series"]
-            axes.step(
+            axes.plot(
                 [s[0] for s in series],
                 [100 * s[1] for s in series],
-                where="post",
+                drawstyle="steps-post",
                 color=NOT_ACCEPTED,
                 linewidth=1.6,
                 label=labels[0],
             )
             started = [s for s in series if s[4] > 0]
-            axes.step(
+            axes.plot(
                 [s[0] for s in started],
                 [100 * s[2] for s in started],
-                where="post",
+                drawstyle="steps-post",
                 color=ACCEPTED,
                 linewidth=1.6,
                 label=labels[1],
@@ -114,13 +110,13 @@ def figure_curves(results: dict[str, Any], output: Path) -> None:
             fixed_ticks(axes.xaxis, (1, 7, 30, 365, 3652), ("1", "7", "30", "365", "3652"))
             axes.set_xlabel("Days since first answer")
             axes.set_title(heading, color=TEXT, fontsize=profile.font_points + 1, loc="left")
-            axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+            axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
             chrome(axes, "both")
         panels[0].set_ylabel("Still answering (%)")
         panels[0].set_ylim(0, 102)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.58)
+    export_pair(output, meta, draw, height_ratio=0.58, backend="ultraplot")
 
 
 def figure_ratios(results: dict[str, Any], output: Path) -> None:
@@ -158,8 +154,7 @@ def figure_ratios(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         positions = list(range(len(rows)))[::-1]
         for y, (_, fit, colour) in zip(positions, rows, strict=True):
             axes.errorbar(
@@ -189,9 +184,9 @@ def figure_ratios(results: dict[str, Any], output: Path) -> None:
         axes.set_yticks(positions, [r[0] for r in rows])
         axes.set_xlabel("Hazard ratio of stopping (log scale)")
         chrome(axes, "x")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_cohorts(results: dict[str, Any], output: Path) -> None:
@@ -218,8 +213,7 @@ def figure_cohorts(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         years = [c["cohort"] for c in cohorts]
         axes.plot(
             [y - 0.12 for y in years],
@@ -250,11 +244,11 @@ def figure_cohorts(results: dict[str, Any], output: Path) -> None:
         axes.set_xticks(years[::2], [str(y) for y in years[::2]])
         axes.set_xlabel("Year of first answer")
         axes.set_ylabel("Hazard ratio of stopping")
-        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="lower right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.56)
+    export_pair(output, meta, draw, height_ratio=0.56, backend="ultraplot")
 
 
 def figure_simulation(results: dict[str, Any], output: Path) -> None:
@@ -280,8 +274,7 @@ def figure_simulation(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         for y, values, colour in (
             (1, sim["naive_values"], NAIVE),
             (0, sim["time_varying_values"], VARYING),
@@ -312,9 +305,9 @@ def figure_simulation(results: dict[str, Any], output: Path) -> None:
         axes.set_yticks([1, 0], ["Ever accepted\n(classified once)", "Time-varying"])
         axes.set_xlabel("Estimated hazard ratio of stopping (log scale)")
         chrome(axes, "x")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.42)
+    export_pair(output, meta, draw, height_ratio=0.42, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

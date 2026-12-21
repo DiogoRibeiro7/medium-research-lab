@@ -13,9 +13,18 @@ import json
 from collections.abc import Sequence
 from importlib import import_module
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from medium_research.visualisation import FigureMetadata, FigureProfile, export_pair
+from medium_research.visualisation import (
+    FigureMetadata,
+    FigureProfile,
+    export_pair,
+    house_axes,
+    house_figure,
+    house_title,
+)
+
+GridAxis = Literal["x", "y", "both", "none"]
 
 BLUE = "#257de0"
 ORANGE = "#f47230"
@@ -27,28 +36,13 @@ GRID = "#e6e6e6"
 SOURCE = "Source: FDIC BankFind Suite, institutions and failures (public domain). Own calculations."
 
 
-def new_figure(profile: FigureProfile) -> Any:
-    """A headless Matplotlib figure."""
-    figure_module = import_module("matplotlib.figure")
-    return figure_module.Figure(
-        figsize=(profile.width_inches, profile.height_inches), dpi=profile.dpi, layout="constrained"
-    )
 
 
-def finish(figure: Any, profile: FigureProfile, title: str) -> Any:
-    """Title on the Medium version only."""
-    if profile.show_title:
-        figure.suptitle(title, color=TEXT, x=0.01, ha="left", fontweight="bold")
-    return figure
 
 
-def chrome(axes: Any, grid_axis: str = "y") -> None:
+def chrome(axes: Any, grid_axis: GridAxis = "y") -> None:
     """Recessive axes: light grid on one axis, no top or right spine."""
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(TEXT_SECONDARY)
-    axes.tick_params(colors=TEXT_SECONDARY)
-    axes.grid(axis=grid_axis, color=GRID, linewidth=0.6)
-    axes.set_axisbelow(True)
+    house_axes(axes, grid_axis)
 
 
 def band_label(lo: int, hi: int) -> str:
@@ -81,16 +75,23 @@ def figure_failures(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         years = [r["year"] for r in rows]
         linked = [r["linked"] for r in rows]
         unlinked = [r["failures"] - r["linked"] for r in rows]
-        axes.bar(years, linked, width=0.85, color=BLUE, label="bank in the institutions file")
+        axes.bar(
+            years,
+            linked,
+            width=0.85,
+            absolute_width=True,
+            color=BLUE,
+            label="bank in the institutions file",
+        )
         axes.bar(
             years,
             unlinked,
             width=0.85,
+            absolute_width=True,
             bottom=linked,
             color=ORANGE,
             label="bank not in the institutions file",
@@ -107,11 +108,11 @@ def figure_failures(results: dict[str, Any], output: Path) -> None:
         )
         axes.set_xlim(1932, 2028)
         axes.set_ylabel("Failures per year")
-        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper left", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.5)
+    export_pair(output, meta, draw, height_ratio=0.5, backend="ultraplot")
 
 
 def figure_lexis(results: dict[str, Any], output: Path) -> None:
@@ -138,8 +139,7 @@ def figure_lexis(results: dict[str, Any], output: Path) -> None:
 
     def draw(profile: FigureProfile) -> Any:
         colors = import_module("matplotlib.colors")
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         years = surface["years"]
         groups = surface["age_groups"]
         grid = [
@@ -174,13 +174,17 @@ def figure_lexis(results: dict[str, Any], output: Path) -> None:
         bar.set_label("bank-years in the cell", color=TEXT_SECONDARY)
         bar.ax.tick_params(colors=TEXT_SECONDARY)
         axes.legend(
-            frameon=False, loc="upper left", fontsize=profile.font_points - 1, markerscale=3
+            frameon=False,
+            loc="upper left",
+            fontsize=profile.font_points - 1,
+            markerscale=3,
+            ncols=1,
         )
         axes.spines[["top", "right"]].set_visible(False)
         axes.tick_params(colors=TEXT_SECONDARY)
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.62)
+    export_pair(output, meta, draw, height_ratio=0.62, backend="ultraplot")
 
 
 def figure_survival(results: dict[str, Any], output: Path) -> None:
@@ -210,8 +214,7 @@ def figure_survival(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        top, bottom = figure.subplots(2, 1, sharex=True, height_ratios=[3, 1.2])
+        figure, (top, bottom) = house_figure(profile, 2, 1, sharex=True, hratios=(3, 1.2))
         for key, colour, style, label in (
             ("delayed_entry", BLUE, "-", "delayed entry"),
             ("naive", ORANGE, "--", "counted from founding (naive)"),
@@ -233,7 +236,7 @@ def figure_survival(results: dict[str, Any], output: Path) -> None:
         ticker = import_module("matplotlib.ticker")
         top.yaxis.set_major_formatter(ticker.PercentFormatter(1.0, decimals=0))
         top.set_ylabel("Share without a failure")
-        top.legend(frameon=False, loc="lower left", fontsize=profile.font_points - 1)
+        top.legend(frameon=False, loc="lower left", fontsize=profile.font_points - 1, ncols=1)
         chrome(top, "y")
         risk = block["at_risk_grid"]
         bottom.plot([r[0] for r in risk], [r[1] for r in risk], color=BLUE, linewidth=1.4)
@@ -245,9 +248,9 @@ def figure_survival(results: dict[str, Any], output: Path) -> None:
         bottom.set_xlim(0, 160)
         bottom.yaxis.set_major_formatter(ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f}k"))
         chrome(bottom, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.75)
+    export_pair(output, meta, draw, height_ratio=0.75, backend="ultraplot")
 
 
 def figure_hazard(results: dict[str, Any], output: Path) -> None:
@@ -277,8 +280,7 @@ def figure_hazard(results: dict[str, Any], output: Path) -> None:
     labels = [band_label(b["from"], b["to"]) for b in bands]
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         for offset, key, colour, marker, label in (
             (-0.2, "delayed_entry", BLUE, "o", "delayed entry"),
             (0.0, "naive", ORANGE, "^", "counted from founding (naive)"),
@@ -304,11 +306,11 @@ def figure_hazard(results: dict[str, Any], output: Path) -> None:
         axes.set_xticks(range(len(labels)), labels)
         axes.set_xlabel("Age band (years)")
         axes.set_ylabel("Failures per 1,000 bank-years")
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.6)
+    export_pair(output, meta, draw, height_ratio=0.6, backend="ultraplot")
 
 
 def figure_periods(results: dict[str, Any], output: Path) -> None:
@@ -340,8 +342,7 @@ def figure_periods(results: dict[str, Any], output: Path) -> None:
     quiet = (("1977-1983", BLUE, "o"), ("1994-2007", ORANGE, "s"), ("2015-2026", AQUA, "^"))
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        left, right = figure.subplots(1, 2)
+        figure, (left, right) = house_figure(profile, 1, 2, spanx=True)
         for axes, group, name in ((left, crisis, "Crises"), (right, quiet, "Quiet years")):
             for period, colour, marker in group:
                 values = [r["rate"] for r in periods[period]]
@@ -357,13 +358,13 @@ def figure_periods(results: dict[str, Any], output: Path) -> None:
             axes.set_xticks(range(len(labels)), labels, rotation=45)
             axes.set_title(name, loc="left", color=TEXT, fontsize=profile.font_points)
             axes.set_ylim(bottom=0)
-            axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+            axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
             chrome(axes, "y")
         left.set_ylabel("Failures per 1,000 bank-years")
-        figure.supxlabel("Age band (years)", color=TEXT_SECONDARY, fontsize=profile.font_points)
-        return finish(figure, profile, title)
+        left.set_xlabel("Age band (years)")
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.55)
+    export_pair(output, meta, draw, height_ratio=0.55, backend="ultraplot")
 
 
 def figure_simulation(results: dict[str, Any], output: Path) -> None:
@@ -390,8 +391,7 @@ def figure_simulation(results: dict[str, Any], output: Path) -> None:
     )
 
     def draw(profile: FigureProfile) -> Any:
-        figure = new_figure(profile)
-        axes = figure.subplots(1, 1)
+        figure, axes = house_figure(profile)
         ages = sim["ages"]
         axes.plot(ages, sim["true"], color=GREY, linewidth=2.6, alpha=0.5, label="true")
         axes.plot(
@@ -416,11 +416,11 @@ def figure_simulation(results: dict[str, Any], output: Path) -> None:
         axes.set_xlim(0, 150)
         axes.set_xlabel("Age (years)")
         axes.set_ylabel("Share without a failure")
-        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1)
+        axes.legend(frameon=False, loc="upper right", fontsize=profile.font_points - 1, ncols=1)
         chrome(axes, "y")
-        return finish(figure, profile, title)
+        return house_title(figure, profile, title)
 
-    export_pair(output, meta, draw, height_ratio=0.55)
+    export_pair(output, meta, draw, height_ratio=0.55, backend="ultraplot")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
