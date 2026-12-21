@@ -1,0 +1,29 @@
+{
+  "alt_text": "Share aged 60 or over among survivors after 0, 5, 10 and 15 years: never smoked 25.0%, 22.8%, 19.9%, 16.4%; former smokers 25.0%, 22.0%, 18.6%, 15.2%; current smokers 25.0%, 20.2%, 15.5%, 11.6%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Share aged 60 or over at the interview among the people still alive, in the standardised populations where everyone never smoked, had stopped or smoked. All three start with the same make-up. Source: National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "survivors-after-follow-up",
+  "schema_version": 1,
+  "source": "National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019",
+  "title": "Who is left: fewer surviving smokers were 60 or over at the interview"
+}

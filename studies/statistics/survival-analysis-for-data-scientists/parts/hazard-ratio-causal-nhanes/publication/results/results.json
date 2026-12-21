@@ -1,0 +1,1104 @@
+{
+  "adjusted_unweighted": {
+    "smoking=current": {
+      "hazard_ratio": 2.01974806333833,
+      "model_high": 2.1452479974221252,
+      "model_low": 1.9015900465871522
+    },
+    "smoking=former": {
+      "hazard_ratio": 1.2588331791193734,
+      "model_high": 1.3205649214579767,
+      "model_low": 1.1999871775347741
+    }
+  },
+  "adjusted_within_prior_disease": {
+    "no": {
+      "smoking=current": {
+        "hazard_ratio": 2.360557361006817,
+        "model_high": 2.5831714124827547,
+        "model_low": 2.157127873000053
+      },
+      "smoking=former": {
+        "hazard_ratio": 1.180772322084148,
+        "model_high": 1.2841459489857516,
+        "model_low": 1.085720262327799
+      }
+    },
+    "yes": {
+      "smoking=current": {
+        "hazard_ratio": 1.8885448645260146,
+        "model_high": 2.101745172339571,
+        "model_low": 1.6969715226501023
+      },
+      "smoking=former": {
+        "hazard_ratio": 1.2505940525297305,
+        "model_high": 1.3532828909673837,
+        "model_low": 1.1556973746300239
+      }
+    }
+  },
+  "bootstrap": {
+    "gformula[risk_10_current]": {
+      "high": 0.17044488068100233,
+      "low": 0.15306197668259064
+    },
+    "gformula[risk_10_former]": {
+      "high": 0.11215811600714161,
+      "low": 0.10307086674707393
+    },
+    "gformula[risk_10_never]": {
+      "high": 0.09118589056525576,
+      "low": 0.0836048386226461
+    },
+    "gformula[risk_15_current]": {
+      "high": 0.24803307160049373,
+      "low": 0.2291504696588398
+    },
+    "gformula[risk_15_former]": {
+      "high": 0.17408547419276665,
+      "low": 0.16176989692388008
+    },
+    "gformula[risk_15_never]": {
+      "high": 0.15123934907127345,
+      "low": 0.14084621650438084
+    },
+    "gformula[risk_5_current]": {
+      "high": 0.08635388096226776,
+      "low": 0.07494124975365636
+    },
+    "gformula[risk_5_former]": {
+      "high": 0.05352521842449363,
+      "low": 0.04775698854684998
+    },
+    "gformula[risk_5_never]": {
+      "high": 0.04017264641731924,
+      "low": 0.03574946866662652
+    },
+    "gformula[risk_difference_10_current]": {
+      "high": 0.08399811422503213,
+      "low": 0.0650685652269906
+    },
+    "gformula[risk_difference_10_former]": {
+      "high": 0.026470231790569176,
+      "low": 0.01498127509521854
+    },
+    "gformula[risk_difference_15_current]": {
+      "high": 0.10142773369576329,
+      "low": 0.0810132459362121
+    },
+    "gformula[risk_difference_15_former]": {
+      "high": 0.028576576387108598,
+      "low": 0.016057347693052004
+    },
+    "gformula[risk_difference_5_current]": {
+      "high": 0.04884935420520207,
+      "low": 0.035803711902877726
+    },
+    "gformula[risk_difference_5_former]": {
+      "high": 0.01589714394857146,
+      "low": 0.008738705482150949
+    },
+    "gformula[risk_ratio_10_current]": {
+      "high": 1.9826370803365876,
+      "low": 1.7400774915344384
+    },
+    "gformula[risk_ratio_10_former]": {
+      "high": 1.3118308859706116,
+      "low": 1.1654179042234398
+    },
+    "gformula[risk_ratio_15_current]": {
+      "high": 1.7044812412841563,
+      "low": 1.537770669918044
+    },
+    "gformula[risk_ratio_15_former]": {
+      "high": 1.2022003783183608,
+      "low": 1.108458221148185
+    },
+    "gformula[risk_ratio_5_current]": {
+      "high": 2.3304273707627705,
+      "low": 1.8965425377651852
+    },
+    "gformula[risk_ratio_5_former]": {
+      "high": 1.4319239054209372,
+      "low": 1.2259464140578176
+    },
+    "gformula[rmst_15_current]": {
+      "high": 13.278443483050038,
+      "low": 13.109043790212855
+    },
+    "gformula[rmst_15_former]": {
+      "high": 13.84188932003114,
+      "low": 13.751090852282312
+    },
+    "gformula[rmst_15_never]": {
+      "high": 14.05362005109378,
+      "low": 13.981475378045321
+    },
+    "gformula[rmst_difference_15_current]": {
+      "high": -0.7298623670171472,
+      "low": -0.9112038283917772
+    },
+    "gformula[rmst_difference_15_former]": {
+      "high": -0.17265095124373578,
+      "low": -0.2686676421106991
+    },
+    "gformula_marginal_hr[current][cumulative 15]": {
+      "high": 1.8111947891258728,
+      "low": 1.614302941130564
+    },
+    "gformula_marginal_hr[current][years 0-4]": {
+      "high": 2.390051939787668,
+      "low": 1.9331111031122012
+    },
+    "gformula_marginal_hr[current][years 10-20]": {
+      "high": 1.5934284289570002,
+      "low": 1.2526172568819929
+    },
+    "gformula_marginal_hr[current][years 5-9]": {
+      "high": 2.008053414033847,
+      "low": 1.589536152106858
+    },
+    "gformula_marginal_hr[former][cumulative 15]": {
+      "high": 1.2221986403431904,
+      "low": 1.1189665391369683
+    },
+    "gformula_marginal_hr[former][years 0-4]": {
+      "high": 1.4433849275946282,
+      "low": 1.23167674005921
+    },
+    "gformula_marginal_hr[former][years 10-20]": {
+      "high": 1.1618760132221668,
+      "low": 0.9496351550712624
+    },
+    "gformula_marginal_hr[former][years 5-9]": {
+      "high": 1.2917983188889737,
+      "low": 1.0755842454792717
+    },
+    "hr[adjusted][smoking=current]": {
+      "high": 2.462175934119997,
+      "low": 2.0978046347229564
+    },
+    "hr[adjusted][smoking=former]": {
+      "high": 1.3638829957493455,
+      "low": 1.2164713690542641
+    },
+    "hr[adjusted_by_period][smoking=current:years 0-4]": {
+      "high": 2.7240824749540478,
+      "low": 2.1299406570989947
+    },
+    "hr[adjusted_by_period][smoking=current:years 10-20]": {
+      "high": 2.331924223511148,
+      "low": 1.7528278873265084
+    },
+    "hr[adjusted_by_period][smoking=current:years 5-9]": {
+      "high": 2.7357911159575434,
+      "low": 2.065131973516553
+    },
+    "hr[adjusted_by_period][smoking=former:years 0-4]": {
+      "high": 1.5026625356663197,
+      "low": 1.2603299061272146
+    },
+    "hr[adjusted_by_period][smoking=former:years 10-20]": {
+      "high": 1.3003101773820176,
+      "low": 1.041857863495279
+    },
+    "hr[adjusted_by_period][smoking=former:years 5-9]": {
+      "high": 1.4286015226626394,
+      "low": 1.1557749058138922
+    },
+    "hr[adjusted_with_prior_disease][smoking=current]": {
+      "high": 2.3471711136364126,
+      "low": 2.018068864741463
+    },
+    "hr[adjusted_with_prior_disease][smoking=former]": {
+      "high": 1.2820518902877502,
+      "low": 1.1462698616910953
+    },
+    "hr[age_sex][smoking=current]": {
+      "high": 2.885703834128581,
+      "low": 2.477487115978894
+    },
+    "hr[age_sex][smoking=former]": {
+      "high": 1.382165435422854,
+      "low": 1.2304241576416415
+    },
+    "hr[crude][smoking=current]": {
+      "high": 1.4718511768640368,
+      "low": 1.2540609634555833
+    },
+    "hr[crude][smoking=former]": {
+      "high": 2.2402549648348953,
+      "low": 1.9970988724289183
+    },
+    "ipw[risk_10_current]": {
+      "high": 0.16990620573744894,
+      "low": 0.145546135096338
+    },
+    "ipw[risk_10_former]": {
+      "high": 0.11476112683543949,
+      "low": 0.1031913810909863
+    },
+    "ipw[risk_10_never]": {
+      "high": 0.08948850039320938,
+      "low": 0.08132309747837503
+    },
+    "ipw[risk_15_current]": {
+      "high": 0.24713320532883248,
+      "low": 0.2174537511940899
+    },
+    "ipw[risk_15_former]": {
+      "high": 0.17145986396361174,
+      "low": 0.1560376213049887
+    },
+    "ipw[risk_15_never]": {
+      "high": 0.14730222221889663,
+      "low": 0.1344062013605896
+    },
+    "ipw[risk_5_current]": {
+      "high": 0.0841156031585863,
+      "low": 0.06590936030439705
+    },
+    "ipw[risk_5_former]": {
+      "high": 0.056960293482552826,
+      "low": 0.049929212334720564
+    },
+    "ipw[risk_5_never]": {
+      "high": 0.04006199970757435,
+      "low": 0.035055593365580076
+    },
+    "ipw[risk_difference_10_current]": {
+      "high": 0.0871852599077871,
+      "low": 0.05996120227349791
+    },
+    "ipw[risk_difference_10_former]": {
+      "high": 0.03189902968421472,
+      "low": 0.017276611157252788
+    },
+    "ipw[risk_difference_15_current]": {
+      "high": 0.10686959416656604,
+      "low": 0.07597435008343194
+    },
+    "ipw[risk_difference_15_former]": {
+      "high": 0.03185745267867237,
+      "low": 0.014163739754249333
+    },
+    "ipw[risk_difference_5_current]": {
+      "high": 0.04740754546865055,
+      "low": 0.02840845139477312
+    },
+    "ipw[risk_difference_5_former]": {
+      "high": 0.019748879414771492,
+      "low": 0.011192646619562475
+    },
+    "ipw[risk_ratio_10_current]": {
+      "high": 2.044795060423971,
+      "low": 1.6900211978535482
+    },
+    "ipw[risk_ratio_10_former]": {
+      "high": 1.3864429197077397,
+      "low": 1.201392504619792
+    },
+    "ipw[risk_ratio_15_current]": {
+      "high": 1.7789800680322698,
+      "low": 1.5309459899112707
+    },
+    "ipw[risk_ratio_15_former]": {
+      "high": 1.229736250055439,
+      "low": 1.0973887801081976
+    },
+    "ipw[risk_ratio_5_current]": {
+      "high": 2.2911305194391733,
+      "low": 1.7281115821147317
+    },
+    "ipw[risk_ratio_5_former]": {
+      "high": 1.5484971745486138,
+      "low": 1.2877559674013357
+    },
+    "ipw[rmst_15_current]": {
+      "high": 13.375909790932901,
+      "low": 13.136477671224126
+    },
+    "ipw[rmst_15_former]": {
+      "high": 13.840358602122288,
+      "low": 13.730729187928144
+    },
+    "ipw[rmst_15_never]": {
+      "high": 14.086174499329838,
+      "low": 14.000610609726827
+    },
+    "ipw[rmst_difference_15_current]": {
+      "high": -0.6558207360140029,
+      "low": -0.9261929188533607
+    },
+    "ipw[rmst_difference_15_former]": {
+      "high": -0.18705908064889787,
+      "low": -0.324048043645663
+    },
+    "msm_hr[smoking=current:years 0-4]": {
+      "high": 2.3241200791617387,
+      "low": 1.741270168956174
+    },
+    "msm_hr[smoking=current:years 10-20]": {
+      "high": 1.7097158751452826,
+      "low": 1.2481500831637118
+    },
+    "msm_hr[smoking=current:years 5-9]": {
+      "high": 2.195440870528024,
+      "low": 1.657091711118265
+    },
+    "msm_hr[smoking=current]": {
+      "high": 1.9271536004115064,
+      "low": 1.6507366935929184
+    },
+    "msm_hr[smoking=former:years 0-4]": {
+      "high": 1.5662143006909475,
+      "low": 1.2966446344187141
+    },
+    "msm_hr[smoking=former:years 10-20]": {
+      "high": 1.132437183070869,
+      "low": 0.8776923661582821
+    },
+    "msm_hr[smoking=former:years 5-9]": {
+      "high": 1.343457253172747,
+      "low": 1.0799325640219715
+    },
+    "msm_hr[smoking=former]": {
+      "high": 1.2831732391051787,
+      "low": 1.1381487872958285
+    }
+  },
+  "bootstrap_samples": 200,
+  "descriptive": {
+    "current": {
+      "crude_rmst_15": 13.796991025761717,
+      "crude_survival": [
+        1.0,
+        0.992001594481653,
+        0.983325750366318,
+        0.9735884428468646,
+        0.9645406626123503,
+        0.9511213281291016,
+        0.9375746572486409,
+        0.9255011820276493,
+        0.9139758683052358,
+        0.9032322353554652,
+        0.8914574303022166,
+        0.879499270907076,
+        0.8673497260635316,
+        0.8567217940895046,
+        0.8425577965216613,
+        0.8294515309723204
+      ],
+      "deaths": 1827,
+      "deaths_cancer": 493,
+      "deaths_heart": 423,
+      "deaths_respiratory": 161,
+      "person_years": 113938.83333333334,
+      "persons": 11415,
+      "weighted_death_rate_per_1000": 12.22682551830607,
+      "weighted_mean_age_at_interview": 42.40935079041991,
+      "weighted_share": 0.21636235970803916,
+      "weighted_share_prior_disease": 0.15811106789223398
+    },
+    "deaths_by_year": [
+      679,
+      738,
+      777,
+      707,
+      724,
+      740,
+      672,
+      617,
+      545,
+      475,
+      489,
+      370,
+      329,
+      309,
+      274,
+      239,
+      176,
+      134,
+      94,
+      67,
+      11
+    ],
+    "former": {
+      "crude_rmst_15": 13.145207809452659,
+      "crude_survival": [
+        1.0,
+        0.9862046710268125,
+        0.9713331650658316,
+        0.9538846115815932,
+        0.937287325314556,
+        0.9197543551983446,
+        0.9024475512640193,
+        0.886296781616321,
+        0.8665446529169163,
+        0.849787423010635,
+        0.8323790969752817,
+        0.8145971014415749,
+        0.7994499036629343,
+        0.7831164713030989,
+        0.7677964314784523,
+        0.7494666099898225
+      ],
+      "deaths": 3552,
+      "deaths_cancer": 839,
+      "deaths_heart": 910,
+      "deaths_respiratory": 244,
+      "person_years": 124684.33333333333,
+      "persons": 13567,
+      "weighted_death_rate_per_1000": 18.65457026530867,
+      "weighted_mean_age_at_interview": 54.31697567621484,
+      "weighted_share": 0.24576896914821011,
+      "weighted_share_prior_disease": 0.26091843643771856
+    },
+    "never": {
+      "crude_rmst_15": 14.122491592688178,
+      "crude_survival": [
+        1.0,
+        0.9944880583924133,
+        0.9880685521032091,
+        0.9806092483603459,
+        0.9731924066726533,
+        0.9657045039705884,
+        0.9571443457166874,
+        0.9467384616934851,
+        0.9374525159706999,
+        0.9295422084527942,
+        0.9220032771486042,
+        0.9116199449758147,
+        0.902558649309604,
+        0.8938158779354359,
+        0.8837080547338346,
+        0.8718942744570478
+      ],
+      "deaths": 3787,
+      "deaths_cancer": 673,
+      "deaths_heart": 1061,
+      "deaths_respiratory": 78,
+      "person_years": 288872.5,
+      "persons": 29892,
+      "weighted_death_rate_per_1000": 8.806728453388823,
+      "weighted_mean_age_at_interview": 45.888410222106366,
+      "weighted_share": 0.5378686711437508,
+      "weighted_share_prior_disease": 0.1274154728484788
+    },
+    "persons_followed_by_year": [
+      54874,
+      54191,
+      50868,
+      47381,
+      43937,
+      40523,
+      37234,
+      33846,
+      30776,
+      27758,
+      24573,
+      21427,
+      18605,
+      15980,
+      13674,
+      11319,
+      9386,
+      7302,
+      5382,
+      3293,
+      1490
+    ]
+  },
+  "gformula": {
+    "contrasts": {
+      "risk_10_current": 0.1625162597667703,
+      "risk_10_former": 0.1076626614083307,
+      "risk_10_never": 0.08697484718005544,
+      "risk_15_current": 0.23842549957780923,
+      "risk_15_former": 0.16864568557062887,
+      "risk_15_never": 0.1461100479962395,
+      "risk_5_current": 0.08057408892740459,
+      "risk_5_former": 0.05061254962176598,
+      "risk_5_never": 0.037681873148377676,
+      "risk_difference_10_current": 0.07554141258671487,
+      "risk_difference_10_former": 0.02068781422827526,
+      "risk_difference_15_current": 0.09231545158156973,
+      "risk_difference_15_former": 0.022535637574389367,
+      "risk_difference_5_current": 0.04289221577902691,
+      "risk_difference_5_former": 0.012930676473388303,
+      "risk_ratio_10_current": 1.868543205719338,
+      "risk_ratio_10_former": 1.2378597364528543,
+      "risk_ratio_15_current": 1.63182137606269,
+      "risk_ratio_15_former": 1.1542374250330092,
+      "risk_ratio_5_current": 2.138271858464487,
+      "risk_ratio_5_former": 1.3431537604957149,
+      "rmst_15_current": 13.189009392329691,
+      "rmst_15_former": 13.795355141656641,
+      "rmst_15_never": 14.020417336210455,
+      "rmst_difference_15_current": -0.8314079438807642,
+      "rmst_difference_15_former": -0.22506219455381427
+    },
+    "marginal_hazard_ratios": {
+      "current": {
+        "by_period_to_horizon": {
+          "0-4": 2.1870710318331787,
+          "10-20": 1.4189408290923438,
+          "5-9": 1.7752885298055234
+        },
+        "by_year": [
+          2.403278879607086,
+          2.303471852510908,
+          2.2008041477091687,
+          2.1044404976787403,
+          2.0164145968679787,
+          1.886141433640569,
+          1.8184252782275658,
+          1.7623370532345966,
+          1.7200349960686918,
+          1.6884220552840215,
+          1.4242910809135931,
+          1.4189162738530807,
+          1.4167001570989903,
+          1.416614012562525,
+          1.4183039608241919
+        ],
+        "cumulative_15": 1.7243569587127687
+      },
+      "former": {
+        "by_period_to_horizon": {
+          "0-4": 1.3522008537934078,
+          "10-20": 1.0571535067412998,
+          "5-9": 1.178600009374608
+        },
+        "by_year": [
+          1.390691675314953,
+          1.3741555854490615,
+          1.3559964405404898,
+          1.3376762590956937,
+          1.3195441251401483,
+          1.1978118812353533,
+          1.18697255239258,
+          1.1770562076417044,
+          1.168818921606377,
+          1.1620691862432917,
+          1.0554051126377026,
+          1.0557272523517063,
+          1.0565291436891944,
+          1.0578088621601849,
+          1.0596214997059117
+        ],
+        "cumulative_15": 1.1693304722867823
+      }
+    },
+    "survival": {
+      "current": [
+        1.0000000000000004,
+        0.9854172012749938,
+        0.9698647365050824,
+        0.9526247062590393,
+        0.936702897521838,
+        0.9194259110725954,
+        0.9018004133770827,
+        0.8843186790088859,
+        0.8670995166098788,
+        0.8523984024942246,
+        0.8374837402332297,
+        0.8220387813499569,
+        0.8079992937039088,
+        0.79417239445999,
+        0.7786844442701967,
+        0.7615745004221908
+      ],
+      "former": [
+        1.0000000000000004,
+        0.9915353500871154,
+        0.9821698489658771,
+        0.9713758589288013,
+        0.9610243726834963,
+        0.949387450378234,
+        0.9377886692255886,
+        0.925881832150736,
+        0.9138014352336133,
+        0.9032446863433945,
+        0.8923373385916693,
+        0.8801136036895157,
+        0.8689050979060439,
+        0.8577918706270453,
+        0.8452692031402435,
+        0.8313543144293711
+      ],
+      "never": [
+        1.0000000000000004,
+        0.9939060892544781,
+        0.9870655142185875,
+        0.9790540512918745,
+        0.9712439365480896,
+        0.9623181268516223,
+        0.9524929833770098,
+        0.9422941909022778,
+        0.9318387326968613,
+        0.922620754715896,
+        0.9130251528199446,
+        0.9011703239492763,
+        0.8902957877616486,
+        0.8795145175089097,
+        0.8673715498478732,
+        0.8538899520037605
+      ]
+    },
+    "survivor_mix": {
+      "current": {
+        "0": {
+          "mean_age_at_interview": 47.20715255695664,
+          "share_aged_60_plus": 0.24998878885907747,
+          "share_female": 0.519551509739172,
+          "share_income_below_1_3": 0.19818774087790667,
+          "share_less_than_high_school": 0.17551405781116058
+        },
+        "10": {
+          "mean_age_at_interview": 43.23494509290989,
+          "share_aged_60_plus": 0.15538522038178096,
+          "share_female": 0.5226207553596006,
+          "share_income_below_1_3": 0.1925294463969946,
+          "share_less_than_high_school": 0.15929389419612128
+        },
+        "15": {
+          "mean_age_at_interview": 41.59894513954357,
+          "share_aged_60_plus": 0.11588161823403224,
+          "share_female": 0.5254068407642,
+          "share_income_below_1_3": 0.19159542190607906,
+          "share_less_than_high_school": 0.15448584056796646
+        },
+        "5": {
+          "mean_age_at_interview": 45.17094423719498,
+          "share_aged_60_plus": 0.20233966627774655,
+          "share_female": 0.5209221095258602,
+          "share_income_below_1_3": 0.19444304372864937,
+          "share_less_than_high_school": 0.1661968629512789
+        }
+      },
+      "former": {
+        "0": {
+          "mean_age_at_interview": 47.20715255695664,
+          "share_aged_60_plus": 0.24998878885907747,
+          "share_female": 0.519551509739172,
+          "share_income_below_1_3": 0.19818774087790667,
+          "share_less_than_high_school": 0.17551405781116058
+        },
+        "10": {
+          "mean_age_at_interview": 44.51065854525603,
+          "share_aged_60_plus": 0.18646821525253948,
+          "share_female": 0.521370799438564,
+          "share_income_below_1_3": 0.1936498233794319,
+          "share_less_than_high_school": 0.16365546450188448
+        },
+        "15": {
+          "mean_age_at_interview": 43.097692267560426,
+          "share_aged_60_plus": 0.15202937108028938,
+          "share_female": 0.5227992837622634,
+          "share_income_below_1_3": 0.19243322644543046,
+          "share_less_than_high_school": 0.15886075750651651
+        },
+        "5": {
+          "mean_age_at_interview": 45.91945269596698,
+          "share_aged_60_plus": 0.2200830209870482,
+          "share_female": 0.5204630290375801,
+          "share_income_below_1_3": 0.1955733728435479,
+          "share_less_than_high_school": 0.16935258417216328
+        }
+      },
+      "never": {
+        "0": {
+          "mean_age_at_interview": 47.20715255695664,
+          "share_aged_60_plus": 0.24998878885907747,
+          "share_female": 0.519551509739172,
+          "share_income_below_1_3": 0.19818774087790667,
+          "share_less_than_high_school": 0.17551405781116058
+        },
+        "10": {
+          "mean_age_at_interview": 45.01332801869236,
+          "share_aged_60_plus": 0.19856897659576214,
+          "share_female": 0.5210226092497384,
+          "share_income_below_1_3": 0.1942375893487745,
+          "share_less_than_high_school": 0.16557037475678418
+        },
+        "15": {
+          "mean_age_at_interview": 43.60747723656714,
+          "share_aged_60_plus": 0.16449434596490933,
+          "share_female": 0.5221840725107332,
+          "share_income_below_1_3": 0.19281127222366154,
+          "share_less_than_high_school": 0.16050190339335332
+        },
+        "5": {
+          "mean_age_at_interview": 46.2466872803164,
+          "share_aged_60_plus": 0.2277549556699372,
+          "share_female": 0.5202560405873793,
+          "share_income_below_1_3": 0.19615401490454312,
+          "share_less_than_high_school": 0.17082928594014385
+        }
+      }
+    }
+  },
+  "horizon_years": 15,
+  "inputs": {
+    "files": {
+      "person_years": "043e9e7ddd0a11e77765bea25110c46b4a62c46ee2028a9e4f52e7f65bdf2189",
+      "profile": "424499bc499908cde3f431aaf24034918e4f2e1a581f0d3c3cbfd2ce4f31f80d"
+    },
+    "registry_commit": "9a02d155c524e2e24884462aa8be0339fb8f843d"
+  },
+  "ipw": {
+    "contrasts": {
+      "risk_10_current": 0.15724191414898725,
+      "risk_10_former": 0.10964939615886637,
+      "risk_10_never": 0.08473444130047392,
+      "risk_15_current": 0.23225378884881032,
+      "risk_15_former": 0.1639296404557945,
+      "risk_15_never": 0.140170657260261,
+      "risk_5_current": 0.07434037363251034,
+      "risk_5_former": 0.05331306373883138,
+      "risk_5_never": 0.037240504172647015,
+      "risk_difference_10_current": 0.07250747284851333,
+      "risk_difference_10_former": 0.024914954858392457,
+      "risk_difference_15_current": 0.0920831315885493,
+      "risk_difference_15_former": 0.02375898319553349,
+      "risk_difference_5_current": 0.03709986945986332,
+      "risk_difference_5_former": 0.016072559566184363,
+      "risk_ratio_10_current": 1.8557024951801717,
+      "risk_ratio_10_former": 1.2940357483451432,
+      "risk_ratio_15_current": 1.6569358622437969,
+      "risk_ratio_15_former": 1.1695004051484124,
+      "risk_ratio_5_current": 1.9962236087854313,
+      "risk_ratio_5_former": 1.4315881302699867,
+      "rmst_15_current": 13.262170643013066,
+      "rmst_15_former": 13.781848523521852,
+      "rmst_15_never": 14.04643243228039,
+      "rmst_difference_15_current": -0.7842617892673243,
+      "rmst_difference_15_former": -0.26458390875853866
+    },
+    "diagnostics": {
+      "marginal_shares": {
+        "current": 0.21636235970803894,
+        "former": 0.24576896914820995,
+        "never": 0.5378686711437498
+      },
+      "max_weight": 62.725282215947196,
+      "mean_weight": {
+        "current": 1.0397914879005523,
+        "former": 1.0033037115491683,
+        "never": 0.9957853856070933
+      },
+      "share_weight_above_5": 0.0025508377436689986,
+      "weight_percentiles": {
+        "1": 0.39554232042353876,
+        "50": 0.8843373549869858,
+        "99": 3.0966910152216247
+      }
+    },
+    "msm": {
+      "smoking=current": {
+        "hazard_ratio": 1.7856461612421743,
+        "model_high": 1.8891576199914908,
+        "model_low": 1.6878063425820844
+      },
+      "smoking=former": {
+        "hazard_ratio": 1.219831721124514,
+        "model_high": 1.2970153434544283,
+        "model_low": 1.1472411913790717
+      }
+    },
+    "msm_by_period": {
+      "smoking=current:years 0-4": {
+        "hazard_ratio": 2.0256769583893064,
+        "model_high": 2.2208697459744067,
+        "model_low": 1.8476397128589819
+      },
+      "smoking=current:years 10-20": {
+        "hazard_ratio": 1.4481908795228666,
+        "model_high": 1.6072975343934996,
+        "model_low": 1.3048342193373652
+      },
+      "smoking=current:years 5-9": {
+        "hazard_ratio": 1.8707782112715905,
+        "model_high": 2.064020052416731,
+        "model_low": 1.6956284468606078
+      },
+      "smoking=former:years 0-4": {
+        "hazard_ratio": 1.4478123374779879,
+        "model_high": 1.5979216803107457,
+        "model_low": 1.3118043208136694
+      },
+      "smoking=former:years 10-20": {
+        "hazard_ratio": 0.9966379702050505,
+        "model_high": 1.1162258368228117,
+        "model_low": 0.8898622580549677
+      },
+      "smoking=former:years 5-9": {
+        "hazard_ratio": 1.2028060390321358,
+        "model_high": 1.341494814177972,
+        "model_low": 1.0784554306448781
+      }
+    },
+    "survival": {
+      "current": [
+        1.0,
+        0.9890106125107845,
+        0.9736940740926692,
+        0.9584916958197882,
+        0.9449258603878657,
+        0.9256596263674897,
+        0.9055593308872549,
+        0.8848753640175695,
+        0.8727456978620834,
+        0.8577476871274934,
+        0.8427580858510128,
+        0.8257780203229533,
+        0.8123783625739709,
+        0.8018029276367693,
+        0.7832242515157402,
+        0.7677462111511897
+      ],
+      "former": [
+        1.0,
+        0.9904580060914826,
+        0.9804903877307322,
+        0.9691033465601201,
+        0.9578883367590151,
+        0.9466869362611686,
+        0.9353612577043553,
+        0.9249258006714248,
+        0.9131056062936759,
+        0.901786459690803,
+        0.8903506038411336,
+        0.878747361347444,
+        0.8685867256062385,
+        0.8583140072937325,
+        0.8481724451375998,
+        0.8360703595442055
+      ],
+      "never": [
+        1.0,
+        0.9939312475007983,
+        0.9868451291103816,
+        0.9789719322896003,
+        0.9709608133868873,
+        0.962759495827353,
+        0.9537670070050808,
+        0.9426398527160917,
+        0.9324132573158949,
+        0.9237491521918864,
+        0.9152655586995261,
+        0.9038499535454746,
+        0.8940802500603242,
+        0.8842261782310202,
+        0.8731808503104455,
+        0.859829342739739
+      ]
+    }
+  },
+  "models": {
+    "adjusted": {
+      "hazard_ratios": {
+        "smoking=current": {
+          "hazard_ratio": 2.2930104840654577,
+          "model_high": 2.4569187112560837,
+          "model_low": 2.140037053707015
+        },
+        "smoking=former": {
+          "hazard_ratio": 1.2903135833538508,
+          "model_high": 1.367368651677095,
+          "model_low": 1.2176007847959824
+        }
+      },
+      "iterations": 8,
+      "loglik": -59971.83865141217,
+      "parameters": 25
+    },
+    "adjusted_by_period": {
+      "hazard_ratios": {
+        "smoking=current:years 0-4": {
+          "hazard_ratio": 2.4534892765703984,
+          "model_high": 2.740667204062178,
+          "model_low": 2.1964029858582457
+        },
+        "smoking=current:years 10-20": {
+          "hazard_ratio": 2.0394087900893214,
+          "model_high": 2.2885814638293964,
+          "model_low": 1.817365157775148
+        },
+        "smoking=current:years 5-9": {
+          "hazard_ratio": 2.3912731869118167,
+          "model_high": 2.6811695673646354,
+          "model_low": 2.1327213034362065
+        },
+        "smoking=former:years 0-4": {
+          "hazard_ratio": 1.3986890239137721,
+          "model_high": 1.532752687186453,
+          "model_low": 1.2763513657300678
+        },
+        "smoking=former:years 10-20": {
+          "hazard_ratio": 1.1698704624086842,
+          "model_high": 1.299599739737816,
+          "model_low": 1.0530910840997956
+        },
+        "smoking=former:years 5-9": {
+          "hazard_ratio": 1.2846519489757007,
+          "model_high": 1.4186917316647827,
+          "model_low": 1.1632764138763705
+        }
+      },
+      "iterations": 8,
+      "loglik": -59967.09297575877,
+      "parameters": 29
+    },
+    "adjusted_with_prior_disease": {
+      "hazard_ratios": {
+        "smoking=current": {
+          "hazard_ratio": 2.198738712313594,
+          "model_high": 2.3563674379768957,
+          "model_low": 2.0516545285387036
+        },
+        "smoking=former": {
+          "hazard_ratio": 1.2209090848265205,
+          "model_high": 1.2941754675097248,
+          "model_low": 1.1517904881014374
+        }
+      },
+      "iterations": 8,
+      "loglik": -59726.82539006003,
+      "parameters": 27
+    },
+    "age_sex": {
+      "hazard_ratios": {
+        "smoking=current": {
+          "hazard_ratio": 2.69314435793473,
+          "model_high": 2.8803940294519417,
+          "model_low": 2.5180674791412887
+        },
+        "smoking=former": {
+          "hazard_ratio": 1.3041311281118348,
+          "model_high": 1.3813304956167025,
+          "model_low": 1.2312462547573992
+        }
+      },
+      "iterations": 8,
+      "loglik": -60248.46940193314,
+      "parameters": 15
+    },
+    "crude": {
+      "hazard_ratios": {
+        "smoking=current": {
+          "hazard_ratio": 1.3757765116542262,
+          "model_high": 1.4658593516274077,
+          "model_low": 1.2912296175742335
+        },
+        "smoking=former": {
+          "hazard_ratio": 2.1255636060311613,
+          "model_high": 2.2474858203353643,
+          "model_low": 2.0102554607485916
+        }
+      },
+      "iterations": 5,
+      "loglik": -66367.11661589768,
+      "parameters": 2
+    }
+  },
+  "periods": [
+    "0-4",
+    "5-9",
+    "10-20"
+  ],
+  "person_types": {
+    "groups": 35707,
+    "persons": 54874
+  },
+  "point": {
+    "gformula[risk_10_current]": 0.1625162597667703,
+    "gformula[risk_10_former]": 0.1076626614083307,
+    "gformula[risk_10_never]": 0.08697484718005544,
+    "gformula[risk_15_current]": 0.23842549957780923,
+    "gformula[risk_15_former]": 0.16864568557062887,
+    "gformula[risk_15_never]": 0.1461100479962395,
+    "gformula[risk_5_current]": 0.08057408892740459,
+    "gformula[risk_5_former]": 0.05061254962176598,
+    "gformula[risk_5_never]": 0.037681873148377676,
+    "gformula[risk_difference_10_current]": 0.07554141258671487,
+    "gformula[risk_difference_10_former]": 0.02068781422827526,
+    "gformula[risk_difference_15_current]": 0.09231545158156973,
+    "gformula[risk_difference_15_former]": 0.022535637574389367,
+    "gformula[risk_difference_5_current]": 0.04289221577902691,
+    "gformula[risk_difference_5_former]": 0.012930676473388303,
+    "gformula[risk_ratio_10_current]": 1.868543205719338,
+    "gformula[risk_ratio_10_former]": 1.2378597364528543,
+    "gformula[risk_ratio_15_current]": 1.63182137606269,
+    "gformula[risk_ratio_15_former]": 1.1542374250330092,
+    "gformula[risk_ratio_5_current]": 2.138271858464487,
+    "gformula[risk_ratio_5_former]": 1.3431537604957149,
+    "gformula[rmst_15_current]": 13.189009392329691,
+    "gformula[rmst_15_former]": 13.795355141656641,
+    "gformula[rmst_15_never]": 14.020417336210455,
+    "gformula[rmst_difference_15_current]": -0.8314079438807642,
+    "gformula[rmst_difference_15_former]": -0.22506219455381427,
+    "gformula_marginal_hr[current][cumulative 15]": 1.7243569587127687,
+    "gformula_marginal_hr[current][years 0-4]": 2.1870710318331787,
+    "gformula_marginal_hr[current][years 10-20]": 1.4189408290923438,
+    "gformula_marginal_hr[current][years 5-9]": 1.7752885298055234,
+    "gformula_marginal_hr[former][cumulative 15]": 1.1693304722867823,
+    "gformula_marginal_hr[former][years 0-4]": 1.3522008537934078,
+    "gformula_marginal_hr[former][years 10-20]": 1.0571535067412998,
+    "gformula_marginal_hr[former][years 5-9]": 1.178600009374608,
+    "hr[adjusted][smoking=current]": 2.2930104840654577,
+    "hr[adjusted][smoking=former]": 1.2903135833538508,
+    "hr[adjusted_by_period][smoking=current:years 0-4]": 2.4534892765703984,
+    "hr[adjusted_by_period][smoking=current:years 10-20]": 2.0394087900893214,
+    "hr[adjusted_by_period][smoking=current:years 5-9]": 2.3912731869118167,
+    "hr[adjusted_by_period][smoking=former:years 0-4]": 1.3986890239137721,
+    "hr[adjusted_by_period][smoking=former:years 10-20]": 1.1698704624086842,
+    "hr[adjusted_by_period][smoking=former:years 5-9]": 1.2846519489757007,
+    "hr[adjusted_with_prior_disease][smoking=current]": 2.198738712313594,
+    "hr[adjusted_with_prior_disease][smoking=former]": 1.2209090848265205,
+    "hr[age_sex][smoking=current]": 2.69314435793473,
+    "hr[age_sex][smoking=former]": 1.3041311281118348,
+    "hr[crude][smoking=current]": 1.3757765116542262,
+    "hr[crude][smoking=former]": 2.1255636060311613,
+    "ipw[risk_10_current]": 0.15724191414898725,
+    "ipw[risk_10_former]": 0.10964939615886637,
+    "ipw[risk_10_never]": 0.08473444130047392,
+    "ipw[risk_15_current]": 0.23225378884881032,
+    "ipw[risk_15_former]": 0.1639296404557945,
+    "ipw[risk_15_never]": 0.140170657260261,
+    "ipw[risk_5_current]": 0.07434037363251034,
+    "ipw[risk_5_former]": 0.05331306373883138,
+    "ipw[risk_5_never]": 0.037240504172647015,
+    "ipw[risk_difference_10_current]": 0.07250747284851333,
+    "ipw[risk_difference_10_former]": 0.024914954858392457,
+    "ipw[risk_difference_15_current]": 0.0920831315885493,
+    "ipw[risk_difference_15_former]": 0.02375898319553349,
+    "ipw[risk_difference_5_current]": 0.03709986945986332,
+    "ipw[risk_difference_5_former]": 0.016072559566184363,
+    "ipw[risk_ratio_10_current]": 1.8557024951801717,
+    "ipw[risk_ratio_10_former]": 1.2940357483451432,
+    "ipw[risk_ratio_15_current]": 1.6569358622437969,
+    "ipw[risk_ratio_15_former]": 1.1695004051484124,
+    "ipw[risk_ratio_5_current]": 1.9962236087854313,
+    "ipw[risk_ratio_5_former]": 1.4315881302699867,
+    "ipw[rmst_15_current]": 13.262170643013066,
+    "ipw[rmst_15_former]": 13.781848523521852,
+    "ipw[rmst_15_never]": 14.04643243228039,
+    "ipw[rmst_difference_15_current]": -0.7842617892673243,
+    "ipw[rmst_difference_15_former]": -0.26458390875853866,
+    "msm_hr[smoking=current:years 0-4]": 2.0256769583893064,
+    "msm_hr[smoking=current:years 10-20]": 1.4481908795228666,
+    "msm_hr[smoking=current:years 5-9]": 1.8707782112715905,
+    "msm_hr[smoking=current]": 1.7856461612421743,
+    "msm_hr[smoking=former:years 0-4]": 1.4478123374779879,
+    "msm_hr[smoking=former:years 10-20]": 0.9966379702050505,
+    "msm_hr[smoking=former:years 5-9]": 1.2028060390321358,
+    "msm_hr[smoking=former]": 1.219831721124514
+  },
+  "positivity": {
+    "cells_without_all_three_statuses": 526,
+    "confounder_cells": 1727,
+    "weighted_share_in_those_cells": 0.048526582891273574
+  }
+}

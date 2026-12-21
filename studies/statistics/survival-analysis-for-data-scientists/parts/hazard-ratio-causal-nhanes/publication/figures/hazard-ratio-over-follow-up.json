@@ -1,0 +1,29 @@
+{
+  "alt_text": "Conditional hazard ratios by period: years 0-4 2.45, years 5-9 2.39, years 10-20 2.04. The marginal hazard ratio falls from 2.40 in the first year to 1.42 in year 15. Marginal structural model by period: 2.03, 1.87, 1.45.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Hazard ratio of current against never smokers by year of follow-up. Steps: the conditional hazard ratio of the adjusted model with one ratio per period, with 95% bootstrap intervals. Line: the ratio of the standardised (marginal) hazards from the g-formula, year by year (its steps at years 5 and 10 come from the period model). Diamonds: the marginal structural model, by period. Source: National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hazard-ratio-over-follow-up",
+  "schema_version": 1,
+  "source": "National Center for Health Statistics, NHANES 1999-2018 and 2019 public-use linked mortality files: adults aged 20 and over, followed to the end of 2019",
+  "title": "Current smokers: a steady conditional hazard ratio, a falling marginal one"
+}

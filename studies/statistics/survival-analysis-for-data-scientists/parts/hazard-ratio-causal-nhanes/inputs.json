@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "9a02d155c524e2e24884462aa8be0339fb8f843d",
+  "registry_commit_note": "Head of branch acquire/nhanes-smoking-mortality, where GitHub Actions built the person-year cells (commit 409166f) from the 40 pinned NHANES and linked mortality files. To be repinned to the merge commit on main.",
+  "datasets": {
+    "nhanes-smoking-mortality-cells-2026-12-21": "National Center for Health Statistics, National Health and Nutrition Examination Survey 1999-2018 and 2019 Public-Use Linked Mortality Files (US federal works, NCHS data use agreement); person-year cells by smoking status in DiogoRibeiro7/data dataset nhanes-smoking-mortality-cells-2026-12-21"
+  },
+  "files": {
+    "person_years": {
+      "path": "datasets/nhanes-smoking-mortality-cells-2026-12-21/derived/person_years.csv.gz",
+      "sha256": "043e9e7ddd0a11e77765bea25110c46b4a62c46ee2028a9e4f52e7f65bdf2189"
+    },
+    "profile": {
+      "path": "datasets/nhanes-smoking-mortality-cells-2026-12-21/derived/nhanes_smoking_mortality_profile.json",
+      "sha256": "424499bc499908cde3f431aaf24034918e4f2e1a581f0d3c3cbfd2ce4f31f80d"
+    }
+  }
+}
