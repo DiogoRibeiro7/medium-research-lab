@@ -275,9 +275,11 @@ December share.
   retain ties for the largest absolute change in the signed gap.
   Windows overlap, so the counts describe these series only.
 
-These calculations locate differences in time. Establishing their cause
-would require evidence on how the two releases were constructed. Shared
-inputs and unresolved population checks still limit interpretation.
+These calculations locate differences in time. The [comparison of wealth
+methods](wealth-methods.md) traces how each source treats the Forbes 400,
+asset values and ranking. It tests how far blending adjacent annual
+shares can move the endpoint change. Shared inputs and unresolved
+population checks still limit interpretation.
 
 ### Private reproduction
 
