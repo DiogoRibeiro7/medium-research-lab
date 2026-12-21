@@ -27,7 +27,7 @@ the data answer it, without a thesis.
 | 8 | Frailty | Eurostat business demography (all and employer enterprises), US BDS firm age tables | Merged |
 | 9 | Survival machine learning | Backblaze SMART landmarks (1 January 2024 and 2025) with drive lifetimes | Merged |
 | 10 | Evaluating survival predictions | Backblaze SMART landmarks with drive lifetimes, the Part 9 models | Merged |
-| 11 | Hazard ratios and causal effects | NHANES 1999-2018 with linked mortality, smoking status | First run |
+| 11 | Hazard ratios and causal effects | NHANES 1999-2018 with linked mortality, smoking status | Merged |
 
 Each part records its design in its own README before results are reported,
 reads pinned registry files whose SHA-256 it checks before reading, and draws

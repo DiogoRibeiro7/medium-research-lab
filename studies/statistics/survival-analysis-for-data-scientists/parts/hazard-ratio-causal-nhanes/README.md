@@ -54,7 +54,7 @@ and sums of the pooled interview weight. No row per person.
 ## Results
 
 `publication/results/results.json` holds every number, from the dataset at
-registry commit `9a02d15` (branch `acquire/nhanes-smoking-mortality`). Two runs
+registry commit `e1fe7c0` (main, merge of data pull request #471). Two runs
 give byte-identical results.
 
 - **Cohort.** 54,874 adults: 29,892 never smokers (3,787 deaths), 13,567 former
