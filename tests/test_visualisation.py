@@ -203,3 +203,19 @@ def test_house_figure_shares_and_keeps_margins() -> None:
         assert single.get_ylim()[0] == 0.0  # bars keep their zero baseline
         assert any(line.get_visible() for line in right.get_xgridlines())
         assert not any(line.get_visible() for line in right.get_ygridlines())
+
+
+def test_export_print(tmp_path: Path) -> None:
+    pytest.importorskip("ultraplot")
+    path = viz.export_print(tmp_path / "figure.pdf", _house_draw)
+    pdf = path.read_bytes()
+    assert pdf.startswith(b"%PDF-")
+    assert b"CreationDate" not in pdf
+    box = re.search(rb"/MediaBox \[ *0 0 ([0-9.]+) ([0-9.]+) *\]", pdf)
+    assert box is not None
+    assert float(box.group(1)) / 72 * 25.4 == pytest.approx(117, abs=0.01)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["figure.pdf"]
+    with pytest.raises(FileExistsError):
+        viz.export_print(path, _house_draw)
+    with pytest.raises(ValueError, match="PDF"):
+        viz.export_print(tmp_path / "figure.png", _house_draw)

@@ -59,6 +59,11 @@ Points to know when writing a drawing function:
 - On shared log axes, set every panel's scale before setting ticks:
   setting the scale resets the shared ticks.
 
+For an article whose Medium figure already exists and stays as published,
+`export_print(path, draw, height_ratio=...)` renders only the 117 mm print
+PDF, in the house style by default, for a book. The Medium-Blog folders of
+the older survival chapters use it through a pinned install of this package.
+
 ## Optional dependency
 
 Install the plotting extra only for studies that render figures:

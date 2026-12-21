@@ -366,3 +366,45 @@ def export_pair(
             raise FileExistsError(destination)
         stage.rename(destination)
     return destination
+
+
+def export_print(
+    path: Path,
+    draw: Callable[[FigureProfile], ExportableFigure],
+    *,
+    height_ratio: float = 0.6,
+    backend: Backend = "ultraplot",
+) -> Path:
+    """Render only the 117 mm print PDF of a figure, in the house style by default.
+
+    For figures whose Medium version already exists and stays as published, such as the print
+    versions that a book needs for articles drawn elsewhere. The PDF has no creation or
+    modification timestamps. The destination must not exist yet.
+    """
+    if backend not in ("matplotlib", "ultraplot"):
+        raise ValueError("Figure backend must be 'matplotlib' or 'ultraplot'")
+    if path.suffix != ".pdf":
+        raise ValueError("Print figures are PDF files")
+    if not path.parent.is_dir():
+        raise ValueError("Figure output parent must exist")
+    if path.exists() or path.is_symlink():
+        raise FileExistsError(path)
+    _, profile = publication_profiles(height_ratio)
+    with TemporaryDirectory(prefix="figure-", dir=path.parent) as temp:
+        stage = Path(temp) / path.name
+        with _style(profile, backend):
+            figure = draw(profile)
+            figure.set_size_inches(profile.width_inches, profile.height_inches, forward=False)
+            figure.savefig(
+                stage,
+                format="pdf",
+                dpi=profile.dpi,
+                metadata={"Creator": "Medium Research Lab", "CreationDate": None, "ModDate": None},
+                facecolor="white",
+            )
+        if not stage.is_file() or stage.stat().st_size == 0:
+            raise ValueError(f"Missing or empty figure: {path.name}")
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(path)
+        stage.rename(path)
+    return path
