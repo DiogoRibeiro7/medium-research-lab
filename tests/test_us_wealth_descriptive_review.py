@@ -1,4 +1,4 @@
-"""Synthetic-only tests for the pinned, private descriptive review."""
+"""Synthetic-only tests for the private descriptive and divergence reviews."""
 
 from __future__ import annotations
 
@@ -130,7 +130,84 @@ def test_gate_failures(receipt: dict[str, Any]) -> None:
         REVIEW["describe_receipt"](receipt)
 
 
+@pytest.fixture
+def divergence(
+    receipt: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> dict[str, Any]:
+    """Include the comparison producer's signed differences on the synthetic grid."""
+    dina = receipt["datasets"][REVIEW["UPDATED"]]["annual_share_percent"]
+    receipt["conditional_overlap"] = {
+        name: {
+            "status": "conditional-publisher-labelled-diagnostic",
+            "same_definition_verified": False,
+            "chart_splice_verified": False,
+            "annual_differences_pp": {
+                str(y): modern[str(y)] - dina[str(y)] for y in range(1976, 2020)
+            },
+        }
+        for name, modern in receipt["modern"]["annual"].items()
+    }
+    monkeypatch.syspath_prepend(str(PART))
+    return runpy.run_path(str(PART / "divergence_review.py"))
+
+
+def test_annual_offsets_and_gap_crossing(divergence: dict[str, Any]) -> None:
+    dina = {y: 5.0 for y in range(1976, 2020)}
+    modern = {y: 4.0 for y in dina}
+    modern.update({2013: 7.0, 2014: 5.0, 2019: 6.0})
+    result = divergence["compare"](dina, modern)
+    annual = result["annual_changes_by_end_year"]
+    assert list(annual) == [str(y) for y in range(2013, 2020)]
+    assert [row["gap_change_pp"] for row in annual.values()] == [3, -2, -1, 0, 0, 0, 2]
+    assert (result["start_gap_pp"], result["end_gap_pp"]) == (-1, 1)
+    assert result["gap_change_pp"] == 2
+    assert result["opposite_direction_windows"] == []
+    assert result["rolling_windows"]["2012-2019"]["direction"] == "flat_in_at_least_one"
+
+
+def test_rolling_ties_and_calendar_spacing(divergence: dict[str, Any]) -> None:
+    dina = {y: 50.0 - (y - 1976) for y in range(1976, 2020)}
+    modern = {y: float(y - 1976) for y in dina}
+    result = divergence["compare"](dina, modern)
+    windows = [f"{y}-{y + 7}" for y in range(1976, 2013)]
+    assert list(result["rolling_windows"]) == windows
+    assert result["opposite_direction_windows"] == windows
+    assert result["largest_absolute_gap_change_windows"] == windows
+    trend = result["realtime_trend"]
+    assert trend["change_pp"] == 7
+    assert trend["last_three_minus_first_three_pp"] == 5
+    assert len(trend["endpoint_changes_pp"]) == 9
+    assert trend["endpoint_changes_pp"]["2014-2017"] == 3
+    assert trend["slope_pp_per_year"] == 1
+    assert trend["slope_pp_per_year_by_omitted_year"] == pytest.approx(
+        {str(y): 1.0 for y in range(2012, 2020)}
+    )
+
+
+def test_divergence_checks_overlap_and_status(
+    divergence: dict[str, Any], receipt: dict[str, Any]
+) -> None:
+    diagnose = divergence["diagnose"]
+    result = diagnose(receipt)
+    assert result["dina_trend"]["change_pp"] == pytest.approx(0.7)
+    assert result["primary_convention"] == "mean_monthly_shares"
+    assert result["publication_approved"] is False
+    assert result["population_checks_passed"] is False
+    for name, gap in zip(REVIEW["CONVENTIONS"], (0, 0.7, -0.77), strict=True):
+        assert result["conventions"][name]["gap_change_pp"] == pytest.approx(gap)
+    overlap = receipt["conditional_overlap"]["december_share"]
+    overlap["annual_differences_pp"]["1976"] += 1
+    with pytest.raises(ValueError, match="conditional overlap"):
+        diagnose(receipt)
+    receipt["modern"]["annual"]["mean_monthly_shares"]["2015"] = None
+    with pytest.raises(ValueError, match="annual share"):
+        diagnose(receipt)
+
+
+@pytest.mark.parametrize("script", ["descriptive_review.py", "divergence_review.py"])
 def test_pinned_input_private_output_and_repeat(
+    script: str,
+    divergence: dict[str, Any],
     tmp_path: Path,
     receipt: dict[str, Any],
     monkeypatch: pytest.MonkeyPatch,
@@ -139,12 +216,15 @@ def test_pinned_input_private_output_and_repeat(
         tmp_path / name for name in ("input.json", "output.json", "repeat.json")
     )
     source.write_text(json.dumps(receipt), encoding="utf-8")
-    run = REVIEW["run"]
+    run = REVIEW["run"] if script == "descriptive_review.py" else divergence["run"]
     with pytest.raises(ValueError, match="SHA-256"):
         run(source, output)
     assert not output.exists()
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    monkeypatch.setitem(run.__globals__, "REPORT_SHA256", digest)
+    if script == "descriptive_review.py":
+        monkeypatch.setitem(run.__globals__, "REPORT_SHA256", digest)
+    else:
+        monkeypatch.setattr(divergence["review"], "REPORT_SHA256", digest)
     run(source, output)
     run(source, repeat)
     assert output.read_bytes() == repeat.read_bytes()
@@ -158,3 +238,5 @@ def test_pinned_input_private_output_and_repeat(
     (checkout / ".git").mkdir()
     with pytest.raises(ValueError, match="Git checkouts"):
         run(source, checkout / "nested" / "output.json")
+    with pytest.raises(ValueError, match="Git checkouts"):
+        run(checkout / "input.json", tmp_path / "forbidden.json")

@@ -136,8 +136,10 @@ already aggregated wealth, or sum overlapping cumulative top groups.
 
 The private run used all five pinned files. The [historical review](historical-benchmark-review.md#annual-comparison-results)
 records coverage, missing observations and the independent checks on the
-overlap calculations. The [within-vintage descriptive review](#within-vintage-descriptive-review)
-now describes changes within each source privately. For Realtime Inequality, describe only the ratio of the publisher's
+overlap calculations. The [descriptive review](#within-vintage-descriptive-review)
+measures changes within each source. The [2012–2019 comparison](#exploring-the-gap-from-2012-to-2019)
+examines how the two changes differ. For Realtime Inequality, describe
+only the ratio of the publisher's
 labelled group wealth to national wealth. The population diagnostics leave
 membership of the top 0.01% unverified. Do not join the series or use
 agreement at selected dates to calibrate one source to another.
@@ -156,8 +158,8 @@ releasing figures. The comparison supports descriptive analysis only.
 
 ## Within-vintage descriptive review
 
-The next research step is a deliberately bounded description of changes
-within the three retained vintages. [descriptive_review.py](descriptive_review.py)
+The first descriptive analysis measures changes within each of the
+three retained vintages. [descriptive_review.py](descriptive_review.py)
 consumes the exact previously verified comparison JSON from private run
 [50076592145](https://github.com/DiogoRibeiro7/data-platform/actions/runs/50076592145).
 It requires the reviewed SHA-256, preserves the missing 2020 DINA share,
@@ -241,3 +243,62 @@ private descriptive statistics must stay private pending the separate
 file-specific rights and owner review. No figures have been released,
 no article has been declared Medium-ready, and no new data is required
 for the descriptive analysis.
+
+## Exploring the gap from 2012 to 2019
+
+Which annual movements account for the difference between the two
+2012–2019 changes in the reported US top 0.01% wealth share? This
+exploratory question arose after the descriptive review. The analysis
+uses the 2022 DINA workbook and the labelled adult equal-split group
+in the November 2026 Realtime Inequality snapshot. The family tax unit
+series ends in 2012. The missing DINA value in 2020 ends the observed
+overlap in 2019.
+
+For each common year, subtract DINA from Realtime Inequality in percentage
+points. A positive contribution means this signed gap increased. The gap
+can cross zero, so its absolute size can fall even as the signed gap rises.
+[divergence_review.py](divergence_review.py) checks all 44 differences
+against the original comparison and reconciles the seven annual changes
+with the change in the gap between 2012 and 2019. It repeats the checks
+using the mean of monthly shares (primary), ratio of annual sums and
+December share.
+
+- **Endpoint sensitivity.** For each series, compare all nine pairs of
+  starting years in 2012–2014 and ending years in 2017–2019. Also compare
+  the two three-year means.
+- **Trend sensitivity.** Fit a line with an intercept against calendar year
+  for all eight observations and again omitting each year in turn. Keep the
+  original time intervals. Slopes are in percentage points per year.
+- **Historical context.** Compare all 37 seven-year changes from 1976–1983
+  through 2012–2019. Record strictly opposite directions separately from
+  a flat endpoint change in either source. Use unrounded changes and
+  retain ties for the largest absolute change in the signed gap.
+  Windows overlap, so the counts describe these series only.
+
+These calculations locate differences in time. Establishing their cause
+would require evidence on how the two releases were constructed. Shared
+inputs and unresolved population checks still limit interpretation.
+
+### Private reproduction
+
+Use the same verified comparison JSON as the descriptive review. Both
+paths must be outside Git checkouts. Choose a new output file for each run.
+
+```sh
+python studies/economics/comparative-gilded-age/parts/us-wealth-concentration/divergence_review.py \
+  --comparison-report ../private-research-data/annual-wealth-comparison.json \
+  --output ../private-research-data/divergence-review.json
+```
+
+On 21 December 2026 the archive and comparison hashes matched the original
+record. The earlier descriptive report reproduced its recorded digest.
+Two Python 3.12.16 runs produced identical private diagnostic reports
+(SHA-256 `661aba13ab259577c1bd948b8833c5d0f2a24dd8dd0455cb30d2c1665fb6f095`).
+Separate NumPy and SciPy calculations reproduced 21 annual changes,
+111 rolling comparisons, 36 endpoint pairs, four contrasts of three-year
+means and 36 slopes within an absolute tolerance of 1e-12.
+
+The [registry's file review](https://github.com/DiogoRibeiro7/data/blob/072e04534f27db0d0f77d610dfde702670e4fa38/private-backups/README.md#us-wealth-file-review)
+leaves redistribution unresolved. The acquisition pin is unchanged.
+Keep the results private pending a review of the proposed use and owner
+approval. No series splice or release of figures is approved.
