@@ -1,0 +1,310 @@
+{
+  "assumed_sizes": {
+    "cached_price": 0.1,
+    "head": 8000,
+    "note": 1000,
+    "summary": 5000,
+    "trigger": 100000,
+    "turn": 1500,
+    "turns": 200,
+    "window_turns": 20,
+    "workers": 4
+  },
+  "catalogue": {
+    "changing_at_most_three_functions": 21,
+    "changing_one_function": 5,
+    "designs_beyond_the_plain_loop": 22,
+    "designs_changing_each_function": {
+      "act": 5,
+      "gate": 8,
+      "halt": 7,
+      "propose": 6,
+      "read": 14,
+      "write": 8
+    },
+    "rows": {
+      "Approval gate": [
+        "gate",
+        "halt"
+      ],
+      "AutoGen group chat": [
+        "propose"
+      ],
+      "CaMeL": [
+        "read",
+        "gate"
+      ],
+      "CodeAct": [
+        "act"
+      ],
+      "Compaction": [
+        "read"
+      ],
+      "Constraint pinning": [
+        "read"
+      ],
+      "Debate": [
+        "read",
+        "propose",
+        "halt"
+      ],
+      "Durable execution": [
+        "act",
+        "write"
+      ],
+      "Generative Agents": [
+        "read",
+        "write"
+      ],
+      "Hearsay-II blackboard": [
+        "propose",
+        "gate"
+      ],
+      "LLMCompiler": [
+        "gate",
+        "act",
+        "write"
+      ],
+      "Lead and workers": [
+        "read",
+        "propose",
+        "act"
+      ],
+      "MemGPT": [
+        "read",
+        "write"
+      ],
+      "MetaGPT": [
+        "read",
+        "propose",
+        "gate"
+      ],
+      "Prompt chain": [
+        "gate",
+        "halt"
+      ],
+      "ReAct": [],
+      "ReWOO": [
+        "read",
+        "gate",
+        "write"
+      ],
+      "Reflexion": [
+        "read",
+        "write",
+        "halt"
+      ],
+      "Retrieval (RAG)": [
+        "read"
+      ],
+      "Router": [
+        "propose",
+        "gate"
+      ],
+      "Self-Refine": [
+        "read",
+        "halt"
+      ],
+      "Tree of Thoughts": [
+        "read",
+        "write",
+        "halt"
+      ],
+      "Voyager": [
+        "read",
+        "act",
+        "write",
+        "halt"
+      ]
+    }
+  },
+  "context_costs": {
+    "append everything": {
+      "longest": 306500,
+      "total_cost": 3420850.0,
+      "total_tokens": 31450000
+    },
+    "compact at a threshold": {
+      "compactions": 3,
+      "longest": 100000,
+      "total_cost": 1383700.0,
+      "total_tokens": 10943500
+    },
+    "keep the last turns": {
+      "append_dearer_from_turn": 192,
+      "longest": 38000,
+      "total_cost": 5595700.0,
+      "total_tokens": 7285000
+    },
+    "split across workers": {
+      "longest": 81500,
+      "total_cost": 1200400.0,
+      "total_tokens": 8962000
+    }
+  },
+  "crash_outcomes": {
+    "act, then write": [
+      {
+        "crash_after": "nothing",
+        "doubt_visible": false,
+        "effects": 1
+      },
+      {
+        "crash_after": "act",
+        "doubt_visible": false,
+        "effects": 2
+      },
+      {
+        "crash_after": "write result",
+        "doubt_visible": false,
+        "effects": 1
+      }
+    ],
+    "intent, act with key, result": [
+      {
+        "crash_after": "nothing",
+        "doubt_visible": false,
+        "effects": 1
+      },
+      {
+        "crash_after": "write intent",
+        "doubt_visible": true,
+        "effects": 1
+      },
+      {
+        "crash_after": "act",
+        "doubt_visible": true,
+        "effects": 1
+      },
+      {
+        "crash_after": "write result",
+        "doubt_visible": false,
+        "effects": 1
+      }
+    ],
+    "intent, act without key, result": [
+      {
+        "crash_after": "nothing",
+        "doubt_visible": false,
+        "effects": 1
+      },
+      {
+        "crash_after": "write intent",
+        "doubt_visible": true,
+        "effects": 1
+      },
+      {
+        "crash_after": "act",
+        "doubt_visible": true,
+        "effects": 2
+      },
+      {
+        "crash_after": "write result",
+        "doubt_visible": false,
+        "effects": 1
+      }
+    ],
+    "write, then act": [
+      {
+        "crash_after": "nothing",
+        "doubt_visible": false,
+        "effects": 1
+      },
+      {
+        "crash_after": "write result",
+        "doubt_visible": false,
+        "effects": 0
+      },
+      {
+        "crash_after": "act",
+        "doubt_visible": false,
+        "effects": 1
+      }
+    ]
+  },
+  "designs_run_through_one_loop": {
+    "ReAct": {
+      "entries": 5,
+      "last_entry": [
+        "finish",
+        12
+      ]
+    },
+    "Reflexion": {
+      "entries": 6,
+      "last_entry": [
+        "finish",
+        12
+      ]
+    },
+    "approval gate": {
+      "entries": 5,
+      "last_entry": [
+        "finish",
+        "paid"
+      ]
+    },
+    "closed after untrusted text": {
+      "entries": 4,
+      "last_entry": [
+        "finish",
+        "summary of the page"
+      ]
+    },
+    "compaction": {
+      "entries": 5,
+      "last_entry": [
+        "finish",
+        12
+      ]
+    },
+    "debate": {
+      "entries": 10,
+      "last_entry": [
+        "say",
+        12
+      ]
+    },
+    "fixed workflow": {
+      "entries": 5,
+      "last_entry": [
+        "finish",
+        12
+      ]
+    },
+    "orchestrator and workers": {
+      "entries": 8,
+      "last_entry": [
+        "finish",
+        12
+      ]
+    },
+    "paging memory": {
+      "entries": 5,
+      "last_entry": [
+        "finish",
+        12
+      ]
+    },
+    "plan first": {
+      "entries": 6,
+      "last_entry": [
+        "finish",
+        12
+      ]
+    }
+  },
+  "random_teams": {
+    "mismatches": 0,
+    "model_calls": 30000,
+    "teams": 1000,
+    "turns_per_team": 30
+  },
+  "resuming_after_every_turn_gives_the_same_store": true,
+  "separate_contexts_published_intervals": {
+    "above_zero": 4,
+    "across_zero": 17,
+    "below_zero": 7,
+    "total": 28
+  }
+}

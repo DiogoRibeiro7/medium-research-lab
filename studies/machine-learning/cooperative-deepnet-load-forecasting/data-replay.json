@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "registry_commit": "bc1ef7e02e1e6c678c0c55aa26c6d9b84abaeb4b",
+  "raw_contract_sha256": "7facb4b6e16825170993aeb4bd764fc5fcf254486e8c3c1cd08f3aae5728c179",
+  "replays": [
+    {
+      "transport": "registry",
+      "verified_files": 40,
+      "verified_bytes": 97716683,
+      "cache_hits": 0,
+      "receipt_sha256": "fd0d04cac12a1c4b91c6d2693b28796c287841424f14671fa194c78fe2aa7bde",
+      "baseline_output_sha256": "ef7af3734fe7899d293580d9e87b4c3c235c560dcc0e43a71486a70e09e6f8e1",
+      "source_audit_exact": true,
+      "maximum_reported_baseline_absolute_difference": 0.0
+    },
+    {
+      "transport": "cache",
+      "verified_files": 40,
+      "verified_bytes": 97716683,
+      "cache_hits": 40,
+      "receipt_sha256": "d15032698e40cd596877e25346aa4368145584dec8fd199783bda17f629e8666",
+      "baseline_output_sha256": "ef7af3734fe7899d293580d9e87b4c3c235c560dcc0e43a71486a70e09e6f8e1",
+      "source_audit_exact": true,
+      "maximum_reported_baseline_absolute_difference": 0.0
+    }
+  ],
+  "training": {
+    "complete_days": 1947,
+    "rejected_days": 245
+  },
+  "validation": {
+    "complete_days": 648,
+    "rejected_days": 82
+  },
+  "holdout_scored": false
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_test_scoring",
+  "validation_evidence_sha256": "e719acb243ad0d07b82dbef10f5f25317f661c103725d5d1188ebe32ed1bf307",
+  "validation_plan_sha256": "a9524d1132800ad5bcb4d8811dfcfd42792faed42c9ed99a6f6b042d1721dc70",
+  "raw_contract_sha256": "7facb4b6e16825170993aeb4bd764fc5fcf254486e8c3c1cd08f3aae5728c179",
+  "training_years": [
+    2016,
+    2021
+  ],
+  "test_years": [
+    2024,
+    2025
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "config": {
+    "width": 24,
+    "embedding": 32,
+    "head_width": 64,
+    "block_epochs": 1,
+    "epochs_per_member": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "wide_single_width": 47,
+    "compute_matched_independent_epochs": 14
+  },
+  "optimizer": "Adam",
+  "torch_threads": 1,
+  "inference_batch_size": 128,
+  "model_modes": [
+    "single",
+    "independent",
+    "alternating-zero",
+    "cooperative",
+    "joint-fusion",
+    "wide-single",
+    "compute-matched-independent"
+  ],
+  "baselines": {
+    "daily_naive": 24,
+    "weekly_naive": 168,
+    "ridge_alpha": 1.0
+  },
+  "primary_contrast": "cooperative minus equal-update independent normalized MAE; lower is better",
+  "secondary_contrasts": [
+    "cooperative minus compute-matched independent",
+    "cooperative minus joint fusion",
+    "cooperative minus ridge"
+  ],
+  "block_bootstrap": {
+    "replicates": 2000,
+    "calendar_days": 28,
+    "sensitivity_calendar_days": [
+      7,
+      56
+    ],
+    "seed": 20261220,
+    "interval_percentiles": [
+      2.5,
+      97.5
+    ],
+    "resampling": "jointly resample contiguous calendar-day blocks over final period, preserving common eligible origins and country/method pairing; mean over fixed seeds; report between-seed variability separately."
+  },
+  "evaluation_rule": "Train from scratch on 2016-2021 with training-only scales. No validation retraining or test-dependent model selection. Score the same complete daily origins for every method, record rejected origins and immutable per-origin paired losses. Do not tune from the test results.",
+  "limitations": "Ten active epochs are a bounded optimization budget, not proof of convergence. Compute matching uses estimated forward/backward MACs and reports measured elapsed time separately. One dataset and two tuning seeds do not establish population-general effects."
+}
