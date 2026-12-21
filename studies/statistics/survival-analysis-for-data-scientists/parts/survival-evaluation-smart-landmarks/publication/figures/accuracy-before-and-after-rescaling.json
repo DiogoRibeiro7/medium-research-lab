@@ -1,0 +1,29 @@
+{
+  "alt_text": "As predicted and after rescaling: Cox, age and model -0.001 and 0.007, Random survival forest 0.067 and 0.063, Boosted Cox trees 0.059 and 0.068, Cox, age, model, five 0.061 and 0.077, Warning-count Kaplan-Meier 0.075 and 0.077, Cox, all features 0.053 and 0.078, Neural Cox model 0.060 and 0.105.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Index of prediction accuracy on the 2025 drives to day 540, as predicted and after multiplying every predicted cumulative hazard by the factor that makes the mean predicted risk at 365 days equal the observed one. The rescaling uses the 2025 outcome and is a diagnostic, not a usable model. Both against the original Kaplan-Meier curve with no features. Source: Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "accuracy-before-and-after-rescaling",
+  "schema_version": 1,
+  "source": "Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540",
+  "title": "Accuracy on the 2025 drives, as predicted and rescaled to the observed failure rate"
+}

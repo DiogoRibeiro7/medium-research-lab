@@ -150,9 +150,13 @@ class Cohort:
 
 
 def build_cohort(
-    rows: Sequence[dict[str, str]], life: Mapping[str, tuple[str, str]], landmark: str
+    rows: Sequence[dict[str, str]],
+    life: Mapping[str, tuple[str, str]],
+    landmark: str,
+    horizon: int = HORIZON,
 ) -> Cohort:
-    """Hard drives running on the landmark day, followed for HORIZON days."""
+    """Hard drives running on the landmark day, followed for `horizon` days (Part 10 uses a
+    longer follow-up than the 365 days of this part)."""
     day = date.fromisoformat(landmark)
     kept: list[dict[str, str]] = []
     times: list[float] = []
@@ -174,18 +178,18 @@ def build_cohort(
         if failure and date.fromisoformat(failure) <= day:
             counts["failure_flag_before_landmark"] += 1
             continue
-        if failure and (date.fromisoformat(failure) - day).days <= HORIZON:
+        if failure and (date.fromisoformat(failure) - day).days <= horizon:
             times.append(float((date.fromisoformat(failure) - day).days))
             events.append(1.0)
         else:
-            times.append(float(min((date.fromisoformat(last) - day).days, HORIZON)))
+            times.append(float(min((date.fromisoformat(last) - day).days, horizon)))
             events.append(0.0)
         kept.append(row)
     time = np.array(times)
     event = np.array(events)
     counts["drives"] = len(kept)
     counts["failures"] = int(event.sum())
-    counts["censored_before_horizon"] = int(((event == 0) & (time < HORIZON)).sum())
+    counts["censored_before_horizon"] = int(((event == 0) & (time < horizon)).sum())
     return Cohort(landmark, kept, time, event, dict(counts))
 
 

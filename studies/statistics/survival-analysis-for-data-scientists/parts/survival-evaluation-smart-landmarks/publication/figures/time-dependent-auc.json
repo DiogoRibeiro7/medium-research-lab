@@ -1,0 +1,29 @@
+{
+  "alt_text": "At 90 days the AUC runs from 0.800 to 0.862, at 365 days from 0.723 to 0.812. The neural Cox model is highest throughout.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Cumulative/dynamic AUC at each day: the probability that a drive failing by that day has a higher predicted risk than a drive still running, with failures weighted by the inverse probability of remaining uncensored. 2025 drives, models fitted on 2024 drives. Source: Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "time-dependent-auc",
+  "schema_version": 1,
+  "source": "Backblaze, Hard Drive Data and Stats (Drive Stats): hard drives in service on 1 January 2024 and 1 January 2025, followed to day 540",
+  "title": "Time-dependent AUC on the 2025 drives: early failures are the easiest to rank"
+}
