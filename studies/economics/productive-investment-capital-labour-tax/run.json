@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "productive-investment-capital-labour-tax",
+  "analysis_id": "productive-investment-capital-labour-tax",
+  "data_mode": "none",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": null,
+  "outputs": [
+    "personal_tax.csv",
+    "integrated_burden.csv",
+    "aggregation_sensitivity.csv",
+    "timing_inflation.csv",
+    "lump_vs_annual.csv",
+    "summary.json"
+  ]
+}

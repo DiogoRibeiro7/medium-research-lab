@@ -1,7 +1,8 @@
 # Productive investment, financial gains and labour taxation in Portugal
 
-**Status:** active. First implementation: a credential-free, deterministic
-statutory tax model. No empirical results or figures have been released.
+**Status:** active. Statutory model and executable scenario grid. Numerical
+outputs are stylised, not observations. Publication figures and verified
+locked-runner evidence remain pending.
 
 ## Research question and design
 
@@ -65,9 +66,85 @@ are stylised statutory schedules, not final assessments or personalised tax
 advice. Other personal credits, minimum collection/settlement rounding,
 municipal changes, unequal social contribution bases, tax treaties and
 mixed portfolios/holding ages are excluded. Mixed-income minimum-existence
-recalculation, loss carryforwards, inflation and annualised multi-year
-cash-flow scenarios remain for subsequent work. Do not interpret the
+recalculation and loss carryforwards remain outside the bounded scenario grid. Do not interpret the
 incremental IRS on a fixed other-income base as a person's full tax bill.
+
+## Scenario grid and outputs
+
+The [configuration](config.json) and [run specification](run.json) make
+all assumptions and outputs explicit. The runner uses data mode `none`,
+no external data, no seed and no new dependencies. The hypothetical
+amounts, nominal returns and inflation inputs are not market forecasts or
+historical observations.
+
+| Output | Basis and scenario |
+| --- | --- |
+| `personal_tax.csv` | Same annual gross wage, gross dividend/interest or net realised gain before holding exclusion; separate IRS and employee/employer contributions, with distinct wage-credit scenarios |
+| `integrated_burden.csv` | Same employer cost or pre-IRC domestic profit; national 19% IRC scenario and a 25% stress assumption, with separate/aggregated eligible dividends |
+| `aggregation_sensitivity.csv` | Same positive security gain, other already-taxable income held fixed; 364 vs 365 days and longer holding periods, explicit elections and mandatory outcomes |
+| `timing_inflation.csv` | Same hypothetical initial principal, return and horizon; annual flat taxation, flat taxation at exit, holding-period relief, and eligible Article 50 2026 basis correction |
+| `lump_vs_annual.csv` | Same total nominal income, received as equal end-of-year gross wages or a single terminal net gain (excluding principal) |
+| `summary.json` | Sampled tax-rate crossing intervals, selected personal scenarios and output row counts |
+
+### Denominators and scope
+
+Rates are fractions, not percentages. In the personal comparison, the
+denominator is the gross personal wage/dividend/interest or the realised net
+gain before the holding exclusion (after any acquisition-basis correction).
+Employer SSC is disclosed but not included in the personal wage burden.
+The integrated analysis uses an intentionally matched resource amount:
+employer cost for a worker, pre-IRC profit for a domestic company. This
+is a stylised accounting comparison, not a causal counterfactual or an
+estimate of who ultimately bears a tax.
+
+The salary-only primary scenario assumes EUR 1,000 in documented eligible
+general expenses, capped as prescribed; a zero-credit sensitivity is
+available. Aggregated capital scenarios do not model general household
+credits. The results are not final return assessments. The field
+`irs_increment_next_euro` is the modeled tax difference for one extra euro
+at a fixed case, not a derivative or a statutory marginal rate. It can
+capture discontinuities such as compulsory aggregation at the top-band
+boundary. The crossing interval in the summary is only the first sampled
+grid amount where **salary IRS alone**, after the modeled salary credit,
+exceeds capital IRS under the indicated case; it is not an exact root or
+a comparison of all taxpayers.
+
+### Timing and inflation
+
+Let P be initial principal, r the hypothetical nominal annual return,
+i the hypothetical annual inflation rate, and n years. Gross terminal
+wealth is P(1+r)^n; deflate any terminal amount by (1+i)^n. The annual
+flat-tax benchmark reinvests P(1+r(1-t)) each year at the explicitly fixed
+standard capital rate t; the deferred-flat case pays t on the nominal gain
+only at exit. Both are accounting benchmarks with a constant-law assumption,
+not a claim about actual tax rules in each preceding year. Compare them to
+isolate the compounding effect of tax timing before varying the rate.
+
+The two deferred-relief cases apply the 2026 statutory holding-age exclusion
+to the gain at the reference sale date. The nominal-basis scenario assumes
+no Article 50 correction. The other applies the official coefficient only
+to eligible parts of capital held strictly more than 24 months. The selected
+acquisition-year coefficients are transcribed in the configuration and cited
+in [sources.md](sources.md). They are not hypothetical inflation factors;
+do not infer eligibility for every ETF. The assumed inflation path is used
+only as a purchasing-power sensitivity and need not equal actual historical
+inflation or the official indexation coefficient.
+
+The table reports nominal cash taxes summed across dates, terminal net
+wealth, real gains and the annualised real net return. Summed nominal taxes
+do not have a common payment date; use terminal wealth loss relative to
+the no-tax benchmark to compare timing effects (includes foregone
+reinvestment). The share of positive real pre-tax gain lost to taxation
+and foregone reinvestment is blank when that denominator is non-positive.
+
+The annual-wage versus single-terminal-gain example also explicitly fixes
+the total gross nominal income. Calculate the purchasing-power value of
+end-of-year annual wage flows and the final gain under the same assumed
+inflation rate; the level annual nominal equivalent is net purchasing-power
+value divided by the end-of-year annuity factor. This is not a comparison
+of identical wealth, effort, risk, or opportunity cost. No salary growth,
+reinvestment, fees, distributions, different historical laws, or loss
+carryforward is assumed in this particular comparison.
 
 ### Verification
 
@@ -76,7 +153,19 @@ Run the focused tests from the repository root:
     python -m unittest discover -s tests -p test_productive_investment_tax.py
     poetry run pytest tests/test_productive_investment_tax.py
 
-The second command is the standard repository test environment. Tests cover
+The second command is the standard repository test environment. For the
+scenario outputs, run both focused test modules and a fresh analysis:
+
+    python -m unittest discover -s tests -p 'test_productive_investment*.py'
+    python studies/economics/productive-investment-capital-labour-tax/analysis.py --config studies/economics/productive-investment-capital-labour-tax/config.json --output-dir ../tax-scenarios-local
+    poetry run medium-research run --spec studies/economics/productive-investment-capital-labour-tax/run.json --destination ../tax-scenarios-run
+    poetry run medium-research reproduce --spec studies/economics/productive-investment-capital-labour-tax/run.json --destination ../tax-scenarios-replay --expected ../tax-scenarios-run/manifest.json
+
+The last two commands require the locked environment and a clean checkout.
+The local standard-library run is not a substitute for runner evidence.
+The OECD Taxing Wages 2026 country note uses 2025 rates and wage inputs;
+do not call that a validation of the 2026 scenario. A like-for-like benchmark
+requires the same reference year and household assumptions. Tests cover
 manual bracket calculations, boundary conditions, source-rate cross-checks,
 securities holding dates, aggregation and mainland/general scheme
 assumptions, separate social contributions, integrated profit cash-flow
@@ -84,16 +173,12 @@ identities and invalid inputs. No external provider is called.
 
 ### Next stages
 
-1. Review and merge this statutory core. Expand source-led validation with
-   independently calculated reference cases and remaining sensitivity
-   scenarios (including Article 70 mixed-income restrictions and full
-   treatment of losses only if correctly supported).
-2. Produce a deterministic scenario grid with labelled common bases, tax
-   and contribution components, short/long holding scenarios, inflation and
-   annualised multi-year comparisons. Benchmark against published OECD cases
-   with matching year/household/rate assumptions; do not compare different
-   years as if identical.
-3. Generate original publication figures and verify execution/replay through
-   the shared lab runner. Use exact commit/release/evidence links.
+1. Statutory core and deterministic scenario grid implemented. Complete
+   locked-environment validation and replay before using figures as evidence.
+2. Generate original publication figures, including the primary/secondary
+   transaction flow, average effective tax rates, timing/inflation and the
+   integrated resource comparison. Pin the verified source and outputs.
+3. Review the literature on financing, investment and wage effects; keep
+   case-specific causal evidence separate from the statutory scenarios.
 4. Editorial manuscript, author review and publication in the private
-   editorial repository. No numerical finding is asserted by this design.
+   editorial repository. No empirical finding is asserted by the scenarios.

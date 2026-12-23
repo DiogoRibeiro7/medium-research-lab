@@ -20,6 +20,33 @@ not newly estimated empirical results. No public dataset was downloaded.
 | Social contributions | 11% worker and 23.75% employer of covered gross pay, general scheme | [Contributory Code Article 53](https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575-43545575) |
 | General IRC 2026 | 19% general national rate, under transitional law; scenario excludes local/state surtax and other relief | [AT CIRC Article 87 and transitional provision](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx) |
 
+## Correção monetária / Article 50 acquisition basis
+
+- [CIRS Article 50](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cirs_Rep/Pages/irs50.aspx)
+  provides for monetary correction of the acquisition price of specified
+  property rights and parts of capital after more than 24 months.
+- [Portaria 457/2026/1 of 15 October — official annex](https://diariodarepublica.pt/dr/detalhe/portaria/457-2026-1180341125)
+  defines the coefficients applicable to eligible 2026 disposals.
+
+The configuration transcribes only the acquisition years needed by the
+scenario horizons ending on 23 December 2026:
+
+| Acquisition year | Statutory coefficient |
+| --- | ---: |
+| 2006 | 1.37 |
+| 2014 | 1.23 |
+| 2018 | 1.20 |
+| 2021 | 1.19 |
+| 2023 | 1.04 |
+
+The coefficient is used solely in the explicit eligible-share acquisition
+basis scenario. Exactly 24 months is not more than 24 months; no indexation
+is applied in the one- or two-year cases. Fund-unit/ETF eligibility is not
+presumed. A separate hypothetical annual inflation sensitivity deflates the
+cash flows; neither the model's assumed inflation nor its assumed returns
+are historical data. These are statutory parameters, not a newly acquired
+empirical dataset.
+
 ## Calculation conventions
 
 ### Progressive IRS
@@ -66,3 +93,6 @@ unlisted small/micro-enterprise rules).
 - [Hourani et al. (2023), OECD working paper](https://doi.org/10.1787/04f8d936-en):
   comparable stylised labour/capital effective rates and integrated company
   taxation. Distinguish their reference year from the new model.
+- [OECD Taxing Wages 2026: Portugal country note](https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/portugal_da445fe2/8f8e9540-en.pdf):
+  uses the 2025 tax year and average-wage single-worker household. Context
+  only; no like-for-like 2026 validation is claimed.
