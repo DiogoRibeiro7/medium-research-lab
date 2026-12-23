@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "productive-investment-capital-labour-tax",
+  "domain": "economics",
+  "title": "Productive investment, financial gains and labour taxation in Portugal",
+  "status": "active",
+  "questions": [
+    "How do secondary financial transactions, primary financing and real capital formation differ in accounting terms?",
+    "Under explicitly matched assumptions, how does the Portuguese 2026 statutory tax treatment of labour income, dividends and realised securities gains differ?",
+    "What can existing research establish about the real investment effects of preferential capital income taxation?"
+  ]
+}
