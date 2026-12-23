@@ -1,7 +1,8 @@
 # Productive investment, financial gains and labour taxation in Portugal
 
 **Status:** active. Statutory model, executable scenario grid and four original
-publication figures. Numerical outputs are stylised, not observations.
+publication figures and a literature review. Numerical outputs are stylised,
+not observations.
 Verified locked-runner evidence remains pending.
 
 ## Research question and design
@@ -12,8 +13,8 @@ personal statutory tax burden on employment income, ordinary dividends,
 interest and qualifying realised securities gains in mainland Portugal under
 calendar-year 2026 law at 23 December 2026. A separate integrated comparison
 uses a common illustrative employer cost or pre-corporate-tax profit. A
-literature review will examine the mechanisms linking tax relief and real
-investment; this model does not estimate a causal effect.
+[literature review](literature-review.md) examines the mechanisms linking tax
+relief and real investment; this model does not estimate a causal effect.
 
 The accounting comparison uses ESA 2010 and hypothetical transactions; the
 tax simulation uses explicit law parameters and stylised nominal euro inputs,
@@ -219,7 +220,7 @@ identities and invalid inputs. No external provider is called.
 1. Statutory core, deterministic scenario grid and original figures implemented.
 2. Complete locked-environment validation, replay and preview; pin the
    verified source and outputs before using figures as publication evidence.
-3. Review the literature on financing, investment and wage effects; keep
-   case-specific causal evidence separate from the statutory scenarios.
+3. Literature review completed: [mechanisms and empirical evidence](literature-review.md).
+   Keep case-specific causal evidence separate from the statutory scenarios.
 4. Editorial manuscript, author review and publication in the private
    editorial repository. No empirical finding is asserted by the scenarios.
