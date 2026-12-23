@@ -1,0 +1,30 @@
+{
+  "evidence_manifest_sha256": "a70100f47499134d66f8a3ceee3040a683081cf23aa6976ef474fa3f3343a10c",
+  "outputs": {
+    "evidence-manifest.json": "a70100f47499134d66f8a3ceee3040a683081cf23aa6976ef474fa3f3343a10c",
+    "figures/debt-decomposition/figure.json": "40ad762f41ff241870afe7c9464c766b15cfefd77aa38a0ce878e3b5be217e9c",
+    "figures/debt-decomposition/medium.png": "8a4751f10d18ec16268569a1652ba67af21712dcc8c89f58ea229c1005995829",
+    "figures/debt-decomposition/print.pdf": "86b6255600aba7aa0504d145cde8241bb23a8c63e221409e24dd11bb4198c984",
+    "figures/debt-trajectories/figure.json": "6b9ec107b184ab3b4c6a7f5a9d7957f4bcfa4f155f1b8a8ebae30fda6b1db362",
+    "figures/debt-trajectories/medium.png": "fd4ea2d1068cf93ba00c2f805c206b889913f86b13109f0458867a310805af8a",
+    "figures/debt-trajectories/print.pdf": "784d9fa04a8ff892119bb25acc8441882ce36ee8264c9a6448fba02530eb85cc",
+    "figures/historical-responses/figure.json": "9a226b08f33f7ec47ef2658b8efe9813421d58ea93a630fa46c94d1f7056e7fd",
+    "figures/historical-responses/medium.png": "4d95804749d831720cd765780a7278d1203390aebc2b457877c041236d7b6c6d",
+    "figures/historical-responses/print.pdf": "c8c79d5417fe0b95c2109027b727e47ca735b2beec2a786a3b02d0d329e9ea34",
+    "figures/macro-feedback/figure.json": "20c0c6d9717786ca7d323a79a129ebf5f04b3a4766ec9f709d3f42def98e96f2",
+    "figures/macro-feedback/medium.png": "6a972ca68e46d2f6663b0fcd0a1c9984c13b2785d6dc97f7ef810404971139bb",
+    "figures/macro-feedback/print.pdf": "4a89bb74a0fdc89da80c1730acb16ac45cfeef76b4428ecd0674d68914f9b10d",
+    "figures/uncertainty-ranges/figure.json": "b305b65dec866725823aec02b1fd4b25b7f88bac79e319acbf131ed8761ed9b3",
+    "figures/uncertainty-ranges/medium.png": "46fd7cb753d486261bacd4cbf1affc1f3ee3d2af9bbd686fc1df05c002a6bd45",
+    "figures/uncertainty-ranges/print.pdf": "95c25990ea6fa7eab7ed9609a293e568324f18529011b9bedd5ad013a3b3e18a",
+    "tables/annual-joint.csv": "245c85234759274316592d726dd238407e9a61bf1ee306d38d2d64ade106a7a8",
+    "tables/bootstrap-simulation-intervals.csv": "74e84f462bcccaf3c00b0b448aee33d954680b94dacee0df694bba7c5eabb5cc",
+    "tables/convergence.csv": "1c9f373ab4dfa2c59a75abc23bdc5b2fc900db86e7415675b72a90372fc2ce3b",
+    "tables/joint-uncertainty.csv": "83a59729178494d0ed545888376a63a0a97c1f97f61b6e62535441bdfe72a64a",
+    "tables/m1-responses.csv": "926e6a99bfeb8c5c9e6de50436da5ea8b0a4e464722d32f93ff32b76e04bf455",
+    "tables/sensitivity-envelopes.csv": "2f433548ca85579f114644fb832ae90ff1aa25ccbdadd9eb2043ba71f0a61279",
+    "tables/terminal.csv": "518312e2aa8094b86fdc7f3cd978addd4d3f3d42ba4cac240abc5559dfa00788"
+  },
+  "replay": "byte-identical full inventory",
+  "schema_version": 1
+}

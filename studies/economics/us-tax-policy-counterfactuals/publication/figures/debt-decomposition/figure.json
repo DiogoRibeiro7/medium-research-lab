@@ -1,0 +1,29 @@
+{
+  "alt_text": "Four stacked horizontal bars separate direct receipts, tax-base feedback, primary savings and interest savings. Interest is the largest component in each bar.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.28,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.0401574803149614,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Accounting decomposition of joint restricted avoided debt. Interest savings dominate; direct receipt gains are identical across the four closures.",
+  "data_kind": "empirical",
+  "figure_id": "debt-decomposition",
+  "schema_version": 1,
+  "source": "OMB FY2027 historical tables; FRED/BEA/BLS 2026-12-12 snapshot; Romer and Romer narrative Table 1; Treasury OTA WP81; JCT JCX-1-13.",
+  "title": "Where the avoided debt comes from"
+}

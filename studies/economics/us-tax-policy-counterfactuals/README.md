@@ -1,6 +1,6 @@
 # Taxation, economic growth and public debt: dynamic US counterfactuals
 
-Status: M0–M3 accounting, macro responses, restricted simulations and uncertainty recorded. Full causal policy paths remain unresolved. See [M3 uncertainty](m3.md).
+Status: Gate 08, scoped implementation complete (PR 10/10), pending owner review. See the [publication evidence and conclusions](publication/README.md). Full legislative and causal policy paths remain unresolved; the quantitative comparison ends in FY2025.
 
 ## Question and scope
 

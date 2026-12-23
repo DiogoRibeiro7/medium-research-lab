@@ -2,8 +2,8 @@
   "schema_version": 1,
   "id": "us-tax-policy-counterfactuals",
   "domain": "economics",
-  "title": "Taxation, Economic Growth and Public Debt: Dynamic US Counterfactuals, 1981–2026",
-  "status": "planned",
+  "title": "Taxation, Economic Growth and Public Debt: Restricted Dynamic US Counterfactuals, 1981–2025",
+  "status": "complete",
   "questions": [
     "How would US federal debt held by the public and economic performance have evolved without selected major federal tax reductions since 1981, conditional on explicit fiscal and macroeconomic assumptions?",
     "How do mechanical accounting, empirically identified dynamic responses and structural feedback change the magnitude and uncertainty of the estimated counterfactual?"
