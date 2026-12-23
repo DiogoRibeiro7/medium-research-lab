@@ -1,4 +1,4 @@
-"""Synthetic-only tests for the private descriptive and divergence reviews."""
+"""Synthetic-only tests for the private US wealth reviews."""
 
 from __future__ import annotations
 
@@ -131,9 +131,7 @@ def test_gate_failures(receipt: dict[str, Any]) -> None:
 
 
 @pytest.fixture
-def divergence(
-    receipt: dict[str, Any], monkeypatch: pytest.MonkeyPatch
-) -> dict[str, Any]:
+def paired_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
     """Include the comparison producer's signed differences on the synthetic grid."""
     dina = receipt["datasets"][REVIEW["UPDATED"]]["annual_share_percent"]
     receipt["conditional_overlap"] = {
@@ -147,6 +145,12 @@ def divergence(
         }
         for name, modern in receipt["modern"]["annual"].items()
     }
+    return receipt
+
+
+@pytest.fixture
+def divergence(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """Load the gap analysis with its sibling validation module."""
     monkeypatch.syspath_prepend(str(PART))
     return runpy.run_path(str(PART / "divergence_review.py"))
 
@@ -185,8 +189,9 @@ def test_rolling_ties_and_calendar_spacing(divergence: dict[str, Any]) -> None:
 
 
 def test_divergence_checks_overlap_and_status(
-    divergence: dict[str, Any], receipt: dict[str, Any]
+    divergence: dict[str, Any], paired_receipt: dict[str, Any]
 ) -> None:
+    receipt = paired_receipt
     diagnose = divergence["diagnose"]
     result = diagnose(receipt)
     assert result["dina_trend"]["change_pp"] == pytest.approx(0.7)
@@ -204,19 +209,72 @@ def test_divergence_checks_overlap_and_status(
         diagnose(receipt)
 
 
-@pytest.mark.parametrize("script", ["descriptive_review.py", "divergence_review.py"])
+@pytest.fixture
+def timing(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """Load the adjacent-year share diagnostic."""
+    monkeypatch.syspath_prepend(str(PART))
+    return runpy.run_path(str(PART / "timing_review.py"))
+
+
+@pytest.mark.parametrize(
+    ("change", "excess"), [(2, -1), (3, 0), (4, 0), (8, 0), (10, 2)]
+)
+def test_independent_endpoint_weights(
+    timing: dict[str, Any], change: int, excess: int
+) -> None:
+    # Fixed common weights would yield only 5 to 6 pp. Free weights allow 3 to 8.
+    dina = {y: 2.0 for y in range(1976, 2020)}
+    dina.update({2012: 5.0, 2018: 8.0, 2019: 10.0})
+    modern = {**dina, 2012: 2.0, 2019: 2.0 + change}
+    row = timing["compare"](dina, modern)
+    assert (row["change_lower_pp"], row["change_upper_pp"]) == (3, 8)
+    assert row["signed_change_excess_pp"] == excess
+    assert list(row["signed_level_excess_pp_by_year"]) == [str(y) for y in range(1977, 2020)]
+
+
+def test_level_failures_can_cancel_in_changes(timing: dict[str, Any]) -> None:
+    dina = {y: 3.0 for y in range(1976, 2020)}
+    modern = {**dina, 2012: 1.0, 2019: 1.0}
+    row = timing["compare"](dina, modern)
+    assert row["signed_change_excess_pp"] == 0
+    assert row["signed_level_excess_pp_by_year"]["2012"] == -2
+    assert row["signed_level_excess_pp_by_year"]["2019"] == -2
+
+
+def test_timing_uses_only_observed_pairs(
+    timing: dict[str, Any], receipt: dict[str, Any]
+) -> None:
+    dina = receipt["datasets"][REVIEW["UPDATED"]]["annual_share_percent"]
+    dina.update({"2011": 4.0, "2012": 4.0, "2018": 8.0, "2019": 6.0})
+    report = timing["diagnose"](receipt)
+    assert report["linear_monthly_mean_change_pp"] == pytest.approx(35 / 12)
+    assert set(report["conventions"]) == set(REVIEW["CONVENTIONS"])
+    assert report["conventions"]["december_share"]["signed_change_excess_pp"] == pytest.approx(
+        -2.07
+    )
+    assert report["publication_approved"] is False
+    assert report["population_checks_passed"] is False
+    dina["2011"] = None
+    with pytest.raises(ValueError, match="annual share"):
+        timing["diagnose"](receipt)
+
+
+@pytest.mark.parametrize(
+    "script", ["descriptive_review.py", "divergence_review.py", "timing_review.py"]
+)
 def test_pinned_input_private_output_and_repeat(
     script: str,
-    divergence: dict[str, Any],
     tmp_path: Path,
-    receipt: dict[str, Any],
+    paired_receipt: dict[str, Any],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     source, output, repeat = (
         tmp_path / name for name in ("input.json", "output.json", "repeat.json")
     )
-    source.write_text(json.dumps(receipt), encoding="utf-8")
-    run = REVIEW["run"] if script == "descriptive_review.py" else divergence["run"]
+    source.write_text(json.dumps(paired_receipt), encoding="utf-8")
+    monkeypatch.syspath_prepend(str(PART))
+    consumer = runpy.run_path(str(PART / script))
+    run = consumer["run"]
     with pytest.raises(ValueError, match="SHA-256"):
         run(source, output)
     assert not output.exists()
@@ -224,7 +282,7 @@ def test_pinned_input_private_output_and_repeat(
     if script == "descriptive_review.py":
         monkeypatch.setitem(run.__globals__, "REPORT_SHA256", digest)
     else:
-        monkeypatch.setattr(divergence["review"], "REPORT_SHA256", digest)
+        monkeypatch.setattr(consumer["review"], "REPORT_SHA256", digest)
     run(source, output)
     run(source, repeat)
     assert output.read_bytes() == repeat.read_bytes()
