@@ -12,6 +12,18 @@
     "aggregation_sensitivity.csv",
     "timing_inflation.csv",
     "lump_vs_annual.csv",
-    "summary.json"
+    "summary.json",
+    "figures/follow-the-money/medium.png",
+    "figures/follow-the-money/print.pdf",
+    "figures/follow-the-money/figure.json",
+    "figures/personal-tax-rates/medium.png",
+    "figures/personal-tax-rates/print.pdf",
+    "figures/personal-tax-rates/figure.json",
+    "figures/integrated-burden/medium.png",
+    "figures/integrated-burden/print.pdf",
+    "figures/integrated-burden/figure.json",
+    "figures/timing-and-inflation/medium.png",
+    "figures/timing-and-inflation/print.pdf",
+    "figures/timing-and-inflation/figure.json"
   ]
 }

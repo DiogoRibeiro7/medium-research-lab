@@ -493,8 +493,10 @@ def write_summary(path: Path, config: Config, tables: dict[str, list[Row]]) -> N
     )
 
 
-def run(config: Config, output_dir: Path) -> None:
+def run(config: Config, output_dir: Path, *, render_figures: bool = True) -> None:
     """Generate all declared outputs with fixed Decimal precision."""
+    if render_figures and config != load_config(Path(__file__).with_name("config.json")):
+        raise ValueError("publication figures require the declared config; use --tables-only")
     output_dir.mkdir(parents=True, exist_ok=True)
     if any(output_dir.iterdir()):
         raise ValueError("output directory must be empty")
@@ -510,6 +512,10 @@ def run(config: Config, output_dir: Path) -> None:
         for name, rows in tables.items():
             write_csv(output_dir / name, rows)
         write_summary(output_dir / "summary.json", config, tables)
+    if render_figures:
+        from figures import export_figures
+
+        export_figures(output_dir)
 
 
 def main() -> None:
@@ -517,8 +523,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--tables-only", action="store_true",
+                        help="Generate tables without optional publication figures")
     args = parser.parse_args()
-    run(load_config(args.config), args.output_dir)
+    run(load_config(args.config), args.output_dir, render_figures=not args.tables_only)
 
 
 if __name__ == "__main__":

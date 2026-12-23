@@ -1,8 +1,8 @@
 # Productive investment, financial gains and labour taxation in Portugal
 
-**Status:** active. Statutory model and executable scenario grid. Numerical
-outputs are stylised, not observations. Publication figures and verified
-locked-runner evidence remain pending.
+**Status:** active. Statutory model, executable scenario grid and four original
+publication figures. Numerical outputs are stylised, not observations.
+Verified locked-runner evidence remains pending.
 
 ## Research question and design
 
@@ -73,7 +73,7 @@ incremental IRS on a fixed other-income base as a person's full tax bill.
 
 The [configuration](config.json) and [run specification](run.json) make
 all assumptions and outputs explicit. The runner uses data mode `none`,
-no external data, no seed and no new dependencies. The hypothetical
+no external data, no seed and the existing optional `figures` extra. The hypothetical
 amounts, nominal returns and inflation inputs are not market forecasts or
 historical observations.
 
@@ -85,6 +85,32 @@ historical observations.
 | `timing_inflation.csv` | Same hypothetical initial principal, return and horizon; annual flat taxation, flat taxation at exit, holding-period relief, and eligible Article 50 2026 basis correction |
 | `lump_vs_annual.csv` | Same total nominal income, received as equal end-of-year gross wages or a single terminal net gain (excluding principal) |
 | `summary.json` | Sampled tax-rate crossing intervals, selected personal scenarios and output row counts |
+
+### Publication figures
+
+The default entrypoint exports these four original figures with the shared
+UltraPlot house style. Each directory under `figures/` contains
+`medium.png`, `print.pdf` and `figure.json` (caption, alt text, source and
+format metadata). All twelve files are declared in the run specification.
+
+| Figure ID | Scientific content |
+| --- | --- |
+| `follow-the-money` | Three hypothetical EUR 100 cash flows: existing equity transfer, new financing and acquisition of newly produced equipment |
+| `personal-tax-rates` | Personal average IRS and employee contributions on the same gross pay or realised net gain; separate short-holding aggregation panel |
+| `integrated-burden` | Six stacked partitions of matched employer cost or pre-IRC profit at EUR 30k, 100k and 250k |
+| `timing-and-inflation` | Real annualised returns at hypothetical 5% nominal return: horizon at 2% inflation, and inflation at eight years |
+
+The conceptual illustration uses ESA 2010. The quantitative figures read the
+exact serialized CSVs from the current run. The no-tax line is a mathematical
+benchmark. All four are theoretical, not evidence of observed behaviour.
+SSC means social security contributions. Holding-age relief and Article 50
+indexation are conditional on statutory eligibility. The figure captions
+are part of the scientific content; do not strip the qualifications.
+
+The publication selections and captions are specific to the declared
+configuration. Use `--tables-only` for alternative configurations and
+standard-library checks. This mode is deliberately not the complete
+publication run or a valid bundle for the shared runner.
 
 ### Denominators and scope
 
@@ -157,12 +183,29 @@ The second command is the standard repository test environment. For the
 scenario outputs, run both focused test modules and a fresh analysis:
 
     python -m unittest discover -s tests -p 'test_productive_investment*.py'
-    python studies/economics/productive-investment-capital-labour-tax/analysis.py --config studies/economics/productive-investment-capital-labour-tax/config.json --output-dir ../tax-scenarios-local
+    python studies/economics/productive-investment-capital-labour-tax/analysis.py --config studies/economics/productive-investment-capital-labour-tax/config.json --output-dir ../tax-scenarios-local --tables-only
+    poetry install -E figures
+    poetry run pytest tests/test_productive_investment_tax.py tests/test_productive_investment_scenarios.py
     poetry run medium-research run --spec studies/economics/productive-investment-capital-labour-tax/run.json --destination ../tax-scenarios-run
     poetry run medium-research reproduce --spec studies/economics/productive-investment-capital-labour-tax/run.json --destination ../tax-scenarios-replay --expected ../tax-scenarios-run/manifest.json
 
 The last two commands require the locked environment and a clean checkout.
-The local standard-library run is not a substitute for runner evidence.
+With the figures extra installed, the focused suite also runs the default
+entrypoint twice, compares every declared output byte for byte and validates
+figure metadata. The local standard-library run is not a substitute for
+runner evidence. A manual preview of the full publication handoff can be
+created after merge with the existing [study-release workflow](../../../.github/workflows/study-release.yml):
+
+```bash
+spec=studies/economics/productive-investment-capital-labour-tax/run.json
+gh workflow run study-release.yml -R DiogoRibeiro7/medium-research-lab \
+  -f spec="$spec" -f include="$(jq -r '.outputs | join(" ")' "$spec")" \
+  -f tag=productive-investment-capital-labour-tax-v1 \
+  -f extras=figures -f timeout=180 -f preview_only=true
+```
+
+This uploads a temporary review artifact, not a release or tag. Use it to
+inspect exact source and replay fingerprints before requesting publication.
 The OECD Taxing Wages 2026 country note uses 2025 rates and wage inputs;
 do not call that a validation of the 2026 scenario. A like-for-like benchmark
 requires the same reference year and household assumptions. Tests cover
@@ -173,11 +216,9 @@ identities and invalid inputs. No external provider is called.
 
 ### Next stages
 
-1. Statutory core and deterministic scenario grid implemented. Complete
-   locked-environment validation and replay before using figures as evidence.
-2. Generate original publication figures, including the primary/secondary
-   transaction flow, average effective tax rates, timing/inflation and the
-   integrated resource comparison. Pin the verified source and outputs.
+1. Statutory core, deterministic scenario grid and original figures implemented.
+2. Complete locked-environment validation, replay and preview; pin the
+   verified source and outputs before using figures as publication evidence.
 3. Review the literature on financing, investment and wage effects; keep
    case-specific causal evidence separate from the statutory scenarios.
 4. Editorial manuscript, author review and publication in the private
