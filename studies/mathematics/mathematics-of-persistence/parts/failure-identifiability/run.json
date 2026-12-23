@@ -12,6 +12,18 @@
     "histories.csv",
     "sample-requirements.csv",
     "power.csv",
-    "summary.json"
+    "summary.json",
+    "figures/observational-equivalence/medium.png",
+    "figures/observational-equivalence/print.pdf",
+    "figures/observational-equivalence/figure.json",
+    "figures/reset-intervention/medium.png",
+    "figures/reset-intervention/print.pdf",
+    "figures/reset-intervention/figure.json",
+    "figures/outcome-histories/medium.png",
+    "figures/outcome-histories/print.pdf",
+    "figures/outcome-histories/figure.json",
+    "figures/trial-power/medium.png",
+    "figures/trial-power/print.pdf",
+    "figures/trial-power/figure.json"
   ]
 }
