@@ -1,0 +1,29 @@
+{
+  "alt_text": "Horizontal zero-based bars, ranging from ridge at 3.71% to daily naive at 6.61%; cooperative at 6.15% versus independent at 6.21%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.64,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.8232283464566934,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "All ten frozen methods on 705 complete 2024-2025 daily origins. Neural scores are means over ten paired seeds. Ridge is best; weekly naive beats every CNN. The alternating-zero control exactly equals the independent pair.",
+  "data_kind": "empirical",
+  "figure_id": "heldout-benchmark",
+  "schema_version": 1,
+  "source": "Fraunhofer ISE Energy-Charts hourly load; frozen 2024-2025 confirmation, confirmation-results.json; data registry pinned in raw-contract.json.",
+  "title": "Held-out benchmark"
+}

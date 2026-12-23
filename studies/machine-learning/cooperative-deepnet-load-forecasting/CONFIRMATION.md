@@ -174,7 +174,7 @@ replication or a universal comparison of neural versus linear models.
 Any future architecture or dataset tuning based on these results is
 exploratory; a new independent test period would be needed to confirm it.
 
-Next: publication figures and a standalone Medium manuscript representing
-the positive equal-update effect and negative compute-adjusted result
-with equal prominence.
+[Publication figures](FIGURES.md) are ready. Next: a standalone Medium
+manuscript representing the positive equal-update effect and negative
+compute-adjusted result with equal prominence.
 

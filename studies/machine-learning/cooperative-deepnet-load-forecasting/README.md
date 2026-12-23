@@ -1,6 +1,6 @@
 # Do cooperative neural networks improve electricity load forecasts?
 
-Status: **2024–2025 frozen confirmation completed**. This empirical study is
+Status: **2024–2025 frozen confirmation and publication figures completed**. This empirical study is
 a Co-DeepNet-inspired adaptation, not a faithful replication of an epigenetic
 clock. See [data and baselines](DATA-BASELINES.md), [validation results](VALIDATION.md),
 and [held-out confirmation](CONFIRMATION.md).
@@ -149,10 +149,10 @@ positive findings.
    [configuration frozen](confirmation-plan.json); 70 held-out neural runs
    and paired uncertainty with ten confirmation seeds completed. See
    [confirmation results](CONFIRMATION.md).
-5. Produce publication figures (training architecture, benchmark intervals,
-   country/horizon errors, accuracy versus computation and example forecast),
-   then link reviewed evidence from a standalone Medium manuscript in the
-   private editorial repository.
+5. **Publication figures completed:** [eight figure pairs and captions](FIGURES.md),
+   including a hash-verified illustrative forecast. Next: use the reviewed
+   evidence and figures in a standalone Medium manuscript in the private
+   editorial repository.
 
 No numerical claim about the cooperative architecture is made before
 completion of steps 2–4. A change to this design after seeing holdout

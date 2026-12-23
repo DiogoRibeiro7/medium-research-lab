@@ -1,0 +1,110 @@
+{
+  "artifacts": {
+    "accuracy-compute-tradeoff/figure.json": {
+      "bytes": 1257,
+      "sha256": "c783b11ca00442d2a3623e2451458e42ce81f21856e3a2e2706bf691dd6ce9f7"
+    },
+    "accuracy-compute-tradeoff/medium.png": {
+      "bytes": 76877,
+      "sha256": "5eba807439333849483bd880a124593af5d1ad7d095c1dc6e2a231d23ba21c31"
+    },
+    "accuracy-compute-tradeoff/print.pdf": {
+      "bytes": 17781,
+      "sha256": "0624809d34acf25256ff07acd4cfe7c0cd8251e068d01a5cf67f0f9a8c5df23d"
+    },
+    "alternating-feature-exchange/figure.json": {
+      "bytes": 1039,
+      "sha256": "9653dd74ce5a8cc8244bd34018e135f238cc34b71163202b10e881d610b66cd2"
+    },
+    "alternating-feature-exchange/medium.png": {
+      "bytes": 120876,
+      "sha256": "4474483031b710367d591d9ffeba779bf55bb264bd87894ef8d5b0823e6b342d"
+    },
+    "alternating-feature-exchange/print.pdf": {
+      "bytes": 24716,
+      "sha256": "db313d7389f2c84c5e2719e9cb6ab2cb0f33b79a6e312645094a7a29356c1bba"
+    },
+    "country-season-diagnostics/figure.json": {
+      "bytes": 1082,
+      "sha256": "3995fec52b1bc393bee452c0a328aa9fbb4a405109ff33d676546eeb16174fc6"
+    },
+    "country-season-diagnostics/medium.png": {
+      "bytes": 70575,
+      "sha256": "3c63439956052b6feb612a2349f0df05f23e36a7c83ce5196646aac792ad215e"
+    },
+    "country-season-diagnostics/print.pdf": {
+      "bytes": 19947,
+      "sha256": "0a37e483f4c12ef242bb1cc97765706699f35acffb0a4a201b7e4ef73e652ad5"
+    },
+    "heldout-benchmark/figure.json": {
+      "bytes": 1091,
+      "sha256": "03ff6ae5b4f801d197b5d36d51a62f8e2242a0e8eead94d8b0e7a384a1a83aa3"
+    },
+    "heldout-benchmark/medium.png": {
+      "bytes": 79328,
+      "sha256": "56876b856ad812528f6674fa61f6d00d4258810b3187184c61557779836c24e9"
+    },
+    "heldout-benchmark/print.pdf": {
+      "bytes": 23403,
+      "sha256": "f6052dfec77fe7fe1e18166bd747418f026e3c814c979c36da93cd93d7bb3701"
+    },
+    "hourly-error-profile/figure.json": {
+      "bytes": 1005,
+      "sha256": "e210eb633ab6308002ecc8076fafc073bbcc963827f3c0bdb54e25cae119ba38"
+    },
+    "hourly-error-profile/medium.png": {
+      "bytes": 126374,
+      "sha256": "7c247b1d74ce78ff9fbccf12b9803415db6147a9a6da062b7e1af3ab1ddedbcc"
+    },
+    "hourly-error-profile/print.pdf": {
+      "bytes": 17108,
+      "sha256": "a453472612b35e9547f47d5c241093cceb29e492db0e31dabdcd36668df6a442"
+    },
+    "illustrative-day-forecast/figure.json": {
+      "bytes": 1261,
+      "sha256": "858a431818ec0cbe7ca7a7d6ac756ce44c1876fd001c5508d7d896154f112de7"
+    },
+    "illustrative-day-forecast/medium.png": {
+      "bytes": 278854,
+      "sha256": "93ebc92aa03d099d9b8e13b0ed98f52ee6dc3e3b797808224ceaae10d0abd91b"
+    },
+    "illustrative-day-forecast/print.pdf": {
+      "bytes": 19154,
+      "sha256": "75f23758cc57e5cadc9f5bb371a30832681cbb770b8db2243096135dcc88efd8"
+    },
+    "paired-block-contrasts/figure.json": {
+      "bytes": 1203,
+      "sha256": "acaf4317a6e3b5330b761f83faa0d7f0b7cecfae365a87aa58df73301faccdcb"
+    },
+    "paired-block-contrasts/medium.png": {
+      "bytes": 71403,
+      "sha256": "3056478ddb077d05944ebf2f4292148e94614b41c53b95582d7ac0faf09ea73c"
+    },
+    "paired-block-contrasts/print.pdf": {
+      "bytes": 23434,
+      "sha256": "155f193c7b89125795fe4812d2a8d41a4a465843332d887723baa40032e1050a"
+    },
+    "paired-seed-effects/figure.json": {
+      "bytes": 1129,
+      "sha256": "d9fdbb5e2c1170bd399accdff78c5da9a736d08bee4e75a8d081021bbcb98643"
+    },
+    "paired-seed-effects/medium.png": {
+      "bytes": 63825,
+      "sha256": "670620feb2cd93e65c0848aec83bd995a450b2cd6a61dcdab3a8c27d9523b543"
+    },
+    "paired-seed-effects/print.pdf": {
+      "bytes": 20580,
+      "sha256": "72a8b58a2609e34edd535c2bde26c8e502a7542ab90171c3459d509f79f3a236"
+    }
+  },
+  "example_sha256": "21d5ffc633e2a9c8217ad1ab52083a5deba09c3bf52d577cfc079a836f2689e9",
+  "renderer_sha256": "6056dcbb92d91f4088bb6fcf1a9e7b3d57bdc7cc71997df36b1104dbb9cc7aad",
+  "report_sha256": "954abcdac641dc1800fa80b9348eaff9b352385d724b9fbace6f9170acec495e",
+  "runtime_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "ultraplot": "2.8.0"
+  },
+  "schema_version": 1,
+  "shared_exporter_sha256": "0c36a6b2b82faabdd39ee82f0a5d6d65aa769b7f7da698ad0193ba8cdabb2a9e"
+}

@@ -105,7 +105,7 @@ jobs:
             options+=(--extras science)
           fi
           if [ "$CNN" = true ]; then
-            options+=(--extras cnn)
+            options+=(--extras cnn --extras figures)
           fi
           poetry sync "${options[@]}"
           if [ "$INTEGRATION" = true ]; then
@@ -115,18 +115,21 @@ jobs:
             poetry run python -c "import numpy; import scipy.optimize; import data_platform_access.cache"
           fi
           if [ "$CNN" = true ]; then
-            poetry run python -c "import numpy; import torch; assert torch.__version__ == '2.8.0+cpu'; assert torch.version.cuda is None"
+            poetry run python -c "import numpy; import torch; import ultraplot; assert torch.__version__ == '2.8.0+cpu'; assert torch.version.cuda is None"
           fi
       - name: Validate source
         run: |
           poetry run ruff check .
           poetry run mypy src tests
           poetry run pytest -q
-      - name: Verify CPU CNN model contracts
+      - name: Verify CPU CNN model contracts and publication figures
         if: steps.scope.outputs.cnn == 'true'
         env:
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
+          MPLBACKEND: Agg
+          PYTHONPATH: src
+          MYPYPATH: src
         run: |
           study=studies/machine-learning/cooperative-deepnet-load-forecasting
           poetry run mypy "$study"
