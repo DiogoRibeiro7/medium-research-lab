@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two alternating training blocks show active and frozen encoders receiving the same load history, feeding the active head with calendar features.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.52,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.1783464566929136,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "The active CNN consumes its own embedding and a frozen partner embedding of the same history. Roles swap after one epoch; two heads are averaged at inference. Conceptual adaptation, not the original Co-DeepNet architecture.",
+  "data_kind": "theoretical",
+  "figure_id": "alternating-feature-exchange",
+  "schema_version": 1,
+  "source": "Study MODEL-CONTRACT.md and confirmation-plan.json.",
+  "title": "Alternating feature exchange"
+}

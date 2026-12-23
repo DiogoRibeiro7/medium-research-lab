@@ -1,0 +1,29 @@
+{
+  "alt_text": "The independent comparison is negative, while compute-matched independent, joint fusion and ridge comparisons are positive at each block length.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.16,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.546850393700788,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Cooperative minus comparator nMAE (percentage points). 95% percentile moving calendar-block intervals (2,000 replicates each; 28 days main, 7 and 56 sensitivity). Negative favours cooperation. Conditional on the fixed fitted seeds; secondary contrasts are unadjusted. Ridge uses a separate horizontal scale.",
+  "data_kind": "empirical",
+  "figure_id": "paired-block-contrasts",
+  "schema_version": 1,
+  "source": "Fraunhofer ISE Energy-Charts hourly load; frozen 2024-2025 confirmation, confirmation-results.json; data registry pinned in raw-contract.json.",
+  "title": "Paired bootstrap contrasts"
+}

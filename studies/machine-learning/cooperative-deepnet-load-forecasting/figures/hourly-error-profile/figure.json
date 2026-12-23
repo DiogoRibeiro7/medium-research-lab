@@ -1,0 +1,29 @@
+{
+  "alt_text": "Five error profiles over 24 forecast hours, showing lower ridge error and time-of-day variation.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.88,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.8098425196850396,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "nMAE by forecast hour (00-23 UTC), equally weighted over countries and eligible origins, and over the ten seeds for CNNs. Descriptive, not pointwise intervals.",
+  "data_kind": "empirical",
+  "figure_id": "hourly-error-profile",
+  "schema_version": 1,
+  "source": "Fraunhofer ISE Energy-Charts hourly load; frozen 2024-2025 confirmation, confirmation-results.json; data registry pinned in raw-contract.json.",
+  "title": "Hour-of-day error profile"
+}

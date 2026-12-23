@@ -1,0 +1,29 @@
+{
+  "alt_text": "CNN scatter plot with the cooperative point right of equal-update independent; the compute-matched independent point has lower error. Ridge and weekly naive horizontal references lie below CNNs.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.44,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.13228346456693,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Estimated training layer MACs, not measured FLOPs or wall-clock costs. Independent/zero-transfer coincide. Fourteen independent epochs approximate the cooperative ten-epoch budget with 5.3% higher estimated MACs. Ridge and weekly naive are accuracy-only references because their training MACs were not estimated.",
+  "data_kind": "empirical",
+  "figure_id": "accuracy-compute-tradeoff",
+  "schema_version": 1,
+  "source": "Fraunhofer ISE Energy-Charts hourly load; frozen 2024-2025 confirmation, confirmation-results.json; data registry pinned in raw-contract.json.",
+  "title": "Accuracy versus compute"
+}

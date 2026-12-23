@@ -1,0 +1,29 @@
+{
+  "alt_text": "Five methods shown as grouped dots for four countries and seasons; cooperative is slightly below independent throughout, while compute-matched independent is lower.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 6.72,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.8692913385826775,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Descriptive seed-mean nMAE in FR, ES, IT and DE and meteorological seasons (172 DJF, 175 MAM, 184 JJA and 174 SON origins). No subgroup significance claim.",
+  "data_kind": "empirical",
+  "figure_id": "country-season-diagnostics",
+  "schema_version": 1,
+  "source": "Fraunhofer ISE Energy-Charts hourly load; frozen 2024-2025 confirmation, confirmation-results.json; data registry pinned in raw-contract.json.",
+  "title": "Country and seasonal diagnostics"
+}
