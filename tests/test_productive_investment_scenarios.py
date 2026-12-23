@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import subprocess
 import sys
@@ -30,14 +31,52 @@ def _find(rows: list[dict[str, str]], **criteria: str) -> dict[str, str]:
     return matches[0]
 
 
-def _execute(config: Path, destination: Path) -> None:
-    subprocess.run(
-        [
-            sys.executable, str(STUDY / "analysis.py"),
-            "--config", str(config), "--output-dir", str(destination),
-        ],
-        check=True, capture_output=True, timeout=30,
-    )
+def _execute(config: Path, destination: Path, *, tables_only: bool = True) -> None:
+    command = [
+        sys.executable, str(STUDY / "analysis.py"),
+        "--config", str(config), "--output-dir", str(destination),
+    ]
+    if tables_only:
+        command.append("--tables-only")
+    subprocess.run(command, check=True, capture_output=True, timeout=90)
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("matplotlib") and importlib.util.find_spec("ultraplot"),
+    "publication figures require the figures extra",
+)
+class PublicationFigureTests(unittest.TestCase):
+    def test_full_declared_outputs_and_replay(self) -> None:
+        """Exercise the default entrypoint and byte-for-byte reproduction."""
+        spec = json.loads((STUDY / "run.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            first, replay = root / "first", root / "replay"
+            _execute(STUDY / "config.json", first, tables_only=False)
+            _execute(STUDY / "config.json", replay, tables_only=False)
+            for bundle in (first, replay):
+                self.assertEqual(
+                    set(spec["outputs"]),
+                    {p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file()},
+                )
+            for name in spec["outputs"]:
+                self.assertEqual((first / name).read_bytes(), (replay / name).read_bytes(), name)
+            directories = {p.name for p in (first / "figures").iterdir()}
+            self.assertEqual(directories, {
+                "follow-the-money", "personal-tax-rates", "integrated-burden",
+                "timing-and-inflation",
+            })
+            for figure_id in directories:
+                bundle = first / "figures" / figure_id
+                metadata = json.loads((bundle / "figure.json").read_text(encoding="utf-8"))
+                self.assertEqual(metadata["figure_id"], figure_id)
+                self.assertEqual(metadata["data_kind"], "theoretical")
+                self.assertTrue(all(metadata[key] for key in ("caption", "alt_text", "source")))
+                self.assertEqual(
+                    {item["path"] for item in metadata["artifacts"]}, {"medium.png", "print.pdf"}
+                )
+                self.assertTrue((bundle / "medium.png").read_bytes().startswith(b"\x89PNG"))
+                self.assertTrue((bundle / "print.pdf").read_bytes().startswith(b"%PDF-"))
 
 
 class ScenarioTests(unittest.TestCase):
@@ -62,11 +101,12 @@ class ScenarioTests(unittest.TestCase):
 
     def test_declared_outputs_and_replay(self) -> None:
         spec = json.loads((STUDY / "run.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(spec["outputs"]), {p.name for p in self.output.iterdir()})
+        table_outputs = {name for name in spec["outputs"] if "/" not in name}
+        self.assertEqual(table_outputs, {p.name for p in self.output.iterdir()})
         with tempfile.TemporaryDirectory() as temp:
             replay = Path(temp) / "replay"
             _execute(STUDY / "config.json", replay)
-            for name in spec["outputs"]:
+            for name in table_outputs:
                 self.assertEqual((self.output / name).read_bytes(), (replay / name).read_bytes())
 
     def test_personal_comparison(self) -> None:
@@ -226,3 +266,21 @@ class ScenarioTests(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 _execute(config_path, root / "rejected")
             self.assertFalse((root / "rejected").exists())
+
+    def test_alternative_configuration_requires_tables_only(self) -> None:
+        """A changed assumption must not inherit the fixed publication captions."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            config = json.loads((STUDY / "config.json").read_text(encoding="utf-8"))
+            config["initial_principal_eur"] = "50000"
+            config_path = root / "alternative.json"
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+            with self.assertRaises(subprocess.CalledProcessError) as error:
+                _execute(config_path, root / "rejected", tables_only=False)
+            self.assertIn(
+                b"publication figures require the declared config", error.exception.stderr
+            )
+            self.assertFalse((root / "rejected").exists())
+            _execute(config_path, root / "tables")
+            self.assertTrue((root / "tables" / "timing_inflation.csv").is_file())
+            self.assertFalse((root / "tables" / "figures").exists())
