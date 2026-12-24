@@ -1,0 +1,210 @@
+{
+  "dividends_net_pt": {
+    "first_year": 1995,
+    "largest_outflow_eur_million": -6341.0,
+    "largest_outflow_year": 2025,
+    "last_year": 2025
+  },
+  "household_shares": [
+    {
+      "compensation_pct_gdp": 48.18852091354241,
+      "disposable_income_pct_gdp": 72.3127624316276,
+      "geo": "PT",
+      "year": 2000
+    },
+    {
+      "compensation_pct_gdp": 43.959982764070105,
+      "disposable_income_pct_gdp": 70.70912027078025,
+      "geo": "PT",
+      "year": 2015
+    },
+    {
+      "compensation_pct_gdp": 48.81145997481025,
+      "disposable_income_pct_gdp": 69.52818159955558,
+      "geo": "PT",
+      "year": 2025
+    },
+    {
+      "compensation_pct_gdp": 38.73255339171374,
+      "disposable_income_pct_gdp": 47.120013493672076,
+      "geo": "IE",
+      "year": 2000
+    },
+    {
+      "compensation_pct_gdp": 29.719754201555602,
+      "disposable_income_pct_gdp": 35.56448607884453,
+      "geo": "IE",
+      "year": 2015
+    },
+    {
+      "compensation_pct_gdp": 27.31072873704292,
+      "disposable_income_pct_gdp": 31.357100754613437,
+      "geo": "IE",
+      "year": 2025
+    },
+    {
+      "compensation_pct_gdp": 47.71764085312327,
+      "disposable_income_pct_gdp": 63.205510706590196,
+      "geo": "EU27_2020",
+      "year": 2000
+    },
+    {
+      "compensation_pct_gdp": 47.003651560114584,
+      "disposable_income_pct_gdp": 60.6564328898883,
+      "geo": "EU27_2020",
+      "year": 2015
+    },
+    {
+      "compensation_pct_gdp": 48.059848751555755,
+      "disposable_income_pct_gdp": 60.83833638000599,
+      "geo": "EU27_2020",
+      "year": 2025
+    }
+  ],
+  "inputs": {
+    "contract_sha256": "d1394088215c1379b725073705f4e1c1a983ea13e2f3cef00cb07c85a6fe8ca3",
+    "gdp": {
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.nama_10_gdp",
+      "parquet_sha256": "8f9a3e69b1a66a4070e11b4482bd929a5635914b1a6446bd1fe1744e12c310a4"
+    },
+    "population": {
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.nama_10_pe",
+      "parquet_sha256": "b4ff58ac2a9f51a08872ebe4e751307eb631c4d2509c2afc403c61ae628c00ab"
+    },
+    "ppp": {
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.prc_ppp_ind_1",
+      "parquet_sha256": "e9c36753563640908d5f96f445c14f4185bac2165a65e6c9cc4bc5b60d9c916a"
+    },
+    "sectors": {
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.nasa_10_nf_tr",
+      "parquet_sha256": "f9002c094c3d54f300ef45adc642f9c49716d881bd402744cac6803f9eaededb"
+    },
+    "silc": {
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.ilc_di03",
+      "parquet_sha256": "7eef2ec6040b71e11a92e62caab3c166ae53c7d1de20a86060df7af87d340135"
+    }
+  },
+  "measures": [
+    {
+      "IE": 218.6518869890327,
+      "PT_official": 82.17309859316153,
+      "PT_revised_population": 77.83976320602909,
+      "measure": "GDP per head"
+    },
+    {
+      "IE": 121.67602523349612,
+      "PT_official": 81.26066014752287,
+      "PT_revised_population": 76.97544150264257,
+      "measure": "National income per head"
+    },
+    {
+      "IE": 93.58756567748244,
+      "PT_official": 87.57205655789755,
+      "PT_revised_population": 82.95401125958041,
+      "measure": "Actual individual consumption per head"
+    },
+    {
+      "IE": 112.27528528997968,
+      "PT_official": 76.48507112709082,
+      "PT_revised_population": null,
+      "measure": "Mean equivalised household income"
+    },
+    {
+      "IE": 112.41717466207263,
+      "PT_official": 73.4782224578143,
+      "PT_revised_population": null,
+      "measure": "Median equivalised household income"
+    }
+  ],
+  "population_revision": {
+    "increase_pct": 5.566994565056427,
+    "national_accounts_persons": 10804160.0,
+    "per_head_factor": 0.9472657662748396,
+    "revised_persons": 11405627.0
+  },
+  "ppp": {
+    "IE": {
+      "A01": 1.44348,
+      "GDP": 1.20588
+    },
+    "PT": {
+      "A01": 0.839013,
+      "GDP": 0.831904
+    }
+  },
+  "primary_income_pt": [
+    {
+      "eur_million": 308538.2,
+      "flow": "Gross domestic product",
+      "pct_gdp": 100.0
+    },
+    {
+      "eur_million": 303950.0,
+      "flow": "Gross national income",
+      "pct_gdp": 98.51292319719244
+    },
+    {
+      "eur_million": 2025.0,
+      "flow": "Net compensation of employees",
+      "pct_gdp": 0.6563206760135374
+    },
+    {
+      "eur_million": -8367.0,
+      "flow": "Net property income",
+      "pct_gdp": -2.7118198005951935
+    },
+    {
+      "eur_million": -6341.0,
+      "flow": "Net distributed income of corporations",
+      "pct_gdp": -2.055175015605847
+    }
+  ],
+  "pt_consumption": {
+    "2000": 90.36282897708949,
+    "peak": 91.81160238867153,
+    "peak_year": 2006,
+    "trough": 79.99112641720565,
+    "trough_year": 2012
+  },
+  "pt_median_share_of_eu_by_survey": {
+    "2011": 65.96503256770654,
+    "2012": 65.92851854344754,
+    "2013": 65.21450391818303,
+    "2014": 67.0396609945044,
+    "2015": 65.96125567418963,
+    "2016": 65.63601020532134,
+    "2017": 65.34677370676647,
+    "2018": 63.767859251387414,
+    "2019": 66.37299771167048,
+    "2020": 68.83406820338226,
+    "2021": 68.81553398058253,
+    "2022": 65.54451212995619,
+    "2023": 67.4320454202884,
+    "2024": 67.99717580607202,
+    "2025": 73.4782224578143
+  },
+  "published_volume_index": {
+    "IE": {
+      "A01": 94.0,
+      "GDP": 219.0
+    },
+    "PT": {
+      "A01": 88.0,
+      "GDP": 82.0
+    }
+  },
+  "reference_year": 2025,
+  "silc_pps": {
+    "MEAN_EI_EU27_2020": 25588.0,
+    "MEAN_EI_IE": 28729.0,
+    "MEAN_EI_PT": 19571.0,
+    "MED_EI_EU27_2020": 22638.0,
+    "MED_EI_IE": 25449.0,
+    "MED_EI_PT": 16634.0
+  }
+}

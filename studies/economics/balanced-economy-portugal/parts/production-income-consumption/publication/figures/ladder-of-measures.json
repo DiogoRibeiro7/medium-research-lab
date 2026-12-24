@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot plot of five measures. Ireland is at about 219 on GDP per head, 122 on national income, 94 on consumption and 112 on mean and median household income. Portugal is at about 82, 81, 88, 77 and 74.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Five measures of prosperity, Ireland and Portugal, 2025, EU27 = 100 in purchasing power standards. National income is gross national income for Portugal and modified gross national income (GNI*) for Ireland, each against gross national income per head in the EU27. Household income is equivalised disposable income from the EU-SILC survey of 2025, which records incomes of 2024.",
+  "data_kind": "empirical",
+  "figure_id": "ladder-of-measures",
+  "schema_version": 1,
+  "source": "Eurostat (nama_10_gdp, nama_10_pe, prc_ppp_ind_1, nasa_10_nf_tr, ilc_di03, demo_gind), Central Statistics Office (Ireland); author's calculations.",
+  "title": "Five measures of prosperity, 2025"
+}

@@ -1,0 +1,131 @@
+{
+  "entrypoint": {
+    "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/analysis.py",
+    "sha256": "9adc4bcf53ad5f14474d870c276defcaae5a5a1be971d883c184b5ab325cca5d",
+    "size_bytes": 20089
+  },
+  "evidence": {
+    "analysis_id": "production-income-consumption",
+    "article_data": {
+      "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/article-data.json",
+      "sha256": "d1394088215c1379b725073705f4e1c1a983ea13e2f3cef00cb07c85a6fe8ca3",
+      "size_bytes": 2072
+    },
+    "code_commit": "85a95f9f876744f13ae97356d94a8fc08b443bdc",
+    "configuration": {
+      "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/config.json",
+      "sha256": "478d560a1adbf1c0cba1c006b4c771ea40ec953b08be5d4d9ac1e538753d0136",
+      "size_bytes": 952
+    },
+    "data_mode": "platform",
+    "dependency_lock": {
+      "path": "poetry.lock",
+      "sha256": "0159735a3507c17c2bb8b921809620ced1992fa5adfea4f0a3856859016a9e48",
+      "size_bytes": 204992
+    },
+    "outputs": [
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/figures/gdp-vs-consumption/figure.json",
+        "sha256": "e986004dbcfa2521f3f8ce11b2f1142461afcaaa99efe8f8a978e507ea79c3f5",
+        "size_bytes": 1387
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/figures/gdp-vs-consumption/medium.png",
+        "sha256": "9c5c7ebe32c7b3d2fc87f89d158ca2ab58190254acf9c6a6fe085b007809063e",
+        "size_bytes": 112028
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/figures/gdp-vs-consumption/print.pdf",
+        "sha256": "9b56ba4b7f5911b7486f6e0c755886b3ab153ecc62f3596f706c7fc4202aeff1",
+        "size_bytes": 15096
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/figures/ladder-of-measures/figure.json",
+        "sha256": "fc83bd363cdde8582fa3c3e447f63e4d98bb135a629335eef59fc7e77ca037d9",
+        "size_bytes": 1334
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/figures/ladder-of-measures/medium.png",
+        "sha256": "e8d8d5683678e12bfdfd286cc6f567857bca244cbdb463d39efa97224fd9df54",
+        "size_bytes": 75083
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/figures/ladder-of-measures/print.pdf",
+        "sha256": "9a5522d338212b6c5035e34c184fe2b9970b9d234043a32dfb12da6677e17308",
+        "size_bytes": 15918
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/results/household_shares.csv",
+        "sha256": "33b240034aa822d409d2b2a4c4479055dbb090bfa891e7426d1cba10ca12ccec",
+        "size_bytes": 329
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/results/indices_per_head.csv",
+        "sha256": "13bfa97492d84c166976a566eed0d9b7cfd6189c47fe3cafea527f4dd6cc6ac9",
+        "size_bytes": 1816
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/results/measures_2025.csv",
+        "sha256": "c05ded48ba6507438323705c8b5480be9c642e9d2f2e6b1592cb051b26f145ed",
+        "size_bytes": 328
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/results/primary_income_pt_2025.csv",
+        "sha256": "64304fb67daaa45dc01b47bee0eb6a882aea51c055eb2a8781d642e82b2dec5a",
+        "size_bytes": 275
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/results/results.json",
+        "sha256": "b14958bc4617dba652773f7416868d3d960f256f49bc1debf80a1f6468307ae8",
+        "size_bytes": 5906
+      }
+    ],
+    "schema_version": 1,
+    "seed": null,
+    "specification": {
+      "path": "studies/economics/balanced-economy-portugal/parts/production-income-consumption/run.json",
+      "sha256": "c9a0d6ed7ed766700cdb7d2ad8ef4fc60fbe5c26eeb3fed8006e7937466f7241",
+      "size_bytes": 699
+    },
+    "study": {
+      "path": "studies/economics/balanced-economy-portugal/study.json",
+      "sha256": "7b3e872ef2ee42d6113adbc0419e5012191e6731033d5c957569cca2eb9161c6",
+      "size_bytes": 761
+    },
+    "study_id": "balanced-economy-portugal"
+  },
+  "python_version": "3.13.18",
+  "retrieval": [
+    {
+      "artifact_sha256": "8f9a3e69b1a66a4070e11b4482bd929a5635914b1a6446bd1fe1744e12c310a4",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.nama_10_gdp",
+      "size_bytes": 2671
+    },
+    {
+      "artifact_sha256": "b4ff58ac2a9f51a08872ebe4e751307eb631c4d2509c2afc403c61ae628c00ab",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.nama_10_pe",
+      "size_bytes": 2060
+    },
+    {
+      "artifact_sha256": "e9c36753563640908d5f96f445c14f4185bac2165a65e6c9cc4bc5b60d9c916a",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.prc_ppp_ind_1",
+      "size_bytes": 3113
+    },
+    {
+      "artifact_sha256": "f9002c094c3d54f300ef45adc642f9c49716d881bd402744cac6803f9eaededb",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.nasa_10_nf_tr",
+      "size_bytes": 6331
+    },
+    {
+      "artifact_sha256": "7eef2ec6040b71e11a92e62caab3c166ae53c7d1de20a86060df7af87d340135",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.ilc_di03",
+      "size_bytes": 3105
+    }
+  ],
+  "schema_version": 1
+}

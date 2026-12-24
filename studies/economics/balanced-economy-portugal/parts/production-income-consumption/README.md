@@ -77,6 +77,16 @@ and CSO Annual National Accounts 2025 (external record `cso-ireland-annual-natio
 
 Cite Eurostat and the Central Statistics Office (Ireland, CC BY 4.0).
 
+## Evidence
+
+The runner's run and its byte-identical replay are at source commit
+`85a95f9f876744f13ae97356d94a8fc08b443bdc`, with the locked dependencies, the platform inputs resolved offline
+from the verified cache. [publication/run-manifest.json](publication/run-manifest.json) (SHA-256
+`c98eb41d9594dc7c3af438192fc88567f62abfad073ee3b8f6d939bfb78bb32a`) records every input and output fingerprint, and
+[publication/publication.json](publication/publication.json) (SHA-256 `1ed0bd55d08614c1979618e3c73fc5a176ae71591395143637fe695fa399a590`) the selected
+assets. The figures are in [publication/figures/](publication/figures/): `<id>.png` for Medium, `<id>.pdf` for
+print (117 mm) and `<id>.json` for caption, alt text and source. No release has been made.
+
 ## Reproduce
 
 ```bash
