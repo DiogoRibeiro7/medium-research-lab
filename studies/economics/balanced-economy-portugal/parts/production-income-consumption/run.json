@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "study_id": "balanced-economy-portugal",
+  "analysis_id": "production-income-consumption",
+  "data_mode": "platform",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/results.json",
+    "results/indices_per_head.csv",
+    "results/measures_2025.csv",
+    "results/primary_income_pt_2025.csv",
+    "results/household_shares.csv",
+    "figures/gdp-vs-consumption/figure.json",
+    "figures/gdp-vs-consumption/medium.png",
+    "figures/gdp-vs-consumption/print.pdf",
+    "figures/ladder-of-measures/figure.json",
+    "figures/ladder-of-measures/medium.png",
+    "figures/ladder-of-measures/print.pdf"
+  ]
+}

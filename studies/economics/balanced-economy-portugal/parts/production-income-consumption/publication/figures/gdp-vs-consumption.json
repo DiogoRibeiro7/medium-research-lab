@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two line charts. In Ireland GDP per head rises from about 100 to about 220 per cent of the EU average while consumption per head stays close to 95. In Portugal both lines stay between about 74 and 92, and the revised-population markers for 2025 sit about four to five points lower.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.16,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.3952755905511816,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Gross domestic product per head and actual individual consumption per head in purchasing power standards, Ireland and Portugal, 1995-2025, EU27 = 100. The hollow markers show Portugal's 2025 values with the revised resident population, holding the national accounts aggregates unchanged (circle: GDP, square: consumption).",
+  "data_kind": "empirical",
+  "figure_id": "gdp-vs-consumption",
+  "schema_version": 1,
+  "source": "Eurostat (nama_10_gdp, nama_10_pe, prc_ppp_ind_1, nasa_10_nf_tr, ilc_di03, demo_gind), Central Statistics Office (Ireland); author's calculations.",
+  "title": "Production and consumption per head, Ireland and Portugal"
+}

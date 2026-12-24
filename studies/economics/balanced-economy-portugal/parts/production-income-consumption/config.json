@@ -1,0 +1,26 @@
+{
+  "countries": [
+    "PT",
+    "IE"
+  ],
+  "aggregate": "EU27_2020",
+  "first_year": 1995,
+  "last_year": 2025,
+  "reference_year": 2025,
+  "household_years": [
+    2000,
+    2015,
+    2025
+  ],
+  "revised_population": {
+    "geo": "PT",
+    "year": 2025,
+    "persons": 11405627,
+    "source": "Eurostat demo_gind, indicator AVG (annual average population), Portugal 2025, after INE's revision of 22 June 2026. Registry dataset eurostat-portugal-population-revision-2026-12-05, file raw/demo_gind_pt.json, SHA-256 a4742ba511fcbc141d1d907bcda1ee0b276496eb5745f32b57e7ed87ed6ecbde, registry commit 4c78ae5be7b0b9049e7746ce8f2e630d8a580134."
+  },
+  "ireland_gni_star": {
+    "year": 2025,
+    "eur_million": 333971,
+    "source": "Central Statistics Office (Ireland), Annual National Accounts 2025, Table 2.1, modified gross national income at current prices, released 2 July 2026. Registry external record cso-ireland-annual-national-accounts."
+  }
+}

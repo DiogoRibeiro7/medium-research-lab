@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "article_id": "balanced-economy-portugal",
+  "datasets": [
+    {
+      "name": "gdp",
+      "dataset_id": "balanced-economy.nama_10_gdp",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "parquet_sha256": "8f9a3e69b1a66a4070e11b4482bd929a5635914b1a6446bd1fe1744e12c310a4",
+      "columns": [
+        "unit",
+        "na_item",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "population",
+      "dataset_id": "balanced-economy.nama_10_pe",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "parquet_sha256": "b4ff58ac2a9f51a08872ebe4e751307eb631c4d2509c2afc403c61ae628c00ab",
+      "columns": [
+        "unit",
+        "na_item",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "ppp",
+      "dataset_id": "balanced-economy.prc_ppp_ind_1",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "parquet_sha256": "e9c36753563640908d5f96f445c14f4185bac2165a65e6c9cc4bc5b60d9c916a",
+      "columns": [
+        "indic_ppp",
+        "ppp_cat18",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "sectors",
+      "dataset_id": "balanced-economy.nasa_10_nf_tr",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "parquet_sha256": "f9002c094c3d54f300ef45adc642f9c49716d881bd402744cac6803f9eaededb",
+      "columns": [
+        "unit",
+        "direct",
+        "na_item",
+        "sector",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "silc",
+      "dataset_id": "balanced-economy.ilc_di03",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "parquet_sha256": "7eef2ec6040b71e11a92e62caab3c166ae53c7d1de20a86060df7af87d340135",
+      "columns": [
+        "age",
+        "sex",
+        "statinfo",
+        "unit",
+        "geo",
+        "time",
+        "value"
+      ]
+    }
+  ]
+}
