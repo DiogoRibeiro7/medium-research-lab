@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "study_id": "balanced-economy-portugal",
+  "analysis_id": "productivity-prices",
+  "data_mode": "platform",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/results.json",
+    "results/price_volume_split.csv",
+    "results/industry_gap_2024.csv",
+    "results/export_unit_values.csv",
+    "figures/export-unit-values/figure.json",
+    "figures/export-unit-values/medium.png",
+    "figures/export-unit-values/print.pdf",
+    "figures/price-volume-split/figure.json",
+    "figures/price-volume-split/medium.png",
+    "figures/price-volume-split/print.pdf",
+    "figures/industry-gap/figure.json",
+    "figures/industry-gap/medium.png",
+    "figures/industry-gap/print.pdf"
+  ]
+}
