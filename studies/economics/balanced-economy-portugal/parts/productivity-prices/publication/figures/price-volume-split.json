@@ -1,0 +1,29 @@
+{
+  "alt_text": "Horizontal stacked bars for Portugal, Spain, Italy, Germany, Poland and the EU27, each split into a volume part and a price part. Prices account for most of the growth in every country except Poland, where volume and price contribute about equally.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Growth of value added per hour worked at current prices, 2000-2024, split exactly into the growth of volume per hour (chain-linked 2020 prices) and of the implicit price of value added, whole economy. Log points, so the two parts add up to the total.",
+  "data_kind": "empirical",
+  "figure_id": "price-volume-split",
+  "schema_version": 1,
+  "source": "Eurostat (nama_10_a64, nama_10_a64_e, prc_ppp_ind_1); author's calculations.",
+  "title": "Growth of value added per hour: volume and price"
+}

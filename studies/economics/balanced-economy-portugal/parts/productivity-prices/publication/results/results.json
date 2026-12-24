@@ -1,0 +1,336 @@
+{
+  "export_summary": {
+    "220421": {
+      "difference_eur": 276483152.55382204,
+      "focus_exports_at_IT_unit_value_eur": 1140648775.553822,
+      "focus_exports_eur": 864165623.0,
+      "focus_net_mass_kg": 255168938.0,
+      "label": "Bottled wine",
+      "reporters": {
+        "ES": {
+          "eur_per_kg_2010": 1.7648620294420458,
+          "eur_per_kg_2024": 2.852415706430953,
+          "growth_pct": 61.62258912288645,
+          "relative_to_IT_2024_pct": 63.80999148411064
+        },
+        "FR": {
+          "eur_per_kg_2010": 4.092275423725023,
+          "eur_per_kg_2024": 7.6989586215819354,
+          "growth_pct": 88.13393098976469,
+          "relative_to_IT_2024_pct": 172.2296238139703
+        },
+        "IT": {
+          "eur_per_kg_2010": 2.4833741819968242,
+          "eur_per_kg_2024": 4.470170956128767,
+          "growth_pct": 80.00392323215686,
+          "relative_to_IT_2024_pct": 100.0
+        },
+        "PT": {
+          "eur_per_kg_2010": 2.901351400724878,
+          "eur_per_kg_2024": 3.3866411396829186,
+          "growth_pct": 16.72633445355136,
+          "relative_to_IT_2024_pct": 75.76088639383491
+        }
+      }
+    },
+    "6403": {
+      "difference_eur": 1967687058.5327501,
+      "focus_exports_at_IT_unit_value_eur": 3377800741.53275,
+      "focus_exports_eur": 1410113683.0,
+      "focus_net_mass_kg": 35216146.0,
+      "label": "Leather footwear",
+      "reporters": {
+        "ES": {
+          "eur_per_kg_2010": 34.55116168905298,
+          "eur_per_kg_2024": 34.75268491912728,
+          "growth_pct": 0.583260360065263,
+          "relative_to_IT_2024_pct": 36.232321550401274
+        },
+        "FR": {
+          "eur_per_kg_2010": 44.425523995166174,
+          "eur_per_kg_2024": 104.06601917410049,
+          "growth_pct": 134.2482649960947,
+          "relative_to_IT_2024_pct": 108.49675292601594
+        },
+        "IT": {
+          "eur_per_kg_2010": 47.11774417002688,
+          "eur_per_kg_2024": 95.91625220808518,
+          "growth_pct": 103.56715691219489,
+          "relative_to_IT_2024_pct": 100.0
+        },
+        "PT": {
+          "eur_per_kg_2010": 28.933620863788775,
+          "eur_per_kg_2024": 40.04168096645215,
+          "growth_pct": 38.391531274142785,
+          "relative_to_IT_2024_pct": 41.74650285499465
+        }
+      }
+    }
+  },
+  "gap": {
+    "eu_eur_per_hour": 46.1368873902733,
+    "focus_eur_per_hour": 24.955326501759618,
+    "gdp_price_level_pct": 81.7195,
+    "industries": [
+      {
+        "eu_eur_per_hour": 17.387378956582495,
+        "eu_hours_share_pct": 4.6992022629715775,
+        "focus_eur_per_hour": 14.21635055207941,
+        "focus_hours_share_pct": 4.0251981274200705,
+        "nace_r2": "A",
+        "ratio_pct": 81.76247028133817
+      },
+      {
+        "eu_eur_per_hour": 55.715653291132575,
+        "eu_hours_share_pct": 0.24696889603837865,
+        "focus_eur_per_hour": 39.09589178860562,
+        "focus_hours_share_pct": 0.19580623935346034,
+        "nace_r2": "B",
+        "ratio_pct": 70.17039104668979
+      },
+      {
+        "eu_eur_per_hour": 51.98220846724439,
+        "eu_hours_share_pct": 14.247713570243246,
+        "focus_eur_per_hour": 24.61516313941957,
+        "focus_hours_share_pct": 13.541989839185252,
+        "nace_r2": "C",
+        "ratio_pct": 47.35305379518523
+      },
+      {
+        "eu_eur_per_hour": 166.99698636689786,
+        "eu_hours_share_pct": 0.5912020542734345,
+        "focus_eur_per_hour": 190.54099869230396,
+        "focus_hours_share_pct": 0.20328915492185326,
+        "nace_r2": "D",
+        "ratio_pct": 114.09846539007543
+      },
+      {
+        "eu_eur_per_hour": 50.24235788396355,
+        "eu_hours_share_pct": 0.831173244676347,
+        "focus_eur_per_hour": 25.435285522951418,
+        "focus_hours_share_pct": 0.8895118963096328,
+        "nace_r2": "E",
+        "ratio_pct": 50.62518280231808
+      },
+      {
+        "eu_eur_per_hour": 34.24206707119411,
+        "eu_hours_share_pct": 7.48696188781243,
+        "focus_eur_per_hour": 16.34997330954165,
+        "focus_hours_share_pct": 7.857435492590978,
+        "nace_r2": "F",
+        "ratio_pct": 47.74820771055596
+      },
+      {
+        "eu_eur_per_hour": 35.861350789722515,
+        "eu_hours_share_pct": 13.94963178519211,
+        "focus_eur_per_hour": 20.586216213235698,
+        "focus_hours_share_pct": 14.285122122658967,
+        "nace_r2": "G",
+        "ratio_pct": 57.40502172923026
+      },
+      {
+        "eu_eur_per_hour": 40.68237163650637,
+        "eu_hours_share_pct": 5.640055154386414,
+        "focus_eur_per_hour": 28.44499050597565,
+        "focus_hours_share_pct": 4.407535729198799,
+        "nace_r2": "H",
+        "ratio_pct": 69.91969583319599
+      },
+      {
+        "eu_eur_per_hour": 25.83514087500721,
+        "eu_hours_share_pct": 5.144465503329024,
+        "focus_eur_per_hour": 19.41559026990938,
+        "focus_hours_share_pct": 8.081489738215122,
+        "nace_r2": "I",
+        "ratio_pct": 75.15186529790488
+      },
+      {
+        "eu_eur_per_hour": 68.31253098127011,
+        "eu_hours_share_pct": 3.696362380564141,
+        "focus_eur_per_hour": 37.538491660881796,
+        "focus_hours_share_pct": 3.3189290490622283,
+        "nace_r2": "J",
+        "ratio_pct": 54.951106512469984
+      },
+      {
+        "eu_eur_per_hour": 91.38308890224998,
+        "eu_hours_share_pct": 2.317468783718472,
+        "focus_eur_per_hour": 101.0974956148899,
+        "focus_hours_share_pct": 1.6166248329020647,
+        "nace_r2": "K",
+        "ratio_pct": 110.63042060553583
+      },
+      {
+        "eu_eur_per_hour": 468.31075187502455,
+        "eu_hours_share_pct": 1.0871225861744018,
+        "focus_eur_per_hour": 179.67391376330272,
+        "focus_hours_share_pct": 1.4867667099658355,
+        "nace_r2": "L",
+        "ratio_pct": 38.366386644748935
+      },
+      {
+        "eu_eur_per_hour": 47.428503947596106,
+        "eu_hours_share_pct": 6.906557295596952,
+        "focus_eur_per_hour": 22.41508502069488,
+        "focus_hours_share_pct": 5.821009250360534,
+        "nace_r2": "M",
+        "ratio_pct": 47.26078867143138
+      },
+      {
+        "eu_eur_per_hour": 36.568695023855014,
+        "eu_hours_share_pct": 5.898221114732302,
+        "focus_eur_per_hour": 13.497547351374187,
+        "focus_hours_share_pct": 8.39012062164518,
+        "nace_r2": "N",
+        "ratio_pct": 36.91011490174663
+      },
+      {
+        "eu_eur_per_hour": 45.462465459284054,
+        "eu_hours_share_pct": 6.368283167305575,
+        "focus_eur_per_hour": 31.250676856908584,
+        "focus_hours_share_pct": 5.091296985202239,
+        "nace_r2": "O",
+        "ratio_pct": 68.73951190547844
+      },
+      {
+        "eu_eur_per_hour": 39.34192198787128,
+        "eu_hours_share_pct": 5.730221881086272,
+        "focus_eur_per_hour": 19.398917793213034,
+        "focus_hours_share_pct": 6.54329767559966,
+        "nace_r2": "P",
+        "ratio_pct": 49.308515733403986
+      },
+      {
+        "eu_eur_per_hour": 35.637896904080144,
+        "eu_hours_share_pct": 9.727179609896181,
+        "focus_eur_per_hour": 19.600305911118305,
+        "focus_hours_share_pct": 8.818862145889481,
+        "nace_r2": "Q",
+        "ratio_pct": 54.99849209360693
+      },
+      {
+        "eu_eur_per_hour": 35.64099050204003,
+        "eu_hours_share_pct": 1.6137590413084455,
+        "focus_eur_per_hour": 19.847992612228357,
+        "focus_hours_share_pct": 1.4820012742617539,
+        "nace_r2": "R",
+        "ratio_pct": 55.68866726948088
+      },
+      {
+        "eu_eur_per_hour": 25.884576064169522,
+        "eu_hours_share_pct": 2.6509129640197653,
+        "focus_eur_per_hour": 12.406999116439996,
+        "focus_hours_share_pct": 2.384706732231448,
+        "nace_r2": "S",
+        "ratio_pct": 47.93201590662428
+      },
+      {
+        "eu_eur_per_hour": 11.76518076109629,
+        "eu_hours_share_pct": 1.1665365338703926,
+        "focus_eur_per_hour": 9.207343644413008,
+        "focus_hours_share_pct": 1.5590162289669767,
+        "nace_r2": "T",
+        "ratio_pct": 78.2592620664084
+      }
+    ],
+    "ratio_at_eu_industry_mix_pct": 56.57385919815223,
+    "ratio_in_pps_pct": 66.18952492100502,
+    "ratio_pct": 54.0897488178207,
+    "year": 2024
+  },
+  "inputs": {
+    "contract_sha256": "fdb6e0c96d9f1586b85000a902b3f92f0dd5d1953fc68af751fc86b73605d460",
+    "exports": {
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "dataset_id": "balanced-economy-prices.comext_exports",
+      "parquet_sha256": "b12852071d517e075a35c1897b8fccac8467adf3d0f2ebd94dd96383cfd24656"
+    },
+    "hours": {
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "dataset_id": "balanced-economy-prices.nama_10_a64_e",
+      "parquet_sha256": "de70f9aa3ec9dd652c2bbc54609e9ec5cd4edee76a056d1560748474b307f07d"
+    },
+    "ppp": {
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.prc_ppp_ind_1",
+      "parquet_sha256": "e9c36753563640908d5f96f445c14f4185bac2165a65e6c9cc4bc5b60d9c916a"
+    },
+    "value_added": {
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "dataset_id": "balanced-economy-prices.nama_10_a64",
+      "parquet_sha256": "dbf5e0eb5d1196b6dbb86538245d8be40f176707c23b54752423746a07fb941f"
+    }
+  },
+  "period": [
+    2000,
+    2024
+  ],
+  "price_volume_total": [
+    {
+      "end": 2024,
+      "geo": "PT",
+      "nace_r2": "TOTAL",
+      "nominal_growth_pct": 114.83059409304511,
+      "price_growth_pct": 76.24410826200464,
+      "price_share_of_log_growth": 0.7410944779882337,
+      "start": 2000,
+      "volume_growth_pct": 21.893773477906976
+    },
+    {
+      "end": 2024,
+      "geo": "ES",
+      "nace_r2": "TOTAL",
+      "nominal_growth_pct": 99.74763014494113,
+      "price_growth_pct": 68.53092678838418,
+      "price_share_of_log_growth": 0.7543875642831445,
+      "start": 2000,
+      "volume_growth_pct": 18.522833732323907
+    },
+    {
+      "end": 2024,
+      "geo": "IT",
+      "nace_r2": "TOTAL",
+      "nominal_growth_pct": 62.3330017802876,
+      "price_growth_pct": 56.321455385268095,
+      "price_share_of_log_growth": 0.9221116988666545,
+      "start": 2000,
+      "volume_growth_pct": 3.845631030112595
+    },
+    {
+      "end": 2024,
+      "geo": "DE",
+      "nace_r2": "TOTAL",
+      "nominal_growth_pct": 96.78850284386593,
+      "price_growth_pct": 58.03542103312462,
+      "price_share_of_log_growth": 0.6760361428054877,
+      "start": 2000,
+      "volume_growth_pct": 24.52176958646415
+    },
+    {
+      "end": 2024,
+      "geo": "PL",
+      "nace_r2": "TOTAL",
+      "nominal_growth_pct": 294.8297919917217,
+      "price_growth_pct": 96.76194690769289,
+      "price_share_of_log_growth": 0.4928508123746939,
+      "start": 2000,
+      "volume_growth_pct": 100.66369447795141
+    },
+    {
+      "end": 2024,
+      "geo": "EU27_2020",
+      "nace_r2": "TOTAL",
+      "nominal_growth_pct": 109.16943930989032,
+      "price_growth_pct": 63.63145533985228,
+      "price_share_of_log_growth": 0.667294766393212,
+      "start": 2000,
+      "volume_growth_pct": 27.829602734668878
+    }
+  ],
+  "trade_window": {
+    "first_year": 2010,
+    "last_year": 2024,
+    "note": "Comext net masses break before 2010 (registry dataset eurostat-comext-wine-footwear-exports-2026-12-24), so unit values start in 2010. 2025 is reported as provisional.",
+    "provisional_year": 2025
+  }
+}

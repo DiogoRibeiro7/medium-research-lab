@@ -74,6 +74,16 @@ at registry commit `c65f37f`, curated by the data platform's `balanced-economy-p
 the `balanced-economy` job. The archive catalogues were reproduced locally with the locked platform; hosted
 publication is attested only by the control plane's acceptance record. Cite Eurostat.
 
+## Evidence
+
+The runner's run and its byte-identical replay are at source commit `9ea86ce0333727929647df6275201827031182eb`, with the locked
+dependencies, the platform inputs resolved offline from the verified cache.
+[publication/run-manifest.json](publication/run-manifest.json) (SHA-256 `26ab0c192b77538aba277dd17b240d17fbb4d9389ec30aa15d94341e7cd2b611`) records every input
+and output fingerprint, and [publication/publication.json](publication/publication.json) (SHA-256
+`97e8c11005f9310e4d7959136d3b6d69688b2efca1d14cebc6344a108e3e2d8d`) the selected assets. The figures are in [publication/figures/](publication/figures/):
+`<id>.png` for Medium, `<id>.pdf` for print (117 mm) and `<id>.json` for caption, alt text and source. No release
+has been made.
+
 ## Reproduce
 
 ```bash

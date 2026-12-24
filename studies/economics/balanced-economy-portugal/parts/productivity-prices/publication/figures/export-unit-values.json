@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two line charts. For bottled wine, France rises from about 4 to about 8 euro per kg, Italy from about 2.5 to about 4.5, Portugal from about 2.9 to about 3.4 and Spain from about 1.8 to about 2.9. For leather shoes, France and Italy rise from about 45 to about 100 euro per kg, while Portugal rises from about 29 to about 40 and Spain stays between about 35 and 47.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Export unit values (euro per kg) of bottled wine (HS 220421) and leather footwear (HS 6403) to all countries, Portugal, Italy, Spain and France, 2010-2025. 2025 is provisional (open markers). Unit values mix price and product mix. Net masses break before 2010, so earlier years are not shown.",
+  "data_kind": "empirical",
+  "figure_id": "export-unit-values",
+  "schema_version": 1,
+  "source": "Eurostat Comext (DS-045409); author's calculations.",
+  "title": "What wine and shoe exports fetch per kg"
+}

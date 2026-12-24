@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot plot of nine industries. Portugal's value added per hour is about 37 to 82 per cent of the EU27 level: lowest in administrative and support services, below 50 in manufacturing, construction and professional services, highest in agriculture and in accommodation and food. The whole economy is at about 54 per cent.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Value added per hour worked at current prices in Portugal as a percentage of the EU27, by industry, 2024, euro without price-level adjustment. The dotted line is the whole economy. Industry price levels are not available, so the ratios mix differences in prices and in volumes.",
+  "data_kind": "empirical",
+  "figure_id": "industry-gap",
+  "schema_version": 1,
+  "source": "Eurostat (nama_10_a64, nama_10_a64_e, prc_ppp_ind_1); author's calculations.",
+  "title": "Portugal's value added per hour against the EU27, 2024"
+}
