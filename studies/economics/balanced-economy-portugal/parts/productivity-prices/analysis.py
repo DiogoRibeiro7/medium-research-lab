@@ -387,7 +387,7 @@ def draw_figures(output: Path, results: Mapping[str, Any], config: Mapping[str, 
             ax.set_ylabel("Euro per kg")
             ax.set_ylim(0, None)
             house_axes(ax)
-        figure.legend(axes[0].get_legend_handles_labels()[0], loc="b", ncols=4, frame=False)
+        axes[0].legend(loc="ul", ncols=2, frame=False)
         house_title(figure, profile, meta.title)
         return figure
 
