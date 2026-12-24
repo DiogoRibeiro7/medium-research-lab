@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "balanced-economy-portugal",
+  "domain": "economics",
+  "title": "A balanced economy for Portugal: production, income, consumption and their distribution",
+  "status": "active",
+  "questions": [
+    "Where does Portugal stand relative to Ireland and the EU27 when prosperity is measured by GDP per head, national income per head, actual individual consumption per head and mean and median household income, and why do these measures diverge?",
+    "How much of the income generated in Portugal is paid to owners abroad, and how much reaches households?",
+    "How do Portugal's measures per head change when the national-accounts population is replaced by INE's revised resident population, holding the aggregates fixed?"
+  ]
+}
