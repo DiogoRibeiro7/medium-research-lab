@@ -1,0 +1,67 @@
+{
+  "focus": "PT",
+  "comparators": [
+    "ES",
+    "IT",
+    "DE",
+    "PL"
+  ],
+  "aggregate": "EU27_2020",
+  "start_year": 2000,
+  "end_year": 2024,
+  "industries": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+  ],
+  "highlight_industries": [
+    "A",
+    "C",
+    "F",
+    "G",
+    "I",
+    "J",
+    "M",
+    "N",
+    "Q"
+  ],
+  "trade": {
+    "reporters": [
+      "PT",
+      "IT",
+      "ES",
+      "FR"
+    ],
+    "products": {
+      "220421": "Bottled wine",
+      "6403": "Leather footwear"
+    },
+    "partner": "WORLD",
+    "partners": [
+      "WORLD",
+      "EXT_EU27_2020"
+    ],
+    "first_year": 2010,
+    "last_year": 2024,
+    "provisional_year": 2025,
+    "benchmark": "IT",
+    "note": "Comext net masses break before 2010 (registry dataset eurostat-comext-wine-footwear-exports-2026-12-24), so unit values start in 2010. 2025 is reported as provisional."
+  }
+}

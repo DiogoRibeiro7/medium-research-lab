@@ -17,10 +17,10 @@ tax chapter may cite it, not duplicate it.
 | Part | Book chapter | Status |
 | --- | --- | --- |
 | [production-income-consumption](parts/production-income-consumption/README.md) | GDP per Capita, National Income and Household Consumption | run and replay verified |
+| [productivity-prices](parts/productivity-prices/README.md) | Productivity Measured in Prices | run and replay verified |
 
 ## Data
 
-Every Eurostat input comes from the registry snapshot `eurostat-balanced-economy-measures-2026-12-24`, curated
-by the data platform's `balanced-economy` job and pinned by catalogue and Parquet SHA-256 in each part's
-`article-data.json`. Published constants that are not Eurostat tables are recorded in the part's `config.json`
+Every Eurostat input comes from registry snapshots curated by the data platform (`balanced-economy` and
+`balanced-economy-prices` jobs) and pinned by catalogue and Parquet SHA-256 in each part's `article-data.json`. Published constants that are not Eurostat tables are recorded in the part's `config.json`
 with their source.

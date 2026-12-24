@@ -1,0 +1,135 @@
+{
+  "entrypoint": {
+    "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/analysis.py",
+    "sha256": "e46a58f95708dfbdf549b21146b010b232ddc9cc7c8161c8558bc7dbaff9b29e",
+    "size_bytes": 21963
+  },
+  "evidence": {
+    "analysis_id": "productivity-prices",
+    "article_data": {
+      "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/article-data.json",
+      "sha256": "fdb6e0c96d9f1586b85000a902b3f92f0dd5d1953fc68af751fc86b73605d460",
+      "size_bytes": 1740
+    },
+    "code_commit": "9ea86ce0333727929647df6275201827031182eb",
+    "configuration": {
+      "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/config.json",
+      "sha256": "b723e50d56d9de51eeb87a79450c4e4c789d0209e8d0eb11d9eef2ebe4bc904c",
+      "size_bytes": 1017
+    },
+    "data_mode": "platform",
+    "dependency_lock": {
+      "path": "poetry.lock",
+      "sha256": "0159735a3507c17c2bb8b921809620ced1992fa5adfea4f0a3856859016a9e48",
+      "size_bytes": 204992
+    },
+    "outputs": [
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/export-unit-values/figure.json",
+        "sha256": "f7790aa83af5b69e11bcce0b6611b1c2dfd426fbdc5483d3f1aee63635f2d7dc",
+        "size_bytes": 1325
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/export-unit-values/medium.png",
+        "sha256": "77aac31de849f01e0e316391f8876fbc7995cada8267c95db2b7e591ea17ca53",
+        "size_bytes": 106449
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/export-unit-values/print.pdf",
+        "sha256": "7c307923166cfbd207b06d724931aafdeb7cd99f0b5614d2ad62639dd90b8c8d",
+        "size_bytes": 17199
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/industry-gap/figure.json",
+        "sha256": "dadded5be548a97374e27b72830466a549d447e09e499a3bec83ab3226dbc072",
+        "size_bytes": 1298
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/industry-gap/medium.png",
+        "sha256": "6ad80252077496eb641664033bd0b96ca3acf76664596b3e252f1ea45e5bcd2b",
+        "size_bytes": 75415
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/industry-gap/print.pdf",
+        "sha256": "745676f91ea213bffad3d11a7f88ec35f1680b209d6574e5373208d9a594a10b",
+        "size_bytes": 21981
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/price-volume-split/figure.json",
+        "sha256": "48729261c9eb50d6d0dce35d7409a277b1b22b13feb3543630f85dc0a0de3446",
+        "size_bytes": 1202
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/price-volume-split/medium.png",
+        "sha256": "481290f511646b374bab6d3681f6b3a8bbee1cfda197aab037d175355ad27ed7",
+        "size_bytes": 44405
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/figures/price-volume-split/print.pdf",
+        "sha256": "62eb8c936e1c312b87482835579d418f05a13e789afc9cda2c8b0a55a033b2ba",
+        "size_bytes": 13834
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/results/export_unit_values.csv",
+        "sha256": "6726e1583db6d249da8424747330a947a3e4841801fa9d173953bfe514b5d698",
+        "size_bytes": 10169
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/results/industry_gap_2024.csv",
+        "sha256": "e6bf956d5ac493d39d4c097d6f81bcf91dd15273d654b87d1113098a0a2c4e11",
+        "size_bytes": 1104
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/results/price_volume_split.csv",
+        "sha256": "f1210a35ca5fe734efe76ed90cef072d7424243f1a42d4547d652a75a85bf85e",
+        "size_bytes": 7209
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/results/results.json",
+        "sha256": "18fb489d8966e2f03e5a65e3cb9439e4ee8a97c612081f77f17c754c13158ffc",
+        "size_bytes": 11477
+      }
+    ],
+    "schema_version": 1,
+    "seed": null,
+    "specification": {
+      "path": "studies/economics/balanced-economy-portugal/parts/productivity-prices/run.json",
+      "sha256": "12cf1721e63c2f478dd1b57c96705671c4030271dd502eb98aa5069e93a36639",
+      "size_bytes": 772
+    },
+    "study": {
+      "path": "studies/economics/balanced-economy-portugal/study.json",
+      "sha256": "7b3e872ef2ee42d6113adbc0419e5012191e6731033d5c957569cca2eb9161c6",
+      "size_bytes": 761
+    },
+    "study_id": "balanced-economy-portugal"
+  },
+  "python_version": "3.13.18",
+  "retrieval": [
+    {
+      "artifact_sha256": "b12852071d517e075a35c1897b8fccac8467adf3d0f2ebd94dd96383cfd24656",
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "dataset_id": "balanced-economy-prices.comext_exports",
+      "size_bytes": 6441
+    },
+    {
+      "artifact_sha256": "dbf5e0eb5d1196b6dbb86538245d8be40f176707c23b54752423746a07fb941f",
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "dataset_id": "balanced-economy-prices.nama_10_a64",
+      "size_bytes": 465816
+    },
+    {
+      "artifact_sha256": "de70f9aa3ec9dd652c2bbc54609e9ec5cd4edee76a056d1560748474b307f07d",
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "dataset_id": "balanced-economy-prices.nama_10_a64_e",
+      "size_bytes": 133455
+    },
+    {
+      "artifact_sha256": "e9c36753563640908d5f96f445c14f4185bac2165a65e6c9cc4bc5b60d9c916a",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "dataset_id": "balanced-economy.prc_ppp_ind_1",
+      "size_bytes": 3113
+    }
+  ],
+  "schema_version": 1
+}

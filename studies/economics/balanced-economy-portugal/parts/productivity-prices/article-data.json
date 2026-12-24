@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "article_id": "balanced-economy-portugal",
+  "datasets": [
+    {
+      "name": "exports",
+      "dataset_id": "balanced-economy-prices.comext_exports",
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "parquet_sha256": "b12852071d517e075a35c1897b8fccac8467adf3d0f2ebd94dd96383cfd24656",
+      "columns": [
+        "reporter",
+        "partner",
+        "product",
+        "flow",
+        "indicators",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "value_added",
+      "dataset_id": "balanced-economy-prices.nama_10_a64",
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "parquet_sha256": "dbf5e0eb5d1196b6dbb86538245d8be40f176707c23b54752423746a07fb941f",
+      "columns": [
+        "unit",
+        "nace_r2",
+        "na_item",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "hours",
+      "dataset_id": "balanced-economy-prices.nama_10_a64_e",
+      "catalog_sha256": "80a56376497281eaba5645a8e57ede5c1d7b6df81a3914e7113ff32dd2f22fac",
+      "parquet_sha256": "de70f9aa3ec9dd652c2bbc54609e9ec5cd4edee76a056d1560748474b307f07d",
+      "columns": [
+        "unit",
+        "nace_r2",
+        "na_item",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "ppp",
+      "dataset_id": "balanced-economy.prc_ppp_ind_1",
+      "catalog_sha256": "958e653174af539f71086dd92acc490080542571ec0d8da6177f5e99b662b594",
+      "parquet_sha256": "e9c36753563640908d5f96f445c14f4185bac2165a65e6c9cc4bc5b60d9c916a",
+      "columns": [
+        "indic_ppp",
+        "ppp_cat18",
+        "geo",
+        "time",
+        "value"
+      ]
+    }
+  ]
+}
