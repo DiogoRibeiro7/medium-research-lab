@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "article_id": "balanced-economy-portugal",
+  "datasets": [
+    {
+      "name": "sbs",
+      "dataset_id": "balanced-economy-margins.sbs_ovw_act",
+      "catalog_sha256": "a3849417fbc27bf1a47c9c3de67732802df043c624046139834b107844b6e941",
+      "parquet_sha256": "3663f7fe06a110287c26874730e450e5b3bc89ee1fea7f3dcc499268be5a9efd",
+      "columns": [
+        "nace_r2",
+        "indic_sbs",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "sbs_old",
+      "dataset_id": "balanced-economy-margins.sbs_na_dt_r2",
+      "catalog_sha256": "a3849417fbc27bf1a47c9c3de67732802df043c624046139834b107844b6e941",
+      "parquet_sha256": "750afd7908d917d19169224db959d8bf0b4e401304d7209f72bb4139573add33",
+      "columns": [
+        "nace_r2",
+        "indic_sb",
+        "geo",
+        "time",
+        "value"
+      ]
+    },
+    {
+      "name": "accounts",
+      "dataset_id": "balanced-economy-margins.jm_accounts",
+      "catalog_sha256": "a3849417fbc27bf1a47c9c3de67732802df043c624046139834b107844b6e941",
+      "parquet_sha256": "b08b9ede66da3ceb16cec64c25a8073884de9c82fefaf91940d2630757d75fd8",
+      "columns": [
+        "entity",
+        "segment",
+        "year",
+        "item",
+        "value"
+      ]
+    }
+  ]
+}

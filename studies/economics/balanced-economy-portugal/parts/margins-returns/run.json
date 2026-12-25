@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "study_id": "balanced-economy-portugal",
+  "analysis_id": "margins-returns",
+  "data_mode": "platform",
+  "seed": null,
+  "configuration": "config.json",
+  "article_data": "article-data.json",
+  "outputs": [
+    "results/results.json",
+    "results/sector_rates.csv",
+    "results/segment_returns.csv",
+    "results/group_years.csv",
+    "figures/operating-rates/figure.json",
+    "figures/operating-rates/medium.png",
+    "figures/operating-rates/print.pdf",
+    "figures/margin-and-return/figure.json",
+    "figures/margin-and-return/medium.png",
+    "figures/margin-and-return/print.pdf",
+    "figures/supplier-finance/figure.json",
+    "figures/supplier-finance/medium.png",
+    "figures/supplier-finance/print.pdf"
+  ]
+}
