@@ -1,0 +1,29 @@
+{
+  "alt_text": "Bar chart of five years, all below zero. The group's total working capital is between about minus 44 and minus 58 days of net sales, that is, operating creditors fund about one and a half to two months of sales.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Jeronimo Martins group, total working capital in days of net sales, 2021-2025. Negative: operating liabilities, mainly amounts owed to suppliers, exceed inventories and receivables. Total working capital is the company's management measure; the group is mostly Biedronka in Poland.",
+  "data_kind": "empirical",
+  "figure_id": "supplier-finance",
+  "schema_version": 1,
+  "source": "Jeronimo Martins SGPS, annual reports 2023 and 2025; author's calculations.",
+  "title": "Operating creditors finance the business"
+}
