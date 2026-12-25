@@ -1,0 +1,29 @@
+{
+  "alt_text": "Metrics outperform fusion on CPU and delay; fusion has higher top-1 on disk, memory, socket and loss. Logs score poorly for all six fault types in this simple count-and-keyword representation.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.6,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.224409448818898,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Expected top-1 localisation at 120 seconds for each of the six injected fault types (15 cases each). The cells show rounded percentages on one 0-100% colour scale. These exploratory strata are small, not separate validation samples.",
+  "data_kind": "empirical",
+  "figure_id": "top1-by-fault",
+  "schema_version": 1,
+  "source": "Pham et al., RCAEval RE2-OB (90 cases; DOI 10.5281/zenodo.14590730). Medium Research Lab benchmark commit 71b861d9185522f513b0ce11c28e9fc24337692c.",
+  "title": "Top-1 localisation varies by injected fault"
+}

@@ -1,0 +1,29 @@
+{
+  "alt_text": "At 120 seconds top-1 increases by 3.5 points, with an interval from -8.7 to +15.7. All three top-1 intervals cross zero. Top-3 intervals are narrower.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.36,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 3.0862204724409454,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Paired difference (combined minus metrics-only) in percentage points at three fixed diagnostic cutoffs, with exploratory 95% percentile bootstrap intervals over 30 injected-service/fault clusters (three repeats per cluster). Intervals are not multiplicity-adjusted; zero is parity.",
+  "data_kind": "empirical",
+  "figure_id": "fusion-uncertainty",
+  "schema_version": 1,
+  "source": "Pham et al., RCAEval RE2-OB (90 cases; DOI 10.5281/zenodo.14590730). Medium Research Lab benchmark commit 71b861d9185522f513b0ce11c28e9fc24337692c.",
+  "title": "The fusion advantage is uncertain"
+}

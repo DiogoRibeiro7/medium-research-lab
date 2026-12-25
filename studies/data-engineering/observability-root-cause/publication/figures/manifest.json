@@ -1,0 +1,26 @@
+{
+  "artifacts": {
+    "fusion-uncertainty/figure.json": "8a75e67b3d49a34073f353684603b7e6822efe44a5cbd8f80ce5355b531d4a96",
+    "fusion-uncertainty/medium.png": "4248d44be26d9ae23e6709447349efdda7be7ecb4593ffb86e7dbbec76840647",
+    "fusion-uncertainty/print.pdf": "4bd82a0e57abbc68d4c4d2f82de19c333de2c2ff119f153f6eb58470dcb26771",
+    "localisation-at-120s/figure.json": "6acedd66742f84834513a57d9e449800bf4b77b138f5cae8a28a219a08ea65da",
+    "localisation-at-120s/medium.png": "681231c8eaaba5ddd704cf61a5d967daf956f2ad1840d7c0ecb665535f628fd0",
+    "localisation-at-120s/print.pdf": "d953e263b92133a0e1e0fe6dedb4973a338bd5221fcf93c0ea0e4f6826142c92",
+    "top1-by-fault/figure.json": "571cb02d7e0e713aa2eb411029924b5d4982f103553a214d041d1be01b264b5a",
+    "top1-by-fault/medium.png": "6460c0fc9145e93906b61f7777fcc36b6aad3a8f89f6a016471415b110f4994b",
+    "top1-by-fault/print.pdf": "f09c1ebcc564262bb86806446d68e8197df1b7578440534bd7e7ff5ad887e0f5"
+  },
+  "benchmark_commit": "71b861d9185522f513b0ce11c28e9fc24337692c",
+  "inputs": {
+    "results/by_fault.csv": "004fa1272cae9f7efa60b76ddb6732ca226dd4ccbdb3a7d6d1df2fdce84eeb17",
+    "results/paired.csv": "0f3adb101433538d1103702221f9efefba5f2558117f38c7e4660bbc1b3cfee5",
+    "results/summary.csv": "6b0487f788180bd0723394c8bac0c18ace50584a4520a425096438c1bf064a17",
+    "source-lock.json": "adedca71f4fd0bd361a460538ba5c4e350f42946808706569e4a8ed058995477"
+  },
+  "renderer": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "ultraplot": "2.8.0"
+  },
+  "schema_version": 1
+}

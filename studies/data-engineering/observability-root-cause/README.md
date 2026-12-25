@@ -111,3 +111,35 @@ The results are exploratory; no supervised model was trained, no
 hyperparameters were tuned against held-out labels, and no claim of
 out-of-sample predictive performance is made. Preserve the exact pinned
 inputs and code when producing figures or a manuscript.
+
+## Publication figures
+
+The three figures below are generated from the exact aggregate evidence at
+[benchmark commit `71b861d`](https://github.com/DiogoRibeiro7/medium-research-lab/tree/71b861d9185522f513b0ce11c28e9fc24337692c/studies/data-engineering/observability-root-cause).
+They do not require the raw telemetry or rerunning the benchmark. The renderer
+refuses different input bytes, validates all denominators and reconciles the
+fault strata and paired differences with the aggregate results. Each figure
+has Medium PNG, 117 mm print PDF, caption and alt text; the
+[publication manifest](publication/figures/manifest.json) records source and
+output hashes as well as renderer versions.
+
+| Figure | Medium | Print | Caption and alt text |
+| --- | --- | --- | --- |
+| Localisation after 120 seconds | [PNG](publication/figures/localisation-at-120s/medium.png) | [PDF](publication/figures/localisation-at-120s/print.pdf) | [Metadata](publication/figures/localisation-at-120s/figure.json) |
+| Paired fusion-minus-metrics intervals | [PNG](publication/figures/fusion-uncertainty/medium.png) | [PDF](publication/figures/fusion-uncertainty/print.pdf) | [Metadata](publication/figures/fusion-uncertainty/figure.json) |
+| Top-1 by injected fault | [PNG](publication/figures/top1-by-fault/medium.png) | [PDF](publication/figures/top1-by-fault/print.pdf) | [Metadata](publication/figures/top1-by-fault/figure.json) |
+
+Regenerate with the existing locked figures extra:
+
+    poetry sync --extras figures
+    PYTHONPATH=src MPLBACKEND=Agg poetry run python \
+      studies/data-engineering/observability-root-cause/figures.py \
+      --output-dir /path/to/new-figures
+
+Use a new directory so prior publication evidence is never overwritten.
+The 120-second and 300-second top-3 paired intervals narrowly exclude zero
+at their lower ends; these are exploratory, unadjusted intervals. Top-1
+intervals include zero at every horizon. Fusion does not improve every
+fault stratum. Do not select only the favourable cutoffs or infer a universal
+benefit from the plots. No new empirical benchmark or model tuning is
+performed by figure generation.
