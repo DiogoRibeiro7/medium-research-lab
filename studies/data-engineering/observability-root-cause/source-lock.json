@@ -1,0 +1,80 @@
+{
+  "acquisition_sha256": "83fda94e2a14f24eec41cb0e3f8a9f33d9021241aa3363fd8b43e0aa16ace822",
+  "case_count": 90,
+  "files": [
+    {
+      "bytes": 273911,
+      "grain": [
+        "case_id"
+      ],
+      "path": "cases.parquet",
+      "rows": 90,
+      "sha256": "86b8a8441ba190c10ab5313755937aeb042822b48e14bb0001e933ae052bd5f1"
+    },
+    {
+      "bytes": 82433,
+      "grain": [
+        "case_id"
+      ],
+      "path": "labels.parquet",
+      "rows": 90,
+      "sha256": "3c8dca6d7d7f4d04bd8f92f9e205d6b4729098241c339bf589a95fab19bc9e08"
+    },
+    {
+      "bytes": 317414,
+      "grain": [
+        "case_id",
+        "service",
+        "window_start_s"
+      ],
+      "path": "log_windows.parquet",
+      "rows": 39178,
+      "sha256": "cdd2cf2b0bc1f6ae727ef9eec11f5a4bd263a04a88b84007a1c2d44618c0183f"
+    },
+    {
+      "bytes": 5165773,
+      "grain": [
+        "case_id",
+        "service",
+        "metric",
+        "window_start_s"
+      ],
+      "path": "metric_windows.parquet",
+      "rows": 321090,
+      "sha256": "78057cc93d0de5c082d1ed55a98fdd824072250dfe746dcf3e1b4a5524bcbdd5"
+    },
+    {
+      "bytes": 715904,
+      "grain": [
+        "case_id",
+        "service",
+        "window_start_s"
+      ],
+      "path": "span_windows.parquet",
+      "rows": 29968,
+      "sha256": "5a3041736579768597fd2eccd5fefe78a19e5c9f0ed2ea4edb0126839f381cbc"
+    },
+    {
+      "bytes": 202994,
+      "grain": [
+        "case_id",
+        "caller",
+        "callee",
+        "window_start_s"
+      ],
+      "path": "trace_edges.parquet",
+      "rows": 38239,
+      "sha256": "964467099c2aa0b2a0a5315c4bbbca5722fe881a940734d883de8c014e6d9158"
+    }
+  ],
+  "implementation_sha256": "632ed529464481b48db97d8ebaf34478fc966a26967a879ab46c33a7c9b896f5",
+  "manifest_sha256": "bc0ab02b78fe4a9655d59187511085327a6f817a4046cb5b83dc7d983d96ad01",
+  "preparation_commit": "4b39f604c8a2ff0ab8f46df7b6e4cedf0302f4dd",
+  "pyarrow_version": "26.0.1",
+  "registry_commit": "4ff32aaf1c260a22d3cbee9c7e56b839f2be7c29",
+  "schema_version": 1,
+  "source_revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "window_seconds": 30,
+  "workflow_artifact_id": 17792370763,
+  "workflow_run_id": 51644418759
+}

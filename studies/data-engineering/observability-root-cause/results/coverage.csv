@@ -1,0 +1,10 @@
+horizon_s,modality,cases_reaching_cutoff
+30,metrics,90
+30,logs,90
+30,traces,90
+120,metrics,90
+120,logs,90
+120,traces,89
+300,metrics,88
+300,logs,88
+300,traces,89
