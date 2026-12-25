@@ -1,0 +1,35 @@
+{
+  "focus": "PT",
+  "comparators": [
+    "ES",
+    "FR",
+    "IT",
+    "DE",
+    "PL"
+  ],
+  "aggregate": "EU27_2020",
+  "activities": [
+    "G4711",
+    "G47",
+    "G463",
+    "C10",
+    "B-S_X_O_S94"
+  ],
+  "food_retail": "G4711",
+  "business_economy": "B-S_X_O_S94",
+  "first_year": 2021,
+  "last_year": 2024,
+  "comparison_year": 2023,
+  "comparison_note": "2023 is the latest year in which the EU27 aggregate publishes turnover and operating surplus for G4711 (2024 turnover is missing).",
+  "old_first_year": 2008,
+  "old_last_year": 2020,
+  "segments": [
+    "Portugal Retail (Pingo Doce)",
+    "Portugal Cash & Carry (Recheio)"
+  ],
+  "largest_segment": "Poland Retail (Biedronka)",
+  "segment_first_year": 2022,
+  "segment_last_year": 2025,
+  "group_first_year": 2021,
+  "group_last_year": 2025
+}

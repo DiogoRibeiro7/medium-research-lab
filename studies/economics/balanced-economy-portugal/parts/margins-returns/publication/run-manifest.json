@@ -1,0 +1,129 @@
+{
+  "entrypoint": {
+    "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/analysis.py",
+    "sha256": "013c87efcfc3cf737e3f65b135095b5aedb6c75f7672c09317e4df1244d10182",
+    "size_bytes": 23170
+  },
+  "evidence": {
+    "analysis_id": "margins-returns",
+    "article_data": {
+      "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/article-data.json",
+      "sha256": "72dd996a99a637fa4a974500dfe4d43610ba93bbab4c7bec2400853cf6c6e415",
+      "size_bytes": 1274
+    },
+    "code_commit": "33b5c015710d5315dc59eacad2708470d268dbb6",
+    "configuration": {
+      "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/config.json",
+      "sha256": "e47f938cbf3ee52b1eb642c4020cd9185be18f20faceeaf1dca6e87adcc162db",
+      "size_bytes": 807
+    },
+    "data_mode": "platform",
+    "dependency_lock": {
+      "path": "poetry.lock",
+      "sha256": "0159735a3507c17c2bb8b921809620ced1992fa5adfea4f0a3856859016a9e48",
+      "size_bytes": 204992
+    },
+    "outputs": [
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/margin-and-return/figure.json",
+        "sha256": "c5c4527f13ad19ef02e36a3e433eca7428657bf028ae8d9fe84815c137bd3d53",
+        "size_bytes": 1262
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/margin-and-return/medium.png",
+        "sha256": "dc6288f56ea386ae0dcf9dd4e0310c1044b1111d7e6294e769162473959fe2ba",
+        "size_bytes": 44130
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/margin-and-return/print.pdf",
+        "sha256": "b11c232c87a1a3c6f44c4fc5d866ff27758b2db17e18171ca36120b7c05bbd3b",
+        "size_bytes": 13349
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/operating-rates/figure.json",
+        "sha256": "1b81ee21ec175d94ad5f30e7d9171114cfbcea3e3d2a3cf975ed5f3da6d44781",
+        "size_bytes": 1269
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/operating-rates/medium.png",
+        "sha256": "8f049a17235a4222ffabe12e130d9288a98b908a1d95ab5c6da76bff6ae27e9b",
+        "size_bytes": 63687
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/operating-rates/print.pdf",
+        "sha256": "e0d22241ea57a73c3bf161a6329a4af46c215ef2ff2b084d7949b8190a511e31",
+        "size_bytes": 16636
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/supplier-finance/figure.json",
+        "sha256": "2ce7c1a41d6d4f3cd765d1159b2c56eaf9ba937b08068673fac67d9cc7d1b922",
+        "size_bytes": 1185
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/supplier-finance/medium.png",
+        "sha256": "a1ff92c465aeed94eaac2d173b2922fb0112d90eb178565b3775816dbe79af25",
+        "size_bytes": 34956
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/figures/supplier-finance/print.pdf",
+        "sha256": "f7a1eb47c246f67eb84f6d38e8799fa162b41fcddedf31d552957760ff28e5d6",
+        "size_bytes": 17094
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/results/group_years.csv",
+        "sha256": "5665ca50a0d7aa85d725d09208b84fec982d95c30c3ebe90dba4b8be3554b342",
+        "size_bytes": 1029
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/results/results.json",
+        "sha256": "06bf1034a5738b74991b8a3972b1c0d31744e8527d550d4cf913d0d6c7920cc2",
+        "size_bytes": 28602
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/results/sector_rates.csv",
+        "sha256": "cee78275b3fb313c6dbbccb52dc45feba8a5657786828d486d42faccda3de35b",
+        "size_bytes": 14282
+      },
+      {
+        "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/results/segment_returns.csv",
+        "sha256": "5ff35aa3806856bbc6a9684cdd9215e46feddceb2be286ce1443162b83ee4365",
+        "size_bytes": 1797
+      }
+    ],
+    "schema_version": 1,
+    "seed": null,
+    "specification": {
+      "path": "studies/economics/balanced-economy-portugal/parts/margins-returns/run.json",
+      "sha256": "46e461bdb81923395474838ffd4c1e057d0bb9cb644994df5416276fab32730f",
+      "size_bytes": 753
+    },
+    "study": {
+      "path": "studies/economics/balanced-economy-portugal/study.json",
+      "sha256": "7b3e872ef2ee42d6113adbc0419e5012191e6731033d5c957569cca2eb9161c6",
+      "size_bytes": 761
+    },
+    "study_id": "balanced-economy-portugal"
+  },
+  "python_version": "3.13.18",
+  "retrieval": [
+    {
+      "artifact_sha256": "3663f7fe06a110287c26874730e450e5b3bc89ee1fea7f3dcc499268be5a9efd",
+      "catalog_sha256": "a3849417fbc27bf1a47c9c3de67732802df043c624046139834b107844b6e941",
+      "dataset_id": "balanced-economy-margins.sbs_ovw_act",
+      "size_bytes": 15487
+    },
+    {
+      "artifact_sha256": "750afd7908d917d19169224db959d8bf0b4e401304d7209f72bb4139573add33",
+      "catalog_sha256": "a3849417fbc27bf1a47c9c3de67732802df043c624046139834b107844b6e941",
+      "dataset_id": "balanced-economy-margins.sbs_na_dt_r2",
+      "size_bytes": 23728
+    },
+    {
+      "artifact_sha256": "b08b9ede66da3ceb16cec64c25a8073884de9c82fefaf91940d2630757d75fd8",
+      "catalog_sha256": "a3849417fbc27bf1a47c9c3de67732802df043c624046139834b107844b6e941",
+      "dataset_id": "balanced-economy-margins.jm_accounts",
+      "size_bytes": 6431
+    }
+  ],
+  "schema_version": 1
+}

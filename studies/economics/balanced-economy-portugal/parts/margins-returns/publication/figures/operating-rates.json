@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot plot of seven areas. Supermarkets keep between about 2.7 per cent of turnover (France) and 7.8 per cent (Poland) as gross operating surplus, with Portugal at about 3.3 and the EU27 at about 4.4. The whole business economy keeps between about 8.6 and 14.3 per cent, Portugal about 12.9.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Gross operating surplus as a percentage of turnover, 2023: retail sale in non-specialised stores with food predominating (NACE G4711, supermarkets and hypermarkets) and the total business economy. Surplus is value added minus personnel costs, before depreciation, interest, rents and tax.",
+  "data_kind": "empirical",
+  "figure_id": "operating-rates",
+  "schema_version": 1,
+  "source": "Eurostat (sbs_ovw_act, sbs_na_dt_r2); author's calculations.",
+  "title": "Supermarkets keep a small share of what they sell, 2023"
+}

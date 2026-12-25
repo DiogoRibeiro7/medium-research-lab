@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two bar charts. Pingo Doce earns an operating profit of about 1.6 to 1.9 per cent of its sales and about 18 to 20 per cent of its average net assets each year. Recheio earns about 3.2 to 3.7 per cent of sales and about 195 to 235 per cent of its small average net assets.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Operating profit (EBIT) of Jeronimo Martins' two Portuguese segments as a percentage of net sales and of average net assets (segment assets minus segment liabilities), 2023-2025. Note the different scales. Segment liabilities include trade creditors and leases as allocated by the company.",
+  "data_kind": "empirical",
+  "figure_id": "margin-and-return",
+  "schema_version": 1,
+  "source": "Jeronimo Martins SGPS, annual reports 2023 and 2025; author's calculations.",
+  "title": "Thin margins on sales, high returns on net assets"
+}

@@ -18,6 +18,7 @@ tax chapter may cite it, not duplicate it.
 | --- | --- | --- |
 | [production-income-consumption](parts/production-income-consumption/README.md) | GDP per Capita, National Income and Household Consumption | run and replay verified |
 | [productivity-prices](parts/productivity-prices/README.md) | Productivity Measured in Prices | run and replay verified |
+| [margins-returns](parts/margins-returns/README.md) | Profit Margins and Returns on Capital | run and replay verified |
 
 ## Data
 
