@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "observability-root-cause",
+  "domain": "data-engineering",
+  "title": "Logs, metrics and traces for microservice fault localisation",
+  "status": "active",
+  "questions": [
+    "How accurately can each telemetry modality localise the injected service relative to a random candidate ranking?",
+    "Does equal-weight fusion improve fault localisation on the identical cases and candidate services?"
+  ]
+}
