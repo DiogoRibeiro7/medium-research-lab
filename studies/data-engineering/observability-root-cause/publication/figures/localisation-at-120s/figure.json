@@ -1,0 +1,29 @@
+{
+  "alt_text": "Combined: 67.2% top-1 and 92.8% top-3; metrics: 63.7% and 87.9%; traces: 32.9% and 84.8%; logs: 6.7% and 27.1%; random: 7.7% and 23.0%.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.12,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.9480314960629928,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Expected top-1 and top-3 hits across the identical 90 cases and pre-injection candidate inventories. Tied services receive their expected rank under random ordering; the random baseline uses those same candidates. Oracle injection time.",
+  "data_kind": "empirical",
+  "figure_id": "localisation-at-120s",
+  "schema_version": 1,
+  "source": "Pham et al., RCAEval RE2-OB (90 cases; DOI 10.5281/zenodo.14590730). Medium Research Lab benchmark commit 71b861d9185522f513b0ce11c28e9fc24337692c.",
+  "title": "Fault localisation after 120 seconds"
+}
