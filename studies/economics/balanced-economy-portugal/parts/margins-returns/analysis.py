@@ -456,6 +456,11 @@ def draw_figures(output: Path, results: Mapping[str, Any], config: Mapping[str, 
                 color=HOUSE_PALETTE[1],
                 label="On average net assets",
             )
+            peak = max(r["ebit_pct_average_net_assets"] for r in rows)
+            step = 5 if peak <= 40 else 50
+            top = step * math.ceil(1.25 * peak / step)
+            ax.set_ylim(0, top)
+            ax.set_yticks(list(range(0, top + 1, step)))
             ax.set_xticks(xs, [str(r["year"]) for r in rows])
             ax.set_title(SEGMENT_LABELS[segment])
             ax.set_ylabel("EBIT, %")
