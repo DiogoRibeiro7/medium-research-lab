@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -38,7 +39,15 @@ def _execute(config: Path, destination: Path, *, tables_only: bool = True) -> No
     ]
     if tables_only:
         command.append("--tables-only")
-    subprocess.run(command, check=True, capture_output=True, timeout=90)
+    # CI runs before wheel installation. A child process does not inherit pytest's sys.path.
+    env = os.environ.copy()
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (src, env.get("PYTHONPATH"))))
+    try:
+        subprocess.run(command, check=True, capture_output=True, timeout=90, env=env)
+    except subprocess.CalledProcessError as exc:
+        exc.add_note(exc.stderr.decode("utf-8", errors="replace"))
+        raise
 
 
 @unittest.skipUnless(

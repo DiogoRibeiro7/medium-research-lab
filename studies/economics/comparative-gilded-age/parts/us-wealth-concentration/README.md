@@ -278,8 +278,11 @@ December share.
 These calculations locate differences in time. The [comparison of wealth
 methods](wealth-methods.md) traces how each source treats the Forbes 400,
 asset values and ranking. It tests how far blending adjacent annual
-shares can move the endpoint change. Shared inputs and unresolved
-population checks still limit interpretation.
+shares can move the endpoint change. The [valuation and ranking
+analysis](valuation-and-ranking.md) derives a conditional bound on
+relative price changes and shows why the published shares cannot
+separate asset revaluation from changes in group membership.
+Shared inputs and unresolved population checks still limit interpretation.
 
 ### Private reproduction
 

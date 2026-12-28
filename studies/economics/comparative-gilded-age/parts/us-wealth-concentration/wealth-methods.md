@@ -114,6 +114,10 @@ reproduced their recorded hashes.
 
 ## What would identify the source of the difference
 
+The [valuation and ranking test](valuation-and-ranking.md) shows how
+two valuations of the same initial portfolios can produce the same top
+share with different people in the top group.
+
 A matched build would need to retain the wealth totals and weights before
 and after each adjustment. Compare the same adults first with fixed ranks,
 then rank again to isolate changes in membership. The tabulation saves

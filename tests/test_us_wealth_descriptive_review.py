@@ -259,8 +259,83 @@ def test_timing_uses_only_observed_pairs(
         timing["diagnose"](receipt)
 
 
+@pytest.fixture
+def valuation(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """Load the positive-balance valuation model."""
+    monkeypatch.syspath_prepend(str(PART))
+    return runpy.run_path(str(PART / "valuation_review.py"))
+
+
+def test_valuation_bound_is_sharp_in_both_directions(valuation: dict[str, Any]) -> None:
+    bound = valuation["minimum_ratio"]
+    assert bound(10, 10) == 1
+    for source, target in [(10, 12), (12, 10)]:
+        profiles = valuation["examples"](source, target, target - source)
+        factors = [
+            new / old
+            for new, old in zip(profiles["same_leader"], profiles["before"], strict=True)
+        ]
+        assert bound(source, target) == pytest.approx(27 / 22)
+        assert max(factors) / min(factors) == pytest.approx(bound(source, target))
+
+
+def test_two_valuations_reproduce_every_top_share(valuation: dict[str, Any]) -> None:
+    dina = {y: 10.0 for y in range(2011, 2020)}
+    dina.update({2011: 8.0, 2018: 11.0})
+    modern = {y: 9.0 for y in range(2012, 2020)}
+    modern.update({2014: 8.0, 2019: 12.0})  # Minimum gap occurs inside the window.
+    result = valuation["compare"](dina, modern)
+    rows = result["annual"]
+    assert rows["2012"]["minimum_ratio_allowing_adjacent_years"] == 1
+    assert rows["2019"]["minimum_ratio_allowing_adjacent_years"] == pytest.approx(
+        valuation["minimum_ratio"](11, 12)
+    )
+    for year, target in modern.items():
+        row = rows[str(year)]
+        profiles = row["synthetic_profiles"]
+        before = profiles["before"]
+        assert before[0] == max(before) == dina[year]
+        assert profiles["same_leader"][0] == target
+        assert profiles["constant_fixed_effect"][0] == dina[year] - 2
+        for name, (a, b, other) in profiles.items():
+            assert min(a, b, other) > 0
+            assert a + b + 9998 * other == pytest.approx(100)
+            if name != "before":
+                assert max(a, b, other) == target
+                factors = [a / before[0], b / before[1], other / before[2]]
+                assert max(factors) / min(factors) >= row["minimum_multiplier_ratio"] - 1e-12
+
+    scenarios = result["synthetic_scenarios"]
+    assert scenarios["same_leader"]["fixed_group_contribution_pp"] == 3
+    assert scenarios["same_leader"]["ranking_contribution_pp"] == 0
+    assert scenarios["constant_fixed_effect"]["fixed_group_contribution_pp"] == 0
+    assert scenarios["constant_fixed_effect"]["ranking_contribution_pp"] == 3
+
+
+@pytest.mark.parametrize("bad", [True, -1, 0, 0.001, 100, float("nan"), float("inf")])
+def test_valuation_rejects_infeasible_shares(valuation: dict[str, Any], bad: object) -> None:
+    with pytest.raises(ValueError, match="Infeasible"):
+        valuation["minimum_ratio"](bad, 10)
+
+
+def test_valuation_preserves_interpretation_limits(
+    valuation: dict[str, Any], receipt: dict[str, Any]
+) -> None:
+    result = valuation["diagnose"](receipt)
+    assert set(result["conventions"]) == set(REVIEW["CONVENTIONS"])
+    assert result["empirical_attribution_identified"] is False
+    assert result["population_checks_passed"] is False
+    assert result["publication_approved"] is False
+    with pytest.raises(ValueError, match="infeasible"):
+        valuation["examples"](80, 90, 0)
+    receipt["datasets"][REVIEW["UPDATED"]]["annual_share_percent"]["2011"] = None
+    with pytest.raises(ValueError, match="annual share"):
+        valuation["diagnose"](receipt)
+
+
 @pytest.mark.parametrize(
-    "script", ["descriptive_review.py", "divergence_review.py", "timing_review.py"]
+    "script",
+    ["descriptive_review.py", "divergence_review.py", "timing_review.py", "valuation_review.py"],
 )
 def test_pinned_input_private_output_and_repeat(
     script: str,
