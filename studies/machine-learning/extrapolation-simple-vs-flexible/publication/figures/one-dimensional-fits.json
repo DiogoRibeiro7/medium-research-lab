@@ -1,0 +1,29 @@
+{
+  "alt_text": "Scatter of noisy points between 0 and 1 around a wavy rising curve. Beyond 1, the curve keeps rising. The boosting and forest lines go flat at about 1. The straight line keeps rising but sits below the curve. The network line keeps rising, close to the curve at first.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "One simulated sample of 400 points from y = x + 0.2 sin(2\u03c0x) plus noise, 200 shown. The shaded area is outside the training range. Own calculations.",
+  "data_kind": "synthetic",
+  "figure_id": "one-dimensional-fits",
+  "schema_version": 1,
+  "source": "Own calculations.",
+  "title": "Four models fitted on [0, 1] and asked about [1, 1.5]"
+}

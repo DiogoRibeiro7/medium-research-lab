@@ -1,0 +1,29 @@
+{
+  "alt_text": "Lines by one-degree bin of temperature. Actual load rises with temperature. Boosting and the forest stay nearly flat a few GW below. The degree-day and linear models sit far lower and fall as it gets hotter.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Spain, daily mean load on days at or above 22 \u00b0C, predicted by models trained only on days at or below 14 \u00b0C (1,531 days). Means by one-degree bin. Sources: Energy-Charts (Fraunhofer ISE); ERA5 via Open-Meteo; GeoNames. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "electricity-one-branch",
+  "schema_version": 1,
+  "source": "Energy-Charts (Fraunhofer ISE); Copernicus ERA5 via Open-Meteo; GeoNames. Own calculations.",
+  "title": "Trained on cool days, asked about summer: Spain"
+}

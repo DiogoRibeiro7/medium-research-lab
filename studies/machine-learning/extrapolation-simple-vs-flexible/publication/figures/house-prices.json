@@ -1,0 +1,29 @@
+{
+  "alt_text": "Left: the actual index climbs steeply in 2021 and 2022. Boosting on levels stays low and flat. Boosting on growth follows the climb. Right: horizontal bars, the level models of boosting and the network have the largest errors, the growth models the smallest.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Left: FHFA all-transactions index for ID, four quarters ahead, predicted from origins in 2020 to 2023 by models trained on targets up to 2019. Right: mean absolute error over 50 states and the District of Columbia, in log points. Source: Federal Housing Finance Agency. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "house-prices",
+  "schema_version": 1,
+  "source": "Federal Housing Finance Agency, house price index. Own calculations.",
+  "title": "House prices beyond their own history: levels or growth (Idaho)"
+}

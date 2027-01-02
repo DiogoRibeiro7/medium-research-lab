@@ -145,3 +145,32 @@ Also the share of test targets above the largest training value of their state.
 - The FHFA index measures change within a state, not levels across states.
 - The leverage gate uses the simple model's design; other distance measures
   exist and are not compared.
+
+## Added after the first run
+
+The first run answered the design as written. These checks were added after its
+results were seen, and are named `added_after_design_*` in `results.json`:
+
+- B3 without the day-of-year harmonics and the trend, to see whether the seasonal
+  terms caused the structural model's failure in summer (they did not).
+- B3 lagged cooling term: the training days whose previous day was above the
+  cooling breakpoint, the fitted coefficient and the mean of the term on the test
+  days, which locate the failure.
+- C: the Gompertz model fitted on all ages, predicted over observed deaths by age
+  in sample, to separate a shallow slope from a structure that bends at old ages.
+- D: the share of test targets above the pooled training maximum (not only the
+  state's own), and the test leverage relative to the training maximum, which
+  explain why the forest on levels and the gate behave as they do.
+
+## Reproduce
+
+    pip install -e ".[figures,science]" scikit-learn pandas
+    python analysis.py --registry /path/to/data-checkout --output /tmp/run
+    python figures.py --results /tmp/run --output /tmp/figures
+    python -m pytest test_models.py
+
+The registry checkout must contain the commit pinned in `inputs.json`. The run
+takes about 25 minutes on two cores, most of it in the 100 repetitions of Part A.
+`publication/results/` holds `results.json` and the case tables of the run
+behind the article; `publication/figures/` holds the Medium PNG, print PDF and
+metadata of each figure.

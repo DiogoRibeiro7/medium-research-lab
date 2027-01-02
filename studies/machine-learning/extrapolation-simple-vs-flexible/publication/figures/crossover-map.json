@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two heat maps with the amplitude of the wiggle on the vertical axis and the test band on the horizontal axis. On the left, the first column is red for wiggles of 0.1 and more, and the outside columns are deep blue for small wiggles and fade further up. On the right, most cells are below 1.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Left: log2 of the ratio of boosting's error to the linear model's (root mean squared error against the true function, mean of 100 simulations). Blue cells: the linear model is more accurate. Red: boosting is. Right: the hybrid's error over the better of the two; white cells are 1 or more. Own calculations.",
+  "data_kind": "synthetic",
+  "figure_id": "crossover-map",
+  "schema_version": 1,
+  "source": "Own calculations.",
+  "title": "Where the straight line beats gradient boosting, and by how much"
+}

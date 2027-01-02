@@ -1,0 +1,29 @@
+{
+  "alt_text": "Left: three lines against the slope beyond the range, from 1 to minus 1. The linear model's error rises as the slope falls, boosting's falls to a minimum at zero, and they cross near 0.5. Right: an elongated cloud of points along the diagonal and two orange crosses off the cloud, at 1.5, -1.5 and -1.5, 1.5.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.0,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.303149606299213,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Left: error on [1, 1.5] when the slope beyond the training range is the one on the axis; inside the range it is 1. Right: 400 training points with correlation 0.9 and the two test locations, inside both marginal ranges. A per-feature range check flagged 0% of the test points, leverage 100%. Mean of 100 simulations. Own calculations.",
+  "data_kind": "synthetic",
+  "figure_id": "bend-and-hidden",
+  "schema_version": 1,
+  "source": "Own calculations.",
+  "title": "Extrapolation goes wrong two ways: the slope changes, or the test point hides"
+}

@@ -1,0 +1,29 @@
+{
+  "alt_text": "Left: on a log scale, the dots rise roughly in a straight line with age. The Gompertz line continues it after 65, the boosting and forest lines go flat at 65. Right: the Gompertz ratio stays near 1 until 80 and falls to about 0.6, the tree ensembles fall from about 0.8 to under 0.1.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "US adults in NHANES 1999 to 2018, deaths to the end of 2019. Left: deaths per 1,000 person-years by attained age, all cells pooled (dots), and the rates each model, trained below 65, predicts for never-smoking non-Hispanic white men with some college, middle income and no prior disease. Right: predicted over observed deaths at 65 and over, by age. Source: NCHS, NHANES and 2019 linked mortality files. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "mortality-age",
+  "schema_version": 1,
+  "source": "National Center for Health Statistics, NHANES 1999-2018, linked mortality 2019. Own calculations.",
+  "title": "Death rates after 65, predicted from people under 65"
+}

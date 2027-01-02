@@ -1,0 +1,29 @@
+{
+  "alt_text": "Dot chart with one row per design. The hybrid's dots are below 1 in the simulation, the electricity tails and inside the range, and above 1 for the one-branch and time designs. The gate's dots are at or above 1 in most rows.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.96,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.855905511811024,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Error of the hybrid (boosting on the residuals of the simple model) and of the leverage gate, over the error of the better of the simple model and gradient boosting in the same design. Below 1 is better than both. Metrics differ by design (see the text). Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "hybrid-and-gate",
+  "schema_version": 1,
+  "source": "Sources as in the other figures. Own calculations.",
+  "title": "Hybrid and leverage gate against the better pure model, design by design"
+}

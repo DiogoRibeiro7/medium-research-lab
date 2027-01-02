@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two line charts, hot tail and cold tail. Boosting and the forest rise with the distance beyond the range. The degree-day line stays roughly level. The hybrid is lowest throughout.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.4,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.5334645669291342,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "France, Spain, Italy and Germany, 2016 to 2025. Models trained on days between the 5th and 95th percentiles of temperature, tested on the days outside. Mean absolute error as a share of the country's mean load on those days, by degrees beyond the training range, pooled over the four countries. Sources: Energy-Charts (Fraunhofer ISE); ERA5 via Open-Meteo; GeoNames. Own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "electricity-tails",
+  "schema_version": 1,
+  "source": "Energy-Charts (Fraunhofer ISE); Copernicus ERA5 via Open-Meteo; GeoNames. Own calculations.",
+  "title": "Daily electricity demand on days hotter or colder than any in training"
+}
