@@ -1,0 +1,29 @@
+{
+  "alt_text": "Four lines from 2012 to 2024: real ticket sales, prizes, gross retention and published proceeds. Ticket sales reached $104.7 billion in 2024; gross retention was $34.5 billion.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 5.2,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.994094488188977,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Fiscal years; calendar-year US CPI converted all amounts to 2024 dollars. Gross retention is ticket sales less prizes; proceeds are the separate published amount after administration. US Census Bureau, Annual Survey of State Government Finances and Population Estimates; World Bank WDI (consumer prices, IMF International Financial Statistics); own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "real-fiscal-scale",
+  "schema_version": 1,
+  "source": "US Census Bureau, Annual Survey of State Government Finances and Population Estimates; World Bank WDI (consumer prices, IMF International Financial Statistics); own calculations.",
+  "title": "US state lottery sales and fiscal retention, 2012\u20132024"
+}

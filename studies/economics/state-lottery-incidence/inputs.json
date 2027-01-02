@@ -1,0 +1,21 @@
+{
+  "registry_commit": "6143daa9a8f0275870d5b94f1f69078a138e6e0c",
+  "files": {
+    "accounts": {
+      "path": "datasets/census-state-lottery-finances-2027-01-02/derived/state_year_accounts.csv",
+      "sha256": "480150a35002974c1c839fffcd1372eefa6fd2fdf102dffaa3fab6cd1ede719d"
+    },
+    "population_2020": {
+      "path": "datasets/census-state-population-vintage-2020/raw/nst-est2020-alldata.csv",
+      "sha256": "6e1289c0041f42b4238dd4e4fe7975b25816a7a40de9a5b70581821e6659c75c"
+    },
+    "population_2025": {
+      "path": "datasets/census-state-population-vintage-2025/raw/NST-EST2025-ALLDATA.csv",
+      "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9"
+    },
+    "cpi": {
+      "path": "datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/raw/FP.CPI.TOTL.json",
+      "sha256": "8ca73924d01e6494431820e27eb62b16a452606437aa1e204c92dbc7a4242d3a"
+    }
+  }
+}
