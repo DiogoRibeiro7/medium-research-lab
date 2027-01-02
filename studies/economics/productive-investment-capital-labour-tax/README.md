@@ -108,6 +108,13 @@ SSC means social security contributions. Holding-age relief and Article 50
 indexation are conditional on statutory eligibility. The figure captions
 are part of the scientific content; do not strip the qualifications.
 
+The four `medium.png` files are committed in `publication/figures/`
+(one PNG per figure ID) so the Medium manuscript can link them at public,
+commit-pinned addresses. They are byte-identical to the verified locked
+preview (run 51403814766); their SHA-256 values are recorded in the
+manuscript README. `publication/cover.jpg` is the article's editorial
+cover illustration, not a research output.
+
 The publication selections and captions are specific to the declared
 configuration. Use `--tables-only` for alternative configurations and
 standard-library checks. This mode is deliberately not the complete
