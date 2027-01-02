@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "registry": "https://github.com/DiogoRibeiro7/data",
+  "registry_commit": "8920b1f324daa7b7c869379da2484e043814cf76",
+  "registry_commit_note": "Head of the registry branch data/europe-daily-load-temperature. Repin to the main merge commit after the branch is merged; the digests do not change.",
+  "files": {
+    "daily_load_temperature": {
+      "path": "datasets/europe-daily-load-temperature-2016-2025-2027-01-02/derived/daily_load_temperature.csv",
+      "sha256": "ff0d6f0d688b672e35bb1456b456a66ff2082bce6d125bba66a9ac7062f77905"
+    },
+    "nhanes_person_years": {
+      "path": "datasets/nhanes-smoking-mortality-cells-2026-12-21/derived/person_years.csv.gz",
+      "sha256": "043e9e7ddd0a11e77765bea25110c46b4a62c46ee2028a9e4f52e7f65bdf2189"
+    },
+    "fhfa_state_hpi": {
+      "path": "datasets/fhfa-state-all-transactions-hpi-2026-12-09/raw/hpi_at_state.csv",
+      "sha256": "1df21673c8bf7d9607711e7d05ff265daae4c8993f3c4ded5adfbd1a466501dd"
+    }
+  }
+}
