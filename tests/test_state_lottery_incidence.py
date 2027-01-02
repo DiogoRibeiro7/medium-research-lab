@@ -59,8 +59,8 @@ class TestLotteryIncidence(unittest.TestCase):
 
     def test_metrics_and_fixed_cohort(self) -> None:
         cls = M["Account"]
-        panel = {}
-        pop = {}
+        panel: dict[tuple[int, str], Any] = {}
+        pop: dict[tuple[int, str], int] = {}
         for y in M["YEARS"]:
             for index, state in enumerate(sorted(M["STATES"])):
                 sales = 0 if index == 0 else 100 * (y - 2010)

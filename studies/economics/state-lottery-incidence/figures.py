@@ -44,7 +44,7 @@ def title(fig: Any, profile: FigureProfile, text: str) -> None:
 def fiscal_scale(result: dict[str, Any], out: Path) -> None:
     """Show national fiscal amounts in constant 2024 dollars."""
     rows = result["national"]
-    heading = "US state lottery sales and fiscal retention, 2012–2024"
+    heading = "US state lottery sales and fiscal retention, 2012\u20132024"
     meta = FigureMetadata(
         figure_id="real-fiscal-scale",
         title=heading,
@@ -102,8 +102,9 @@ def per_resident(result: dict[str, Any], out: Path) -> None:
             "not observed losses of an average resident. " + SOURCE
         ),
         alt_text=(
-            "Two pairs of separated lines for 2012–2019 and 2020–2024. The positive-sales "
-            "states denominator gives a slightly higher ratio than all 50 states. "
+            "Two pairs of separated lines for 2012\u20132019 and 2020\u20132024. "
+            "The positive-sales states denominator gives a slightly higher ratio than "
+            "all 50 states. "
             "The 2024 ratios are $106 and $102 respectively."
         ),
         source=SOURCE,
