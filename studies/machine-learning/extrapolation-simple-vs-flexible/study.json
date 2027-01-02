@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "extrapolation-simple-vs-flexible",
+  "domain": "machine-learning",
+  "title": "Linear and structural models against gradient boosting, random forests and neural networks inside and outside the training range",
+  "status": "active",
+  "questions": [
+    "Inside the range of the training inputs, how much more accurate are gradient boosting, a random forest and a ReLU network than a linear or structural model, on simulated and real data?",
+    "When the test inputs lie beyond the training range and the structure of the simpler model holds there, how fast does its advantage grow with the distance beyond the range?",
+    "When the relationship bends beyond the range, or the training range cannot identify the slope that the extrapolation needs, does the simpler model lose its advantage, and by how much?",
+    "Does re-expressing the target so that the test cases fall inside the training range (growth instead of level) remove the handicap of the tree ensembles?",
+    "Do boosting on the residuals of a structural model, and a gate that switches models on the leverage of each case, keep the accuracy of the flexible model inside the range and the extrapolation of the structural model outside it?"
+  ]
+}
