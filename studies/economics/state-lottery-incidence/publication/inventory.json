@@ -1,0 +1,62 @@
+{
+  "code_sha256": {
+    "analysis.py": "563f725301034e34bb4619caacabdaba440faf55bcbf808081ae81021d261cca",
+    "figures.py": "fde467a635c8ef2f1803134a14bcb9fefdd003484f98d911ba2972e0338bef2f",
+    "inputs.json": "3344855e352ae29d73e17707f183f397948f894c6ef490992548dfa12c6ece1c"
+  },
+  "local_replay": "byte_identical",
+  "matplotlib": "3.10.8",
+  "outputs": {
+    "publication/figures/real-fiscal-scale/figure.json": {
+      "bytes": 1353,
+      "sha256": "092ee0241c72fc0ec2bde6351e242d8fa73580c0b3f319a8d4333967a90528a2"
+    },
+    "publication/figures/real-fiscal-scale/medium.png": {
+      "bytes": 91543,
+      "sha256": "d206674725db02884e05078cd9afd610cfa62b745bdea9fc1f70e14d401bad8f"
+    },
+    "publication/figures/real-fiscal-scale/print.pdf": {
+      "bytes": 14131,
+      "sha256": "af38415a835720b59184666dc3c2f98e73e4713923c12f7f9a613b5814087f79"
+    },
+    "publication/figures/real-retention-per-resident/figure.json": {
+      "bytes": 1474,
+      "sha256": "265e5ca88fc1ea92dba7859d83b206ed2e652b703c69f26f1ae46835513f58da"
+    },
+    "publication/figures/real-retention-per-resident/medium.png": {
+      "bytes": 71055,
+      "sha256": "c5c20bf86dd1bb2a0de5d90e93344f96287a796eaed73b1adbfba5564db61879"
+    },
+    "publication/figures/real-retention-per-resident/print.pdf": {
+      "bytes": 12376,
+      "sha256": "f8b6ceb7837f14a25cb2a31b771212d2e8e54615df7e2a9739f659f2229021d7"
+    },
+    "publication/figures/state-retention-2024/figure.json": {
+      "bytes": 1562,
+      "sha256": "00b3821d053491b40c99e5716779f1cc6fb804be7068c3e1856db771b2d142e7"
+    },
+    "publication/figures/state-retention-2024/medium.png": {
+      "bytes": 90244,
+      "sha256": "5bdd32ba8e367f7459165c315683bdf1c44c3171aaa8a5bcd3c57e0546f93d57"
+    },
+    "publication/figures/state-retention-2024/print.pdf": {
+      "bytes": 14170,
+      "sha256": "26541e6a4f8e8f7a3d0ff946aeb90135bd94fb7c9c535b21e5e63c4f97ec632c"
+    },
+    "publication/results/national.csv": {
+      "bytes": 5949,
+      "sha256": "bad9b7d79f92dc7ce1f1c9e195da2f7edb669509a5530234790291e50c54432e"
+    },
+    "publication/results/states_2024.csv": {
+      "bytes": 7204,
+      "sha256": "a4b6510a39a0dbe56e65658377d2934aade6fd0c8bdb6805897e4338a61d5d6e"
+    },
+    "publication/results/summary.json": {
+      "bytes": 44718,
+      "sha256": "a6f9aa136b84a318b2bcb476aad8e2a007b0da4d7f7e5f1a415677272c0a6cbc"
+    }
+  },
+  "python": "3.12.16",
+  "registry_commit": "6143daa9a8f0275870d5b94f1f69078a138e6e0c",
+  "schema_version": 1
+}

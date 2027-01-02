@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "state-lottery-incidence",
+  "domain": "economics",
+  "title": "The mathematics of desperation: state lotteries and regressive incidence",
+  "status": "active",
+  "questions": [
+    "How large have US state-administered lottery sales, prizes, gross retention and published proceeds been in nominal and real terms since 2012?",
+    "How does gross retention per resident vary across states and over time, including sensitivity to zero-sales jurisdictions?",
+    "What do independently published household and ZIP-code studies establish about regressivity, and what remains unidentified?"
+  ]
+}

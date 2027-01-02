@@ -1,0 +1,29 @@
+{
+  "alt_text": "Two pairs of separated lines for 2012\u20132019 and 2020\u20132024. The positive-sales states denominator gives a slightly higher ratio than all 50 states. The 2024 ratios are $106 and $102 respectively.",
+  "artifacts": [
+    {
+      "dpi": 180,
+      "font_points": 10,
+      "format": "png",
+      "height_inches": 4.8,
+      "path": "medium.png",
+      "show_title": true,
+      "width_inches": 8.0
+    },
+    {
+      "dpi": 300,
+      "font_points": 7,
+      "format": "pdf",
+      "height_inches": 2.7637795275590555,
+      "path": "print.pdf",
+      "show_title": false,
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "caption": "Gross retention divided by July 1 population, including all 50 states, or only states reporting positive ticket sales that year. Lines break at the change from Census Vintage 2020 to Vintage 2025. All amounts are in 2024 dollars, not observed losses of an average resident. US Census Bureau, Annual Survey of State Government Finances and Population Estimates; World Bank WDI (consumer prices, IMF International Financial Statistics); own calculations.",
+  "data_kind": "empirical",
+  "figure_id": "real-retention-per-resident",
+  "schema_version": 1,
+  "source": "US Census Bureau, Annual Survey of State Government Finances and Population Estimates; World Bank WDI (consumer prices, IMF International Financial Statistics); own calculations.",
+  "title": "Gross retention per resident, adjusted for inflation"
+}
